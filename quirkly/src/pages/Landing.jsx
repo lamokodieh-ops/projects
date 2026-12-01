@@ -50,7 +50,7 @@ export function Landing() {
       <section className="landing-section" aria-labelledby="why-title">
         <h2 id="why-title">What Quirkly actually does</h2>
         <p className="muted" style={{ maxWidth: '36rem' }}>
-          Honest tools for consistency—no fake metrics, no guilt. Your data stays in this browser.
+          Honest tools for consistency. No fake metrics, no guilt. Your data stays in this browser.
         </p>
         <div className="landing-feature">
           <h3>Personalized starter steps</h3>
@@ -67,7 +67,7 @@ export function Landing() {
         <div className="landing-feature">
           <h3>Reschedule without shame</h3>
           <p className="muted" style={{ marginBottom: 0 }}>
-            Push a habit to tomorrow when today is full—then pick it up again without breaking the story.
+            Push a habit to tomorrow when today is full, then pick it up again without breaking the story.
           </p>
         </div>
       </section>

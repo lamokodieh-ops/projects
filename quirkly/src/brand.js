@@ -6,7 +6,7 @@ export const BRAND = {
   positioning: 'Personality-aware habit tracking',
   heroHeadline: 'Build habits that feel like you.',
   heroSupport:
-    'Quirkly learns your focus style, motivation, and friction points—then keeps starter steps small and reminders honest.',
+    'Quirkly learns your focus style, motivation and friction points, then keeps starter steps small and reminders honest.',
   footerBlurb: 'A playful habit companion for students and anyone rebuilding routine without the guilt spiral.',
   copyright: `© ${new Date().getFullYear()} Quirkly. Built for clarity, quirks welcome.`,
   storageKey: 'quirkly_state_v1',

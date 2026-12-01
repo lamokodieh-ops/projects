@@ -89,7 +89,7 @@ export function OnboardingQuiz() {
           {BRAND.name}
         </p>
         <span className="muted" style={{ fontSize: '0.85rem' }} id="onb-pct">
-          {pct}% done
+          Step {step + 1} of 4
         </span>
       </div>
       <div
@@ -135,8 +135,7 @@ export function OnboardingQuiz() {
           )}
         </div>
         <p className="muted" style={{ fontSize: '0.8rem', marginTop: '1rem', marginBottom: 0 }}>
-          {BRAND.name} Guide — your answers personalize nudges and layout. This is not a medical or psychological
-          assessment.
+          Your answers shape your reminders and layout. This is not a medical or psychological assessment.
         </p>
       </Card>
     </div>
@@ -146,7 +145,7 @@ export function OnboardingQuiz() {
 function Phase1({ q, setQ, toggleArea }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Phase 01 — Goal setting & motivation</h2>
+      <h2 style={{ marginTop: 0 }}>Goals and motivation</h2>
       <p className="muted" id="areas-label">
         What are the main areas you want to improve?
       </p>
@@ -160,14 +159,14 @@ function Phase1({ q, setQ, toggleArea }) {
       <Textarea
         id="why"
         label="Why do you want to build these habits?"
-        placeholder="Define your deep why..."
+        placeholder="A sentence or two is enough"
         value={q.whyHabits}
         onChange={(e) => setQ({ ...q, whyHabits: e.target.value })}
       />
       <Input
         id="sleep"
         label="Sleep (optional note)"
-        placeholder="e.g. 11pm wind-down"
+        placeholder="For example: in bed by 11"
         value={q.sleepNote}
         onChange={(e) => setQ({ ...q, sleepNote: e.target.value })}
       />
@@ -185,14 +184,14 @@ function Phase1({ q, setQ, toggleArea }) {
           className="field__input"
         />
         <div className="slider-row">
-          <span>Gentle curiosity</span>
-          <span>Unstoppable force</span>
+          <span>A little</span>
+          <span>Very</span>
         </div>
       </div>
       <Textarea
         id="ideal"
         label="What does a successful day look like to you?"
-        placeholder="Describe your ideal daily flow..."
+        placeholder="For example: class, the gym, then two hours of reading"
         value={q.idealDay}
         onChange={(e) => setQ({ ...q, idealDay: e.target.value })}
       />
@@ -203,7 +202,7 @@ function Phase1({ q, setQ, toggleArea }) {
 function Phase2({ q, setQ, toggleBarrier }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Phase 02 — Understanding your challenges</h2>
+      <h2 style={{ marginTop: 0 }}>What gets in the way</h2>
       <p className="muted" id="overwhelm-label">
         What tends to overwhelm you most?
       </p>
@@ -251,7 +250,7 @@ function Phase2({ q, setQ, toggleBarrier }) {
       <Textarea
         id="conf"
         label="Which topics or tasks make it harder to feel confident?"
-        placeholder="e.g. Public speaking, complex math..."
+        placeholder="For example: public speaking, proofs"
         value={q.confidenceTopics}
         onChange={(e) => setQ({ ...q, confidenceTopics: e.target.value })}
       />
@@ -262,11 +261,11 @@ function Phase2({ q, setQ, toggleBarrier }) {
 function Phase3({ q, setQ }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Phase 03 — Lifestyle & preferences</h2>
+      <h2 style={{ marginTop: 0 }}>Your routine</h2>
       <Textarea
         id="sched"
         label="What does your typical daily schedule look like?"
-        placeholder="Briefly outline your day..."
+        placeholder="For example: classes until 3, work in the evening"
         value={q.scheduleOutline}
         onChange={(e) => setQ({ ...q, scheduleOutline: e.target.value })}
       />
@@ -324,13 +323,13 @@ function Phase3({ q, setQ }) {
 function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Phase 04 — Habit selection</h2>
+      <h2 style={{ marginTop: 0 }}>Your first habits</h2>
       <p className="muted">Specific habits to track (add one at a time)</p>
       <div className="row">
         <input
           className="field__input"
           style={{ flex: 1, minWidth: '160px' }}
-          placeholder="e.g. Build: Meditation"
+          placeholder="For example: Read 10 pages"
           value={habitInput}
           onChange={(e) => setHabitInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addHabitChip())}

@@ -46,14 +46,14 @@ export function buildDemoState() {
       },
       derivedProfileType: 'The Deep Diver',
       derivedProfileBlurb:
-        'You protect focus with systems—and feel the cost of context-switching. Shorter starter steps and one-habit mode help.',
+        'You protect focus with systems, and you feel the cost of switching tasks. Shorter starter steps and one-habit mode help.',
       derivedChallenges: [
         'Distractions and forgotten cues can break your rhythm mid-day.',
         'Ambiguous projects stall without a clear first move.',
       ],
       derivedStrengths: [
         'You respond well to clear structure and visible streaks.',
-        'Motivation is already on your side—channel it into small repeats.',
+        'Motivation is already on your side. Put it into small repeats.',
       ],
       memberSince: 'Oct 2025',
       focusScore: 85,
@@ -229,7 +229,7 @@ export function buildDemoState() {
       {
         id: 'demo-12',
         title: 'Cold Shower Challenge',
-        description: 'Paused after two weeks — kept for export history.',
+        description: 'Paused after two weeks. Kept for export history.',
         frequency: 'daily',
         targetDays: 1,
         category: 'Wellness',

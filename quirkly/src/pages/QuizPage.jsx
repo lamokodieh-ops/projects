@@ -14,8 +14,7 @@ export function QuizPage() {
     <div className="page page--narrow">
       <h1>Productivity style quiz</h1>
       <p className="muted">
-        Revisit the short questionnaire to refresh gentle nudges, layout density, and starter-step sizing. This is not a
-        clinical assessment.
+        Retake the short quiz to update your reminders, layout and starter steps. This is not a clinical assessment.
       </p>
       <Card className="stack-lg" style={{ marginTop: '1rem' }}>
         <p className="muted" style={{ margin: 0 }}>

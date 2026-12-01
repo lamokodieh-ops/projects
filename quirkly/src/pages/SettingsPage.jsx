@@ -95,7 +95,6 @@ export function SettingsPage() {
           </div>
         </div>
         <p className="muted">{profile.derivedProfileBlurb}</p>
-        <ProgressBar value={profile.focusScore ?? 70} label="Focus score (from quiz)" />
         <Button
           type="button"
           variant="secondary"

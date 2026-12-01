@@ -95,7 +95,7 @@ export function FocusMode() {
         <span className="badge badge--neutral">Focus session</span>
       </div>
       <h1 style={{ marginTop: '0.5rem' }}>Focus session</h1>
-      <p className="muted">Stay with one habit. Pause anytime—this is practice, not a test.</p>
+      <p className="muted">Stay with one habit. Pause any time. This is practice, not a test.</p>
 
       {!activeHabits.length ? (
         <Card>

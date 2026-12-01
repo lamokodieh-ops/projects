@@ -135,7 +135,7 @@ export function HabitForm() {
             id="ms"
             label={
               profile?.taskInitiationDifficulty === 'high'
-                ? 'Starter step (recommended — keep it tiny)'
+                ? 'Starter step (recommended, keep it tiny)'
                 : 'Starter step (optional)'
             }
             hint={

@@ -48,7 +48,7 @@ export function InsightsPage() {
   const weekInsight = bestDayInsight(weekSeries);
   const missedRecovery =
     bestStreak === 0 && active.some((h) => (h.completedDates || []).length > 0)
-      ? 'A streak reset isn’t a failure—pick the smallest habit and restart today.'
+      ? 'A streak reset isn’t a failure. Pick the smallest habit and restart today.'
       : null;
 
   if (!profile?.onboardingCompleted) return <Navigate to="/onboarding" replace />;

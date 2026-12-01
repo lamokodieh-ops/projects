@@ -86,7 +86,7 @@ function archetypeFromQuiz(q, motivation, routine) {
     return {
       type: 'The Deep Diver',
       blurb:
-        'You protect focus with systems—and feel the cost of context-switching. Shorter starter steps and one-habit mode help.',
+        'You protect focus with systems, and you feel the cost of switching tasks. Shorter starter steps and one-habit mode help.',
       focusStyle: 'deep_work',
     };
   }
@@ -101,7 +101,7 @@ function archetypeFromQuiz(q, motivation, routine) {
   return {
     type: 'The Flexible Finder',
     blurb:
-      'You balance flexibility with intention. Adaptive pacing—neither rigid nor vague—keeps habits aligned with real life.',
+      'You balance flexibility with intention. A pace that is neither rigid nor vague keeps habits in line with real life.',
     focusStyle: 'balanced',
   };
 }
@@ -138,21 +138,21 @@ function challengesAndStrengths(q, flags) {
   if (q.routineStyle === 'structure') {
     strengths.push('You respond well to clear structure and visible streaks.');
   } else {
-    strengths.push('You adapt when life bends the plan—flexibility is a strength.');
+    strengths.push('You adapt when life bends the plan. That flexibility is a strength.');
   }
   if ((q.motivationSlider ?? 5) >= 7) {
-    strengths.push('Motivation is already on your side—channel it into small repeats.');
+    strengths.push('Motivation is already on your side. Put it into small repeats.');
   }
   if (q.accountability === 'gentle') {
     strengths.push('You prefer kind accountability, which supports long-term consistency.');
   } else {
-    strengths.push('You like clear accountability—Quirkly can keep expectations crisp.');
+    strengths.push('You like clear accountability, so Quirkly keeps expectations crisp.');
   }
   if ((q.improvementAreas || []).length) {
     strengths.push(`You’re intentional about growth in ${q.improvementAreas.slice(0, 2).join(' & ')}.`);
   }
   if (!strengths.length) {
-    strengths.push('You’re willing to examine how you work—that already puts you ahead.');
+    strengths.push('You’re willing to look at how you work. That already puts you ahead.');
   }
 
   return {
@@ -167,12 +167,12 @@ function challengesAndStrengths(q, flags) {
 export function dashboardHeadline(profile) {
   if (!profile) return 'Pick one small habit and make it yours.';
   if (profile.encouragementPreference === 'supportive') {
-    return 'No rush—your next tiny step is enough for today.';
+    return 'No rush. Your next tiny step is enough for today.';
   }
   if (profile.routinePreference === 'structure') {
     return 'Consistency beats intensity. Keep the streak honest.';
   }
-  return 'One quirky habit at a time—that’s the whole game.';
+  return 'One habit at a time. That’s the whole game.';
 }
 
 /**
@@ -181,12 +181,12 @@ export function dashboardHeadline(profile) {
 export function supportCopy(profile) {
   if (!profile) return '';
   if (profile.encouragementPreference === 'supportive') {
-    return 'Missed a day? Quirkly doesn’t spiral—just return with a smaller step and keep going.';
+    return 'Missed a day? Quirkly doesn’t spiral. Come back with a smaller step and keep going.';
   }
   if (profile.routinePreference === 'structure') {
     return 'Small repeats beat perfect plans. Check the box, then move on with your day.';
   }
-  return 'Stay with the next doable step—momentum returns in layers.';
+  return 'Stay with the next doable step. Momentum comes back in layers.';
 }
 
 /**
@@ -212,6 +212,6 @@ export function bestDayInsight(weekSeries) {
   for (const cell of weekSeries) {
     if (cell.pct > best.pct) best = cell;
   }
-  if (best.pct <= 0) return 'This week is still warming up—one completion starts the curve.';
+  if (best.pct <= 0) return 'This week is still warming up. One completion starts the curve.';
   return `Your strongest recent day is ${best.label} (${best.pct}% completion). Schedule harder habits then when you can.`;
 }
