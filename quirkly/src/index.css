@@ -29,7 +29,7 @@
   --accent-text: #ffa48f;
   --border: rgba(255, 255, 255, 0.09);
   --danger: #ef7a7a;
-  --chart-1: #ff6b4a;
+  --chart-1: #f2603d; /* passes the dataviz checks on --surface */
   --chart-2: #5ec8c0;
   --chart-3: #f0c14a;
   --on-accent: #1a100e;
@@ -76,7 +76,7 @@
   --accent-glow: rgba(255, 200, 87, 0.18);
   --border: rgba(255, 255, 255, 0.08);
   --danger: #ef8f7a;
-  --chart-1: #ffc857;
+  --chart-1: #c98f2e; /* passes the dataviz checks on --surface */
   --chart-2: #5ec8c0;
   --chart-3: #ff6b4a;
   --on-accent: #1a1608;
@@ -423,10 +423,8 @@ h2 {
   align-items: center;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-md);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .badge--neutral {
@@ -463,7 +461,7 @@ h2 {
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  background: var(--accent);
   transition: width 0.35s ease;
 }
 
@@ -643,9 +641,7 @@ h2 {
   align-items: center;
   gap: 0.75rem;
   color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   margin: 1.25rem 0;
 }
 
@@ -703,8 +699,9 @@ h2 {
   display: flex;
   align-items: stretch;
   gap: 0.35rem;
-  height: 140px;
+  height: 160px;
   margin-top: 0.75rem;
+  padding-top: 1.25rem;
 }
 
 .week-chart__col {
@@ -718,8 +715,10 @@ h2 {
 }
 
 .week-chart__track {
+  position: relative;
   flex: 1;
   width: 100%;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -728,9 +727,9 @@ h2 {
 
 .week-chart__bar {
   width: 100%;
-  max-width: 36px;
-  border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(180deg, var(--chart-1), var(--chart-2));
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-1);
   min-height: 0;
   transition: height 0.35s ease;
 }
@@ -741,9 +740,8 @@ h2 {
 }
 
 .week-chart__label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--muted);
-  text-transform: uppercase;
   flex-shrink: 0;
 }
 
@@ -782,4 +780,15 @@ h2 {
   font-size: 0.85rem;
   color: var(--accent);
   margin: 0.35rem 0 0;
+}
+
+.week-chart__value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { BRAND } from '../brand.js';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { ProgressBar } from '../components/ui/ProgressBar.jsx';
@@ -77,9 +76,6 @@ export function Dashboard() {
   return (
     <div className="page">
       <header className="stack anim-fade-up" style={{ marginBottom: '1.25rem' }}>
-        <p className="muted" style={{ margin: 0 }}>
-          Today · {BRAND.name}
-        </p>
         <h1 style={{ marginBottom: 0 }}>Welcome back, {profile.name}.</h1>
         <p className="muted" style={{ marginTop: '0.35rem' }}>
           {dashboardHeadline(profile)}
@@ -101,7 +97,7 @@ export function Dashboard() {
         <div className="stack-lg">
           <Card className="anim-fade-up-delay">
             <div className="row row-between">
-              <span className="badge badge--accent">Today&apos;s focus</span>
+              <h2 style={{ margin: 0 }}>{focusHabit ? focusHabit.title : 'Today'}</h2>
               <Link
                 to={focusHabit ? `/focus/${focusHabit.id}` : '/focus'}
                 className="btn btn--secondary"
@@ -112,11 +108,8 @@ export function Dashboard() {
             </div>
             {focusHabit ? (
               <>
-                <h2 style={{ marginTop: '0.5rem', marginBottom: 0 }}>{focusHabit.title}</h2>
-                <blockquote className="quote-block">
-                  &ldquo;It always seems impossible till it&apos;s done.&rdquo; — Nelson Mandela
-                </blockquote>
-                <p className="muted" style={{ fontSize: '0.9rem' }}>
+                <p className="muted" style={{ fontSize: '0.9rem', marginTop: '0.35rem' }}>
+                  Your focus for today.{' '}
                   {microStepForDifficulty(
                     profile,
                     focusHabit.suggestedMicroStep || focusHabit.description || 'Open the habit and spend two minutes.',
@@ -148,8 +141,8 @@ export function Dashboard() {
               </div>
             )}
             <div className="row row-between" style={{ marginTop: '1rem' }}>
-              <span className="muted">Streak · {best} days</span>
-              <span className="muted">Today · {rate}%</span>
+              <span className="muted">Best streak: {best} day{best === 1 ? '' : 's'}</span>
+              <span className="muted">{rate}% done today</span>
             </div>
             <ProgressBar value={rate} label="Today completion across habits" />
           </Card>

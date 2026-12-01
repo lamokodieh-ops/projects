@@ -89,7 +89,7 @@ export function OnboardingQuiz() {
           {BRAND.name}
         </p>
         <span className="muted" style={{ fontSize: '0.85rem' }} id="onb-pct">
-          Onboarding · {pct}% complete
+          {pct}% done
         </span>
       </div>
       <div

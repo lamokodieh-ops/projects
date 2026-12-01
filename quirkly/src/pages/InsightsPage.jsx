@@ -57,16 +57,13 @@ export function InsightsPage() {
     <div className="page">
       <div className="row row-between" style={{ flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <p className="muted" style={{ margin: 0 }}>
-            Stats & history
-          </p>
           <h1 style={{ margin: 0 }}>Your rhythm</h1>
           <p className="muted" style={{ marginTop: '0.35rem' }}>
             {timeGreeting()}, {profile.name}. {badgeFromProfile(profile)} mode.
           </p>
         </div>
         <div className="row">
-          <span className="badge badge--accent">Active streak · {bestStreak} days</span>
+          <span className="badge badge--accent">{bestStreak}-day streak</span>
           <Link to="/dashboard/habit/new" className="btn btn--primary" style={{ fontSize: '0.85rem', padding: '0.45rem 0.9rem' }}>
             New habit
           </Link>
@@ -128,7 +125,7 @@ export function InsightsPage() {
                     <div>
                       <strong>{h.title}</strong>
                       <p className="muted" style={{ margin: '0.25rem 0 0', fontSize: '0.85rem' }}>
-                        {doneLast30}/30d logged · streak {habitStreak(h, today)} · {h.frequency}
+                        Done {doneLast30} of the last 30 days. Streak: {habitStreak(h, today)}.{h.frequency ? ` ${h.frequency.charAt(0).toUpperCase()}${h.frequency.slice(1)}.` : ''}
                       </p>
                     </div>
                     <Link to={`/dashboard/habit/${h.id}/edit`} className="btn btn--ghost" style={{ fontSize: '0.8rem' }}>
