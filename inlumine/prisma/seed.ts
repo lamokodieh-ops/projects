@@ -23,7 +23,7 @@ async function main() {
     data: {
       name: "Presbyterian Boys' Senior High School, Legon",
       description:
-        "PRESEC — one of Ghana's premier secondary schools, founded in 1938. Home to Ɔdadeɛ across generations.",
+        "PRESEC is one of Ghana's leading secondary schools, founded in 1938. It has been home to Ɔdadeɛ for generations.",
       location: "Legon, Accra, Ghana",
       establishedYear: 1938,
     },
@@ -122,7 +122,7 @@ async function main() {
       {
         postedBy: alumniUsers[0].id,
         type: "JOB",
-        title: "Software Engineer — Backend",
+        title: "Backend Software Engineer",
         description: "Looking for a PRESEC alumnus to join our Accra engineering team. 3+ years experience with Node.js or Python.",
         company: "Google Ghana",
         location: "Accra",
@@ -156,13 +156,13 @@ async function main() {
       {
         collegeId: college.id,
         title: "Annual Ɔdadeɛ Homecoming 2026",
-        content: "Mark your calendars — the 2026 homecoming weekend runs 14–16 August on the Legon campus. Registration opens in May.",
+        content: "The 2026 homecoming weekend runs 14 to 16 August on the Legon campus. Registration opens in May.",
         postedBy: systemUser.id,
       },
       {
         collegeId: college.id,
         title: "New InLumine platform launch",
-        content: "PRESEC alumni can now connect, share opportunities, and stay in touch through InLumine — our official alumni network.",
+        content: "PRESEC alumni can now connect, share opportunities and stay in touch through InLumine, our alumni network.",
         postedBy: superAdmin.id,
       },
     ],

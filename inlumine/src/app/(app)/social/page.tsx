@@ -45,11 +45,11 @@ export default async function SocialPage() {
                   <Avatar name={post.author.fullName} photo={post.author.profilePhoto} size="sm" />
                   <div>
                     <p className="text-sm text-navy">{post.author.fullName}</p>
-                    <p className="text-[0.65rem] text-muted tabular-nums">{formatRelativeDate(post.createdAt)}</p>
+                    <p className="text-[0.75rem] text-muted tabular-nums">{formatRelativeDate(post.createdAt)}</p>
                   </div>
                 </div>
                 <p className="text-[0.9rem] text-navy/85 leading-relaxed whitespace-pre-wrap mb-5">{post.content}</p>
-                <div className="flex items-center gap-5 text-[0.68rem] tracking-wide uppercase text-muted">
+                <div className="flex items-center gap-5 text-[0.8125rem] font-medium text-muted">
                   <LikeButton postId={post.id} initialLiked={liked} count={post._count.likes} />
                   <span>{post._count.comments} comments</span>
                 </div>

@@ -27,7 +27,7 @@ export function Input({
   return (
     <div className={cn("max-w-md", className)}>
       {label && (
-        <label htmlFor={inputId} className="block text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-2">
+        <label htmlFor={inputId} className="block text-[0.8125rem] font-medium text-muted mb-2">
           {label}
         </label>
       )}
@@ -61,7 +61,7 @@ export function Textarea({
   return (
     <div className={cn("max-w-2xl", className)}>
       {label && (
-        <label htmlFor={inputId} className="block text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-2">
+        <label htmlFor={inputId} className="block text-[0.8125rem] font-medium text-muted mb-2">
           {label}
         </label>
       )}
@@ -96,7 +96,7 @@ export function Select({
   return (
     <div className={cn("max-w-md", className)}>
       {label && (
-        <label htmlFor={inputId} className="block text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-2">
+        <label htmlFor={inputId} className="block text-[0.8125rem] font-medium text-muted mb-2">
           {label}
         </label>
       )}

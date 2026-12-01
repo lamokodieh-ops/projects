@@ -61,7 +61,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-navy/[0.08] border border-navy/[0.08] mb-16">
         {stats.map((stat) => (
           <Link key={stat.label} href={stat.href} className="bg-surface p-6 hover:bg-parchment transition-colors">
-            <p className="text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-3">{stat.label}</p>
+            <p className="text-[0.8125rem] font-medium text-muted mb-3">{stat.label}</p>
             <p className="font-display text-3xl font-normal text-navy tabular-nums">{stat.value}</p>
           </Link>
         ))}

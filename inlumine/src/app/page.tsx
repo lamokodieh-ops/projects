@@ -13,14 +13,14 @@ export default function LandingPage() {
           <p className="font-display text-[clamp(1.75rem,4vw,2.5rem)] text-navy tracking-tight mb-2">
             InLumine
           </p>
-          <p className="text-[0.68rem] tracking-[0.16em] uppercase text-muted mb-6">
+          <p className="text-[0.8125rem] font-medium text-muted mb-6">
             Presbyterian Boys&apos; Senior High School · Legon
           </p>
           <p className="font-display italic text-muted text-lg md:text-xl mb-4">
             In thy light we shall see light
           </p>
           <p className="text-[0.9rem] text-muted leading-relaxed max-w-md mx-auto mb-12">
-            The alumni network for PRESEC — where Ɔdadeɛ past and present stay connected.
+            The alumni network for PRESEC, where Ɔdadeɛ past and present stay connected.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <ButtonLink href="/register">Join the network</ButtonLink>

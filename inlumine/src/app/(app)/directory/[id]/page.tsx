@@ -69,19 +69,19 @@ export default async function AlumniProfilePage({ params }: { params: Promise<{ 
           <dl className="space-y-4 text-sm">
             {profile.industry && (
               <div>
-                <dt className="text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-1">Industry</dt>
+                <dt className="text-[0.8125rem] font-medium text-muted mb-1">Industry</dt>
                 <dd className="text-navy">{profile.industry}</dd>
               </div>
             )}
             {profile.degree && (
               <div>
-                <dt className="text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-1">Degree</dt>
+                <dt className="text-[0.8125rem] font-medium text-muted mb-1">Degree</dt>
                 <dd className="text-navy">{profile.degree}</dd>
               </div>
             )}
             {profile.linkedinUrl && (
               <div>
-                <dt className="text-[0.68rem] tracking-[0.12em] uppercase text-muted mb-1">LinkedIn</dt>
+                <dt className="text-[0.8125rem] font-medium text-muted mb-1">LinkedIn</dt>
                 <dd>
                   <a href={profile.linkedinUrl} className="text-navy border-b border-gold/60 hover:border-navy transition-colors" target="_blank" rel="noreferrer">
                     View profile

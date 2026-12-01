@@ -25,7 +25,7 @@ export function Card({
 
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={cn("text-[0.68rem] tracking-[0.14em] uppercase text-muted mb-3", className)}>
+    <p className={cn("text-[0.8125rem] font-medium text-muted mb-3", className)}>
       {children}
     </p>
   );

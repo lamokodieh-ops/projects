@@ -23,9 +23,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "InLumine — PRESEC Alumni Network",
+  title: "InLumine: the PRESEC alumni network",
   description:
-    "The alumni home of Presbyterian Boys' Senior High School, Legon — where Ɔdadeɛ past and present stay in each other's light.",
+    "The alumni home of Presbyterian Boys' Senior High School, Legon, where Ɔdadeɛ past and present stay in each other's light.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

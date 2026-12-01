@@ -44,7 +44,7 @@ export default async function AdminAnalyticsPage() {
           { label: "Social posts", value: postsCount },
         ].map((s) => (
           <Card key={s.label} padding="sm">
-            <p className="font-mono text-xs uppercase text-navy/50 mb-1">{s.label}</p>
+            <p className="text-[0.8125rem] font-medium text-navy/60 mb-1">{s.label}</p>
             <p className="font-display text-3xl font-semibold text-navy">{s.value}</p>
           </Card>
         ))}

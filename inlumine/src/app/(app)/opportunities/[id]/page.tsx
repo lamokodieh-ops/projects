@@ -37,7 +37,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
 
   return (
     <div className="max-w-2xl">
-      <p className="text-[0.68rem] tracking-[0.14em] uppercase text-muted mb-4">
+      <p className="text-[0.8125rem] font-medium text-muted mb-4">
         {TYPE_LABELS[opportunity.type]}
       </p>
       <PageTitle>{opportunity.title}</PageTitle>

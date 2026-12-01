@@ -36,7 +36,7 @@ export function PublicFooter() {
             <p className="font-display italic text-muted text-sm">In lumine tuo videbimus lumen</p>
           </div>
         </div>
-        <p className="text-[0.68rem] tracking-wide text-muted uppercase">
+        <p className="text-[0.8125rem] text-muted">
           PRESEC · Legon · Ghana
         </p>
       </div>
