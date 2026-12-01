@@ -3,96 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A course and GPA tracker in C++. You add courses and grades, and it works out each course's average and your GPA, weighted by credits." />
   <title>Merit, in your browser</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/fonts.css" />
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121a2b;
-      --text: #d7e0ea;
-      --muted: #8b98a8;
-      --accent: #7eb6e8;
-      --line: rgba(255,255,255,0.1);
-      --warn: #e0b36a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-      background: radial-gradient(ellipse at top, #16233a 0%, var(--bg) 60%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    a { color: #7eb6e8; }
-    h1 { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.35rem; margin: 0 0 0.35rem; }
-    .lede { font-family: "Source Sans 3", system-ui, sans-serif; color: var(--muted); font-size: 0.92rem; margin: 0 0 1rem; }
-    .banner {
-      font-family: "Source Sans 3", system-ui, sans-serif;
-      font-size: 0.8rem;
-      color: var(--warn);
-      border: 1px solid rgba(224,179,106,0.35);
-      background: rgba(224,179,106,0.08);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .term {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1rem 1rem 1.1rem;
-      min-height: 420px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-    }
-    .out {
-      white-space: pre-wrap;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      margin: 0 0 1rem;
-      min-height: 280px;
-    }
-    .row { display: flex; gap: 0.5rem; }
-    input {
-      flex: 1;
-      background: #0c1322;
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 0.65rem 0.75rem;
-      font: inherit;
-    }
-    button {
-      background: #1a2f45;
-      color: var(--accent);
-      border: 1px solid rgba(126,182,232,0.35);
-      border-radius: 8px;
-      padding: 0.65rem 0.9rem;
-      font: inherit;
-      cursor: pointer;
-    }
-    button:hover { filter: brightness(1.08); }
-    .links { font-family: "Source Sans 3", system-ui, sans-serif; margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="../assets/cli.css" />
+  <style>:root { --accent: #8fb4dc; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 </head>
 <body>
-  <main>
-    <p style="font-family:'Source Sans 3',system-ui,sans-serif;margin:0 0 0.75rem"><a href="../">Back to all projects</a></p>
-    <h1>Merit: a course and GPA tracker</h1>
-    <p class="lede">Browser recreation of the C++ CLI menus. Data stays in this browser (localStorage).</p>
-    <p class="banner">This is a browser copy of the C++ program, so nothing here runs the compiled binary. Clone the repo to run the real one.</p>
-    <div class="term">
-      <pre class="out" id="out"></pre>
-      <form class="row" id="form">
-        <input id="input" autocomplete="off" spellcheck="false" placeholder="Type a choice…" />
+  <main class="cli">
+    <section class="cli__about" aria-labelledby="title">
+      <a class="back" href="../">All projects</a>
+      <h1 id="title">Merit</h1>
+      <p class="lede">A course and GPA tracker in C++. You add courses and grades, and it works out each course's average and your GPA, weighted by credits.</p>
+      <p class="note">This copy of the menus runs in your browser, and your courses stay in this browser.</p>
+      <h2>Try it</h2>
+      <ol class="steps">
+          <li><span>Type <kbd>1</kbd> to see the sample courses.</span></li>
+          <li><span>Type <kbd>3</kbd>, pick a course, and add a grade.</span></li>
+          <li><span>Type <kbd>5</kbd> for your GPA, then <kbd>7</kbd> to save.</span></li>
+      </ol>
+      <h2>Built with</h2>
+      <dl class="facts">
+          <dt>Language</dt><dd>C++17</dd>
+          <dt>Build</dt><dd><code>make</code> with <code>g++ -Wall -Wextra</code></dd>
+          <dt>Data</dt><dd>Exports to CSV</dd>
+      </dl>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/lamokodieh-ops/projects/tree/main/merit">Source code</a>
+        <a class="btn" href="https://github.com/lamokodieh-ops/projects/blob/main/merit/README.md">Build and run</a>
+        <button class="btn" type="button" id="reset">Start over</button>
+      </div>
+    </section>
+    <section class="term" aria-label="Merit terminal">
+      <div class="term__bar" aria-hidden="true"><span class="term__dot"></span><span class="term__dot"></span><span class="term__dot"></span><span class="term__title">merit</span></div>
+      <div class="term__screen" id="screen">
+        <div class="out" id="out" role="log" aria-live="polite"></div>
+      </div>
+      <form class="term__prompt" id="form">
+        <span class="term__caret" aria-hidden="true">&gt;</span>
+        <label class="visually-hidden" for="input">Your input</label>
+        <input id="input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type here and press Enter" />
         <button type="submit">Enter</button>
       </form>
-    </div>
-    <div class="links">
-      <a href="https://github.com/lamokodieh-ops/projects/tree/main/merit">Source</a>
-      <a href="https://github.com/lamokodieh-ops/projects/blob/main/merit/README.md">Build &amp; run</a>
-    </div>
+    </section>
   </main>
   <script>
     const KEY = 'merit_demo_v1'
@@ -140,8 +94,40 @@
 
     let state = load()
 
-    function print(text = '') { buffer.push(text); out.textContent = buffer.join('\n') }
-    function clear() { buffer = []; out.textContent = '' }
+    // Each line becomes its own row, coloured by what it is: menu items, questions, results
+    const screen = document.getElementById('screen')
+    function kind(t) {
+      if (t.startsWith('> ')) return 'echo'
+      if (/^[=\-]{3,}/.test(t) && /[A-Za-z]/.test(t)) return 'head'
+      if (/^[=\-]{3,}$/.test(t.trim())) return 'rule'
+      if (/^\d+\.\s/.test(t)) return 'item'
+      if (/(saved|successful|created|deleted|added|removed|updated)/i.test(t)) return 'ok'
+      if (/(invalid|not found|no account|cannot|unsaved|empty|\(no |\(none|\[!\])/i.test(t)) return 'warn'
+      if (/(:|\?|\(y\/n\)|\.\.\.)\s*$/.test(t)) return 'ask'
+      return ''
+    }
+    function line(t) {
+      const row = document.createElement('div')
+      const k = kind(t)
+      row.className = 'l' + (k ? ' ' + k : '')
+      if (k === 'item') {
+        const m = t.match(/^(\d+\.)(.*)$/)
+        const n = document.createElement('span'); n.className = 'n'; n.textContent = m[1]
+        row.append(n, document.createTextNode(m[2]))
+      } else if (k === 'echo') {
+        const c = document.createElement('span'); c.className = 'caret'; c.textContent = '> '
+        row.append(c, document.createTextNode(t.slice(2)))
+      } else {
+        row.textContent = t
+      }
+      return row
+    }
+    function print(text = '') {
+      buffer.push(text)
+      out.appendChild(line(text))
+      screen.scrollTop = screen.scrollHeight
+    }
+    function clear() { buffer = []; out.replaceChildren() }
 
     function pct(g) {
       if (!g.possible) return 0
@@ -288,7 +274,7 @@
 
     function handle(value) {
       const v = value.trim()
-      print(`> ${v}`)
+      print('> ' + (/pass/.test(mode) ? '•'.repeat(v.length) : v))
 
       if (mode === 'done') return
 
@@ -480,7 +466,15 @@
       const v = input.value
       input.value = ''
       handle(v)
+      input.type = /pass/.test(mode) ? 'password' : 'text'
       input.focus()
+    })
+
+    // Click anywhere on the screen to type; Start over clears this demo's saved data
+    screen.addEventListener('click', () => { if (!window.getSelection().toString()) input.focus() })
+    document.getElementById('reset').addEventListener('click', () => {
+      try { ['merit_demo_v1'].forEach((k) => localStorage.removeItem(k)) } catch (e) {}
+      location.reload()
     })
 
     showMain()
