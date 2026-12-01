@@ -40,7 +40,7 @@ function createStore(): Store {
     materials: [
       {
         id,
-        title: "Week 3 — Photosynthesis",
+        title: "Week 3: Photosynthesis",
         source_type: "text",
         filename: null,
         char_count: SAMPLE_TEXT.length,
@@ -190,7 +190,7 @@ export const demoApi = {
       correct,
       score: correct ? 1 : 0,
       feedback: correct
-        ? "Correct — grounded in your notes."
+        ? "Correct. It matches your notes."
         : `Not quite. Look for “${q.expected}” in the source passages.`,
       expected: q.expected,
       ...DEMO_STATUS,

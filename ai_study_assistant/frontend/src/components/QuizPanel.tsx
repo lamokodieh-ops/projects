@@ -103,7 +103,7 @@ export default function QuizPanel({
     <div className="output-box">
       <h2>Quiz</h2>
       <p className="muted" style={{ margin: "0 0 1rem", fontSize: "0.9rem" }}>
-        Short answers — submit each response to get graded.
+        Short answers. Submit each one to get it graded.
       </p>
 
       {!sessionId && (

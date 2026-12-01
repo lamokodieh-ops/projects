@@ -76,7 +76,7 @@ export default function HomePage() {
                 id="title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Week 3 — Photosynthesis"
+                placeholder="Week 3: Photosynthesis"
               />
             </div>
             <div className="field">

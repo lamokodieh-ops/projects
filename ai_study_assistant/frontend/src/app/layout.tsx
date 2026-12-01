@@ -8,7 +8,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cortex — study desk",
+  title: "Cortex, a study desk for your notes",
   description: "Grounded explanations, quizzes, and summaries from your course materials.",
 };
 
