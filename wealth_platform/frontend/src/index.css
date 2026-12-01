@@ -178,9 +178,8 @@ h3 {
 }
 
 .field label {
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -417,7 +416,6 @@ h3 {
 .main {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  animation: rise 0.55s ease both;
 }
 
 .page-head {
@@ -444,8 +442,6 @@ h3 {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--sage);
 }
 
@@ -482,9 +478,8 @@ h3 {
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 500;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   cursor: pointer;
@@ -561,23 +556,10 @@ h3 {
   padding: 1.15rem 1.2rem;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(18, 44, 39, 0.65), rgba(10, 26, 22, 0.4));
-  animation: rise 0.6s ease both;
-}
-
-.stat:nth-child(2) {
-  animation-delay: 0.05s;
-}
-.stat:nth-child(3) {
-  animation-delay: 0.1s;
-}
-.stat:nth-child(4) {
-  animation-delay: 0.15s;
 }
 
 .stat .label {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -645,9 +627,7 @@ table {
 
 th {
   text-align: left;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--muted);
   font-weight: 600;
   padding: 0.55rem 0.4rem;
@@ -750,9 +730,7 @@ tr:last-child td {
   border: 1px solid rgba(196, 165, 116, 0.35);
   background: rgba(196, 165, 116, 0.1);
   color: var(--brass-bright);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   line-height: 1.3;
 }
 .sr-only {
@@ -765,4 +743,46 @@ tr:last-child td {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Allocation: ranked share bars. One colour, the label names each row, values at the end. */
+.panel-note {
+  margin: -0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.alloc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+.alloc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+}
+.alloc-name {
+  color: var(--mist);
+  font-weight: 500;
+}
+.alloc-figures {
+  color: var(--mist);
+  font-size: 0.92rem;
+}
+.alloc-share {
+  color: var(--muted);
+  margin-left: 0.35rem;
+}
+.alloc-track {
+  grid-column: 1 / -1;
+  height: 12px;
+}
+.alloc-bar {
+  display: block;
+  height: 100%;
+  background: #c8913a;
+  border-radius: 0 4px 4px 0;
 }

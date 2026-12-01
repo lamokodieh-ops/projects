@@ -3,9 +3,6 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -15,7 +12,8 @@ import { api, formatPct, formatUsd } from '../api'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
 
-const PIE_COLORS = ['#c4a574', '#8fae8b', '#6a9b8e', '#dbbf8a', '#4d7a6e', '#e8eee9']
+// One series per chart, so one colour. Checked against the panel surface with the dataviz validator.
+const CHART = '#c8913a'
 
 function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null
@@ -29,8 +27,8 @@ function ChartTooltip({ active, payload, label }) {
         fontSize: 13,
       }}
     >
-      <div style={{ color: '#9aaba4' }}>{label}</div>
       <div style={{ fontWeight: 600 }}>{formatUsd(payload[0].value)}</div>
+      <div style={{ color: '#9aaba4' }}>{label}</div>
     </div>
   )
 }
@@ -90,6 +88,14 @@ export default function Dashboard() {
     return Object.entries(map).map(([asset_class, amount]) => ({ asset_class, amount }))
   }, [allocation, holdings])
 
+  // Ranked largest first, with each class's share of the total
+  const allocationRows = useMemo(() => {
+    const total = pieData.reduce((sum, a) => sum + (a.amount || 0), 0) || 1
+    return [...pieData]
+      .sort((a, b) => b.amount - a.amount)
+      .map((a) => ({ ...a, share: (100 * a.amount) / total }))
+  }, [pieData])
+
   const chartData = chartMode === 'live' && live.intraday.length > 1 ? live.intraday : history
 
   if (error) return <p className="error">{error}</p>
@@ -101,7 +107,7 @@ export default function Dashboard() {
       <header className="page-head">
         <div>
           <h1>Overview</h1>
-          <p>Mark-to-market every few seconds. Prices tick while markets are open; after hours you see the accurate last print.</p>
+          <p>Values update every few seconds while markets are open. After hours you see the last price.</p>
         </div>
         <div className="live-pill">
           <i />
@@ -161,12 +167,6 @@ export default function Dashboard() {
           <div className="chart-wrap">
             <ResponsiveContainer>
               <AreaChart data={chartData}>
-                <defs>
-                  <linearGradient id="nw" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#c4a574" stopOpacity={0.45} />
-                    <stop offset="100%" stopColor="#c4a574" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
                 <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: '#9aaba4', fontSize: 11 }} interval="preserveStartEnd" />
                 <YAxis
@@ -175,13 +175,15 @@ export default function Dashboard() {
                   width={48}
                   domain={['auto', 'auto']}
                 />
-                <Tooltip content={<ChartTooltip />} />
+                <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'rgba(232, 238, 233, 0.35)', strokeWidth: 1 }} />
                 <Area
                   type="monotone"
                   dataKey="total_value"
-                  stroke="#c4a574"
-                  fill="url(#nw)"
+                  stroke={CHART}
+                  fill={CHART}
+                  fillOpacity={0.1}
                   strokeWidth={2}
+                  activeDot={{ r: 4, fill: CHART, stroke: '#122c27', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               </AreaChart>
@@ -190,49 +192,21 @@ export default function Dashboard() {
         </div>
 
         <div className="panel">
-          <h2>Allocation</h2>
-          <div className="chart-wrap">
-            <ResponsiveContainer>
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  dataKey="amount"
-                  nameKey="asset_class"
-                  innerRadius={58}
-                  outerRadius={92}
-                  paddingAngle={3}
-                  isAnimationActive={false}
-                >
-                  {pieData.map((_, i) => (
-                    <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  formatter={(v) => formatUsd(v)}
-                  contentStyle={{ background: 'var(--panel-solid)', border: '1px solid var(--line)', borderRadius: 10 }}
-                  itemStyle={{ color: 'var(--mist)' }}
-                  labelStyle={{ color: 'var(--muted)' }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', marginTop: '0.25rem' }}>
-            {pieData.map((a, i) => (
-              <span key={a.asset_class} style={{ fontSize: 12, color: 'var(--muted)' }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: 8,
-                    height: 8,
-                    borderRadius: 2,
-                    background: PIE_COLORS[i % PIE_COLORS.length],
-                    marginRight: 6,
-                  }}
-                />
-                {a.asset_class}
-              </span>
+          <h2 id="allocation-title">Allocation</h2>
+          <p className="panel-note">Share of what you hold, by asset class.</p>
+          <ul className="alloc" aria-labelledby="allocation-title">
+            {allocationRows.map((a) => (
+              <li key={a.asset_class} className="alloc-row">
+                <span className="alloc-name">{a.asset_class}</span>
+                <span className="alloc-figures mono">
+                  {formatUsd(a.amount)} <span className="alloc-share">{a.share.toFixed(1)}%</span>
+                </span>
+                <span className="alloc-track" aria-hidden="true">
+                  <span className="alloc-bar" style={{ width: `${Math.max(a.share, 0.5)}%` }} />
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
