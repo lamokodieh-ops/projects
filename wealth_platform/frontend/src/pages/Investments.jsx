@@ -174,7 +174,7 @@ export default function Investments() {
                 <th>Price</th>
                 <th>Value</th>
                 <th>P/L</th>
-                <th />
+                <th><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>

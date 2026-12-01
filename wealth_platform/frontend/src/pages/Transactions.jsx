@@ -119,7 +119,7 @@ export default function Transactions() {
                 <th>Category</th>
                 <th>Description</th>
                 <th>Amount</th>
-                <th />
+                <th><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
