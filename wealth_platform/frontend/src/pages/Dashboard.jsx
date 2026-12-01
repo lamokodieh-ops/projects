@@ -207,7 +207,12 @@ export default function Dashboard() {
                     <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v) => formatUsd(v)} />
+                <Tooltip
+                  formatter={(v) => formatUsd(v)}
+                  contentStyle={{ background: 'var(--panel-solid)', border: '1px solid var(--line)', borderRadius: 10 }}
+                  itemStyle={{ color: 'var(--mist)' }}
+                  labelStyle={{ color: 'var(--muted)' }}
+                />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -234,7 +239,7 @@ export default function Dashboard() {
       <section className="grid-2">
         <div className="panel">
           <h2>Top holdings</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Top holdings table">
             <table>
               <thead>
                 <tr>
@@ -269,7 +274,7 @@ export default function Dashboard() {
 
         <div className="panel">
           <h2>Spending by category</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Spending by category table">
             <table>
               <thead>
                 <tr>
@@ -295,7 +300,7 @@ export default function Dashboard() {
             </table>
           </div>
           <h2 style={{ marginTop: '1.5rem' }}>Recent activity</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Recent activity table">
             <table>
               <thead>
                 <tr>

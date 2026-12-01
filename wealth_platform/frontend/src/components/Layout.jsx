@@ -13,7 +13,7 @@ export default function Layout() {
         </div>
         {isDemo && (
           <p className="demo-banner" title="Static gallery build — data is simulated in the browser">
-            Demo mode · simulated data
+            Demo mode<span className="demo-banner__more"> · simulated data</span>
           </p>
         )}
         <nav>

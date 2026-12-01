@@ -11,6 +11,8 @@
     "build:gallery": "vite build --mode gallery && node ../scripts/publish-gallery.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/syne": "^5.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1",

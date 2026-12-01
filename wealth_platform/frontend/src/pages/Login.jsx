@@ -28,7 +28,7 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-shell">
+    <main className="auth-shell">
       <section className="auth-hero">
         <div className="brand-mark">
           Fort<span>is</span>
@@ -40,17 +40,9 @@ export default function Login() {
 
       <section className="auth-panel">
         <div className="auth-card">
-          <h2>{mode === 'login' ? 'Welcome back' : 'Create your vault'}</h2>
+          <h1>{mode === 'login' ? 'Welcome back' : 'Create your vault'}</h1>
           <p className="lede">
             Sign in to visualize your portfolio in real time.
-            {import.meta.env.VITE_DEMO === 'true' && (
-              <>
-                {' '}
-                <strong style={{ color: 'var(--brass-bright)' }}>
-                  Gallery demo — any credentials work; try demo@fortis.app / Demo123!
-                </strong>
-              </>
-            )}
           </p>
 
           <div className="tabs">
@@ -113,10 +105,25 @@ export default function Login() {
           </form>
 
           <div className="demo-hint">
-            Demo account: <code>demo@fortis.app</code> / <code>Demo123!</code>
+            {import.meta.env.VITE_DEMO === 'true' ? 'Gallery demo, so any email and password work. Try ' : 'Demo account: '}
+            <code>demo@fortis.app</code> / <code>Demo123!</code>
+            {import.meta.env.VITE_DEMO === 'true' && mode === 'login' && (
+              <div>
+                <button
+                  type="button"
+                  className="demo-fill"
+                  onClick={() => {
+                    setEmail('demo@fortis.app')
+                    setPassword('Demo123!')
+                  }}
+                >
+                  Use the demo account
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
-    </div>
+    </main>
   )
 }

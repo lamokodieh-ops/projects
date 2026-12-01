@@ -110,7 +110,7 @@ export default function Transactions() {
 
       <div className="panel">
         <h2>History</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Transactions table">
           <table>
             <thead>
               <tr>

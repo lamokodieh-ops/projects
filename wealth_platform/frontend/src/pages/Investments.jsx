@@ -164,7 +164,7 @@ export default function Investments() {
 
       <div className="panel">
         <h2>Portfolio holdings</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Holdings table">
           <table>
             <thead>
               <tr>
