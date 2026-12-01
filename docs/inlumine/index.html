@@ -3,73 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>InLumine — Alumni Platform</title>
+  <title>InLumine · PRESEC alumni network</title>
+  <meta name="description" content="InLumine is a full-stack alumni network for PRESEC, Legon: directory, connections, opportunities, a feed and admin roles. Next.js, Prisma and NextAuth." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/fonts.css" />
   <style>
     :root {
       --bg: #0f1419;
-      --card: #1a222c;
+      --card: #172029;
       --text: #e8eaed;
-      --muted: #9aa3ad;
-      --accent: #5b9fd4;
-      --line: rgba(255,255,255,0.08);
+      --muted: #a3acb6;
+      --accent: #8ec0ea;
+      --gold: #d4b36a;
+      --line: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Source Sans 3", system-ui, sans-serif;
-      background: radial-gradient(ellipse at top, #1a2836 0%, var(--bg) 55%);
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, #1c2a38 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-    a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    h1 { margin: 0 0 0.4rem; font-weight: 600; }
-    .lede { color: var(--muted); margin: 0 0 1.25rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.2rem 1.3rem;
-      margin-bottom: 1rem;
+    main { max-width: 1040px; margin: 0 auto; padding: 2.75rem 1.25rem 4.5rem; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .back { font-size: 0.95rem; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    h1 {
+      margin: 1.25rem 0 0.5rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    code { background: rgba(255,255,255,0.06); padding: 0.1rem 0.35rem; border-radius: 4px; }
-    .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .lede { max-width: 44rem; margin: 0; font-size: 1.12rem; color: var(--muted); text-wrap: pretty; }
+    .stack { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
+    .stack li {
+      font-size: 0.78rem; letter-spacing: 0.04em; padding: 0.2rem 0.6rem;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--text);
+    }
+    .note {
+      margin: 1.5rem 0 0; max-width: 44rem; padding: 0.8rem 1rem; border-radius: 10px;
+      border: 1px solid rgba(212, 179, 106, 0.35); background: rgba(212, 179, 106, 0.07);
+      color: #e9dcbc; font-size: 0.95rem;
+    }
+    .screens {
+      margin: 2.25rem 0 0; display: grid; gap: 1.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .screens figure { margin: 0; }
+    .screens figure:first-child { grid-column: 1 / -1; }
+    .screens img {
+      display: block; width: 100%; height: auto; border-radius: 10px;
+      border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); background: #f7f5f0;
+    }
+    .screens figcaption { margin-top: 0.55rem; font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 680px) { .screens { grid-template-columns: minmax(0, 1fr); } }
+    h2 {
+      margin: 2.75rem 0 0.75rem; font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .features { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.65rem; max-width: 46rem; }
+    .features li { padding-left: 1.1rem; position: relative; color: var(--muted); }
+    .features li::before {
+      content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--gold);
+    }
+    .features strong { color: var(--text); font-weight: 600; }
+    pre {
+      margin: 0; max-width: 46rem; padding: 1rem 1.1rem; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--line); overflow-x: auto;
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.9rem; color: #d3dde7;
+    }
+    .links { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .links a {
+      display: inline-flex; align-items: center; padding: 0.6rem 1rem; border-radius: 999px;
+      border: 1px solid var(--line); text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem;
+    }
+    .links a.primary { background: var(--accent); border-color: var(--accent); color: #0b1520; }
+    .links a:hover { border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   </style>
 </head>
 <body>
   <main>
-    <p><a href="../">← Gallery</a></p>
-    <h1>InLumine — Alumni Platform</h1>
+    <a class="back" href="../">← Gallery</a>
+    <h1>InLumine</h1>
     <p class="lede">
-      PRESEC alumni platform (Next.js + Prisma + NextAuth). It needs a real server and database,
-      so GitHub Pages cannot host a full live app.
+      An alumni network for PRESEC, Legon. Alumni and students find each other in a searchable
+      directory, connect, post jobs and internships, and share updates. Admins verify alumni,
+      moderate posts and manage roles.
     </p>
-    <div class="card">
-      <strong>Fastest way to try it</strong>
-      <p style="color:var(--muted);margin:0.5rem 0 0">
-        Clone the monorepo, then in <code>inlumine</code>:
-      </p>
-      <pre style="margin:0.75rem 0 0;white-space:pre-wrap;color:#c9d4df">npm install
+    <ul class="stack" aria-label="Built with">
+      <li>Next.js 15</li><li>Prisma</li><li>NextAuth</li><li>Zod</li><li>Tailwind</li><li>Role-based access</li>
+    </ul>
+    <p class="note">
+      InLumine needs a server and a database, so GitHub Pages can't run it.
+      These screens come from the real app with its seeded demo data.
+    </p>
+
+    <section class="screens" aria-label="Screens">
+      <figure>
+        <img src="./screens/dashboard.webp" width="1280" height="800" alt="Signed-in home: counts of alumni, opportunities, connections and unread messages, quick links and announcements" />
+        <figcaption>Home after signing in</figcaption>
+      </figure>
+      <figure>
+        <img src="./screens/directory.webp" width="1280" height="800" loading="lazy" alt="Directory with search by name, year, department and location, listing verified alumni" />
+        <figcaption>Directory with verified alumni</figcaption>
+      </figure>
+      <figure>
+        <img src="./screens/opportunities.webp" width="1280" height="800" loading="lazy" alt="Opportunities board with a backend engineering job and a consulting internship" />
+        <figcaption>Opportunities board</figcaption>
+      </figure>
+      <figure>
+        <img src="./screens/social.webp" width="1280" height="800" loading="lazy" alt="Community feed with a post composer and recent posts from alumni" />
+        <figcaption>Community feed</figcaption>
+      </figure>
+      <figure>
+        <img src="./screens/home.webp" width="1280" height="800" loading="lazy" alt="Public landing page with the PRESEC crest and buttons to join or sign in" />
+        <figcaption>Public landing page</figcaption>
+      </figure>
+    </section>
+
+    <h2>What it does</h2>
+    <ul class="features">
+      <li><strong>Directory.</strong> Search alumni by name, company, year, department or location. Verified alumni are marked.</li>
+      <li><strong>Connections.</strong> Send, accept and decline requests. Profiles can be public, alumni only, connections only or private.</li>
+      <li><strong>Opportunities.</strong> Alumni post jobs, internships, mentorships and events. Admins approve them before they go live.</li>
+      <li><strong>Feed and notifications.</strong> Posts, likes and an inbox for requests and approvals.</li>
+      <li><strong>Roles.</strong> Super admin, staff, alumni and student, checked on the API routes and covered by tests.</li>
+    </ul>
+
+    <h2>Run it locally</h2>
+    <pre>git clone https://github.com/lamokodieh-ops/projects.git
+cd projects/inlumine
+npm install
 npm run db:setup
 npm run dev</pre>
-      <p style="color:var(--muted);margin:0.75rem 0 0">
-        Demo alumni login is documented in the project README (prefilled on the login page).
-      </p>
-    </div>
-    <div class="card">
-      <strong>Public hosted demo</strong>
-      <p style="color:var(--muted);margin:0.5rem 0 0">
-        Deploy to Vercel + Postgres (Neon/Supabase) using the project README.
-        After you have a URL, we can link <em>Open demo</em> from the gallery to that deployment.
-      </p>
-    </div>
+    <p class="lede" style="font-size:1rem;margin-top:0.75rem">Demo accounts for each role are listed in the project README.</p>
+
     <div class="links">
-      <a href="https://github.com/lamokodieh-ops/projects/tree/main/inlumine">Source</a>
-      <a href="https://github.com/lamokodieh-ops/projects/blob/main/inlumine/README.md">Run / deploy</a>
+      <a class="primary" href="https://github.com/lamokodieh-ops/projects/tree/main/inlumine">Source</a>
+      <a href="https://github.com/lamokodieh-ops/projects/blob/main/inlumine/README.md">README and deploy notes</a>
     </div>
   </main>
 </body>
