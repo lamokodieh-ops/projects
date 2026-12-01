@@ -57,7 +57,7 @@ export async function PATCH(req: Request) {
       });
     }
 
-    if (dbUser?.studentProfile && DEPARTMENTS.includes(body.department)) {
+    if (dbUser?.studentProfile && DEPARTMENTS.includes(body.department as (typeof DEPARTMENTS)[number])) {
       await prisma.studentProfile.update({
         where: { userId: user.id },
         data: {
