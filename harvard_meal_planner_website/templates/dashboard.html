@@ -29,13 +29,17 @@
                                 <div class="meal-quick-actions">
                                     <button class="eaten-btn {% if meal['is_eaten'] %}active{% endif %}" 
                                             data-meal-id="{{ meal['id'] }}"
+                                            aria-pressed="{{ 'true' if meal['is_eaten'] else 'false' }}"
+                                            aria-label="Eaten: {{ meal['meal_name'] }}"
                                             title="{% if meal['is_eaten'] %}Mark as not eaten{% else %}Mark as eaten{% endif %}">
-                                        {% if meal['is_eaten'] %}✅{% else %}⬜{% endif %}
+                                        <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>
                                     </button>
                                     <button class="favorite-btn {% if meal['is_favorite'] %}active{% endif %}" 
                                             data-meal-id="{{ meal['id'] }}"
+                                            aria-pressed="{{ 'true' if meal['is_favorite'] else 'false' }}"
+                                            aria-label="Favorite: {{ meal['meal_name'] }}"
                                             title="{% if meal['is_favorite'] %}Remove from favorites{% else %}Add to favorites{% endif %}">
-                                        {% if meal['is_favorite'] %}❤️{% else %}🤍{% endif %}
+                                        <svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.7c0 5.6-7.2 10.1-7.2 10.1z"/></svg>
                                     </button>
                                 </div>
                             </div>

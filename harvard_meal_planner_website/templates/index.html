@@ -35,32 +35,32 @@
             </button>
             <div class="nav-links" id="navLinks">
                 <!-- Desktop: Show with dropdown for "More" -->
-                <a href="{{ url_for('dashboard') }}" class="nav-item">📅 Dashboard</a>
-                <a href="{{ url_for('add_meal') }}" class="nav-item">➕ Add Meal</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a>
+                <a href="{{ url_for('add_meal') }}" class="nav-item">Add Meal</a>
                 <div class="nav-dropdown desktop-only">
                     <button class="nav-dropdown-btn">More ▾</button>
                     <div class="nav-dropdown-content">
-                        <a href="{{ url_for('favorites') }}">❤️ Favorites</a>
-                        <a href="{{ url_for('history') }}">📜 History</a>
-                        <a href="{{ url_for('statistics') }}">📊 Statistics</a>
-                        <a href="{{ url_for('huds_menu') }}">🏛️ HUDS Menu</a>
+                        <a href="{{ url_for('favorites') }}">Favorites</a>
+                        <a href="{{ url_for('history') }}">History</a>
+                        <a href="{{ url_for('statistics') }}">Statistics</a>
+                        <a href="{{ url_for('huds_menu') }}">HUDS Menu</a>
                     </div>
                 </div>
                 <!-- Mobile: Show all items flat -->
-                <a href="{{ url_for('favorites') }}" class="nav-item mobile-only">❤️ Favorites</a>
-                <a href="{{ url_for('history') }}" class="nav-item mobile-only">📜 History</a>
-                <a href="{{ url_for('statistics') }}" class="nav-item mobile-only">📊 Statistics</a>
-                <a href="{{ url_for('huds_menu') }}" class="nav-item mobile-only">🏛️ HUDS Menu</a>
+                <a href="{{ url_for('favorites') }}" class="nav-item mobile-only">Favorites</a>
+                <a href="{{ url_for('history') }}" class="nav-item mobile-only">History</a>
+                <a href="{{ url_for('statistics') }}" class="nav-item mobile-only">Statistics</a>
+                <a href="{{ url_for('huds_menu') }}" class="nav-item mobile-only">HUDS Menu</a>
                 <a href="{{ url_for('notifications') }}" class="nav-notifications nav-item">
-                    🔔 Notifications
+                    Notifications
                     {% if unread_count is defined and unread_count > 0 %}
                     <span class="notification-badge">{{ unread_count }}</span>
                     {% endif %}
                 </a>
-                <a href="{{ url_for('settings') }}" class="nav-item">⚙️ Settings</a>
+                <a href="{{ url_for('settings') }}" class="nav-item">Settings</a>
                 <div class="nav-divider mobile-only"></div>
                 <span class="username mobile-only">👤 {{ session.get('username') }}</span>
-                <a href="{{ url_for('logout') }}" class="logout-btn">🚪 Logout</a>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Log out</a>
             </div>
             {% endif %}
         </div>

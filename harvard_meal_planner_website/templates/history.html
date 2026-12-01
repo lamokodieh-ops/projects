@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="history-header">
-    <h2>📜 Meal History</h2>
+    <h2>Meal History</h2>
     <p>View and manage your past meals</p>
     <a href="{{ url_for('export_feedback') }}" class="btn btn-secondary" style="margin-top: 1rem;">
         📥 Export Feedback
@@ -19,7 +19,7 @@
             <strong>{{ meal['meal_date'] }}</strong>
             <span class="meal-type-badge">{{ meal['meal_type']|title }}</span>
             {% if meal['is_favorite'] %}
-            <span class="favorite-indicator">❤️</span>
+            <span class="favorite-indicator" title="Favorite"><svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.7c0 5.6-7.2 10.1-7.2 10.1z"/></svg></span>
             {% endif %}
         </div>
         <div class="history-details">
@@ -47,8 +47,10 @@
         <div class="history-actions">
             <button class="favorite-btn {% if meal['is_favorite'] %}active{% endif %}" 
                     data-meal-id="{{ meal['id'] }}"
+                    aria-pressed="{{ 'true' if meal['is_favorite'] else 'false' }}"
+                    aria-label="Favorite: {{ meal['meal_name'] }}"
                     title="{% if meal['is_favorite'] %}Remove from favorites{% else %}Add to favorites{% endif %}">
-                {% if meal['is_favorite'] %}❤️{% else %}🤍{% endif %}
+                <svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.7c0 5.6-7.2 10.1-7.2 10.1z"/></svg>
             </button>
             <a href="{{ url_for('add_meal', meal_name=meal['meal_name'], meal_type=meal['meal_type']) }}" 
                class="btn btn-sm btn-primary" title="Add this meal again">↺</a>

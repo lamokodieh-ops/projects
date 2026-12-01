@@ -255,8 +255,8 @@ const MealActions = {
     async toggleFavorite(mealId, button) {
         const data = await MealPlanner.post(`/toggle_favorite/${mealId}`);
         if (data.success) {
-            button.textContent = data.is_favorite ? '❤️' : '🤍';
             button.classList.toggle('active', data.is_favorite);
+            button.setAttribute('aria-pressed', String(Boolean(data.is_favorite)));
             button.title = data.is_favorite ? 'Remove from favorites' : 'Add to favorites';
             
             // Also update parent item class (for history page)
@@ -271,8 +271,8 @@ const MealActions = {
         const data = await MealPlanner.post(`/toggle_eaten/${mealId}`);
         if (data.success) {
             const mealItem = button.closest('.meal-item');
-            button.textContent = data.is_eaten ? '✅' : '⬜';
             button.classList.toggle('active', data.is_eaten);
+            button.setAttribute('aria-pressed', String(Boolean(data.is_eaten)));
             button.title = data.is_eaten ? 'Mark as not eaten' : 'Mark as eaten';
             mealItem.classList.toggle('eaten', data.is_eaten);
         }
