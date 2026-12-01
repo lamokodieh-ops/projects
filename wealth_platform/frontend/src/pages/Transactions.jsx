@@ -67,16 +67,16 @@ export default function Transactions() {
         <h2>New transaction</h2>
         <form className="form-row" onSubmit={onAdd}>
           <div className="field">
-            <label>Type</label>
-            <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
+            <label htmlFor="tx-type">Type</label>
+            <select id="tx-type" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
               <option value="income">Income</option>
               <option value="expense">Expense</option>
               <option value="transfer">Transfer</option>
             </select>
           </div>
           <div className="field">
-            <label>Amount</label>
-            <input
+            <label htmlFor="tx-amount">Amount</label>
+            <input id="tx-amount"
               type="number"
               step="0.01"
               min="0"
@@ -86,16 +86,16 @@ export default function Transactions() {
             />
           </div>
           <div className="field">
-            <label>Category</label>
-            <input
+            <label htmlFor="tx-category">Category</label>
+            <input id="tx-category"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
               required
             />
           </div>
           <div className="field">
-            <label>Description</label>
-            <input
+            <label htmlFor="tx-description">Description</label>
+            <input id="tx-description"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Optional note"

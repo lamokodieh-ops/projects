@@ -106,7 +106,7 @@
     <p>Try refreshing the menu or adjusting your filters.</p>
     <form method="POST" action="{{ url_for('scrape_huds') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit" class="btn btn-primary">Load Sample Menu</button>
+        <button type="submit" class="btn btn-primary">Fetch the menu again</button>
     </form>
 </div>
 {% endif %}

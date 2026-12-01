@@ -93,8 +93,8 @@ export default function Investments() {
         <h2>Add position</h2>
         <form className="form-row" onSubmit={onAdd}>
           <div className="field">
-            <label>Symbol</label>
-            <input
+            <label htmlFor="inv-symbol">Symbol</label>
+            <input id="inv-symbol"
               value={form.symbol}
               onChange={(e) => setForm({ ...form, symbol: e.target.value })}
               required
@@ -102,16 +102,16 @@ export default function Investments() {
             />
           </div>
           <div className="field">
-            <label>Name</label>
-            <input
+            <label htmlFor="inv-name">Name</label>
+            <input id="inv-name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Apple Inc."
             />
           </div>
           <div className="field">
-            <label>Shares</label>
-            <input
+            <label htmlFor="inv-shares">Shares</label>
+            <input id="inv-shares"
               type="number"
               step="any"
               min="0"
@@ -121,8 +121,8 @@ export default function Investments() {
             />
           </div>
           <div className="field">
-            <label>Avg cost</label>
-            <input
+            <label htmlFor="inv-avg-cost">Avg cost</label>
+            <input id="inv-avg-cost"
               type="number"
               step="any"
               min="0"
@@ -132,8 +132,8 @@ export default function Investments() {
             />
           </div>
           <div className="field">
-            <label>Price</label>
-            <input
+            <label htmlFor="inv-price">Price</label>
+            <input id="inv-price"
               type="number"
               step="any"
               min="0"
@@ -143,8 +143,8 @@ export default function Investments() {
             />
           </div>
           <div className="field">
-            <label>Class</label>
-            <select
+            <label htmlFor="inv-class">Class</label>
+            <select id="inv-class"
               value={form.asset_class}
               onChange={(e) => setForm({ ...form, asset_class: e.target.value })}
             >
