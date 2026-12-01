@@ -5,16 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { PageTitle, PageLede, EmptyState } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { formatRelativeDate } from "@/lib/utils";
+import { formatDeadline, formatRelativeDate, OPPORTUNITY_TYPE_LABELS } from "@/lib/utils";
 import { hasPermission } from "@/lib/rbac";
 import type { Role } from "@prisma/client";
-
-const TYPE_LABELS: Record<string, string> = {
-  JOB: "Job",
-  INTERNSHIP: "Internship",
-  MENTORSHIP: "Mentorship",
-  EVENT: "Event",
-};
 
 export default async function OpportunitiesPage() {
   const session = await getServerSession(authOptions);
@@ -51,14 +44,17 @@ export default async function OpportunitiesPage() {
             <li key={o.id}>
               <Link href={`/opportunities/${o.id}`} className="block py-6 group hover:bg-parchment/50 -mx-4 px-4 transition-colors">
                 <div className="flex flex-wrap items-baseline gap-3 mb-2">
-                  <Badge variant="dept">{TYPE_LABELS[o.type]}</Badge>
+                  <Badge variant="dept">{OPPORTUNITY_TYPE_LABELS[o.type]}</Badge>
                   {o.status !== "APPROVED" && <Badge variant="status">{o.status.toLowerCase()}</Badge>}
                   {o.department && <Badge variant="status">{o.department}</Badge>}
                 </div>
                 <h3 className="font-display text-navy text-base mb-1">{o.title}</h3>
                 {o.company && <p className="text-[0.9375rem] text-muted">{o.company}{o.location ? ` · ${o.location}` : ""}</p>}
                 <p className="text-[0.9375rem] text-muted/80 mt-2 line-clamp-2 leading-relaxed">{o.description}</p>
-                <p className="text-[0.75rem] text-muted mt-3 tabular-nums">{formatRelativeDate(o.createdAt)}</p>
+                <p className="text-[0.75rem] text-muted mt-3 tabular-nums">
+                  {formatRelativeDate(o.createdAt)}
+                  {o.deadline && <span className="text-navy/70"> · {formatDeadline(o.deadline, o.type)}</span>}
+                </p>
               </Link>
             </li>
           ))}

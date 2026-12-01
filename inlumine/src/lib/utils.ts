@@ -1,5 +1,5 @@
 import { prisma } from "./prisma";
-import type { Role, Visibility } from "@prisma/client";
+import type { OpportunityType, Role, Visibility } from "@prisma/client";
 
 export async function createAuditLog(
   actorId: string,
@@ -68,4 +68,22 @@ export function formatRelativeDate(date: Date): string {
   if (days < 7) return `${days} days ago`;
   if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
   return date.toLocaleDateString("en-GH", { month: "short", day: "numeric", year: "numeric" });
+}
+
+export const OPPORTUNITY_TYPE_LABELS: Record<OpportunityType, string> = {
+  JOB: "Job",
+  INTERNSHIP: "Internship",
+  MENTORSHIP: "Mentorship",
+  EVENT: "Event",
+};
+
+// "Closes 21 Dec" for a job, "On 21 Dec" for an event, and the past tense once the date has gone
+export function formatDeadline(deadline: Date, type: OpportunityType, now: Date = new Date()): string {
+  const day = deadline.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: deadline.getFullYear() === now.getFullYear() ? undefined : "numeric",
+  });
+  if (deadline.getTime() < now.getTime()) return type === "EVENT" ? `Held ${day}` : `Closed ${day}`;
+  return type === "EVENT" ? `On ${day}` : `Closes ${day}`;
 }

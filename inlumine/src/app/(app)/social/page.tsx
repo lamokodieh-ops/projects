@@ -51,7 +51,7 @@ export default async function SocialPage() {
                 <p className="text-[0.9rem] text-navy/85 leading-relaxed whitespace-pre-wrap mb-5">{post.content}</p>
                 <div className="flex items-center gap-5 text-[0.8125rem] font-medium text-muted">
                   <LikeButton postId={post.id} initialLiked={liked} count={post._count.likes} />
-                  <span>{post._count.comments} comments</span>
+                  <span>{post._count.comments} {post._count.comments === 1 ? "comment" : "comments"}</span>
                 </div>
                 {post.comments.length > 0 && (
                   <div className="mt-5 pt-5 border-t border-navy/[0.06] space-y-3">

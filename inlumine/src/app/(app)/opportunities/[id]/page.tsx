@@ -6,13 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { PageTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { OpportunityModeration } from "@/components/opportunity-moderation";
-
-const TYPE_LABELS: Record<string, string> = {
-  JOB: "Job",
-  INTERNSHIP: "Internship",
-  MENTORSHIP: "Mentorship",
-  EVENT: "Event",
-};
+import { formatDeadline, OPPORTUNITY_TYPE_LABELS } from "@/lib/utils";
 
 export default async function OpportunityDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -38,7 +32,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
   return (
     <div className="max-w-2xl">
       <p className="text-[0.8125rem] font-medium text-muted mb-4">
-        {TYPE_LABELS[opportunity.type]}
+        {OPPORTUNITY_TYPE_LABELS[opportunity.type]}
       </p>
       <PageTitle>{opportunity.title}</PageTitle>
       <div className="flex flex-wrap gap-2 mb-10">
@@ -54,7 +48,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
         <p className="text-[0.9rem] text-navy/85 leading-relaxed whitespace-pre-wrap">{opportunity.description}</p>
         {opportunity.deadline && (
           <p className="text-xs text-muted mt-8 tabular-nums">
-            Deadline · {opportunity.deadline.toLocaleDateString("en-GH")}
+            {formatDeadline(opportunity.deadline, opportunity.type)}
           </p>
         )}
         <p className="text-xs text-muted mt-4">Posted by {opportunity.poster.fullName}</p>
