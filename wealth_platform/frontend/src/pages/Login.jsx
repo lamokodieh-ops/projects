@@ -34,15 +34,15 @@ export default function Login() {
           Fort<span>is</span>
         </div>
         <p className="hero-line">
-          Personal wealth, clarified — track investments, cash flow, and trends as markets move.
+          Your investments, cash and spending on one screen, with prices that move with the market.
         </p>
       </section>
 
       <section className="auth-panel">
         <div className="auth-card">
-          <h1>{mode === 'login' ? 'Welcome back' : 'Create your vault'}</h1>
+          <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
           <p className="lede">
-            Sign in to visualize your portfolio in real time.
+            Sign in to see your portfolio in real time.
           </p>
 
           <div className="tabs">

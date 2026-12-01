@@ -12,7 +12,7 @@ export default function Layout() {
           Fort<span>is</span>
         </div>
         {isDemo && (
-          <p className="demo-banner" title="Static gallery build — data is simulated in the browser">
+          <p className="demo-banner" title="Static gallery build. Data is simulated in the browser.">
             Demo mode<span className="demo-banner__more"> · simulated data</span>
           </p>
         )}
