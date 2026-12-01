@@ -57,7 +57,7 @@ export default async function SocialPage() {
                   <div className="mt-5 pt-5 border-t border-navy/[0.06] space-y-3">
                     {post.comments.map((c) => (
                       <p key={c.id} className="text-[0.9375rem] text-muted">
-                        <span className="text-navy">{c.author.fullName}</span> — {c.content}
+                        <span className="text-navy font-medium">{c.author.fullName}</span> {c.content}
                       </p>
                     ))}
                   </div>

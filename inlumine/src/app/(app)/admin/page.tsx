@@ -62,11 +62,18 @@ export default async function AdminPage() {
               <span className="text-[0.75rem] text-muted shrink-0 tabular-nums w-20">
                 {log.createdAt.toLocaleDateString("en-GH")}
               </span>
-              <span className="text-navy/75">{log.actor.fullName} — {log.action}</span>
+              <span className="text-navy">{log.actor.fullName}</span>
+              <span className="text-navy/75">{humanizeAction(log.action)}</span>
             </li>
           ))}
         </ul>
       </section>
     </div>
   );
+}
+
+// Audit actions are stored as constants such as VERIFY_ALUMNI; show them as plain words
+function humanizeAction(action: string): string {
+  const words = action.toLowerCase().replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
