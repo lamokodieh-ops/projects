@@ -87,33 +87,6 @@ export default function DeskScene({ children }: { children: React.ReactNode }) {
 
       const cleanups: Array<() => void> = [];
 
-      if (paper instanceof HTMLElement && isFinePointer()) {
-        const tilt = createAnimatable(paper, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 480,
-          ease: "out(3)",
-        });
-
-        const onMove = (event: PointerEvent) => {
-          const box = root.getBoundingClientRect();
-          const px = (event.clientX - box.left) / box.width - 0.5;
-          const py = (event.clientY - box.top) / box.height - 0.5;
-          setAnimatable(tilt, "rotateY", px * 7.5);
-          setAnimatable(tilt, "rotateX", -py * 5.5);
-        };
-        const onLeave = () => {
-          setAnimatable(tilt, "rotateX", 0);
-          setAnimatable(tilt, "rotateY", 0);
-        };
-        root.addEventListener("pointermove", onMove);
-        root.addEventListener("pointerleave", onLeave);
-        cleanups.push(() => {
-          root.removeEventListener("pointermove", onMove);
-          root.removeEventListener("pointerleave", onLeave);
-        });
-      }
-
       const hoverable = (node: EventTarget | null) => {
         if (!(node instanceof Element)) return null;
         return node.closest(".btn, .card-link, .source");
