@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import DeskLamp from "@/components/DeskLamp";
+import { StreamText } from "@/components/StreamText";
 import DeskScene from "@/components/DeskScene";
 import ModeBadge from "@/components/ModeBadge";
 import { StaggerItem, StaggerList } from "@/components/Motion";
@@ -166,7 +167,7 @@ export default function MaterialWorkspacePage() {
             <div className="output-box">
               <h2>Output</h2>
               <div className={`stream${busy ? " busy" : ""}`}>
-                {output || <span className="muted">Response appears here as it streams.</span>}
+                {output ? <StreamText text={output} /> : <span className="muted">Response appears here as it streams.</span>}
               </div>
             </div>
           )}
