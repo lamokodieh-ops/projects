@@ -80,8 +80,8 @@ export default function MaterialWorkspacePage() {
         <DeskLamp />
         <header className="mast">
           <Link href="/" className="mark">
-            <span className="mark-kicker">Study desk</span>
             <span className="mark-name">Cortex</span>
+            <span className="mark-kicker">Study desk</span>
           </Link>
         </header>
         <p className="opening muted">Opening the desk…</p>
@@ -94,8 +94,8 @@ export default function MaterialWorkspacePage() {
       <DeskLamp streaming={busy} />
       <header className="mast">
         <Link href="/" className="mark">
-          <span className="mark-kicker">Study desk</span>
           <span className="mark-name">Cortex</span>
+          <span className="mark-kicker">Study desk</span>
         </Link>
         <ModeBadge status={status} />
       </header>

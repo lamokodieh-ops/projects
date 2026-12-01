@@ -52,8 +52,8 @@ export default function HomePage() {
       <DeskLamp />
       <header className="mast">
         <div className="mark">
-          <span className="mark-kicker">Study desk</span>
           <span className="mark-name">Cortex</span>
+          <span className="mark-kicker">Study desk</span>
         </div>
         <ModeBadge status={status} />
       </header>
