@@ -42,11 +42,11 @@ const Header = () => {
 
   return (
     <header className="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
-      <nav className="container mx-auto px-4 py-6">
+      <nav className="container mx-auto px-5 sm:px-6 lg:px-8 py-5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" onClick={handleHomeClick} className="flex items-center">
-            <span className="text-2xl font-light text-gray-900 tracking-tight">MindCare</span>
+            <span className="font-display text-[1.7rem] text-stone-900 tracking-[-0.01em]">MindCare</span>
           </Link>
 
           {/* Desktop Navigation */}

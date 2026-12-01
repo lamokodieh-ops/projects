@@ -8,7 +8,7 @@ const Services = () => {
     {
       id: "individual",
       title: "Individual Therapy",
-      image: `${import.meta.env.BASE_URL}individual.png`,
+      image: `${import.meta.env.BASE_URL}individual.webp`,
       shortDescription: "One-on-one therapy sessions focused on helping individuals explore personal challenges, develop coping strategies, and achieve meaningful personal growth in a supportive, confidential environment.",
       overview: "Individual therapy provides a confidential, one-on-one space to explore personal challenges, gain insight, and develop tools for emotional well-being. Sessions are tailored to your unique goals, experiences, and pace.",
       focusAreas: [
@@ -29,7 +29,7 @@ const Services = () => {
     {
       id: "couples",
       title: "Couples Therapy",
-      image: `${import.meta.env.BASE_URL}couples.png`,
+      image: `${import.meta.env.BASE_URL}couples.webp`,
       shortDescription: "Therapy designed to help couples improve communication, resolve conflict, and strengthen emotional connection.",
       overview: "Couples therapy is designed to help partners strengthen communication, rebuild trust, and better understand each other's needs in a supportive and neutral environment.",
       focusAreas: [
@@ -49,7 +49,7 @@ const Services = () => {
     {
       id: "family",
       title: "Family Therapy",
-      image: `${import.meta.env.BASE_URL}family.png`,
+      image: `${import.meta.env.BASE_URL}family.webp`,
       shortDescription: "Collaborative therapy focused on improving family dynamics, communication, and mutual understanding.",
       overview: "Family therapy supports families in improving communication, resolving conflict, and strengthening relationships by addressing patterns that affect the entire family system.",
       focusAreas: [
@@ -69,7 +69,7 @@ const Services = () => {
     {
       id: "anxiety",
       title: "Anxiety & Stress Management",
-      image: `${import.meta.env.BASE_URL}anxiety.png`,
+      image: `${import.meta.env.BASE_URL}anxiety.webp`,
       shortDescription: "Targeted therapy to help clients manage anxiety, stress, and overwhelm using practical tools and evidence-based approaches.",
       overview: "This service focuses on helping individuals understand and manage anxiety, stress, and overwhelm using practical, evidence-based tools.",
       focusAreas: [
@@ -89,7 +89,7 @@ const Services = () => {
     {
       id: "trauma",
       title: "Trauma-Informed Therapy",
-      image: `${import.meta.env.BASE_URL}trauma.png`,
+      image: `${import.meta.env.BASE_URL}trauma.webp`,
       shortDescription: "Specialized therapy designed to help individuals safely process and heal from past trauma.",
       overview: "Trauma-informed therapy provides a safe, supportive space to process and heal from past trauma at a pace that feels right for you.",
       focusAreas: [
@@ -109,7 +109,7 @@ const Services = () => {
     {
       id: "transitions",
       title: "Life Transitions & Personal Growth",
-      image: `${import.meta.env.BASE_URL}transitions.png`,
+      image: `${import.meta.env.BASE_URL}transitions.webp`,
       shortDescription: "Therapy to support individuals navigating major life changes, identity exploration, or personal development goals.",
       overview: "This service supports individuals navigating major life changes, identity exploration, or personal development goals.",
       focusAreas: [
@@ -173,60 +173,53 @@ const Services = () => {
 
   return (
     <>
-      <section id="services" className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
-              Our Services
+      <section id="services" className="py-20 md:py-28 bg-white scroll-mt-20">
+        <div className="container mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12 md:mb-16">
+            <h2 className="font-display text-4xl md:text-5xl text-stone-900 tracking-[-0.02em]">
+              Our services
             </h2>
-            <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-6"></div>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto font-light">
-              Comprehensive mental health care designed to support your journey to wellness
+            <p className="mt-4 text-lg text-stone-600 leading-relaxed">
+              Comprehensive mental health care designed to support your journey to wellness.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <div
-                key={service.id}
-                className="group relative"
-              >
-                <div className="absolute -left-0 top-0 text-7xl font-extralight text-gray-300 group-hover:text-primary-50 transition-colors duration-300 z-10">
-                  {service.number}
+              <li key={service.id} className="service-card group relative">
+                <div className="overflow-hidden rounded-xl bg-stone-100 aspect-[3/2]">
+                  <img
+                    src={service.image}
+                    alt=""
+                    loading="lazy"
+                    width="960"
+                    height="640"
+                    className="service-card__img h-full w-full object-cover"
+                  />
                 </div>
-                {/* Background Image */}
-                {service.image && (
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 group-hover:opacity-50 transition-opacity duration-300"
-                    style={{
-                      backgroundImage: `url(${service.image})`
-                    }}
-                  ></div>
-                )}
-                <div className="relative pt-8 border-t border-gray-200 group-hover:border-primary-300 transition-colors duration-300 z-10">
-                  <h3 className="text-2xl font-light text-gray-900 mb-4 mt-8 tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-500 leading-relaxed mb-4 font-light">
-                    {service.shortDescription}
-                  </p>
-                  <div className="mb-4 space-y-2">
-                    <div className="text-xs text-gray-400 font-medium uppercase tracking-wide">{service.duration}</div>
-                    <div className="text-sm text-gray-600 font-light">{service.pricing}</div>
-                  </div>
-                  <button 
-                    onClick={() => setSelectedService(service)}
-                    className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-primary-600 transition-colors group/link cursor-pointer"
-                  >
-                    Learn more
-                    <svg className="ml-2 w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
+                <h3 className="mt-5 font-display text-2xl text-stone-900 tracking-[-0.01em]">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-stone-600 leading-relaxed">
+                  {service.shortDescription}
+                </p>
+                <p className="mt-3 text-sm text-stone-500">
+                  {service.duration} · {service.pricing}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedService(service)}
+                  className="mt-4 inline-flex items-center text-sm font-semibold text-brand after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                  aria-label={`Learn more about ${service.title}`}
+                >
+                  Learn more
+                  <svg className="service-card__arrow ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

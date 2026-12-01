@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --motion-fast: 180ms;
   --motion-normal: 350ms;
@@ -11,43 +15,85 @@
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply bg-white text-stone-900 antialiased;
   }
 
-  h1 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
   p {
     text-wrap: pretty;
   }
+
+  ::selection {
+    background: #cfe2dd;
+    color: #10302c;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1f4d47;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-gray-900 hover:bg-gray-800 text-white font-normal py-3.5 px-8 rounded-sm tracking-wide;
+    @apply inline-block bg-brand hover:bg-brand-dark text-white font-semibold py-3.5 px-7 rounded-lg;
     transition-property: transform, background-color, box-shadow;
     transition-duration: var(--motion-fast);
     transition-timing-function: var(--motion-ease);
   }
 
   .btn-primary:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 
   .btn-secondary {
-    @apply bg-transparent hover:bg-gray-50 text-gray-900 font-normal py-3.5 px-8 rounded-sm border border-gray-300 hover:border-gray-400 tracking-wide;
+    @apply inline-block bg-white/70 hover:bg-white text-stone-900 font-semibold py-3.5 px-7 rounded-lg border border-stone-300 hover:border-stone-400;
     transition-property: transform, background-color, border-color;
     transition-duration: var(--motion-fast);
     transition-timing-function: var(--motion-ease);
   }
 
   .btn-secondary:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 
   .page-enter {
     animation: page-enter var(--motion-normal) var(--motion-ease) both;
+  }
+
+  /* The one authored moment: the hero photo settles in once on load */
+  .hero-photo img {
+    animation: hero-photo 900ms var(--motion-ease) both;
+  }
+
+  .service-card__img {
+    transition: transform 500ms var(--motion-ease);
+  }
+
+  .service-card__arrow {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .service-card:has(button:focus-visible) {
+    outline: 2px solid #1f4d47;
+    outline-offset: 8px;
+    border-radius: 14px;
+  }
+
+  @media (hover: hover) {
+    .service-card:hover .service-card__img {
+      transform: scale(1.03);
+    }
+
+    .service-card:hover .service-card__arrow {
+      transform: translateX(3px);
+    }
   }
 }
 
@@ -59,6 +105,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -76,4 +133,3 @@
     transform: none;
   }
 }
-

@@ -28,7 +28,7 @@ const About = () => {
 
   return (
     <section id="about" className="py-24 bg-gray-50">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-5 sm:px-6 lg:px-8">
         {/* Mission Statement */}
         <div className="max-w-4xl mx-auto text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">

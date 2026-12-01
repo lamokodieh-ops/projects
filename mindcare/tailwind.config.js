@@ -1,3 +1,5 @@
+import defaultTheme from 'tailwindcss/defaultTheme'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -6,7 +8,18 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Nunito Sans Variable"', ...defaultTheme.fontFamily.sans],
+        display: ['"Newsreader Variable"', 'Georgia', 'serif'],
+      },
       colors: {
+        // Calm, warm neutrals with one deep teal accent
+        sand: '#f6f2ec',
+        brand: {
+          DEFAULT: '#1f4d47',
+          dark: '#173b36',
+          soft: '#e4eeeb',
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
