@@ -47,9 +47,9 @@ export function AppNavClient({ links, userName }: { links: NavLink[]; userName: 
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="text-[0.68rem] tracking-wide uppercase text-muted hover:text-navy transition-colors"
+              className="text-[0.8125rem] text-muted hover:text-navy transition-colors"
             >
-              Out
+              Sign out
             </button>
           </div>
         </div>
