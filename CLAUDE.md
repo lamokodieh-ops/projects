@@ -29,5 +29,6 @@ See each project README. Production Flask apps require a non-default secret (`SE
 
 ## Conventions
 
+- New projects: add each one at the bottom of the projects page (`docs/index.html`, after the last card) and at the end of the Work list on lamokodieh-ops.github.io. Don't reorder the existing ones.
 - Commits: conventional (`feat`, `fix`, `docs`, `test`, `chore`)
 - Do not commit `.env`, `*.db`, `credentials.bin`, or compiled binaries
