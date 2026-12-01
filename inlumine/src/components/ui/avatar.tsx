@@ -12,7 +12,7 @@ export function Avatar({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const sizes = { sm: "w-8 h-8 text-[0.65rem]", md: "w-11 h-11 text-xs", lg: "w-14 h-14 text-sm" };
+  const sizes = { sm: "w-8 h-8 text-[0.7rem]", md: "w-11 h-11 text-xs", lg: "w-14 h-14 text-[0.9375rem]" };
 
   if (photo) {
     return (

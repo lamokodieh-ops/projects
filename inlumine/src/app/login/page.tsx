@@ -50,7 +50,7 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center px-6 py-20">
         <div className="w-full max-w-sm">
           <PageTitle>Sign in</PageTitle>
-          <p className="text-sm text-muted mb-10">Welcome back.</p>
+          <p className="text-[0.9375rem] text-muted mb-10">Welcome back.</p>
           <form onSubmit={handleSubmit} className="space-y-8">
             <Input
               label="Email"
@@ -84,7 +84,7 @@ export default function LoginPage() {
             Demo account: <code className="text-navy">kwabena@example.com</code> /{" "}
             <code className="text-navy">Alumni123!</code>
           </p>
-          <p className="mt-10 text-sm text-muted">
+          <p className="mt-10 text-[0.9375rem] text-muted">
             No account?{" "}
             <Link href="/register" className="text-navy border-b border-gold/60 hover:border-navy transition-colors">
               Register

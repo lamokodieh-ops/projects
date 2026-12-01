@@ -54,7 +54,7 @@ export default async function ConnectionsPage() {
                       {c.requester.fullName}
                     </Link>
                     {c.requester.alumniProfile && (
-                      <p className="text-sm text-muted">Class of {c.requester.alumniProfile.graduationYear}</p>
+                      <p className="text-[0.9375rem] text-muted">Class of {c.requester.alumniProfile.graduationYear}</p>
                     )}
                   </div>
                 </div>
@@ -88,7 +88,7 @@ export default async function ConnectionsPage() {
                       <div>
                         <p className="text-navy">{other.fullName}</p>
                         {other.alumniProfile && (
-                          <p className="text-sm text-muted">
+                          <p className="text-[0.9375rem] text-muted">
                             {other.alumniProfile.graduationYear} · {other.alumniProfile.department}
                           </p>
                         )}
@@ -101,7 +101,7 @@ export default async function ConnectionsPage() {
           )}
 
           {sent.length > 0 && (
-            <p className="text-sm text-muted mt-8">
+            <p className="text-[0.9375rem] text-muted mt-8">
               {sent.length} sent request{sent.length !== 1 ? "s" : ""} pending
             </p>
           )}

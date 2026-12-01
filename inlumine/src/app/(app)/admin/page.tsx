@@ -48,7 +48,7 @@ export default async function AdminPage() {
       <div className="grid sm:grid-cols-2 gap-px bg-navy/[0.08] border border-navy/[0.08] mb-16">
         {links.map((link) => (
           <Link key={link.href} href={link.href} className="bg-surface p-6 hover:bg-parchment transition-colors">
-            <h3 className="font-display text-navy text-sm mb-1">{link.label}</h3>
+            <h3 className="font-display text-navy text-[0.9375rem] mb-1">{link.label}</h3>
             <p className="text-xs text-muted">{link.desc}</p>
           </Link>
         ))}
@@ -58,8 +58,8 @@ export default async function AdminPage() {
         <SectionTitle>Audit log</SectionTitle>
         <ul className="divide-y divide-navy/[0.08]">
           {recentAudit.map((log) => (
-            <li key={log.id} className="py-3 flex gap-6 text-sm">
-              <span className="text-[0.65rem] text-muted shrink-0 tabular-nums w-20">
+            <li key={log.id} className="py-3 flex gap-6 text-[0.9375rem]">
+              <span className="text-[0.75rem] text-muted shrink-0 tabular-nums w-20">
                 {log.createdAt.toLocaleDateString("en-GH")}
               </span>
               <span className="text-navy/75">{log.actor.fullName} — {log.action}</span>

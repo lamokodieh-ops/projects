@@ -25,7 +25,7 @@ export default async function AdminUsersPage() {
                   <Badge variant="status">{ROLE_LABELS[u.role as Role]}</Badge>
                   {u.status === "SUSPENDED" && <Badge variant="verified">Suspended</Badge>}
                 </div>
-                <p className="text-sm text-navy/60">{u.email}</p>
+                <p className="text-[0.9375rem] text-navy/60">{u.email}</p>
                 {u.alumniProfile && (
                   <p className="text-xs text-navy/50 mt-1">
                     Class of {u.alumniProfile.graduationYear} · {u.alumniProfile.department}

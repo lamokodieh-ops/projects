@@ -68,7 +68,7 @@ export function EmptyState({
   return (
     <div className="text-center py-20 px-8 border border-navy/[0.08] bg-surface">
       <h3 className="font-display text-navy text-base mb-2">{title}</h3>
-      <p className="text-sm text-muted max-w-sm mx-auto mb-8 leading-relaxed">{description}</p>
+      <p className="text-[0.9375rem] text-muted max-w-sm mx-auto mb-8 leading-relaxed">{description}</p>
       {action}
     </div>
   );

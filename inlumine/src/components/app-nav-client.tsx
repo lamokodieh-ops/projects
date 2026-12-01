@@ -17,18 +17,19 @@ export function AppNavClient({ links, userName }: { links: NavLink[]; userName: 
         <div className="flex items-center justify-between h-16 gap-6">
           <Link href="/dashboard" className="flex items-center gap-3 text-navy shrink-0">
             <Logo size="sm" showLink={false} />
-            <span className="font-display text-[0.95rem] tracking-tight hidden sm:inline">InLumine</span>
+            <span className="font-display text-[1.1rem] tracking-tight hidden sm:inline">InLumine</span>
           </Link>
 
-          <div className="flex items-center gap-5 overflow-x-auto scrollbar-none">
+          <div className="flex items-stretch self-stretch gap-6 overflow-x-auto scrollbar-none">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
                 className={cn(
-                  "text-[0.8125rem] whitespace-nowrap transition-colors pb-0.5 border-b",
+                  "flex items-center text-[0.9375rem] whitespace-nowrap transition-colors border-b-2 pt-0.5",
                   pathname.startsWith(link.href)
-                    ? "text-navy border-gold"
+                    ? "text-navy font-medium border-gold"
                     : "text-muted border-transparent hover:text-navy"
                 )}
               >
@@ -40,14 +41,14 @@ export function AppNavClient({ links, userName }: { links: NavLink[]; userName: 
           <div className="flex items-center gap-4 shrink-0">
             <Link
               href="/profile"
-              className="text-[0.8125rem] text-muted hover:text-navy hidden md:inline truncate max-w-[100px]"
+              className="text-[0.9375rem] text-muted hover:text-navy hidden md:inline truncate max-w-[120px]"
             >
               {userName.split(" ")[0]}
             </Link>
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="text-[0.8125rem] text-muted hover:text-navy transition-colors"
+              className="text-[0.9375rem] text-muted hover:text-navy transition-colors"
             >
               Sign out
             </button>

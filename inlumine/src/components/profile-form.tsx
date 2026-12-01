@@ -232,7 +232,7 @@ export function ProfileForm({ user }: { user: UserData }) {
             </>
           )}
 
-          {message && <p className="text-sm text-navy font-medium">{message}</p>}
+          {message && <p className="text-[0.9375rem] text-navy font-medium">{message}</p>}
           <Button type="submit" disabled={loading}>
             Save changes
           </Button>
@@ -256,7 +256,7 @@ export function ProfileForm({ user }: { user: UserData }) {
             minLength={8}
             required
           />
-          {passwordMsg && <p className="text-sm text-navy font-medium">{passwordMsg}</p>}
+          {passwordMsg && <p className="text-[0.9375rem] text-navy font-medium">{passwordMsg}</p>}
           <Button type="submit">Change password</Button>
         </form>
       </div>

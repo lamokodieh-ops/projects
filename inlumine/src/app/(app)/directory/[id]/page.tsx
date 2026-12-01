@@ -44,7 +44,7 @@ export default async function AlumniProfilePage({ params }: { params: Promise<{ 
             Class of {profile.graduationYear} · {profile.department}
           </p>
           {profile.jobTitle && (
-            <p className="text-sm text-muted mt-2">
+            <p className="text-[0.9375rem] text-muted mt-2">
               {profile.jobTitle}
               {profile.currentCompany ? ` · ${profile.currentCompany}` : ""}
             </p>
@@ -66,7 +66,7 @@ export default async function AlumniProfilePage({ params }: { params: Promise<{ 
       {(profile.industry || profile.degree || profile.linkedinUrl) && (
         <section>
           <SectionTitle>Details</SectionTitle>
-          <dl className="space-y-4 text-sm">
+          <dl className="space-y-4 text-[0.9375rem]">
             {profile.industry && (
               <div>
                 <dt className="text-[0.8125rem] font-medium text-muted mb-1">Industry</dt>

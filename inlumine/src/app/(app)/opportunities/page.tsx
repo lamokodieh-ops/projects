@@ -56,9 +56,9 @@ export default async function OpportunitiesPage() {
                   {o.department && <Badge variant="status">{o.department}</Badge>}
                 </div>
                 <h3 className="font-display text-navy text-base mb-1">{o.title}</h3>
-                {o.company && <p className="text-sm text-muted">{o.company}{o.location ? ` · ${o.location}` : ""}</p>}
-                <p className="text-sm text-muted/80 mt-2 line-clamp-2 leading-relaxed">{o.description}</p>
-                <p className="text-[0.65rem] text-muted/60 mt-3 tabular-nums">{formatRelativeDate(o.createdAt)}</p>
+                {o.company && <p className="text-[0.9375rem] text-muted">{o.company}{o.location ? ` · ${o.location}` : ""}</p>}
+                <p className="text-[0.9375rem] text-muted/80 mt-2 line-clamp-2 leading-relaxed">{o.description}</p>
+                <p className="text-[0.75rem] text-muted mt-3 tabular-nums">{formatRelativeDate(o.createdAt)}</p>
               </Link>
             </li>
           ))}

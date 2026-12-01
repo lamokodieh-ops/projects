@@ -62,7 +62,7 @@ export default async function DashboardPage() {
         {stats.map((stat) => (
           <Link key={stat.label} href={stat.href} className="bg-surface p-6 hover:bg-parchment transition-colors">
             <p className="text-[0.8125rem] font-medium text-muted mb-3">{stat.label}</p>
-            <p className="font-display text-3xl font-normal text-navy tabular-nums">{stat.value}</p>
+            <p className="font-display text-4xl font-normal text-navy">{stat.value}</p>
           </Link>
         ))}
       </div>
@@ -90,16 +90,16 @@ export default async function DashboardPage() {
             {recentAnnouncements.map((a) => (
               <article key={a.id} className="py-5 first:pt-0">
                 <div className="flex items-baseline justify-between gap-4 mb-1">
-                  <h3 className="text-sm text-navy">{a.title}</h3>
-                  <span className="text-[0.65rem] text-muted shrink-0 tabular-nums">
+                  <h3 className="text-[0.9375rem] font-medium text-navy">{a.title}</h3>
+                  <span className="text-[0.75rem] text-muted shrink-0 tabular-nums">
                     {formatRelativeDate(a.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm text-muted line-clamp-2 leading-relaxed">{a.content}</p>
+                <p className="text-[0.9375rem] text-muted line-clamp-2 leading-relaxed">{a.content}</p>
               </article>
             ))}
             {recentAnnouncements.length === 0 && (
-              <p className="text-sm text-muted py-4">No announcements yet.</p>
+              <p className="text-[0.9375rem] text-muted py-4">No announcements yet.</p>
             )}
           </div>
           <Link

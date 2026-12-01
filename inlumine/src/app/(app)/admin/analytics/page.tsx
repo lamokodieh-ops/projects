@@ -54,7 +54,7 @@ export default async function AdminAnalyticsPage() {
         <h2 className="font-display font-semibold text-navy mb-4">Users by role</h2>
         <div className="space-y-2">
           {usersByMonth.map((r) => (
-            <div key={r.role} className="flex justify-between text-sm py-2 border-b border-navy/8">
+            <div key={r.role} className="flex justify-between text-[0.9375rem] py-2 border-b border-navy/8">
               <span className="text-navy">{r.role.replace("_", " ")}</span>
               <span className="font-mono text-navy/60">{r._count.id}</span>
             </div>
@@ -66,7 +66,7 @@ export default async function AdminAnalyticsPage() {
         <h2 className="font-display font-semibold text-navy mb-4">Alumni by department</h2>
         <div className="space-y-2">
           {deptStats.map((d) => (
-            <div key={d.department} className="flex justify-between text-sm py-2 border-b border-navy/8">
+            <div key={d.department} className="flex justify-between text-[0.9375rem] py-2 border-b border-navy/8">
               <span className="text-navy">{d.department}</span>
               <span className="font-mono text-navy/60">{d._count.id}</span>
             </div>

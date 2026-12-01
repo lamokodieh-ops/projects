@@ -18,7 +18,7 @@ export default async function AdminAlumniPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-semibold text-navy">{a.user.fullName}</p>
-                <p className="text-sm text-navy/60">
+                <p className="text-[0.9375rem] text-navy/60">
                   Class of {a.graduationYear} · {a.department}
                 </p>
                 <p className="text-xs text-navy/50">{a.user.email}</p>

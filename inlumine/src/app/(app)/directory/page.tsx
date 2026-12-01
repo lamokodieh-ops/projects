@@ -72,7 +72,7 @@ export default async function DirectoryPage({
                     <span className="text-navy group-hover:text-navy-2 transition-colors">{p.user.fullName}</span>
                     {p.isVerified && <Badge variant="verified">Verified</Badge>}
                   </div>
-                  <p className="text-sm text-muted">
+                  <p className="text-[0.9375rem] text-muted">
                     {p.graduationYear} · {p.department}
                     {p.jobTitle && ` · ${p.jobTitle}`}
                     {p.currentCompany && `, ${p.currentCompany}`}

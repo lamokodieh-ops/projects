@@ -44,7 +44,7 @@ export default async function SocialPage() {
                 <div className="flex gap-4 mb-4">
                   <Avatar name={post.author.fullName} photo={post.author.profilePhoto} size="sm" />
                   <div>
-                    <p className="text-sm text-navy">{post.author.fullName}</p>
+                    <p className="text-[0.9375rem] text-navy">{post.author.fullName}</p>
                     <p className="text-[0.75rem] text-muted tabular-nums">{formatRelativeDate(post.createdAt)}</p>
                   </div>
                 </div>
@@ -56,7 +56,7 @@ export default async function SocialPage() {
                 {post.comments.length > 0 && (
                   <div className="mt-5 pt-5 border-t border-navy/[0.06] space-y-3">
                     {post.comments.map((c) => (
-                      <p key={c.id} className="text-sm text-muted">
+                      <p key={c.id} className="text-[0.9375rem] text-muted">
                         <span className="text-navy">{c.author.fullName}</span> — {c.content}
                       </p>
                     ))}

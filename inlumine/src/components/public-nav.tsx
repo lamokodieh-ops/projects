@@ -32,8 +32,8 @@ export function PublicFooter() {
         <div className="flex items-end gap-4">
           <Logo size="md" showLink={false} />
           <div>
-            <p className="font-display text-navy text-sm mb-1">InLumine</p>
-            <p className="font-display italic text-muted text-sm">In lumine tuo videbimus lumen</p>
+            <p className="font-display text-navy text-[0.9375rem] mb-1">InLumine</p>
+            <p className="font-display italic text-muted text-[0.9375rem]">In lumine tuo videbimus lumen</p>
           </div>
         </div>
         <p className="text-[0.8125rem] text-muted">

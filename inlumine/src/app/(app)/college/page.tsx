@@ -27,7 +27,7 @@ export default async function CollegePage() {
           <SectionTitle>Departments</SectionTitle>
           <ul className="space-y-2">
             {college.departments.map((d) => (
-              <li key={d.id} className="text-sm text-navy/80 border-b border-navy/[0.06] pb-2">
+              <li key={d.id} className="text-[0.9375rem] text-navy/80 border-b border-navy/[0.06] pb-2">
                 {d.name}
               </li>
             ))}
@@ -46,12 +46,12 @@ export default async function CollegePage() {
             {college.announcements.map((a) => (
               <article key={a.id} className="py-5 first:pt-0">
                 <div className="flex items-baseline justify-between gap-4 mb-1">
-                  <h3 className="text-sm text-navy">{a.title}</h3>
-                  <span className="text-[0.65rem] text-muted shrink-0 tabular-nums">
+                  <h3 className="text-[0.9375rem] text-navy">{a.title}</h3>
+                  <span className="text-[0.75rem] text-muted shrink-0 tabular-nums">
                     {formatRelativeDate(a.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm text-muted leading-relaxed">{a.content}</p>
+                <p className="text-[0.9375rem] text-muted leading-relaxed">{a.content}</p>
               </article>
             ))}
           </div>

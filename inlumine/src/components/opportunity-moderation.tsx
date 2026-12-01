@@ -21,7 +21,7 @@ export function OpportunityModeration({ opportunityId }: { opportunityId: string
 
   return (
     <div className="flex items-center gap-4 mb-10 py-4 border-y border-navy/[0.08]">
-      <p className="text-sm text-muted flex-1">Pending review</p>
+      <p className="text-[0.9375rem] text-muted flex-1">Pending review</p>
       <Button size="sm" onClick={() => moderate("approve")} disabled={loading}>Approve</Button>
       <Button size="sm" variant="secondary" onClick={() => moderate("close")} disabled={loading}>Close</Button>
     </div>

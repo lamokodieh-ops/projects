@@ -40,7 +40,7 @@ export default function LandingPage() {
           ].map((item) => (
             <article key={item.title}>
               <h2 className="font-display text-navy text-base mb-2">{item.title}</h2>
-              <p className="text-sm text-muted leading-relaxed">{item.body}</p>
+              <p className="text-[0.9375rem] text-muted leading-relaxed">{item.body}</p>
             </article>
           ))}
         </div>
