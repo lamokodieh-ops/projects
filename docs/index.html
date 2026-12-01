@@ -7,10 +7,11 @@
   <meta name="description" content="Selected software by Leonard Amo-Kodieh, CS + Economics at Harvard. RAG tools, fintech dashboards, and other things built along the way." />
   <meta property="og:title" content="Leonard Amo-Kodieh — Projects" />
   <meta property="og:description" content="CS + Economics at Harvard. A gallery of software: RAG, LLM tooling, and fintech dashboards." />
-  <meta property="og:image" content="https://lamokodieh-ops.github.io/projects/previews/cortex.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta property="og:image" content="https://lamokodieh-ops.github.io/projects/previews/og.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" href="./assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./assets/fonts.css" />
   <style>
     :root {
       --bg: #12110e;
@@ -61,14 +62,6 @@
       outline: 1px solid rgba(255,255,255,0.12);
       outline-offset: -1px;
       background: #d8d0c4;
-    }
-    .kicker {
-      margin: 0 0 0.35rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #d4b36a;
-      font-weight: 600;
     }
     h1 {
       margin: 0;
@@ -205,11 +198,12 @@
       font-weight: 600;
       padding: 0.2rem 0.5rem;
       border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      color: color-mix(in srgb, var(--accent) 35%, var(--text));
     }
     .chip.kind {
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--text);
     }
     h2 {
       margin: 0;
@@ -244,7 +238,7 @@
     }
     .links a.primary {
       background: var(--accent);
-      color: #14110c;
+      color: var(--on-accent, #14110c);
     }
     .links a.primary:hover { filter: brightness(1.06); }
     .links a.ghost {
@@ -276,8 +270,7 @@
     <header class="profile">
       <img class="avatar" src="./previews/avatar.jpg" width="88" height="88" alt="GitHub avatar for Leonard Amo-Kodieh" />
       <div>
-        <p class="kicker">Selected work</p>
-        <h1>Leonard Amo-Kodieh</h1>
+                <h1>Leonard Amo-Kodieh</h1>
         <p class="role">CS + Economics @ Harvard University · Cambridge, MA</p>
         <ul class="facts">
           <li><span>Education</span> BA, Computer Science and Economics · Harvard · 2025–2029</li>
@@ -295,9 +288,9 @@
     </header>
 
     <div class="grid">
-      <article style="--accent:#5a6573">
+      <article style="--accent:#7ab0a5">
         <a class="shot" href="/projects/mindcare/" aria-label="Open MindCare live demo">
-          <img src="./previews/mindcare.png" alt="MindCare homepage with therapy practice hero" />
+          <img width="1280" height="800" src="./previews/mindcare.webp" alt="MindCare homepage with therapy practice hero" />
         </a>
         <div class="body">
           <div class="chips">
@@ -315,7 +308,7 @@
 
       <article>
         <a class="shot" href="/projects/fortis/" aria-label="Open Fortis browser mock">
-          <img src="./previews/fortis.png" alt="Fortis overview — live net worth, allocation, and holdings" />
+          <img width="1280" height="800" src="./previews/fortis.webp" alt="Fortis overview — live net worth, allocation, and holdings" />
         </a>
         <div class="body">
           <div class="chips">
@@ -333,7 +326,7 @@
 
       <article style="--accent:#c9983a">
         <a class="shot" href="/projects/inlumine/" aria-label="Read InLumine setup notes">
-          <img src="./previews/inlumine.png" alt="InLumine home dashboard with alumni stats and announcements" />
+          <img loading="lazy" width="1280" height="800" src="./previews/inlumine.webp" alt="InLumine home dashboard with alumni stats and announcements" />
         </a>
         <div class="body">
           <div class="chips">
@@ -349,9 +342,9 @@
         </div>
       </article>
 
-      <article style="--accent:#A51C30">
+      <article style="--accent:#A51C30; --on-accent:#fff">
         <a class="shot" href="/projects/feedme/" aria-label="Watch FeedMe video demo">
-          <img src="./previews/feedme.png" alt="FeedMe weekly meal plan dashboard" />
+          <img loading="lazy" width="1280" height="800" src="./previews/feedme.webp" alt="FeedMe weekly meal plan dashboard" />
         </a>
         <div class="body">
           <div class="chips">
@@ -369,7 +362,7 @@
 
       <article style="--accent:#e0b45c">
         <a class="shot" href="/projects/cortex/" aria-label="Open Cortex study-desk mock">
-          <img src="./previews/cortex.png" alt="Cortex night-desk UI for grounded study help" />
+          <img loading="lazy" width="1280" height="800" src="./previews/cortex.webp" alt="Cortex night-desk UI for grounded study help" />
         </a>
         <div class="body">
           <div class="chips">
@@ -387,7 +380,7 @@
 
       <article style="--accent:#ff6b4a">
         <a class="shot" href="/projects/quirkly/" aria-label="Open Quirkly seeded demo">
-          <img src="./previews/quirkly.png" alt="Quirkly habit dashboard with today’s focus and insights" />
+          <img loading="lazy" width="1280" height="800" src="./previews/quirkly.webp" alt="Quirkly habit dashboard with today’s focus and insights" />
         </a>
         <div class="body">
           <div class="chips">
@@ -405,7 +398,7 @@
 
       <article style="--accent:#6fbf8f">
         <a class="shot" href="/projects/event_manager/" aria-label="Open Kairos browser CLI demo">
-          <img src="./previews/kairos.png" alt="Kairos event tracker running as a browser CLI" />
+          <img loading="lazy" width="1280" height="800" src="./previews/kairos.webp" alt="Kairos event tracker running as a browser CLI" />
         </a>
         <div class="body">
           <div class="chips">
@@ -423,7 +416,7 @@
 
       <article style="--accent:#8faecb">
         <a class="shot" href="/projects/merit/" aria-label="Open Merit browser CLI demo">
-          <img src="./previews/merit.png" alt="Merit GPA tracker main menu in a browser CLI" />
+          <img loading="lazy" width="1280" height="800" src="./previews/merit.webp" alt="Merit GPA tracker main menu in a browser CLI" />
         </a>
         <div class="body">
           <div class="chips">
