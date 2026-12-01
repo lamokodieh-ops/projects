@@ -17,11 +17,12 @@ const Contact = () => {
     }))
   }
 
+  const [notice, setNotice] = useState('')
+
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log('Form submitted:', formData)
-    alert('Thank you for your message. We will contact you soon.')
+    // This is a demo site with no backend, so say so instead of pretending to send
+    setNotice(`Thanks, ${formData.name.split(' ')[0] || 'there'}. This is a demo site, so your message wasn't sent anywhere.`)
     setFormData({
       name: '',
       email: '',
@@ -58,7 +59,7 @@ const Contact = () => {
                       </svg>
                       <div>
                         <div className="text-gray-900 font-light">Phone</div>
-                        <a href="tel:+15551234567" className="text-gray-600 hover:text-gray-900 transition-colors font-light">(555) 123-4567</a>
+                        <a href="tel:+16175550142" className="text-gray-600 hover:text-gray-900 transition-colors font-light">(617) 555-0142</a>
                       </div>
                     </div>
 
@@ -68,7 +69,7 @@ const Contact = () => {
                       </svg>
                       <div>
                         <div className="text-gray-900 font-light">Email</div>
-                        <a href="mailto:info@practiceemail.com" className="text-gray-600 hover:text-gray-900 transition-colors font-light">info@practiceemail.com</a>
+                        <a href="mailto:hello@mindcare.example" className="text-gray-600 hover:text-gray-900 transition-colors font-light">hello@mindcare.example</a>
                       </div>
                     </div>
 
@@ -80,8 +81,8 @@ const Contact = () => {
                       <div>
                         <div className="text-gray-900 font-light">Address</div>
                         <address className="text-gray-600 not-italic font-light">
-                          123 Main Street, Suite 400<br />
-                          City, State, ZIP
+                          Brattle Street<br />
+                          Cambridge, MA
                         </address>
                       </div>
                     </div>
@@ -201,8 +202,13 @@ const Contact = () => {
                   type="submit"
                   className="btn-primary w-full text-base font-normal tracking-wide"
                 >
-                  Send Message
+                  Send message
                 </button>
+                {notice ? (
+                <p role="status" className="rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+                  {notice}
+                </p>
+              ) : null}
               </form>
             </div>
           </div>

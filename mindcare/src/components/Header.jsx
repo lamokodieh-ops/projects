@@ -91,7 +91,7 @@ const Header = () => {
             <li><Link to="/about" className="text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">About</Link></li>
             <li><Link to="/faq" className="text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">FAQ</Link></li>
             <li><Link to="/contact" className="text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">Contact</Link></li>
-            <li><Link to="/book-appointment" className="btn-primary text-sm inline-block">Book Appointment</Link></li>
+            <li><Link to="/book-appointment" className="btn-primary text-sm inline-block">Book an appointment</Link></li>
           </ul>
 
           {/* Mobile Menu Button */}
@@ -138,7 +138,7 @@ const Header = () => {
             <li><Link to="/about" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">About</Link></li>
             <li><Link to="/faq" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">FAQ</Link></li>
             <li><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">Contact</Link></li>
-            <li><Link to="/book-appointment" onClick={() => setIsMenuOpen(false)} className="btn-primary w-full text-sm text-center inline-block">Book Appointment</Link></li>
+            <li><Link to="/book-appointment" onClick={() => setIsMenuOpen(false)} className="btn-primary w-full text-sm text-center inline-block">Book an appointment</Link></li>
           </ul>
         )}
       </nav>

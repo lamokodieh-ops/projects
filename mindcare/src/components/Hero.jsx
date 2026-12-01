@@ -23,10 +23,10 @@ const Hero = () => {
         <div className="container mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:pt-20 lg:pb-24 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16 items-center">
           <div className="max-w-xl">
             <h1 className="font-display text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] text-stone-900 tracking-[-0.02em]">
-              Compassionate care for healing, growth, and lasting change
+              Therapy for individuals, couples and families in Cambridge
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-stone-600 max-w-[52ch]">
-              We provide personalized, evidence-based therapy to help individuals navigate life's challenges, build resilience, and move toward a healthier, more fulfilling future.
+              Evidence-based therapy with licensed clinicians, in our office near Harvard Square or by video. Pick a time online and we'll confirm it with you.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-3">
               <Link to="/book-appointment" className="btn-primary text-center">

@@ -20,9 +20,12 @@ const BookAppointment = () => {
     }))
   }
 
+  const [notice, setNotice] = useState('')
+
   const handleSubmit = (e) => {
     e.preventDefault()
-    alert('This is a demo booking form — nothing was sent. Thank you for trying the flow.')
+    // No backend here, so the confirmation says plainly that nothing was booked
+    setNotice('Thanks for trying the booking flow. This is a demo site, so no appointment was made and nothing was sent.')
     // Reset form
     setFormData({
       name: '',
@@ -223,9 +226,15 @@ const BookAppointment = () => {
                 type="submit"
                 className="btn-primary w-full md:w-auto px-12 text-base font-normal tracking-wide"
               >
-                Submit Appointment Request
+                Request an appointment
               </button>
             </div>
+            {notice ? (
+              <p role="status" className="rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+                {notice}
+              </p>
+            ) : null}
+
           </form>
 
           {/* Additional Information */}
