@@ -249,7 +249,12 @@ function HabitRow({ habit, today, onToggle }) {
         </div>
       </div>
       {habit.progressTarget && habit.progressTarget > 0 ? (
-        <ProgressBar value={habit.progressCurrent || 0} max={habit.progressTarget} label="Progress" />
+        <ProgressBar
+          value={habit.progressCurrent || 0}
+          max={habit.progressTarget}
+          label="Progress"
+          ariaLabel={`${habit.title} progress`}
+        />
       ) : null}
       <div className="row row-between">
         <span className="muted" style={{ fontSize: '0.85rem' }}>

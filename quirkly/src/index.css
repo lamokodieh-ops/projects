@@ -3,8 +3,8 @@
   --motion-normal: 350ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
-  --font-sans: 'Outfit', system-ui, sans-serif;
-  --font-display: 'Syne', Georgia, sans-serif;
+  --font-sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-display: 'Syne Variable', 'Syne', system-ui, sans-serif;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -26,6 +26,7 @@
   --accent: #ff6b4a;
   --accent-dim: #e2553a;
   --accent-glow: rgba(255, 107, 74, 0.2);
+  --accent-text: #ffa48f;
   --border: rgba(255, 255, 255, 0.09);
   --danger: #ef7a7a;
   --chart-1: #ff6b4a;
@@ -48,6 +49,7 @@
   --accent: #e2553a;
   --accent-dim: #c44730;
   --accent-glow: rgba(226, 85, 58, 0.14);
+  --accent-text: #b23d24;
   --border: rgba(28, 36, 48, 0.1);
   --danger: #c44545;
   --chart-1: #e2553a;
@@ -225,6 +227,10 @@ h2 {
   .page {
     padding-left: 2rem;
     padding-right: 2rem;
+  }
+
+  .shell__nav {
+    --gutter: 2rem;
   }
 }
 
@@ -431,7 +437,7 @@ h2 {
 
 .badge--accent {
   background: var(--accent-glow);
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
@@ -479,7 +485,8 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0 1rem;
+  /* Same left and right edges as the page content below */
+  padding: 0 max(var(--gutter, 1.25rem), calc((100% - var(--max-w)) / 2 + var(--gutter, 1.25rem)));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -688,9 +695,7 @@ h2 {
   font-style: italic;
   font-size: 1.05rem;
   color: var(--muted);
-  border-left: 3px solid var(--accent);
-  padding-left: 1rem;
-  margin: 0.5rem 0 0;
+  margin: 0.6rem 0 0;
 }
 
 /* Chart bars */
