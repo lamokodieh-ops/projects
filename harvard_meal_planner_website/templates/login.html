@@ -1,28 +1,28 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Login - Meal Planner{% endblock %}
+{% block title %}Log in{% endblock %}
 
-{% block content %}
-<div class="auth-container">
-    <div class="auth-card">
-        <img src="{{ url_for('static', filename='images/Harvard_logo_2.png') }}" alt="Harvard" class="auth-logo">
-        <h2>Login</h2>
-        <form method="POST" action="{{ url_for('login') }}">
+{% block main %}
+<div class="auth">
+    <div class="auth__card">
+        {% include "_flashes.html" %}
+        <form class="form-card form-grid" method="POST" action="{{ url_for('login') }}">
+            <div>
+                <h1>Log in</h1>
+                <p class="lede">Your week of meals is waiting.</p>
+            </div>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <div class="form-group">
+            <div class="field">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" required autofocus>
+                <input class="input" type="text" id="username" name="username" value="{{ request.form.get('username', '') }}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
             </div>
-            <div class="form-group">
+            <div class="field">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <input class="input" type="password" id="password" name="password" autocomplete="current-password" required>
             </div>
-            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="submit" class="btn btn-primary">Log in</button>
         </form>
-        <p class="auth-link">
-            Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
-        </p>
+        <p class="auth__switch">New to FeedMe? <a href="{{ url_for('register') }}">Create an account</a></p>
     </div>
 </div>
 {% endblock %}
-

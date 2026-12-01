@@ -76,7 +76,7 @@ You should see output similar to:
 
 ### Deploy for display (Render)
 
-This is a Flask app — use a Python host (not GitHub Pages).
+This is a Flask app, so it needs a Python host, not GitHub Pages.
 
 1. Create a free [Render](https://render.com) **Web Service** from this repo.
 2. Settings:
@@ -97,7 +97,15 @@ Open your web browser and navigate to:
 http://localhost:5000
 ```
 
-The database (`meal_planner.db`) will be created automatically on first run.
+The database (`meal_planner.db`) is created on first run. It stays on your machine and is not committed.
+
+### Running the tests
+
+```bash
+python -m unittest
+```
+
+The tests cover the HUDS menu parser, form validation, the week plan, the menu fetch (with HUDS mocked) and CSRF and secret handling.
 
 ---
 
@@ -117,167 +125,92 @@ The database (`meal_planner.db`) will be created automatically on first run.
 
 After registration or when returning to the app:
 1. Enter your username (not email) and password
-2. Click **"Login"**
-3. You'll see the weekly Dashboard showing the current week
+2. Click **"Log in"**
+3. You'll see this week's plan
+
+### Try it with demo data
+
+To look around without HUDS access, load the demo account and a real week of Annenberg menus
+(saved in `demo_menu.json` and moved to start today):
+
+```bash
+python seed_gallery.py
+```
+
+Then log in as `gallerydemo` with the password `harvard1`. The script only resets that account.
+It does replace the saved HUDS menu.
 
 ### Navigating the App
 
-The navigation bar at the top provides access to all features:
-- **Dashboard**: Your weekly meal plan view (home page)
-- **Add Meal**: Create a new meal entry
-- **HUDS Menu**: Browse Harvard dining hall menus
-- **History**: View all your past meals
-- **Favorites**: See meals you've marked as favorites
-- **Statistics**: View analytics about your eating habits
-- **Notifications**: Check alerts for your favorite HUDS items
-- **Settings**: Manage your preferences
+The crimson bar at the top has everything:
+- **Week**: your meal plan (home page)
+- **HUDS menu**: the saved dining hall menu
+- **Add a meal**: a new meal for any day
+- **History**: every meal, grouped by day
+- **Favorites**: meals you hearted, ready to plan again
+- **Stats**: what you eat, when, and what you rate highest
+- The bell is **Notifications**, the gear is **Settings**, the sun or moon switches the theme, and the last icon logs you out.
 
-On smaller screens, the navigation collapses into a hamburger menu (☰).
+On a phone the same links scroll sideways under the logo.
 
 ---
 
 ## Features Overview
 
-### Weekly Meal Planning Dashboard
+### The week plan
 
-The Dashboard is your main view:
-- See your entire week at a glance (Sunday to Saturday)
-- Organize by 5 meal types: Breakfast, Lunch, Dinner, Brunch, and Snacks
-- Click on any meal type to quickly add a meal for that day
-- Visual indicators show favorites (♥), ratings (★), and eaten status (strikethrough)
+- Sunday to Saturday as a grid: days across, meals down. On phones it becomes a list of days.
+- Breakfast, lunch and dinner rows are always there. Brunch and snacks appear when a week has them.
+- Today's column is highlighted. Arrows move between weeks, and **This week** comes back.
+- A line above the grid counts what's planned, eaten and hearted, with a bar for eaten.
+- Every empty slot has an **Add** link that fills in the day and meal for you.
 
-### Rating and Favorites System
+### Eaten, ratings and favorites
 
-Keep track of your favorite meals:
-- **5-Star Rating**: Rate each meal from 1-5 stars directly on the dashboard
-- **Favorites**: Click the heart (♥) to mark meals you love
-- **Instant Updates**: Changes save immediately without page reloads
+- Tick the circle next to a meal once you've eaten it. Only eaten meals count in Stats.
+- Stars appear once a meal is eaten. Tap a star to rate, tap the same star again to clear it.
+- The heart marks a favorite. Favorites show up on **Add a meal** as one-click picks.
+- Changes save right away. If the network drops, the control flips back and says so.
 
-### Eaten Tracking
+### HUDS menu
 
-Track whether you've actually eaten the meals you planned:
-- Check the box next to any meal to mark it as eaten
-- Eaten meals appear with a strikethrough effect
-- Only eaten meals count toward your statistics
+- One meal at a time (Breakfast, Lunch, Dinner tabs, with item counts), grouped by station.
+- It opens on the meal that's being served now. Arrows move a day at a time.
+- Tick several dishes and add them all to that day's meal from the bar at the bottom.
+- **Add** next to a dish opens the form with the dish, meal and day filled in.
+- The heart next to a dish turns on a notification for days it's served.
+- **Fetch the menu again** saves the next seven days. If HUDS can't be reached, the menu you already have stays.
 
-### Statistics and Analytics
+### Stats
 
-Gain insights into your eating habits:
-- Total meals logged, average rating, and favorites count
-- Bar charts showing meals by type (breakfast, lunch, dinner, etc.)
-- Meals by day of week analysis
-- Top-rated and most frequently eaten meals
-- 30-day activity visualization
+- A summary sentence, then meals eaten over the last 30 days, by meal, and by day of the week.
+- Every chart has a **Show as a table** option.
+- Lists of what you rated highest and ate most often.
 
-### HUDS Menu Integration
+### Notifications and settings
 
-Browse real Harvard dining hall menus:
-- Click **"Refresh Menu"** to fetch the latest menu data
-- View menus for up to 7 days in advance
-- Filter by date, dining location, and meal type
-- Click the heart (♥) to save favorite HUDS items
-- Click the plus (+) button to add any item directly to your meal plan
-
-### Notifications
-
-Get notified when your favorite HUDS items are being served:
-- A red badge appears on the Notifications link when you have unread alerts
-- View all notifications in the Notification Center
-- Clear all notifications with one click
-
-### Theme Support
-
-- Click the eye icon (👁) next to the logo to toggle between light and dark modes
-- Your preference is saved automatically in your browser
-
-### Export Your Data
-
-- Go to History and click **"Export Feedback"**
-- Download a text file containing all your meal feedback and notes
+- The bell shows how many are unread. Delete one, several, or clear them all.
+- Settings turns notifications on or off, lists your hearted HUDS dishes, and sets the theme
+  (match your device, light or dark).
+- **Export feedback** (History or Settings) downloads all your meal feedback as a text file.
 
 ---
 
 ## How to Use the Application
 
-### Adding Meals
+### Adding meals
 
-There are three ways to add meals to your plan:
+1. **From the week:** click **Add** in any empty slot, or **Add a meal** at the top.
+2. **From the HUDS menu:** tick dishes and use the bar at the bottom, or click **Add** next to one dish.
+3. **From History or Favorites:** click **Plan again**.
 
-**Method 1: From the Dashboard**
-1. Find the day and meal type you want (e.g., Monday Lunch)
-2. Click on the meal type header (a "+" icon appears on hover)
-3. Fill in the meal name and optionally add a description and rating
-4. Click **"Add Meal"**
+Pick the meal, name it, choose the date, and optionally rate it or add a note. If something is
+missing, the form says what and keeps what you typed.
 
-**Method 2: From Navigation**
-1. Click **"Add Meal"** in the navigation bar
-2. Select the date, meal type, and enter meal details
-3. Click **"Add Meal"**
+### Editing and deleting
 
-**Method 3: From HUDS Menu**
-1. Go to **"HUDS Menu"** from the navigation
-2. Click **"Refresh Menu"** to load the latest menu
-3. Browse the available items
-4. Click the **"+"** button next to any item to add it to your plan
-
-### Rating and Managing Meals
-
-Once a meal is in your plan:
-- **Rate it**: Click the stars (★) under the meal to rate 1-5 stars
-- **Favorite it**: Click the heart (♥) to mark as a favorite
-- **Mark as eaten**: Click the checkbox to indicate you ate the meal
-- **Edit it**: Click the edit icon to modify meal details
-- **Delete it**: Click the delete icon to remove the meal
-
-### Using HUDS Menu Features
-
-**Refreshing the Menu:**
-1. Go to **"HUDS Menu"**
-2. Click **"Refresh Menu"** and wait a few seconds
-3. The menu for the next 7 days will be loaded
-
-**Filtering the Menu:**
-- **Date**: Select a specific date to view
-- **Location**: Filter by dining hall (currently Annenberg only)
-- **Meal Type**: Show only breakfast, lunch, or dinner
-
-**Saving HUDS Favorites:**
-1. Click the heart next to any menu item
-2. The item will be saved to your favorites list
-3. You'll receive notifications when this item is served in the future
-
-### Viewing Your History
-
-1. Click **"History"** in the navigation (may be under "More" dropdown)
-2. See all your past meals sorted by date
-3. View ratings, feedback, and favorite status for each meal
-4. Edit or delete any meal from the history view
-
-### Checking Your Statistics
-
-1. Click **"Statistics"** in the navigation
-2. View summary cards showing total meals, average rating, and favorites
-3. Explore charts showing your eating patterns
-4. See your top-rated and most frequently eaten meals
-
-### Managing Notifications
-
-**Viewing Notifications:**
-1. Look for the notification badge in the navigation
-2. A red number indicates unread notifications
-3. Click to view all notifications
-4. Notifications are marked as read when you view them
-
-**Adjusting Notification Settings:**
-1. Go to **"Settings"**
-2. Toggle **"Enable Notifications"** on or off
-3. View and manage your favorite HUDS items
-
-### Exporting Your Data
-
-1. Go to **"History"**
-2. Click the **"Export Feedback"** button
-3. A text file will download containing all your meal feedback
+Click a meal's name anywhere to edit it. The edit page also has feedback, the eaten box, and
+**Delete meal** at the bottom. History has a delete button on each row too.
 
 ---
 
@@ -293,8 +226,8 @@ This can happen if another process is accessing the database.
 ### HUDS Menu Not Loading
 
 1. Make sure you have an internet connection
-2. Click **"Refresh Menu"** to fetch new data
-3. The Harvard dining website may occasionally be unavailable—try again later. Visit HUDS website via the link and manually add the meal if necessary.
+2. Click **"Fetch the menu again"**
+3. If HUDS can't be reached, FeedMe says so and keeps the menu you already had. Use the **Official HUDS menus** link and add the meal by hand.
 
 ### Login Issues
 
@@ -305,8 +238,8 @@ This can happen if another process is accessing the database.
 ### Meals Not Appearing on Dashboard
 
 - Make sure you selected the correct date when adding the meal
-- The Dashboard shows only the current week (Sunday to Saturday)
-- Check **"History"** to find meals from other weeks
+- The week plan shows one week at a time. Use the arrows to move between weeks
+- Check **"History"** to find any meal by day
 
 ### Page Not Loading or Errors
 
@@ -331,10 +264,10 @@ This can happen if another process is accessing the database.
 
 - **Framework**: Flask (Python)
 - **Database**: SQLite
-- **Styling**: Custom CSS with Harvard Crimson theme
-- **Icons**: Emoji icons for universal compatibility
-- **Menu Data**: Harvard University Dining Services (HUDS)
+- **Styling**: Custom CSS, Barlow and Zilla Slab fonts (SIL Open Font License, files in `static/fonts`)
+- **Icons**: Drawn SVG icons in `templates/base.html`
+- **Menu Data**: Harvard University Dining Services (HUDS). FeedMe is a student project and isn't run by HUDS.
 
 ---
 
-Thank you for using Harvard Meal Planner!
+Thank you for using FeedMe.

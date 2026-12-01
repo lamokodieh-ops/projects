@@ -55,7 +55,9 @@ harvard_meal_planner_website/
 ├── README.md              # User documentation
 ├── DESIGN.md              # This technical design document
 ├── templates/             # HTML templates (Jinja2)
-│   ├── index.html         # Base template with navigation and layout
+│   ├── base.html          # Base layout: header, icon set, flashes, footer
+│   ├── landing.html       # Signed-out home page
+│   ├── _meal_form.html    # Fields shared by add and edit
 │   ├── login.html         # Login page
 │   ├── register.html      # Registration page
 │   ├── dashboard.html     # Weekly meal plan view
@@ -232,7 +234,7 @@ This approach was chosen because:
 | `/` | GET | Redirects to login or dashboard |
 | `/register` | GET, POST | User registration |
 | `/login` | GET, POST | User login |
-| `/logout` | GET | User logout |
+| `/logout` | POST | User logout (POST so other sites can't sign you out) |
 
 ### Meal Management Routes
 
@@ -336,20 +338,22 @@ def login_required(f):
 
 ### Template Inheritance
 
-All pages inherit from `index.html`, which provides:
-- Navigation bar with responsive hamburger menu
-- Flash message display
-- Theme toggle
-- Footer
-- Common scripts
+All pages extend `base.html`, which provides:
+- The crimson header with the main links, the notification bell, settings, theme and log out
+- One SVG icon set (`<symbol>` elements) that every page uses with `<use href="#i-...">`
+- Flash messages (`_flashes.html`) and the footer
+- The script tag for `static/js/main.js`
 
 ```html
-{% extends "index.html" %}
+{% extends "base.html" %}
 {% block title %}Page Title{% endblock %}
 {% block content %}
-    <!-- Page content here -->
+    <!-- Page content -->
 {% endblock %}
 ```
+
+Add and edit share their fields through `_meal_form.html`, so validation errors look the same in both.
+A `context_processor` gives every page the unread notification count and today's date.
 
 ### CSS Architecture
 
@@ -376,22 +380,9 @@ The stylesheet uses CSS Custom Properties for theming:
 
 ### Responsive Navigation
 
-The navigation uses a dynamic hamburger menu system that measures actual content width:
-
-```javascript
-function checkNavbarFit() {
-    const containerWidth = navbarContainer.offsetWidth;
-    const navLinksWidth = navLinks.scrollWidth;
-    
-    if (navLinksWidth > availableWidth) {
-        // Show hamburger menu
-    } else {
-        // Show full navigation
-    }
-}
-```
-
-**Design Decision:** Instead of fixed breakpoints, the navbar measures content and switches to hamburger mode when items overflow. This provides better UX across all screen sizes.
+The header has six links, so it needs no "More" menu or hamburger. Below 900px the links move to
+a second row that scrolls sideways, with a fade on the right edge to show there is more.
+There is no width-measuring JavaScript to keep in sync.
 
 ### AJAX for Interactive Features
 
@@ -425,45 +416,31 @@ if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
 
 ### Web Scraping Implementation
 
-The application scrapes Harvard's dining services website:
+The route in `app.py` downloads pages. The reading lives in `huds.py`, so it can be tested without the network:
 
 ```python
 def scrape_huds():
-    base_url = "https://www.foodpro.huds.harvard.edu/foodpro/"
     for day_offset in range(7):
-        menu_date = today + timedelta(days=day_offset)
-        response = requests.get(main_url, headers=headers, timeout=30)
-        soup = BeautifulSoup(response.text, 'html.parser')
-        # Parse HTML and extract food items
+        lines = fetch_huds_day(http, location_num, menu_date)   # requests + BeautifulSoup, 5 s connect / 15 s read
+        items = parse_menu_lines(lines)                          # huds.py
 ```
 
 ### Parsing Strategy
 
-The Harvard menu page uses a 3-column layout. The scraper:
-1. Fetches the full page HTML
-2. Extracts all text content
-3. Parses line-by-line looking for meal type headers
-4. Identifies food items vs. categories vs. metadata
-5. Stores valid items in the database
+`parse_menu_lines` reads the page text line by line:
+1. "Breakfast Menu", "Lunch Menu" and "Dinner Menu" switch the current meal
+2. A line wrapped in dashes ("-- TODAY'S SOUP --") is a station, tidied to "Today's Soup"
+3. Anything else that passes `is_valid_food_item` is a dish
+4. Brain Break counts as lunch, and breakfast stations listed under lunch stay breakfast
+5. Repeats within one meal are dropped
 
-**Validation Function:**
-
-```python
-def is_valid_food_item(text):
-    """Check if text looks like a valid food item"""
-    if not text or len(text) < 3 or len(text) > 100:
-        return False
-    
-    skip_patterns = ['select a', 'click here', 'copyright', ...]
-    if any(skip in text_lower for skip in skip_patterns):
-        return False
-    
-    return True
-```
+Legend words ("Vegan", "Halal") are skipped only when they are the whole line. Matching them anywhere
+used to drop real dishes such as "Vegan Chili". `test_huds.py` covers each rule.
 
 ### Caching Strategy
 
-- Old data is deleted when refreshing (`DELETE FROM huds_menu`)
+- A fetch replaces only the days it actually got, and drops menus older than a week
+- If HUDS can't be reached, the fetch stops after the first failed day and the saved menu stays
 - New data is inserted in one transaction
 - No automatic refresh to avoid rate-limiting concerns
 

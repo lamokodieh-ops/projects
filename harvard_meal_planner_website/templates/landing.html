@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Plan your week around the dining hall{% endblock %}
+
+{% block main %}
+<section class="landing-hero" aria-labelledby="hero-title">
+    <div>
+        {% include "_flashes.html" %}
+        <h1 id="hero-title">Plan your week around the dining hall.</h1>
+        <p class="lede">FeedMe reads the Annenberg menu from HUDS, so you plan meals from what's actually being served. Check off what you ate, rate it, and see your habits over time.</p>
+        <div class="cta">
+            <a class="btn btn-primary" href="{{ url_for('register') }}">Create an account</a>
+            <a class="btn" href="{{ url_for('login') }}">Log in</a>
+        </div>
+        <p class="fact">Saves the next seven days of HUDS menus, grouped by station.</p>
+    </div>
+    <div class="shot">
+        <img src="{{ url_for('static', filename='images/week-preview.webp') }}" width="1600" height="1000"
+             alt="A FeedMe week plan: breakfast, lunch and dinner for each day from Sunday to Saturday, with today highlighted">
+    </div>
+</section>
+
+<section class="landing-steps" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol class="steps">
+        <li>
+            <h3>Fetch the menu</h3>
+            <p>FeedMe saves this week's Annenberg menu, by meal and by station.</p>
+        </li>
+        <li>
+            <h3>Plan your week</h3>
+            <p>Pick dishes straight from the menu, or add your own. Each one lands on the right day and meal.</p>
+        </li>
+        <li>
+            <h3>Check it off</h3>
+            <p>Mark what you ate and rate it. Stats show what you eat most and what you liked best.</p>
+        </li>
+    </ol>
+</section>
+{% endblock %}

@@ -1,79 +1,113 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Dashboard - Meal Planner{% endblock %}
+{% block title %}{{ 'This week' if is_this_week else 'Week of ' ~ week_dates[0].strftime('%B') ~ ' ' ~ week_dates[0].day }}{% endblock %}
 
 {% block content %}
-<div class="dashboard-header">
-    <h2>Weekly Meal Plan</h2>
+{% set first = week_dates[0] %}
+{% set last = week_dates[-1] %}
+<div class="page-head">
+    <div>
+        <h1>{% if is_this_week %}This week{% else %}Week of {{ first.strftime('%B') }} {{ first.day }}{% endif %}</h1>
+        <p class="page-head__sub num">{{ first.strftime('%b') }} {{ first.day }} to {{ last.strftime('%b') }} {{ last.day }}, {{ last.year }}</p>
+    </div>
+    <div class="page-head__actions">
+        <nav class="btn-group" aria-label="Weeks">
+            <a class="btn btn-icon" href="{{ url_for('dashboard', week=prev_week) }}" aria-label="Previous week">
+                <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+            </a>
+            <a class="btn" href="{{ url_for('dashboard') }}" {% if is_this_week %}aria-current="true"{% endif %}>This week</a>
+            <a class="btn btn-icon" href="{{ url_for('dashboard', week=next_week) }}" aria-label="Next week">
+                <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+            </a>
+        </nav>
+        <a class="btn btn-primary" href="{{ url_for('add_meal', date=(today.isoformat() if is_this_week else first.isoformat())) }}">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add a meal
+        </a>
+    </div>
 </div>
 
-<div class="week-view">
-    {% for date in week_dates %}
-    <div class="day-card">
-        <div class="day-header">
-            <h3>{{ date.strftime('%A') }}</h3>
-            <span class="date">{{ date.strftime('%B %d, %Y') }}</span>
-        </div>
-        <div class="meals-list">
-            {% for meal_type in meal_types %}
-            <div class="meal-type-section">
-                <a href="{{ url_for('add_meal', date=date.isoformat(), meal_type=meal_type) }}" class="meal-type-header-link">
-                    <h4 class="meal-type-label">{{ meal_type|title }} <span class="add-icon">+</span></h4>
-                </a>
-                <div class="meals-for-type">
-                    {% for meal in meals_by_date_type[date][meal_type] %}
-                    <div class="meal-item {% if meal['is_eaten'] %}eaten{% endif %}">
-                        <div class="meal-info">
-                            <div class="meal-title-row">
-                                <strong>{{ meal['meal_name'] }}</strong>
-                                <div class="meal-quick-actions">
-                                    <button class="eaten-btn {% if meal['is_eaten'] %}active{% endif %}" 
-                                            data-meal-id="{{ meal['id'] }}"
-                                            aria-pressed="{{ 'true' if meal['is_eaten'] else 'false' }}"
-                                            aria-label="Eaten: {{ meal['meal_name'] }}"
-                                            title="{% if meal['is_eaten'] %}Mark as not eaten{% else %}Mark as eaten{% endif %}">
-                                        <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>
-                                    </button>
-                                    <button class="favorite-btn {% if meal['is_favorite'] %}active{% endif %}" 
-                                            data-meal-id="{{ meal['id'] }}"
-                                            aria-pressed="{{ 'true' if meal['is_favorite'] else 'false' }}"
-                                            aria-label="Favorite: {{ meal['meal_name'] }}"
-                                            title="{% if meal['is_favorite'] %}Remove from favorites{% else %}Add to favorites{% endif %}">
-                                        <svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.7c0 5.6-7.2 10.1-7.2 10.1z"/></svg>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="meal-rating-inline" data-meal-id="{{ meal['id'] }}">
-                                {% for i in range(1, 6) %}
-                                <span class="star-btn {% if i <= meal['rating'] %}filled{% endif %}" 
-                                      data-meal-id="{{ meal['id'] }}"
-                                      data-rating="{{ i }}"
-                                      title="Rate {{ i }} star{% if i > 1 %}s{% endif %}">
-                                    {% if i <= meal['rating'] %}★{% else %}☆{% endif %}
-                                </span>
-                                {% endfor %}
-                            </div>
-                            {% if meal['description'] %}
-                            <p class="meal-description">{{ meal['description'] }}</p>
-                            {% endif %}
-                        </div>
-                        <div class="meal-actions">
-                            <a href="{{ url_for('edit_meal', meal_id=meal['id']) }}" class="btn btn-sm btn-edit">Edit</a>
-                            <form method="POST" action="{{ url_for('delete_meal', meal_id=meal['id']) }}" class="inline-form">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                                <button type="submit" class="btn btn-sm btn-delete">Delete</button>
-                            </form>
-                        </div>
-                    </div>
-                    {% endfor %}
-                    {% if meals_by_date_type[date][meal_type]|length == 0 %}
-                    <p class="no-meal">No {{ meal_type }} planned</p>
-                    {% endif %}
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+{% if summary.planned %}
+<div class="week-summary" id="weekSummary">
+    <p><strong class="num" data-count="planned">{{ summary.planned }}</strong> meal{{ 's' if summary.planned != 1 }} planned.
+       <strong class="num" data-count="eaten">{{ summary.eaten }}</strong> eaten,
+       <strong class="num" data-count="favorites">{{ summary.favorites }}</strong> favorite{{ 's' if summary.favorites != 1 }}.</p>
+    <div class="progress" aria-hidden="true"><span style="width: {{ (100 * summary.eaten / summary.planned)|round(1) }}%"></span></div>
+</div>
+{% else %}
+<div class="week-summary">
+    <p>Nothing planned for this week yet. Pick dishes from the <a href="{{ url_for('huds_menu') }}">HUDS menu</a> or add your own meals.</p>
+</div>
+{% endif %}
+
+<div class="week" style="--rows: {{ row_types|length + 1 }}">
+    <div class="week__rows" aria-hidden="true">
+        <span class="week__corner"></span>
+        {% for meal_type in row_types %}
+        <span class="week__rowlabel">{{ meal_type|title }}</span>
+        {% endfor %}
     </div>
+
+    {% for date in week_dates %}
+    {% set day_meals = meals_by_date_type[date] %}
+    {% set ns = namespace(has_any=false) %}
+    {% for meal_type in row_types %}{% if day_meals[meal_type] %}{% set ns.has_any = true %}{% endif %}{% endfor %}
+    {% set has_any = ns.has_any %}
+    <section class="day{% if date == today %} is-today{% elif date < today %} is-past{% endif %}" aria-labelledby="day-{{ date.isoformat() }}">
+        <h2 class="day__head" id="day-{{ date.isoformat() }}">
+            <span class="day__name">{{ date.strftime('%a') }}</span>
+            <span class="day__num num">{{ date.day }}</span>
+            <span class="day__long">{{ date.strftime('%A, %B') }} {{ date.day }}</span>
+            {% if date == today %}<span class="tag tag--today">Today</span>{% endif %}
+        </h2>
+
+        {% for meal_type in row_types %}
+        {% set meals = day_meals[meal_type] %}
+        <div class="cell{% if not meals %} is-empty{% endif %}">
+            <h3 class="cell__label">{{ meal_type|title }}</h3>
+            {% if meals %}
+            <ul class="cell__meals">
+                {% for meal in meals %}
+                <li class="meal{% if meal['is_eaten'] %} eaten{% endif %}{% if meal['rating'] %} rated{% endif %}">
+                    <button type="button" class="toggle eaten-btn{% if meal['is_eaten'] %} active{% endif %}"
+                            data-meal-id="{{ meal['id'] }}"
+                            aria-pressed="{{ 'true' if meal['is_eaten'] else 'false' }}"
+                            aria-label="Eaten: {{ meal['meal_name'] }}">
+                        <span class="check-circle"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    </button>
+                    <a class="meal__name" href="{{ url_for('edit_meal', meal_id=meal['id']) }}">{{ meal['meal_name'] }}</a>
+                    <button type="button" class="toggle favorite-btn{% if meal['is_favorite'] %} active{% endif %}"
+                                data-meal-id="{{ meal['id'] }}"
+                                aria-pressed="{{ 'true' if meal['is_favorite'] else 'false' }}"
+                                aria-label="Favorite: {{ meal['meal_name'] }}">
+                            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+                        </button>
+                    <span class="rate" role="group" aria-label="Rating for {{ meal['meal_name'] }}">
+                            {% for i in range(1, 6) %}
+                            <button type="button" class="toggle star-btn{% if i <= (meal['rating'] or 0) %} filled{% endif %}"
+                                    data-meal-id="{{ meal['id'] }}" data-rating="{{ i }}"
+                                    aria-pressed="{{ 'true' if i == meal['rating'] else 'false' }}"
+                                    aria-label="{{ i }} star{{ 's' if i > 1 }}">
+                                <svg aria-hidden="true"><use href="#i-star"/></svg>
+                            </button>
+                            {% endfor %}
+                        </span>
+                    {% if meal['description'] %}<p class="meal__note" title="{{ meal['description'] }}">{{ meal['description'] }}</p>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <a class="cell__add" href="{{ url_for('add_meal', date=date.isoformat(), meal_type=meal_type) }}"
+               aria-label="Add {{ meal_type }} on {{ date.strftime('%A') }}">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add
+            </a>
+        </div>
+        {% endfor %}
+
+        {% if not has_any %}<p class="day__none">Nothing planned.</p>{% endif %}
+        <a class="day__add" href="{{ url_for('add_meal', date=date.isoformat()) }}">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a meal<span class="visually-hidden"> on {{ date.strftime('%A') }}</span>
+        </a>
+    </section>
     {% endfor %}
 </div>
 {% endblock %}

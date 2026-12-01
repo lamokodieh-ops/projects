@@ -1,60 +1,38 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Add Meal - Meal Planner{% endblock %}
+{% block title %}Add a meal{% endblock %}
+{% block page_class %}page--mid{% endblock %}
 
 {% block content %}
-<div class="form-container">
-    <div class="form-card">
-        <h2>Add New Meal</h2>
-        <form method="POST" action="{{ url_for('add_meal') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <div class="form-group">
-                <label for="meal_type">Meal Type *</label>
-                <select id="meal_type" name="meal_type" required>
-                    <option value="">Select meal type</option>
-                    {% for meal_type in meal_types %}
-                    <option value="{{ meal_type }}" {% if default_meal_type == meal_type %}selected{% endif %}>{{ meal_type|title }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="meal_name">Meal Name *</label>
-                <input type="text" id="meal_name" name="meal_name" required 
-                       placeholder="e.g., Grilled Chicken Salad"
-                       value="{{ default_meal_name }}">
-            </div>
-            <div class="form-group">
-                <label for="meal_date">Date *</label>
-                <input type="date" id="meal_date" name="meal_date" value="{{ default_date }}" required>
-            </div>
-            <div class="form-group">
-                <label for="description">Description (Optional)</label>
-                <textarea id="description" name="description" rows="3" placeholder="Add any notes about this meal..."></textarea>
-            </div>
-            
-            <div class="form-row">
-                <div class="form-group half">
-                    <label for="rating">Rating</label>
-                    <div class="star-rating-input" id="ratingInput">
-                        <input type="hidden" name="rating" id="rating" value="0">
-                        {% for i in range(1, 6) %}
-                        <span class="star-input" data-value="{{ i }}">☆</span>
-                        {% endfor %}
-                    </div>
-                </div>
-                <div class="form-group half">
-                    <label class="checkbox-label inline">
-                        <input type="checkbox" name="is_favorite">
-                        <span class="checkbox-text">Add to favorites</span>
-                    </label>
-                </div>
-            </div>
-            
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Add Meal</button>
-                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
-            </div>
-        </form>
+<div class="page-head">
+    <div>
+        <h1>Add a meal</h1>
+        <p class="page-head__sub">It goes on your week plan for the day you pick.</p>
     </div>
+</div>
+
+<div class="compose">
+    <form class="form-card form-grid" method="POST" action="{{ url_for('add_meal') }}" novalidate>
+        {% with editing=false %}{% include "_meal_form.html" %}{% endwith %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add meal</button>
+            <a class="btn btn-quiet" href="{{ url_for('dashboard', week=form.meal_date) }}">Cancel</a>
+        </div>
+    </form>
+
+    <aside class="picks" aria-labelledby="picks-title">
+        <h2 id="picks-title">Your favorites</h2>
+        {% if picks %}
+        <p>Pick one to fill in the form.</p>
+        <ul class="pick-list">
+            {% for pick in picks %}
+            <li><button type="button" class="btn pick-btn" data-pick-name="{{ pick['meal_name'] }}" data-pick-type="{{ pick['meal_type'] }}">{{ pick['meal_name'] }}</button></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Meals you favorite show up here, so planning them again takes one click.</p>
+        {% endif %}
+        <p><a href="{{ url_for('huds_menu', date=form.meal_date) }}">Or pick from the HUDS menu</a></p>
+    </aside>
 </div>
 {% endblock %}

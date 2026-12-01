@@ -1,134 +1,130 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Statistics - Meal Planner{% endblock %}
+{% block title %}Stats{% endblock %}
+
+{% macro stars(n) -%}
+<span class="stars" role="img" aria-label="{{ n }} of 5 stars">{% for i in range(1, 6) %}<svg class="{{ 'on' if i <= n }}" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}</span>
+{%- endmacro %}
 
 {% block content %}
-<div class="statistics-header">
-    <h2>Your Eating Habits</h2>
-    <p>Insights and analytics from your meal history</p>
-</div>
-
-<div class="stats-overview">
-    <div class="stat-card">
-        <div class="stat-icon">🍽️</div>
-        <div class="stat-value">{{ total_meals }}</div>
-        <div class="stat-label">Total Meals</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon">⭐</div>
-        <div class="stat-value">{{ avg_rating }}</div>
-        <div class="stat-label">Avg Rating</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon">❤️</div>
-        <div class="stat-value">{{ favorite_count }}</div>
-        <div class="stat-label">Favorites</div>
+<div class="page-head">
+    <div>
+        <h1>Your eating habits</h1>
+        <p class="page-head__sub">Only meals you mark as eaten count here.</p>
     </div>
 </div>
 
-<div class="stats-grid">
-    <div class="stats-section">
-        <h3>🥘 Meals by Type</h3>
-        <div class="chart-container">
-            {% if meals_by_type %}
-            <div class="horizontal-bars">
-                {% for meal in meals_by_type %}
-                <div class="bar-item">
-                    <div class="bar-label">{{ meal['meal_type']|title }}</div>
-                    <div class="bar-wrapper">
-                        <div class="bar" style="width: {{ (meal['count'] / total_meals * 100)|round }}%;">
-                            <span class="bar-value">{{ meal['count'] }}</span>
-                        </div>
-                    </div>
+{% if total_meals %}
+<p class="stat-lead">
+    You've eaten <strong class="num">{{ total_meals }}</strong> meal{{ 's' if total_meals != 1 }}
+    {%- if avg_rating %} and rated them <strong class="num">{{ avg_rating }}</strong> stars on average{% endif %}.
+    <strong class="num">{{ favorite_count }}</strong> of them are favorites.
+    {% if planned_only %}<span class="num">{{ planned_only }}</span> more {{ 'is' if planned_only == 1 else 'are' }} planned but not marked eaten.{% endif %}
+</p>
+
+<div class="stat-grid">
+    {# Last 30 days: one column per day #}
+    {% set peak30 = recent_activity|map(attribute='count')|max %}
+    <section class="panel panel--wide chart" aria-labelledby="c-30">
+        <div class="panel__head">
+            <h2 id="c-30">Meals eaten, last 30 days</h2>
+            <span class="chart-note num">Most in a day: {{ peak30 }}</span>
+        </div>
+        <div class="panel__body">
+            <div class="cols" style="--n: 30" aria-hidden="true">
+                {% for d in recent_activity %}
+                <div class="col{% if d['date'] == today %} is-today{% endif %}" data-tip>
+                    {% if d['count'] %}<span class="col__bar" style="height: {{ (100 * d['count'] / (peak30 or 1))|round(1) }}%"></span>{% endif %}
+                    <span class="tip"><strong>{{ d['count'] }} meal{{ 's' if d['count'] != 1 }}</strong>{{ d['date'].strftime('%a, %b') }} {{ d['date'].day }}</span>
                 </div>
                 {% endfor %}
             </div>
-            {% else %}
-            <p class="no-data">No data yet. Start logging meals!</p>
-            {% endif %}
+            <div class="cols-axis" style="--n: 30" aria-hidden="true">
+                {% for d in recent_activity %}<span>{% if (loop.length - loop.index) % 7 == 0 %}{{ d['date'].strftime('%b') }} {{ d['date'].day }}{% endif %}</span>{% endfor %}
+            </div>
+            <details class="table-view">
+                <summary>Show as a table</summary>
+                <table>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Meals eaten</th></tr></thead>
+                    <tbody>{% for d in recent_activity %}<tr><td>{{ d['date'].strftime('%a, %b') }} {{ d['date'].day }}</td><td class="num">{{ d['count'] }}</td></tr>{% endfor %}</tbody>
+                </table>
+            </details>
         </div>
-    </div>
+    </section>
 
-    <div class="stats-section">
-        <h3>📅 Meals by Day of Week</h3>
-        <div class="chart-container">
-            {% if meals_by_day %}
-            <div class="horizontal-bars">
-                {% for day in meals_by_day %}
-                <div class="bar-item">
-                    <div class="bar-label">{{ day['day_name'][:3] }}</div>
-                    <div class="bar-wrapper">
-                        <div class="bar bar-secondary" style="width: {{ (day['count'] / total_meals * 100)|round }}%;">
-                            <span class="bar-value">{{ day['count'] }}</span>
-                        </div>
-                    </div>
+    {# By meal: horizontal bars with the value at the tip #}
+    <section class="panel chart" aria-labelledby="c-type">
+        <div class="panel__head"><h2 id="c-type">By meal</h2></div>
+        <div class="panel__body">
+            {% set peak_type = meals_by_type|map(attribute='count')|max %}
+            <ul class="hbars">
+                {% for row in meals_by_type %}
+                <li class="hbar">
+                    <span class="hbar__label">{{ row['meal_type']|title }}</span>
+                    <span class="hbar__track"><span class="hbar__fill" style="width: {{ (100 * row['count'] / peak_type)|round(1) }}%"></span><span class="hbar__value num">{{ row['count'] }}</span></span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    {# By weekday: seven columns, peak labelled, the rest on hover and in the table #}
+    {% set peak_day = meals_by_day|map(attribute='count')|max %}
+    <section class="panel chart" aria-labelledby="c-day">
+        <div class="panel__head"><h2 id="c-day">By day of the week</h2></div>
+        <div class="panel__body">
+            <div class="cols cols--week" style="--n: 7" aria-hidden="true">
+                {% for d in meals_by_day %}
+                <div class="col" data-tip>
+                    {% if d['count'] %}<span class="col__bar" style="height: {{ (100 * d['count'] / (peak_day or 1))|round(1) }}%">{% if d['count'] == peak_day %}<span class="col__value num">{{ d['count'] }}</span>{% endif %}</span>{% endif %}
+                    <span class="tip"><strong>{{ d['count'] }} meal{{ 's' if d['count'] != 1 }}</strong>{{ d['day_name'] }}s</span>
                 </div>
                 {% endfor %}
             </div>
-            {% else %}
-            <p class="no-data">No data yet.</p>
-            {% endif %}
+            <div class="cols-axis cols--week" style="--n: 7" aria-hidden="true">
+                {% for d in meals_by_day %}<span>{{ d['short'] }}</span>{% endfor %}
+            </div>
+            <details class="table-view">
+                <summary>Show as a table</summary>
+                <table>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Meals eaten</th></tr></thead>
+                    <tbody>{% for d in meals_by_day %}<tr><td>{{ d['day_name'] }}</td><td class="num">{{ d['count'] }}</td></tr>{% endfor %}</tbody>
+                </table>
+            </details>
         </div>
-    </div>
+    </section>
 
-    <div class="stats-section">
-        <h3>⭐ Top Rated Meals</h3>
-        <div class="list-container">
+    <section class="panel" aria-labelledby="c-top">
+        <div class="panel__head"><h2 id="c-top">Rated highest</h2></div>
+        <div class="panel__body">
             {% if top_rated %}
-            <ol class="ranked-list">
+            <ol class="ranked">
                 {% for meal in top_rated %}
-                <li>
-                    <span class="meal-name">{{ meal['meal_name'] }}</span>
-                    <span class="meal-rating">
-                        {% for i in range(meal['rating']|int) %}★{% endfor %}
-                        <span class="times-eaten">({{ meal['times_eaten'] }}x)</span>
-                    </span>
-                </li>
+                <li><span class="name">{{ meal['meal_name'] }}</span><span class="value">{{ stars(meal['rating']) }}<span class="num">{{ meal['times_eaten'] }}&times;</span></span></li>
                 {% endfor %}
             </ol>
             {% else %}
-            <p class="no-data">Rate some meals to see your top picks!</p>
+            <p class="muted">Rate a meal you ate and it shows up here.</p>
             {% endif %}
         </div>
-    </div>
+    </section>
 
-    <div class="stats-section">
-        <h3>🔄 Most Frequent Meals</h3>
-        <div class="list-container">
-            {% if most_frequent %}
-            <ol class="ranked-list">
+    <section class="panel" aria-labelledby="c-freq">
+        <div class="panel__head"><h2 id="c-freq">Eaten most often</h2></div>
+        <div class="panel__body">
+            <ol class="ranked">
                 {% for meal in most_frequent %}
-                <li>
-                    <span class="meal-name">{{ meal['meal_name'] }}</span>
-                    <span class="meal-count">
-                        {{ meal['count'] }} times
-                        {% if meal['avg_rating'] %}
-                        <span class="avg-rating">({{ "%.1f"|format(meal['avg_rating']) }}★)</span>
-                        {% endif %}
-                    </span>
-                </li>
+                <li><span class="name">{{ meal['meal_name'] }}</span><span class="value num">{{ meal['count'] }} time{{ 's' if meal['count'] != 1 }}{% if meal['avg_rating'] %}, {{ '%.1f'|format(meal['avg_rating']) }} stars{% endif %}</span></li>
                 {% endfor %}
             </ol>
-            {% else %}
-            <p class="no-data">Start logging meals to see patterns!</p>
-            {% endif %}
         </div>
-    </div>
+    </section>
 </div>
-
-{% if recent_activity %}
-<div class="stats-section full-width">
-    <h3>📈 Recent Activity (Last 30 Days)</h3>
-    <div class="activity-heatmap">
-        {% for day in recent_activity %}
-        <div class="activity-day" title="{{ day['date'] }}: {{ day['count'] }} meals">
-            <div class="activity-bar" style="height: {{ day['count'] * 20 }}px;"></div>
-            <span class="activity-label">{{ day['count'] }}</span>
-        </div>
-        {% endfor %}
-    </div>
+{% else %}
+<div class="empty">
+    <h2>No stats yet</h2>
+    <p>Mark meals as eaten on your week plan. Once you do, this page shows what you eat most, when, and what you rate highest.{% if planned_only %} You have {{ planned_only }} planned meal{{ 's' if planned_only != 1 }} waiting.{% endif %}</p>
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to your week</a>
 </div>
 {% endif %}
-
 {% endblock %}
-

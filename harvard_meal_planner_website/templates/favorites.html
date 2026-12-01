@@ -1,61 +1,41 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Favorites - Meal Planner{% endblock %}
+{% block title %}Favorites{% endblock %}
 
 {% block content %}
-<div class="favorites-header">
-    <h2>Your Favorite Meals</h2>
-    <p>Quick access to the meals you love</p>
+<div class="page-head">
+    <div>
+        <h1>Favorites</h1>
+        <p class="page-head__sub">Meals you marked with a heart. Plan any of them again in one click.</p>
+    </div>
 </div>
 
 {% if meals %}
-<div class="favorites-grid">
-    {% for meal in meals %}
-    <div class="favorite-card">
-        <div class="favorite-header">
-            <h3>{{ meal['meal_name'] }}</h3>
-            <span class="meal-type-badge">{{ meal['meal_type']|title }}</span>
-        </div>
-        {% if meal['description'] %}
-        <p class="favorite-description">{{ meal['description'] }}</p>
-        {% endif %}
-        <div class="favorite-meta">
-            {% if meal['rating'] %}
-            <div class="rating-display">
-                {% for i in range(5) %}
-                    {% if i < meal['rating'] %}
-                    <span class="star filled">★</span>
-                    {% else %}
-                    <span class="star">☆</span>
-                    {% endif %}
-                {% endfor %}
-            </div>
+<div class="fav-grid">
+    {% for fav in meals %}
+    {% set meal = fav.latest %}
+    <article class="fav">
+        <h2 class="fav__name">{{ meal['meal_name'] }}</h2>
+        <div class="fav__meta">
+            <span class="tag">{{ meal['meal_type']|title }}</span>
+            <span class="num">Planned {{ fav.times }} time{{ 's' if fav.times != 1 }}</span>
+            {% if fav.best %}
+            <span class="stars" role="img" aria-label="Best rating {{ fav.best }} of 5">{% for i in range(1, 6) %}<svg class="{{ 'on' if i <= fav.best }}" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}</span>
             {% endif %}
-            <span class="last-eaten">Last: {{ meal['meal_date'] }}</span>
         </div>
-        {% if meal['feedback'] %}
-        <div class="favorite-feedback">
-            <strong>Your notes:</strong> {{ meal['feedback'] }}
+        {% if meal['description'] %}<p class="fav__note">{{ meal['description'] }}</p>{% endif %}
+        <div class="fav__actions">
+            <a class="btn btn-primary" href="{{ url_for('add_meal', meal_name=meal['meal_name'], meal_type=meal['meal_type']) }}">Plan it again</a>
+            <a class="btn" href="{{ url_for('edit_meal', meal_id=meal['id']) }}">Edit</a>
         </div>
-        {% endif %}
-        <div class="favorite-actions">
-            <a href="{{ url_for('add_meal', meal_name=meal['meal_name'], meal_type=meal['meal_type']) }}" class="btn btn-primary btn-sm">
-                Add Again
-            </a>
-            <a href="{{ url_for('edit_meal', meal_id=meal['id']) }}" class="btn btn-secondary btn-sm">
-                Edit
-            </a>
-        </div>
-    </div>
+    </article>
     {% endfor %}
 </div>
 {% else %}
-<div class="empty-state">
-    <div class="empty-icon">❤️</div>
-    <h3>No favorites yet</h3>
-    <p>Mark meals as favorites by clicking the heart icon on any meal!</p>
-    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+<div class="empty">
+    <h2>No favorites yet</h2>
+    <p>Tap the heart on any meal in your week or history. It shows up here, ready to plan again.</p>
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to your week</a>
 </div>
 {% endif %}
 {% endblock %}
-

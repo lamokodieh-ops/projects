@@ -1,37 +1,38 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Register - Meal Planner{% endblock %}
+{% block title %}Create an account{% endblock %}
 
-{% block content %}
-<div class="auth-container">
-    <div class="auth-card">
-        <img src="{{ url_for('static', filename='images/Harvard_logo_2.png') }}" alt="Harvard" class="auth-logo">
-        <h2>Create an Account</h2>
-        <form method="POST" action="{{ url_for('register') }}">
+{% block main %}
+<div class="auth">
+    <div class="auth__card">
+        {% include "_flashes.html" %}
+        <form class="form-card form-grid" method="POST" action="{{ url_for('register') }}">
+            <div>
+                <h1>Create an account</h1>
+                <p class="lede">Plan your meals from the HUDS menu and keep track of what you liked.</p>
+            </div>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <div class="form-group">
+            <div class="field">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" required autofocus>
+                <input class="input" type="text" id="username" name="username" value="{{ request.form.get('username', '') }}" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required autofocus aria-describedby="username-hint">
+                <p class="hint" id="username-hint">3 to 20 letters, numbers or underscores. Start with a letter.</p>
             </div>
-            <div class="form-group">
+            <div class="field">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <input class="input" type="email" id="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email" required>
             </div>
-            <div class="form-group">
+            <div class="field">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required minlength="6">
-                <small>Must be at least 6 characters long</small>
+                <input class="input" type="password" id="password" name="password" autocomplete="new-password" minlength="6" required aria-describedby="password-hint">
+                <p class="hint" id="password-hint">At least 6 characters.</p>
             </div>
-            <div class="form-group">
-                <label for="confirm_password">Confirm Password</label>
-                <input type="password" id="confirm_password" name="confirm_password" required>
+            <div class="field">
+                <label for="confirm_password">Confirm password</label>
+                <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
             </div>
-            <button type="submit" class="btn btn-primary">Register</button>
+            <button type="submit" class="btn btn-primary">Create account</button>
         </form>
-        <p class="auth-link">
-            Already have an account? <a href="{{ url_for('login') }}">Login here</a>
-        </p>
+        <p class="auth__switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
     </div>
 </div>
 {% endblock %}
-

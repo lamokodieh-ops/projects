@@ -1,0 +1,1951 @@
+{
+ "source": "Real Annenberg menus from HUDS, week of December 8, 2025. seed_gallery.py re-dates them to the current week for demos.",
+ "days": [
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Chicken Sausage"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "Belgian Waffles",
+      "Hard Cooked Eggs - Cage Free",
+      "Plant Protein Breakfast Sausage",
+      "Scrambled Cage Free Eggs",
+      "Tofu Scramble"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Cinnamon Roll",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Shredded Hashbrowns"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Chicken & Dumpling Soup",
+      "Tomato Basil Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Chicken Tender",
+      "Crumbled Bacon",
+      "Grilled Chicken Breast",
+      "Roasted Hot Dogs"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Macaroni and Cheese"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Brussel Sprouts with Cranberries & Garlic",
+      "Sauteed Spinach, Artichoke and Onions"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Quinoa with Kale & Roasted Carrots"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Chocolate Chip Cookies",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Steamed Green Peas",
+      "Warm Buttermilk Cornbread"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Beef Chili"
+     ]
+    },
+    {
+     "station": "Brain Break",
+     "items": [
+      "Pound Cake"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Chicken & Dumpling Soup",
+      "Tomato Basil Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Chicken Lemongrass Potstickers",
+      "Emerald Beef and Vegetable Stir-Fry"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Vegetable Edamame Potstickers"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Shiitake & Scallion Sticky Rice"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Broccoli",
+      "Roasted Snow Peas & Red Peppers"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Mushrooms, Barley, Kale, with Scallions"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Apple Caramel Cake",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Bowtie Pasta"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Pork Sausage Patty"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "Cage Free Hard Boiled Eggs",
+      "Hard Cooked Eggs - Cage Free",
+      "Mushroom & Cheese Frittata",
+      "Plant Protein Breakfast Sausage",
+      "Scrambled Cage Free Eggs",
+      "Tofu Scramble"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Baked Blueberry Scone",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Home Fried Potatoes"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Broccoli And Cheddar Soup",
+      "Lentil Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Cumin & Ginger Braised Beef",
+      "Grilled Chicken Breast",
+      "Saffron Chicken with Lemon & Olives"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Falafel Sandwich"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Herbed Couscous"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Sauteed Kale",
+      "Za'atar Roasted Baby Carrots"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Roasted Red Pepper & Tomato Chickpeas"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Oatmeal Raisin Cookies",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Classic Dinner Roll"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Three Bean Chili"
+     ]
+    },
+    {
+     "station": "Brain Break",
+     "items": [
+      "Broccoli",
+      "Carrots",
+      "Celery",
+      "Zucchini"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Broccoli And Cheddar Soup",
+      "Lentil Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Butter Chicken",
+      "Shrimp In Curry & Coconut Milk"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Alu Chole"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Basmati Rice"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Cauliflower with Cumin & Cardamom",
+      "Steamed Green Peas"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Makhni Dal"
+     ]
+    },
+    {
+     "station": "Halal",
+     "items": [
+      "Butter Chicken(H)"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Coconut Cardamom Mango Rice Pudding",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Naan Bread"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Penne Pasta"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Pork Sausage Links"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "French Toast",
+      "Hard Cooked Eggs - Cage Free",
+      "Plant Protein Breakfast Sausage",
+      "Scrambled Cage Free Eggs",
+      "Tofu Scramble"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Cinnamon Roll",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Shredded Hashbrowns"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Carrot Ginger Sesame Soup",
+      "Italian Meatball Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Chili and Lime Chicken",
+      "Grilled Chicken Breast",
+      "Shrimp & Monterey Jack Quesadilla with Peppers & Tomato"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Plant Sausage, Corn and Black Bean Quesadilla"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Rice with Cumin & Serrano Peppers"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Corn, Zucchini, & Red Onion"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Chipotle Braised Pinto Beans"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Carnival Cookie",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Biscuit"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Chicken Chili with Beans"
+     ]
+    },
+    {
+     "station": "Brain Break",
+     "items": [
+      "Peaches"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Carrot Ginger Sesame Soup",
+      "Italian Meatball Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Oven Baked Greek Catch of Day"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Mediterranean Sweet Potato and Chick Peas"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Baked Potatoes"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Olive Oil & Oregano Roasted Vegetables",
+      "Steamed Spinach"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Cannellini Beans w/ Chive"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Carrot, Walnut Cake with Cream Cheese Icing",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Chopped Scallions"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Ziti"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Corned Beef Hash"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "Belgian Waffles",
+      "Hard Cooked Eggs - Cage Free",
+      "Plant Protein Breakfast Sausage",
+      "Scrambled Cage Free Eggs",
+      "Tofu Scramble"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Muffin Assortment",
+      "Rudi's Mini Croissant"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Home Fried Potatoes"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Chicken Noodle Soup",
+      "Sweet Potato Chipotle"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Cheese Pizza",
+      "Grilled Chicken Breast",
+      "Penne Chicken and Broccoli Alfredo",
+      "Pepperoni Pizza"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Portobello & Eggplant Parm"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Lemon Herbed Orzo"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Local Seasonal Squash",
+      "Steamed Broccoli, Carrots and Cauliflower"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Ditalini & Kidney Bean Stew"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Chocolate Chip Cookies",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Warm Buttermilk Cornbread"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Beef Chili"
+     ]
+    },
+    {
+     "station": "Brain Break",
+     "items": [
+      "Lettuce",
+      "Pita Pocket",
+      "Radishes",
+      "Sliced Onions"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Chicken Noodle Soup",
+      "Sweet Potato Chipotle"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Pork Belly",
+      "Soy Glazed Chicken"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Shoyu Marinated Tofu"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Ramen Noodles"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Bok Choy",
+      "Steamed Corn"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Shanso Sesame Edamame"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Pineapple Soft serve",
+      "Salted Caramel Cake",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Bamboo Shoots",
+      "Bean Sprouts",
+      "Chopped Scallions",
+      "Pork Ramen Broth",
+      "Sesame Seed Oil",
+      "Shoyu Marinated Egg",
+      "Vegetable Broth"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Bowtie Pasta"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Chicken Sausage"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "French Toast",
+      "Hard Cooked Eggs - Cage Free",
+      "Plant Protein Breakfast Sausage",
+      "Scrambled Cage Free Eggs",
+      "Tofu Scramble"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Cinnamon Roll",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Shredded Hashbrowns"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "New England Clam Chowder",
+      "Roasted Vegetable Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Battered & Fried Locally Caught Fresh Fish",
+      "Chicken Fajitas Cheesesteak",
+      "Grilled Chicken Breast"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Stewed Garbanzo with Tomato and Spinach"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Waffle Fries"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Maple Roasted Beets",
+      "Sauteed Kale with Cranberries & Balsamic Glaze"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Boston Baked Beans"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Pineapple Soft serve",
+      "Strawberry Soft serve",
+      "Sugar Cookie"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Kings Hawaiian",
+      "Lemon Wedges"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Three Bean Chili"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "New England Clam Chowder",
+      "Roasted Vegetable Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Shrimp and Andouille Sausage Etouffee",
+      "Spicy Cajun Chicken"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Kelp and Chickpea Po Boy"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Cheesy Grits"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Okra, Onions and Tomato"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Black-Eyed Pea and Peppers"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Maple and Apple Bread Pudding",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Shells"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Meats",
+     "items": [
+      "Pork Sausage Links"
+     ]
+    },
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "Hard Cooked Eggs - Cage Free",
+      "Pancakes",
+      "Scrambled Cage Free Eggs",
+      "Steel Cut Oatmeal",
+      "Tofu Scramble",
+      "Honey Butter"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Baked Blueberry Scone",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Home Fried Potatoes"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Black Bean Soup",
+      "Chicken Tortilla Soup"
+     ]
+    },
+    {
+     "station": "Brunch",
+     "items": [
+      "Fresh Fruit Salad",
+      "Pork Sausage Links",
+      "Scrambled Cage Free Eggs",
+      "Shredded Hashbrowns"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Sand / Deli",
+     "items": [
+      "Buffalo Chicken Salad",
+      "Classic Cole Slaw",
+      "Kosher Dill Pickle Chips",
+      "No Nut Basil Pesto",
+      "Roasted Low-Sodium Turkey",
+      "Sliced Ham",
+      "Tuna Salad"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Grilled Chicken Breast",
+      "Grilled Reuben Sandwich"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Curly French Fries"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Chefs Choice"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Barley Hash"
+     ]
+    },
+    {
+     "station": "Halal",
+     "items": [
+      "Chipotle Chicken (H)"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Double Chocolate Chip Cookies",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Warm Buttermilk Cornbread"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Quinoa and Sweet Potato Chili"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Black Bean Soup",
+      "Chicken Tortilla Soup"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Chicken Piccatta"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Spaghetti"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Herb Grilled Zucchini with Balsamic Glaze",
+      "Steamed Green Peas"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "White Beans with Broccoli Rabe and Lemon"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Pineapple Soft serve",
+      "Strawberry Soft serve",
+      "Tiramisu"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Roll Calise"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Ziti"
+     ]
+    }
+   ]
+  },
+  {
+   "breakfast": [
+    {
+     "station": "Breakfast Entrees",
+     "items": [
+      "Hard Cooked Eggs - Cage Free",
+      "Honey Butter"
+     ]
+    },
+    {
+     "station": "Breakfast Bakery",
+     "items": [
+      "Cinnamon Roll",
+      "Lemon Tea Bread",
+      "Muffin Assortment"
+     ]
+    },
+    {
+     "station": "Bagel",
+     "items": [
+      "Assorted Bagels"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Avocado",
+      "Fresh Fruit Salad",
+      "Grapefruit Wedge",
+      "Hummus"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Sliced Strawberries",
+      "Steel Cut Oatmeal"
+     ]
+    },
+    {
+     "station": "Featured Special Bar",
+     "items": [
+      "Banana Chips",
+      "Cabot Plain Greek Yogurt",
+      "Chobani Nonfat Plain Greek Yogurt",
+      "Cottage Cheese",
+      "Granola",
+      "Low Fat Chobani Plain Yogurt",
+      "Plain Soy Yogurt"
+     ]
+    },
+    {
+     "station": "Fresh Fruit",
+     "items": [
+      "Fresh Gala Apple",
+      "Fruit, Bananas",
+      "Granny Smith Apples",
+      "Kiwi"
+     ]
+    }
+   ],
+   "lunch": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Buffalo Chicken Soup",
+      "White Bean and Escarole"
+     ]
+    },
+    {
+     "station": "Brunch",
+     "items": [
+      "Bacon",
+      "Chocolate Chip Pancakes",
+      "Chorizo and Cheddar Frittata",
+      "Fresh Fruit Salad",
+      "Home Fried Potatoes",
+      "Scrambled Cage Free Eggs",
+      "Smoked Salmon"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "Grilled Chicken Breast"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Roasted Corn & Black Beans"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Farro with Cumin-Scented Kale & Sweet Potato"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Chocolate Chip Cookies",
+      "Pineapple Soft serve",
+      "Strawberry Soft serve"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Flour Tortillas",
+      "Guacamole",
+      "Sour Cream",
+      "Thick and Chunky Mild Salsa"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Build Your Own",
+     "items": [
+      "Blueberries",
+      "Malted Belgian Waffles",
+      "Multi-Grain Waffles",
+      "Sliced Strawberries"
+     ]
+    },
+    {
+     "station": "Chili Bar / Stew",
+     "items": [
+      "Turkey and Bean Chili",
+      "Warm Buttermilk Cornbread"
+     ]
+    },
+    {
+     "station": "Brain Break",
+     "items": [
+      "Salsa",
+      "Tortilla Chips"
+     ]
+    }
+   ],
+   "dinner": [
+    {
+     "station": "Today's Soup",
+     "items": [
+      "Buffalo Chicken Soup",
+      "White Bean and Escarole"
+     ]
+    },
+    {
+     "station": "Salad Bar",
+     "items": [
+      "Black Beans",
+      "Butter Beans",
+      "Caesar Salad",
+      "Corn Niblets",
+      "Cottage Cheese",
+      "Grape Tomatoes",
+      "Grilled Tofu"
+     ]
+    },
+    {
+     "station": "Entrees",
+     "items": [
+      "BBQ Chicken",
+      "Honey Glazed Ribs"
+     ]
+    },
+    {
+     "station": "Veg, Vegan",
+     "items": [
+      "Three Bean & Plant Based Chorizo Chili"
+     ]
+    },
+    {
+     "station": "Starch And Potatoes",
+     "items": [
+      "Macaroni and Cheese"
+     ]
+    },
+    {
+     "station": "Vegetables",
+     "items": [
+      "Maple Glazed Carrots with Cinnamon and Ginger",
+      "Ranch Braised Cabbage"
+     ]
+    },
+    {
+     "station": "Plant Protein",
+     "items": [
+      "Wheat Berries, Dried Plums & Green Onion"
+     ]
+    },
+    {
+     "station": "Desserts",
+     "items": [
+      "Banana",
+      "Chocolate Ice Cream",
+      "Hood Vanilla Ice Cream",
+      "Hot Fudge",
+      "Lactaid Ice Cream",
+      "Maraschino Cherry Halves",
+      "Pineapple Soft serve"
+     ]
+    },
+    {
+     "station": "From The Grill",
+     "items": [
+      "Cheese Quesadilla",
+      "French Fries",
+      "Grilled All Beef Old Neighborhood Hot Dog",
+      "Grilled Burger",
+      "Grilled Cheese Sandwich",
+      "Grilled Chicken",
+      "Nashville Hot Chicken Sandwich"
+     ]
+    },
+    {
+     "station": "Sides",
+     "items": [
+      "Classic Dinner Roll"
+     ]
+    },
+    {
+     "station": "Brown Rice Station",
+     "items": [
+      "Brown Rice"
+     ]
+    },
+    {
+     "station": "Pickeling Station",
+     "items": [
+      "Napa kimchi",
+      "Pepperoncini",
+      "Pickled Carrot",
+      "Pickled Green Onion",
+      "Pickled Radish",
+      "Pickled Red Cabbage",
+      "Pickled Red Onion"
+     ]
+    },
+    {
+     "station": "Bread Choices",
+     "items": [
+      "Garlic Olive Oil",
+      "Honey Butter",
+      "Salted Butter"
+     ]
+    },
+    {
+     "station": "Whole Grain Pasta Bar",
+     "items": [
+      "Penne Pasta"
+     ]
+    }
+   ]
+  }
+ ]
+}

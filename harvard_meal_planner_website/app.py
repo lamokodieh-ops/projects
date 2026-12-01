@@ -32,8 +32,18 @@ from bs4 import BeautifulSoup
 import secrets
 
 from csrf import token_from_request, tokens_match, wants_json_response
-from security import DEV_SECRET_DEFAULT, resolve_secret
-from validation import is_valid_email, is_valid_username, parse_rating, validate_password
+from huds import default_meal_for_hour, parse_menu_lines
+from security import DEV_SECRET_DEFAULT, is_production_env, resolve_secret
+from validation import (
+    MEAL_TYPES,
+    clean_menu_items,
+    is_valid_email,
+    is_valid_username,
+    parse_meal_date,
+    parse_rating,
+    validate_meal_fields,
+    validate_password,
+)
 
 
 # APPLICATION CONFIGURATION
@@ -44,8 +54,18 @@ app = Flask(__name__)
 # Secret key for session encryption (set SECRET_KEY in production)
 app.secret_key = resolve_secret(os.environ, name="SECRET_KEY", default=DEV_SECRET_DEFAULT)
 
+# Session cookie: not readable by scripts, not sent on cross-site posts, HTTPS only in production
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=is_production_env(os.environ),
+)
+
 # SQLite database file path (override with DATABASE for tests)
 DATABASE = os.environ.get("DATABASE", "meal_planner.db")
+
+# Meals shown as rows on the week plan. Brunch and snacks appear when a week has them.
+MAIN_MEAL_TYPES = ("breakfast", "lunch", "dinner")
 
 
 def ensure_csrf_token():
@@ -196,14 +216,45 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+# SHARED HELPERS
+
+def week_start(day):
+    # Weeks run Sunday to Saturday, like the HUDS menus
+    return day - timedelta(days=(day.weekday() + 1) % 7)
+
+
+def safe_next(default_endpoint, **values):
+    # Only follow "next" when it names one of our own list pages
+    allowed = {'dashboard', 'history', 'favorites'}
+    endpoint = request.form.get('next', '')
+    if endpoint in allowed:
+        return url_for(endpoint)
+    return url_for(default_endpoint, **values)
+
+
+@app.context_processor
+def inject_shell():
+    # Unread count for the bell in the header, on every signed-in page
+    unread = 0
+    if 'user_id' in session:
+        conn = get_db()
+        row = conn.execute(
+            'SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = 0',
+            (session['user_id'],)
+        ).fetchone()
+        conn.close()
+        unread = row['count'] if row else 0
+    return {'unread_count': unread, 'today': datetime.now().date()}
+
+
 # ROUTES - PUBLIC (No authentication required)
 
 @app.route('/')
 def index():
-    # Home page - redirect to dashboard if logged in, else to login
+    # Signed-in people go to their week. Everyone else sees what FeedMe does.
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
+    return render_template('landing.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -280,9 +331,10 @@ def register():
         user_id = cursor.lastrowid
         conn.close()
         
+        session.clear()
         session['user_id'] = user_id
         session['username'] = username
-        flash(f'Welcome, {username}! Your account has been created successfully.', 'success')
+        flash(f'Welcome to FeedMe, {username}. Start by adding a meal or fetching the HUDS menu.', 'success')
         return redirect(url_for('dashboard'))
     
     return render_template('register.html')
@@ -310,9 +362,10 @@ def login():
         conn.close()
         
         if user and check_password_hash(user['password_hash'], password):
+            # Start a fresh session on sign in
+            session.clear()
             session['user_id'] = user['id']
             session['username'] = user['username']
-            flash(f'Welcome back, {user["username"]}!', 'success')
             return redirect(url_for('dashboard'))
         else:
             # Generic message for security (don't reveal if username exists)
@@ -320,11 +373,11 @@ def login():
     
     return render_template('login.html')
 
-@app.route('/logout')
+@app.route('/logout', methods=['POST'])
 def logout():
-    # Clear session and redirect to login
+    # POST only, so another site can't sign people out with a link
     session.clear()
-    flash('You have been logged out.', 'info')
+    flash('You are logged out.', 'info')
     return redirect(url_for('login'))
 
 # ROUTES - PROTECTED (Authentication required)
@@ -332,232 +385,214 @@ def logout():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    # Main dashboard - displays weekly meal plan (Sun-Sat)
+    # The week plan (Sunday to Saturday). ?week=YYYY-MM-DD shows the week holding that day.
     user_id = session['user_id']
-    
-    # Get current week's dates (Sunday to Saturday)
     today = datetime.now().date()
-    # weekday() returns 0=Monday, so Sunday is 6. We want to start from Sunday.
-    days_since_sunday = (today.weekday() + 1) % 7
-    start_of_week = today - timedelta(days=days_since_sunday)
-    week_dates = [start_of_week + timedelta(days=i) for i in range(7)]
-    
+    start = week_start(parse_meal_date(request.args.get('week')) or today)
+    week_dates = [start + timedelta(days=i) for i in range(7)]
+
     conn = get_db()
-    cursor = conn.cursor()
-    
-    # Get meals for the week, organized by date and meal type
-    meals_by_date_type = {}
-    meal_types = ['breakfast', 'lunch', 'dinner', 'brunch', 'snacks']
-    
-    for date in week_dates:
-        meals_by_date_type[date] = {}
-        for meal_type in meal_types:
-            cursor.execute('''
-                SELECT id, meal_type, meal_name, description, is_favorite, rating, is_eaten
-                FROM meals
-                WHERE user_id = ? AND meal_date = ? AND meal_type = ?
-                ORDER BY created_at
-            ''', (user_id, date, meal_type))
-            meals_by_date_type[date][meal_type] = cursor.fetchall()
-    
-    # Get unread notifications count
-    cursor.execute('SELECT COUNT(*) as count FROM notifications WHERE user_id = ? AND is_read = 0', (user_id,))
-    unread_count = cursor.fetchone()['count']
-    
+    rows = conn.execute('''
+        SELECT id, meal_type, meal_name, meal_date, description, is_favorite, rating, is_eaten
+        FROM meals
+        WHERE user_id = ? AND meal_date BETWEEN ? AND ?
+        ORDER BY meal_date, created_at, id
+    ''', (user_id, week_dates[0].isoformat(), week_dates[-1].isoformat())).fetchall()
     conn.close()
-    
-    return render_template('dashboard.html', 
-                         week_dates=week_dates, 
+
+    # One query for the week, grouped here by day and meal
+    meals_by_date_type = {d: {t: [] for t in MEAL_TYPES} for d in week_dates}
+    for meal in rows:
+        day = parse_meal_date(meal['meal_date'])
+        if day in meals_by_date_type and meal['meal_type'] in MEAL_TYPES:
+            meals_by_date_type[day][meal['meal_type']].append(meal)
+
+    # Breakfast, lunch and dinner are always rows. Brunch and snacks only when used this week.
+    used = {meal['meal_type'] for meal in rows}
+    row_order = ('breakfast', 'brunch', 'lunch', 'dinner', 'snacks')
+    row_types = [t for t in row_order if t in MAIN_MEAL_TYPES or t in used]
+
+    summary = {
+        'planned': len(rows),
+        'eaten': sum(1 for meal in rows if meal['is_eaten']),
+        'favorites': sum(1 for meal in rows if meal['is_favorite']),
+    }
+
+    return render_template('dashboard.html',
+                         week_dates=week_dates,
                          meals_by_date_type=meals_by_date_type,
-                         meal_types=meal_types,
-                         unread_count=unread_count)
+                         row_types=row_types,
+                         summary=summary,
+                         is_this_week=(start == week_start(today)),
+                         prev_week=(start - timedelta(days=7)).isoformat(),
+                         next_week=(start + timedelta(days=7)).isoformat())
+
+def recent_favorites(user_id, limit=8):
+    # Favorite meal names, newest first, without repeats. Used as one-click picks.
+    conn = get_db()
+    rows = conn.execute('''
+        SELECT meal_name, meal_type
+        FROM meals
+        WHERE user_id = ? AND is_favorite = 1
+        ORDER BY meal_date DESC, id DESC
+    ''', (user_id,)).fetchall()
+    conn.close()
+    picks, seen = [], set()
+    for row in rows:
+        key = row['meal_name'].lower()
+        if key not in seen:
+            seen.add(key)
+            picks.append(row)
+        if len(picks) == limit:
+            break
+    return picks
+
 
 @app.route('/add_meal', methods=['GET', 'POST'])
 @login_required
 def add_meal():
-    # Add a new meal with validation
+    # Add a meal. Errors re-show the form with what was typed.
+    user_id = session['user_id']
     if request.method == 'POST':
-        meal_type = request.form.get('meal_type', '').strip()
-        meal_name = request.form.get('meal_name', '').strip()
-        meal_date = request.form.get('meal_date', '').strip()
-        description = request.form.get('description', '').strip()
-        is_favorite = 1 if request.form.get('is_favorite') else 0
-        rating = parse_rating(request.form.get('rating', 0))
-        
-        # Specific validation messages
-        if not meal_type:
-            flash('Please select a meal type (breakfast, lunch, dinner, etc.).', 'error')
-            return redirect(url_for('add_meal'))
-        
-        if not meal_name:
-            flash('Please enter a name for your meal.', 'error')
-            return redirect(url_for('add_meal'))
-        
-        if len(meal_name) > 100:
-            flash('Meal name is too long. Please keep it under 100 characters.', 'error')
-            return redirect(url_for('add_meal'))
-        
-        if not meal_date:
-            flash('Please select a date for this meal.', 'error')
-            return redirect(url_for('add_meal'))
-        
-        user_id = session['user_id']
+        errors, meal = validate_meal_fields(
+            request.form.get('meal_type'),
+            request.form.get('meal_name'),
+            request.form.get('meal_date'),
+            request.form.get('description'),
+        )
+        meal['is_favorite'] = 1 if request.form.get('is_favorite') else 0
+        meal['rating'] = parse_rating(request.form.get('rating', 0))
+
+        if errors:
+            return render_template('add_meal.html', form=meal, errors=errors,
+                                   meal_types=MEAL_TYPES, picks=recent_favorites(user_id)), 400
+
         conn = get_db()
-        cursor = conn.cursor()
-        
-        cursor.execute('''
+        conn.execute('''
             INSERT INTO meals (user_id, meal_type, meal_name, meal_date, description, is_favorite, rating)
             VALUES (?, ?, ?, ?, ?, ?, ?)
-        ''', (user_id, meal_type, meal_name, meal_date, description, is_favorite, rating))
-        
+        ''', (user_id, meal['meal_type'], meal['meal_name'], meal['meal_date'],
+              meal['description'], meal['is_favorite'], meal['rating']))
         conn.commit()
         conn.close()
-        
-        flash(f'"{meal_name}" has been added to your {meal_type} plan!', 'success')
-        return redirect(url_for('dashboard'))
-    
-    # Get pre-filled values from query parameters
-    default_date = request.args.get('date', datetime.now().date().isoformat())
-    default_meal_type = request.args.get('meal_type', '')
-    default_meal_name = request.args.get('meal_name', '')
-    meal_types = ['breakfast', 'lunch', 'dinner', 'brunch', 'snacks']
-    
-    return render_template('add_meal.html', 
-                         default_date=default_date, 
-                         default_meal_type=default_meal_type,
-                         default_meal_name=default_meal_name,
-                         meal_types=meal_types)
+
+        flash(f'Added "{meal["meal_name"]}" to {meal["meal_type"]}.', 'success')
+        return redirect(url_for('dashboard', week=meal['meal_date']))
+
+    # Pre-fill from the week plan or the HUDS menu (?date=, ?meal_type=, ?meal_name=)
+    day = parse_meal_date(request.args.get('date')) or datetime.now().date()
+    meal_type = request.args.get('meal_type', '')
+    form = {
+        'meal_type': meal_type if meal_type in MEAL_TYPES else '',
+        'meal_name': request.args.get('meal_name', '')[:100],
+        'meal_date': day.isoformat(),
+        'description': '',
+        'is_favorite': 0,
+        'rating': 0,
+    }
+    return render_template('add_meal.html', form=form, errors={},
+                           meal_types=MEAL_TYPES, picks=recent_favorites(user_id))
 
 @app.route('/add_multiple_meals', methods=['POST'])
 @login_required
 def add_multiple_meals():
-    # Add multiple meals at once from HUDS menu (AJAX)
+    # Add several HUDS items to one meal at once (JSON from the menu page)
     user_id = session['user_id']
-    
-    # Get JSON data from request
-    data = request.get_json()
-    
-    if not data:
-        return jsonify({'success': False, 'error': 'No data provided'})
-    
-    items = data.get('items', [])
-    meal_type = data.get('meal_type', '')
-    meal_date = data.get('meal_date', datetime.now().date().isoformat())
-    
-    # Validate inputs
+    data = request.get_json(silent=True) or {}
+
+    items = clean_menu_items(data.get('items'))
+    meal_type = str(data.get('meal_type', '')).lower()
+    day = parse_meal_date(data.get('meal_date')) or datetime.now().date()
+
     if not items:
-        return jsonify({'success': False, 'error': 'No items selected'})
-    
-    if not meal_type:
-        return jsonify({'success': False, 'error': 'No meal type specified'})
-    
-    valid_meal_types = ['breakfast', 'lunch', 'dinner', 'brunch', 'snacks']
-    if meal_type not in valid_meal_types:
-        return jsonify({'success': False, 'error': 'Invalid meal type'})
-    
-    # Add all meals to database
+        return jsonify({'success': False, 'error': 'Select at least one item.'}), 400
+    if meal_type not in MEAL_TYPES:
+        return jsonify({'success': False, 'error': 'Choose a meal for these items.'}), 400
+
     conn = get_db()
-    cursor = conn.cursor()
-    
-    count = 0
-    for item_name in items:
-        cursor.execute('''
-            INSERT INTO meals (user_id, meal_type, meal_name, meal_date, description, is_favorite, rating)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        ''', (user_id, meal_type, item_name, meal_date, '', 0, 0))
-        count += 1
-    
+    conn.executemany('''
+        INSERT INTO meals (user_id, meal_type, meal_name, meal_date, description, is_favorite, rating)
+        VALUES (?, ?, ?, ?, '', 0, 0)
+    ''', [(user_id, meal_type, name, day.isoformat()) for name in items])
     conn.commit()
     conn.close()
-    
-    return jsonify({'success': True, 'count': count})
+
+    return jsonify({
+        'success': True,
+        'count': len(items),
+        'meal_type': meal_type,
+        'week_url': url_for('dashboard', week=day.isoformat()),
+    })
 
 @app.route('/edit_meal/<int:meal_id>', methods=['GET', 'POST'])
 @login_required
 def edit_meal(meal_id):
-    # Edit an existing meal
+    # Edit a meal you own. Errors re-show the form with what was typed.
     user_id = session['user_id']
     conn = get_db()
-    cursor = conn.cursor()
-    
-    # Get meal and verify ownership
-    cursor.execute('SELECT * FROM meals WHERE id = ? AND user_id = ?', (meal_id, user_id))
-    meal = cursor.fetchone()
-    
+    meal = conn.execute('SELECT * FROM meals WHERE id = ? AND user_id = ?', (meal_id, user_id)).fetchone()
+
     if not meal:
         conn.close()
-        flash('Meal not found or you don\'t have permission to edit it.', 'error')
+        flash("That meal doesn't exist or isn't yours.", 'error')
         return redirect(url_for('dashboard'))
-    
+
     if request.method == 'POST':
-        meal_type = request.form.get('meal_type', '').strip()
-        meal_name = request.form.get('meal_name', '').strip()
-        meal_date = request.form.get('meal_date', '').strip()
-        description = request.form.get('description', '').strip()
-        is_favorite = 1 if request.form.get('is_favorite') else 0
-        rating = parse_rating(request.form.get('rating', 0))
-        feedback = request.form.get('feedback', '').strip()
-        
-        # Specific validation messages
-        if not meal_type:
-            flash('Please select a meal type.', 'error')
+        errors, form = validate_meal_fields(
+            request.form.get('meal_type'),
+            request.form.get('meal_name'),
+            request.form.get('meal_date'),
+            request.form.get('description'),
+            request.form.get('feedback'),
+        )
+        form['is_favorite'] = 1 if request.form.get('is_favorite') else 0
+        form['is_eaten'] = 1 if request.form.get('is_eaten') else 0
+        form['rating'] = parse_rating(request.form.get('rating', 0))
+        form['id'] = meal_id
+
+        if errors:
             conn.close()
-            return redirect(url_for('edit_meal', meal_id=meal_id))
-        
-        if not meal_name:
-            flash('Please enter a name for your meal.', 'error')
-            conn.close()
-            return redirect(url_for('edit_meal', meal_id=meal_id))
-        
-        if len(meal_name) > 100:
-            flash('Meal name is too long. Please keep it under 100 characters.', 'error')
-            conn.close()
-            return redirect(url_for('edit_meal', meal_id=meal_id))
-        
-        if not meal_date:
-            flash('Please select a date for this meal.', 'error')
-            conn.close()
-            return redirect(url_for('edit_meal', meal_id=meal_id))
-        
-        cursor.execute('''
+            return render_template('edit_meal.html', form=form, errors=errors, meal_types=MEAL_TYPES), 400
+
+        conn.execute('''
             UPDATE meals
-            SET meal_type = ?, meal_name = ?, meal_date = ?, description = ?, 
-                is_favorite = ?, rating = ?, feedback = ?
+            SET meal_type = ?, meal_name = ?, meal_date = ?, description = ?,
+                is_favorite = ?, is_eaten = ?, rating = ?, feedback = ?
             WHERE id = ? AND user_id = ?
-        ''', (meal_type, meal_name, meal_date, description, is_favorite, rating, feedback, meal_id, user_id))
-        
+        ''', (form['meal_type'], form['meal_name'], form['meal_date'], form['description'],
+              form['is_favorite'], form['is_eaten'], form['rating'], form['feedback'], meal_id, user_id))
         conn.commit()
         conn.close()
-        
-        flash(f'"{meal_name}" has been updated!', 'success')
-        return redirect(url_for('dashboard'))
-    
+
+        flash(f'Saved "{form["meal_name"]}".', 'success')
+        return redirect(url_for('dashboard', week=form['meal_date']))
+
     conn.close()
-    meal_types = ['breakfast', 'lunch', 'dinner', 'brunch', 'snacks']
-    
-    return render_template('edit_meal.html', meal=meal, meal_types=meal_types)
+    form = dict(meal)
+    form['feedback'] = form.get('feedback') or ''
+    form['description'] = form.get('description') or ''
+    return render_template('edit_meal.html', form=form, errors={}, meal_types=MEAL_TYPES)
 
 @app.route('/delete_meal/<int:meal_id>', methods=['POST'])
 @login_required
 def delete_meal(meal_id):
-    # Delete a meal
+    # Delete a meal you own
     user_id = session['user_id']
     conn = get_db()
-    cursor = conn.cursor()
-    
-    # Get meal name before deleting for better feedback
-    cursor.execute('SELECT meal_name FROM meals WHERE id = ? AND user_id = ?', (meal_id, user_id))
-    meal = cursor.fetchone()
-    
+    meal = conn.execute('SELECT meal_name, meal_date FROM meals WHERE id = ? AND user_id = ?',
+                        (meal_id, user_id)).fetchone()
+
     if meal:
-        cursor.execute('DELETE FROM meals WHERE id = ? AND user_id = ?', (meal_id, user_id))
+        conn.execute('DELETE FROM meals WHERE id = ? AND user_id = ?', (meal_id, user_id))
         conn.commit()
-        flash(f'"{meal["meal_name"]}" has been removed from your meal plan.', 'success')
+        flash(f'Deleted "{meal["meal_name"]}".', 'success')
+        target = safe_next('dashboard', week=meal['meal_date'])
     else:
-        flash('Meal not found or you don\'t have permission to delete it.', 'error')
-    
+        flash("That meal doesn't exist or isn't yours.", 'error')
+        target = url_for('dashboard')
+
     conn.close()
-    return redirect(url_for('dashboard'))
+    return redirect(target)
 
 @app.route('/toggle_favorite/<int:meal_id>', methods=['POST'])
 @login_required
@@ -579,6 +614,9 @@ def toggle_favorite(meal_id):
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             conn.close()
             return jsonify({'success': True, 'is_favorite': new_status})
+    elif request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        conn.close()
+        return jsonify({'success': False, 'error': 'Meal not found'}), 404
     
     conn.close()
     return redirect(request.referrer or url_for('dashboard'))
@@ -596,13 +634,16 @@ def rate_meal(meal_id):
     cursor.execute('UPDATE meals SET rating = ? WHERE id = ? AND user_id = ?', 
                   (rating, meal_id, user_id))
     conn.commit()
+    found = cursor.rowcount > 0
     
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
         conn.close()
+        if not found:
+            return jsonify({'success': False, 'error': 'Meal not found'}), 404
         return jsonify({'success': True, 'rating': rating})
     
     conn.close()
-    flash('Rating updated!', 'success')
+    flash('Rating saved.' if found else "That meal doesn't exist or isn't yours.", 'success' if found else 'error')
     return redirect(request.referrer or url_for('dashboard'))
 
 @app.route('/toggle_eaten/<int:meal_id>', methods=['POST'])
@@ -625,6 +666,9 @@ def toggle_eaten(meal_id):
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             conn.close()
             return jsonify({'success': True, 'is_eaten': new_status})
+    elif request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        conn.close()
+        return jsonify({'success': False, 'error': 'Meal not found'}), 404
     
     conn.close()
     return redirect(request.referrer or url_for('dashboard'))
@@ -632,43 +676,54 @@ def toggle_eaten(meal_id):
 @app.route('/history')
 @login_required
 def history():
-    # View meal history
+    # Every meal, newest day first (the template groups them by day)
     user_id = session['user_id']
     conn = get_db()
-    cursor = conn.cursor()
-    
-    # Get all meals ordered by date (most recent first)
-    cursor.execute('''
-        SELECT id, meal_type, meal_name, meal_date, description, is_favorite, rating, feedback, created_at
+    meals = conn.execute('''
+        SELECT id, meal_type, meal_name, meal_date, description, is_favorite, is_eaten, rating, feedback
         FROM meals
         WHERE user_id = ?
-        ORDER BY meal_date DESC, created_at DESC
-        LIMIT 100
-    ''', (user_id,))
-    
-    meals = cursor.fetchall()
+        ORDER BY meal_date DESC, created_at DESC, id DESC
+        LIMIT 200
+    ''', (user_id,)).fetchall()
+    has_feedback = conn.execute(
+        "SELECT 1 FROM meals WHERE user_id = ? AND feedback IS NOT NULL AND feedback != '' LIMIT 1",
+        (user_id,)
+    ).fetchone() is not None
     conn.close()
-    
-    return render_template('history.html', meals=meals)
+
+    # Group into days here so the template stays simple
+    days = []
+    for meal in meals:
+        if not days or days[-1]['date'] != meal['meal_date']:
+            days.append({'date': meal['meal_date'], 'day': parse_meal_date(meal['meal_date']), 'meals': []})
+        days[-1]['meals'].append(meal)
+
+    return render_template('history.html', days=days, total=len(meals), has_feedback=has_feedback)
 
 @app.route('/favorites')
 @login_required
 def favorites():
-    # View favorite meals
+    # Favorite meals, one card per name, with how often you've had it
     user_id = session['user_id']
     conn = get_db()
-    cursor = conn.cursor()
-    
-    cursor.execute('''
-        SELECT id, meal_type, meal_name, meal_date, description, rating, feedback
+    rows = conn.execute('''
+        SELECT id, meal_type, meal_name, meal_date, description, rating, is_eaten
         FROM meals
         WHERE user_id = ? AND is_favorite = 1
-        ORDER BY meal_name
-    ''', (user_id,))
-    
-    meals = cursor.fetchall()
+        ORDER BY meal_date DESC, id DESC
+    ''', (user_id,)).fetchall()
     conn.close()
-    
+
+    meals, by_name = [], {}
+    for row in rows:
+        key = row['meal_name'].lower()
+        if key not in by_name:
+            by_name[key] = {'latest': row, 'times': 0, 'best': 0}
+            meals.append(by_name[key])
+        by_name[key]['times'] += 1
+        by_name[key]['best'] = max(by_name[key]['best'], row['rating'] or 0)
+
     return render_template('favorites.html', meals=meals)
 
 # STATISTICS AND ANALYTICS
@@ -717,26 +772,17 @@ def statistics():
     ''', (user_id,))
     most_frequent = cursor.fetchall()
     
-    # Meals per day of week (only eaten) - Sunday to Saturday order
+    # Meals per day of week (only eaten), Sunday to Saturday, including days with none
     cursor.execute('''
-        SELECT 
-            CASE CAST(strftime('%w', meal_date) AS INTEGER)
-                WHEN 0 THEN 'Sunday'
-                WHEN 1 THEN 'Monday'
-                WHEN 2 THEN 'Tuesday'
-                WHEN 3 THEN 'Wednesday'
-                WHEN 4 THEN 'Thursday'
-                WHEN 5 THEN 'Friday'
-                WHEN 6 THEN 'Saturday'
-            END as day_name,
-            CAST(strftime('%w', meal_date) AS INTEGER) as day_num,
-            COUNT(*) as count
+        SELECT CAST(strftime('%w', meal_date) AS INTEGER) as day_num, COUNT(*) as count
         FROM meals
         WHERE user_id = ? AND is_eaten = 1
-        GROUP BY strftime('%w', meal_date)
-        ORDER BY day_num
+        GROUP BY day_num
     ''', (user_id,))
-    meals_by_day = cursor.fetchall()
+    counts_by_day = {row['day_num']: row['count'] for row in cursor.fetchall()}
+    day_names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    meals_by_day = [{'day_name': name, 'short': name[:3], 'count': counts_by_day.get(i, 0)}
+                    for i, name in enumerate(day_names)]
     
     # Average rating (only eaten)
     cursor.execute('''
@@ -751,15 +797,23 @@ def statistics():
     cursor.execute('SELECT COUNT(*) as count FROM meals WHERE user_id = ? AND is_eaten = 1 AND is_favorite = 1', (user_id,))
     favorite_count = cursor.fetchone()['count']
     
-    # Recent activity (last 30 days, only eaten)
+    # Recent activity: meals eaten on each of the last 30 days, zeros included
+    today = datetime.now().date()
+    first_day = today - timedelta(days=29)
     cursor.execute('''
-        SELECT DATE(meal_date) as date, COUNT(*) as count
+        SELECT meal_date as date, COUNT(*) as count
         FROM meals
-        WHERE user_id = ? AND is_eaten = 1 AND meal_date >= DATE('now', '-30 days')
-        GROUP BY DATE(meal_date)
-        ORDER BY date
-    ''', (user_id,))
-    recent_activity = cursor.fetchall()
+        WHERE user_id = ? AND is_eaten = 1 AND meal_date BETWEEN ? AND ?
+        GROUP BY meal_date
+    ''', (user_id, first_day.isoformat(), today.isoformat()))
+    counts_by_date = {row['date']: row['count'] for row in cursor.fetchall()}
+    recent_activity = [{'date': first_day + timedelta(days=i),
+                        'count': counts_by_date.get((first_day + timedelta(days=i)).isoformat(), 0)}
+                       for i in range(30)]
+
+    # Planned meals still waiting to be eaten, for context next to the eaten totals
+    cursor.execute('SELECT COUNT(*) as count FROM meals WHERE user_id = ? AND is_eaten = 0', (user_id,))
+    planned_only = cursor.fetchone()['count']
     
     conn.close()
     
@@ -771,274 +825,159 @@ def statistics():
                          meals_by_day=meals_by_day,
                          avg_rating=avg_rating,
                          favorite_count=favorite_count,
-                         recent_activity=recent_activity)
+                         recent_activity=recent_activity,
+                         planned_only=planned_only)
 
 @app.route('/huds_menu')
 @login_required
 def huds_menu():
-    # View HUDS dining hall menu
+    # The saved HUDS menu for one day and one meal, grouped by station
     user_id = session['user_id']
-    selected_date = request.args.get('date', datetime.now().date().isoformat())
-    selected_location = request.args.get('location', 'all')
-    selected_meal = request.args.get('meal_type', 'all')
-    
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    # Build query based on filters
-    query = 'SELECT * FROM huds_menu WHERE menu_date = ?'
-    params = [selected_date]
-    
-    if selected_location != 'all':
-        query += ' AND location = ?'
-        params.append(selected_location)
-    
-    if selected_meal != 'all':
-        query += ' AND meal_type = ?'
-        params.append(selected_meal)
-    
-    query += '''
-        ORDER BY 
-            location,
-            CASE meal_type
-                WHEN 'breakfast' THEN 1
-                WHEN 'lunch' THEN 2
-                WHEN 'dinner' THEN 3
-                ELSE 4
-            END,
-            category,
-            item_name
-    '''
-    
-    cursor.execute(query, params)
-    menu_items = cursor.fetchall()
-    
-    # Get user's favorite HUDS items
-    cursor.execute('SELECT item_name FROM favorite_huds_items WHERE user_id = ?', (user_id,))
-    favorite_items = [row['item_name'] for row in cursor.fetchall()]
-    
-    # Get unique locations and meal types for filters
-    cursor.execute('SELECT DISTINCT location FROM huds_menu ORDER BY location')
-    locations = [row['location'] for row in cursor.fetchall()]
-    
-    conn.close()
-    
-    # Group menu items by location and meal type
-    grouped_menu = {}
-    for item in menu_items:
-        loc = item['location']
-        meal = item['meal_type']
-        if loc not in grouped_menu:
-            grouped_menu[loc] = {}
-        if meal not in grouped_menu[loc]:
-            grouped_menu[loc][meal] = []
-        grouped_menu[loc][meal].append(item)
-    
-    return render_template('huds_menu.html',
-                         grouped_menu=grouped_menu,
-                         favorite_items=favorite_items,
-                         selected_date=selected_date,
-                         selected_location=selected_location,
-                         selected_meal=selected_meal,
-                         locations=locations)
+    now = datetime.now()
+    day = parse_meal_date(request.args.get('date')) or now.date()
+    meal = request.args.get('meal_type', '')
+    if meal not in ('breakfast', 'lunch', 'dinner'):
+        meal = default_meal_for_hour(now.hour) if day == now.date() else 'lunch'
 
+    conn = get_db()
+    locations = [row['location'] for row in conn.execute(
+        'SELECT DISTINCT location FROM huds_menu ORDER BY location').fetchall()]
+    location = request.args.get('location', '')
+    if location not in locations:
+        location = locations[0] if locations else ''
+
+    items = conn.execute('''
+        SELECT item_name, category
+        FROM huds_menu
+        WHERE menu_date = ? AND meal_type = ? AND location = ?
+        ORDER BY category, item_name
+    ''', (day.isoformat(), meal, location)).fetchall()
+
+    # How many items each meal has that day, for the tab labels
+    counts = {row['meal_type']: row['count'] for row in conn.execute('''
+        SELECT meal_type, COUNT(*) AS count FROM huds_menu
+        WHERE menu_date = ? AND location = ? GROUP BY meal_type
+    ''', (day.isoformat(), location)).fetchall()}
+
+    saved = conn.execute('SELECT MAX(created_at) AS saved, MIN(menu_date) AS first, MAX(menu_date) AS last '
+                         'FROM huds_menu').fetchone()
+    favorite_items = {row['item_name'] for row in conn.execute(
+        'SELECT item_name FROM favorite_huds_items WHERE user_id = ?', (user_id,)).fetchall()}
+    conn.close()
+
+    # Group by station, keeping the page order
+    stations = []
+    for item in items:
+        if not stations or stations[-1]['name'] != item['category']:
+            stations.append({'name': item['category'] or 'Entrees', 'items': []})
+        stations[-1]['items'].append(item['item_name'])
+
+    saved_at = None
+    if saved and saved['saved']:
+        try:
+            saved_at = datetime.fromisoformat(saved['saved'])
+        except ValueError:
+            saved_at = None
+
+    return render_template('huds_menu.html',
+                         stations=stations,
+                         item_count=len(items),
+                         favorite_items=favorite_items,
+                         day=day,
+                         prev_day=(day - timedelta(days=1)).isoformat(),
+                         next_day=(day + timedelta(days=1)).isoformat(),
+                         meal=meal,
+                         counts=counts,
+                         location=location,
+                         locations=locations,
+                         saved_at=saved_at,
+                         saved_range=(parse_meal_date(saved['first']), parse_meal_date(saved['last']))
+                                     if saved and saved['first'] else None)
 
 
 # HUDS MENU SCRAPING
 
+HUDS_BASE_URL = "https://www.foodpro.huds.harvard.edu/foodpro/"
+
+# Dining halls to read. Location 30 is Annenberg, the first-year dining hall.
+HUDS_LOCATIONS = [
+    {'name': 'Annenberg', 'locationNum': '30'},
+]
+
+
+def fetch_huds_day(http, location_num, menu_date):
+    # Download one day's menu page and return its text lines (raises on network errors)
+    date_encoded = menu_date.strftime('%m/%d/%Y').replace('/', '%2f')
+    url = (f"{HUDS_BASE_URL}shtmenu.aspx?sName=HARVARD+UNIVERSITY+DINING+SERVICES"
+           f"&locationNum={location_num}&locationName=Dining+Hall&naFlag=1"
+           f"&WeeksMenus=This+Week%27s+Menus&myaction=read&dtdate={date_encoded}")
+    response = http.get(url, timeout=(5, 15))
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup.get_text('\n', strip=True).split('\n')
+
+
 @app.route('/scrape_huds', methods=['POST'])
 @login_required
 def scrape_huds():
-    # Scrape HUDS menu from Harvard dining website for next 7 days
-    
-    # Configuration for dining halls to scrape
-    # Location 30 = Annenberg (the freshman dining hall)
-    # Additional locations can be added here (e.g., upperclassman houses)
-    locations_config = [
-        {'name': 'Annenberg', 'locationNum': '30'},
-    ]
-    
+    # Fetch the next 7 days of HUDS menus. A failed fetch keeps the menu you already have.
     today = datetime.now().date()
-    menu_items_to_add = []
-    base_url = "https://www.foodpro.huds.harvard.edu/foodpro/"
-    
-    headers = {
+    http = requests.Session()
+    # Same browser-like headers the scraper has always sent; FoodPro serves these reliably
+    http.headers.update({
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
         'Accept-Language': 'en-US,en;q=0.5',
-    }
-    
-    def is_valid_food_item(text):
-        # Filter out non-food text (navigation, copyright, serving sizes, etc.)
-        if not text or len(text) < 3 or len(text) > 100:
-            return False
-        
-        # Skip non-food text - patterns to filter out
-        skip_patterns = [
-            'select a', 'click here', 'subject to change', 'copyright', 
-            'consumer responsibility', 'legend -', 'carbon footprint',
-            'harvard university', 'dining services', 'no data available',
-            'return to', 'back to', 'week\'s menus', '.gif', '.png',
-            'breakfast menu', 'lunch menu', 'dinner menu', 'menus subject', 
-            'accessibility', 'digital accessibility', 'info practices',
-            'vegan', 'vegetarian', 'halal',
-        ]
-        text_lower = text.lower()
-        if any(skip in text_lower for skip in skip_patterns):
-            return False
-        
-        # Skip lines that look like category headers (all caps with dashes)
-        stripped = text.strip()
-        if (
-            stripped.startswith(('-', '–')) and stripped.endswith(('-', '–'))
-            and 'menu' not in text_lower
-        ):
-            return False
-        if text.isupper() and ' ' in text and 'menu' not in text_lower:
-            # Likely a category name like "BREAKFAST ENTREES"
-            return False
+    })
 
-        # Skip serving sizes like "3 OZ", "1/2 Cup" (but only if that's the whole item)
-        if any(text_lower.endswith(u) for u in [' oz', ' cup', ' each', ' tbsp', ' tsp']):
-            if len(text.split()) <= 2:
-                return False
-        
-        # Skip pure numbers
-        if text.replace(' ', '').replace('/', '').replace('.', '').isdigit():
-            return False
-        
-        return True
-    
-    # Scrape menu for next 7 days
+    fetched = {}          # (location, date) -> list of (meal_type, category, item_name)
+    unreachable = False
     for day_offset in range(7):
         menu_date = today + timedelta(days=day_offset)
-        date_str = menu_date.strftime('%m/%d/%Y')
-        date_encoded = date_str.replace('/', '%2f')
-        
-        for loc_config in locations_config:
-            location_name = loc_config['name']
-            location_num = loc_config['locationNum']
-            
-            # Fetch the 3-column page
-            main_url = f"{base_url}shtmenu.aspx?sName=HARVARD+UNIVERSITY+DINING+SERVICES&locationNum={location_num}&locationName=Dining+Hall&naFlag=1&WeeksMenus=This+Week%27s+Menus&myaction=read&dtdate={date_encoded}"
-            
+        for loc in HUDS_LOCATIONS:
             try:
-                response = requests.get(main_url, headers=headers, timeout=30)
-                if response.status_code != 200:
-                    continue
-                
-                soup = BeautifulSoup(response.text, 'html.parser')
-                
-                # Get all text content and parse sequentially
-                # The page structure: Breakfast Menu header, then items, then Lunch Menu header, then items, etc.
-                full_text = soup.get_text('\n', strip=True)
-                lines = full_text.split('\n')
-                
-                current_meal = None
-                current_category = 'Entrees'
-                items_by_meal = {'breakfast': [], 'lunch': [], 'dinner': []}
-                
-                for line in lines:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    
-                    line_lower = line.lower()
-                    
-                    # Detect meal type transitions
-                    if 'breakfast menu' in line_lower:
-                        current_meal = 'breakfast'
-                        current_category = 'Entrees'
-                        continue
-                    elif 'lunch menu' in line_lower:
-                        current_meal = 'lunch'
-                        current_category = 'Entrees'
-                        continue
-                    elif 'dinner menu' in line_lower:
-                        current_meal = 'dinner'
-                        current_category = 'Entrees'
-                        continue
-                    
-                    if not current_meal:
-                        continue
-                    
-                    # Category headers: lines like "– BREAKFAST ENTREES –" or "-- BREAKFAST ENTREES --"
-                    stripped = line.strip()
-                    if (
-                        (stripped.startswith(('-', '–')) and stripped.endswith(('-', '–')))
-                        and 'menu' not in line_lower
-                        and len(stripped) < 60
-                    ):
-                        # Clean off dashes and spaces
-                        cleaned = stripped.strip('-- ').strip()
-                        current_category = cleaned.title()
-                        continue
-                    
-                    # Check if valid food item
-                    item_name = line.replace('\xa0', ' ')
-                    item_name = ' '.join(item_name.split())
-                    
-                    if is_valid_food_item(item_name):
-                    # Decide which meal this item should belong to
-                        meal_for_item = current_meal
-                        cat_lower = (current_category or '').lower()
-
-                        # Brain Break items should count as LUNCH
-                        if cat_lower == 'brain break':
-                            meal_for_item = 'lunch'
-
-                        # (Optional) If you still want “Breakfast Entrees/Meats”
-                        # that appear under Lunch to count as breakfast instead:
-                        if meal_for_item == 'lunch' and 'breakfast' in cat_lower:
-                            meal_for_item = 'breakfast'
-
-                        items_by_meal[meal_for_item].append({
-                            'location': location_name,
-                            'meal_type': meal_for_item,
-                            'item_name': item_name,
-                            'menu_date': menu_date,
-                            'category': current_category
-                        })
-                
-                # Add items from each meal type
-                for meal_type in ['breakfast', 'lunch', 'dinner']:
-                    menu_items_to_add.extend(items_by_meal[meal_type])
-                
-            except Exception:
+                lines = fetch_huds_day(http, loc['locationNum'], menu_date)
+            except (requests.ConnectionError, requests.Timeout):
+                # The site is down or blocked. Stop instead of waiting on every day.
+                unreachable = True
+                break
+            except requests.RequestException:
                 continue
-    
-    # Now do the database operations in one go
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    # Clear old menu data
-    cursor.execute('DELETE FROM huds_menu')
-    
-    # Insert all collected items (dedupe by checking before insert)
-    items_added = 0
-    seen = set()
-    
-    for item in menu_items_to_add:
-        key = (item['location'], item['meal_type'], item['item_name'], str(item['menu_date']))
-        if key not in seen:
-            seen.add(key)
-            cursor.execute('''
+            items = parse_menu_lines(lines)
+            if items:
+                fetched[(loc['name'], menu_date)] = items
+        if unreachable:
+            break
+
+    added = 0
+    if fetched:
+        conn = get_db()
+        for (location, menu_date), items in fetched.items():
+            # Replace only the days we actually got
+            conn.execute('DELETE FROM huds_menu WHERE location = ? AND menu_date = ?',
+                         (location, menu_date.isoformat()))
+            conn.executemany('''
                 INSERT INTO huds_menu (location, meal_type, item_name, menu_date, category)
                 VALUES (?, ?, ?, ?, ?)
-            ''', (item['location'], item['meal_type'], item['item_name'], item['menu_date'], item['category']))
-            items_added += 1
-    
-    conn.commit()
-    conn.close()
-    
-    if items_added > 0:
-        flash(f'HUDS menu refreshed! Added {items_added} menu items.', 'success')
+            ''', [(location, meal_type, name, menu_date.isoformat(), category)
+                  for meal_type, category, name in items])
+            added += len(items)
+        # Drop menus more than a week old
+        conn.execute('DELETE FROM huds_menu WHERE menu_date < ?', ((today - timedelta(days=7)).isoformat(),))
+        conn.commit()
+        conn.close()
+
+    if added:
+        days = len({menu_date for _loc, menu_date in fetched})
+        flash(f'Saved {added} items from HUDS for the next {days} day{"s" if days != 1 else ""}.', 'success')
+    elif unreachable:
+        flash("Couldn't reach the HUDS menu site. Your saved menu is still here.", 'warning')
     else:
-        flash('Could not fetch menu items. The dining website may be unavailable.', 'warning')
-    
+        flash("HUDS didn't list any items for this week yet. Your saved menu is still here.", 'warning')
+
     return redirect(url_for('huds_menu'))
 
-@app.route('/toggle_huds_favorite/<item_name>', methods=['POST'])
+@app.route('/toggle_huds_favorite/<path:item_name>', methods=['POST'])
 @login_required
 def toggle_huds_favorite(item_name):
     # Toggle a HUDS item as favorite
@@ -1067,6 +1006,8 @@ def toggle_huds_favorite(item_name):
         return jsonify({'success': True, 'is_favorite': is_favorite})
     
     conn.close()
+    if not is_favorite:
+        flash(f'Removed "{item_name}" from your HUDS favorites.', 'info')
     return redirect(request.referrer or url_for('huds_menu'))
 
 @app.route('/notifications')
@@ -1135,7 +1076,7 @@ def check_huds_favorites():
         ''', (user_id, f'%{item["item_name"]}%'))
         
         if not cursor.fetchone():
-            message = f"🍽️ Your favorite '{item['item_name']}' is available at {item['location']} for {item['meal_type']} today!"
+            message = f"{item['item_name']} is on the {item['location']} {item['meal_type']} menu today."
             cursor.execute('''
                 INSERT INTO notifications (user_id, message, notification_type)
                 VALUES (?, ?, 'huds_favorite')
@@ -1164,9 +1105,9 @@ def settings():
         conn.commit()
         
         if notifications_enabled:
-            flash('Settings saved! You\'ll be notified when your favorite HUDS items are available.', 'success')
+            flash("Saved. You'll get a notification when a favorite HUDS item is on the menu.", 'success')
         else:
-            flash('Settings saved! HUDS notifications have been turned off.', 'success')
+            flash('Saved. HUDS notifications are off.', 'success')
     
     cursor.execute('SELECT username, email, notifications_enabled FROM users WHERE id = ?', (user_id,))
     user = cursor.fetchone()
@@ -1202,7 +1143,7 @@ def clear_notifications():
     conn.close()
     
     if count > 0:
-        flash(f'Cleared {count} notification{"s" if count != 1 else ""}. You\'re all caught up!', 'info')
+        flash(f'Cleared {count} notification{"s" if count != 1 else ""}.', 'info')
     else:
         flash('No notifications to clear.', 'info')
     return redirect(url_for('notifications'))
@@ -1305,7 +1246,7 @@ def export_feedback():
             lines.append("-" * 40)
             lines.append("")
     else:
-        lines.append("No feedback found. Add feedback to your meals to see it here!")
+        lines.append("No feedback yet. Add feedback when you edit a meal.")
     
     # Create response with text file
     content = "\n".join(lines)
@@ -1314,6 +1255,14 @@ def export_feedback():
     response.headers['Content-Disposition'] = 'attachment; filename=meal_feedback.txt'
     
     return response
+
+# ERRORS
+
+@app.errorhandler(404)
+def not_found(_error):
+    # A page that helps people back to their week instead of a bare error
+    return render_template('404.html'), 404
+
 
 # APPLICATION ENTRY POINT
 

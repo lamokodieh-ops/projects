@@ -1,5 +1,10 @@
-# Validation helpers for FeedMe account fields
+# Validation helpers for FeedMe account and meal fields
 import re
+from datetime import date
+
+MEAL_TYPES = ("breakfast", "lunch", "dinner", "brunch", "snacks")
+MAX_MEAL_NAME = 100
+MAX_NOTE = 500
 
 
 def is_valid_email(email):
@@ -34,3 +39,57 @@ def parse_rating(raw, default=0):
     if rating < 0 or rating > 5:
         return 0
     return rating
+
+def parse_meal_date(raw):
+    # Accept YYYY-MM-DD only; anything else is None
+    try:
+        parsed = date.fromisoformat(str(raw or "").strip())
+    except ValueError:
+        return None
+    if parsed.year < 2000 or parsed.year > 2100:
+        return None
+    return parsed
+
+def validate_meal_fields(meal_type, meal_name, meal_date, description="", feedback=""):
+    # Returns (errors, cleaned). errors maps field name to a message for the form.
+    errors = {}
+    meal_type = str(meal_type or "").strip().lower()
+    meal_name = " ".join(str(meal_name or "").split())
+    description = str(description or "").strip()
+    feedback = str(feedback or "").strip()
+
+    if meal_type not in MEAL_TYPES:
+        errors["meal_type"] = "Choose breakfast, lunch, dinner, brunch or snacks."
+    if not meal_name:
+        errors["meal_name"] = "Give the meal a name."
+    elif len(meal_name) > MAX_MEAL_NAME:
+        errors["meal_name"] = f"Keep the name under {MAX_MEAL_NAME} characters."
+    parsed_date = parse_meal_date(meal_date)
+    if parsed_date is None:
+        errors["meal_date"] = "Pick a date."
+    if len(description) > MAX_NOTE:
+        errors["description"] = f"Keep the note under {MAX_NOTE} characters."
+    if len(feedback) > MAX_NOTE:
+        errors["feedback"] = f"Keep the feedback under {MAX_NOTE} characters."
+
+    cleaned = {
+        "meal_type": meal_type,
+        "meal_name": meal_name,
+        "meal_date": parsed_date.isoformat() if parsed_date else str(meal_date or ""),
+        "description": description,
+        "feedback": feedback,
+    }
+    return errors, cleaned
+
+def clean_menu_items(items, limit=40):
+    # HUDS items posted from the menu page: strings only, trimmed, de-duplicated
+    if not isinstance(items, list):
+        return []
+    cleaned = []
+    for item in items[:limit]:
+        if not isinstance(item, str):
+            continue
+        name = " ".join(item.split())
+        if name and len(name) <= MAX_MEAL_NAME and name not in cleaned:
+            cleaned.append(name)
+    return cleaned

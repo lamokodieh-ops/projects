@@ -1,0 +1,13 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flashes">
+    {% for category, message in messages %}
+    {% set icon = {'success': 'i-done', 'error': 'i-alert', 'warning': 'i-alert'}.get(category, 'i-info') %}
+    <div class="flash flash-{{ category }}" {% if category in ('error', 'warning') %}role="alert"{% else %}role="status"{% endif %} data-category="{{ category }}">
+        <svg class="icon" aria-hidden="true"><use href="#{{ icon }}"/></svg>
+        <p>{{ message }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}

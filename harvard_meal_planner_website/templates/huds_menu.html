@@ -1,113 +1,120 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}HUDS Menu - Meal Planner{% endblock %}
+{% block title %}HUDS menu{% endblock %}
 
 {% block content %}
-<div class="huds-header">
-    <h2>HUDS Dining Menu</h2>
-    <p>Harvard University Dining Services</p>
-    <a href="https://www.dining.harvard.edu/weeks-undergraduate-menus" target="_blank" class="btn btn-sm btn-secondary">
-        View Official HUDS Menu ↗
+{% set day_label = day.strftime('%A, %B') ~ ' ' ~ day.day %}
+{% set is_today = day == today %}
+<div class="page-head">
+    <div>
+        <h1>{{ location or 'Annenberg' }} menu</h1>
+        <p class="page-head__sub menu-source">
+            {% if saved_at %}
+            Saved from HUDS on {{ saved_at.strftime('%b') }} {{ saved_at.day }} at {{ saved_at.strftime('%I:%M %p').lstrip('0') }}.
+            {% if saved_range %}It covers {{ saved_range[0].strftime('%b') }} {{ saved_range[0].day }} to {{ saved_range[1].strftime('%b') }} {{ saved_range[1].day }}.{% endif %}
+            {% else %}
+            No menu saved yet.
+            {% endif %}
+        </p>
+    </div>
+    <div class="page-head__actions">
+        <a class="btn btn-quiet" href="https://www.dining.harvard.edu/weeks-undergraduate-menus" target="_blank" rel="noopener">
+            Official HUDS menus<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
+            <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+        <form method="POST" action="{{ url_for('scrape_huds') }}" data-busy-label="Fetching the menu">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="btn-label">Fetch the menu again</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="menu-controls">
+    <div class="daynav">
+        <a class="btn btn-icon" href="{{ url_for('huds_menu', date=prev_day, meal_type=meal, location=location) }}" aria-label="Previous day">
+            <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+        </a>
+        <span class="daynav__label">{% if is_today %}Today{% else %}{{ day.strftime('%a, %b') }} {{ day.day }}{% endif %}</span>
+        <a class="btn btn-icon" href="{{ url_for('huds_menu', date=next_day, meal_type=meal, location=location) }}" aria-label="Next day">
+            <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </a>
+        <form method="GET" action="{{ url_for('huds_menu') }}">
+            <label class="visually-hidden" for="date">Menu date</label>
+            <input class="input" type="date" id="date" name="date" value="{{ day.isoformat() }}">
+            <input type="hidden" name="meal_type" value="{{ meal }}">
+            {% if locations|length > 1 %}
+            <label class="visually-hidden" for="location">Dining hall</label>
+            <select class="select" id="location" name="location">
+                {% for loc in locations %}<option value="{{ loc }}" {% if loc == location %}selected{% endif %}>{{ loc }}</option>{% endfor %}
+            </select>
+            {% endif %}
+            <button class="btn" type="submit">Show</button>
+        </form>
+    </div>
+</div>
+
+<nav class="tabs" aria-label="Meals">
+    {% for m in ('breakfast', 'lunch', 'dinner') %}
+    <a href="{{ url_for('huds_menu', date=day.isoformat(), meal_type=m, location=location) }}" {% if m == meal %}aria-current="page"{% endif %}>
+        {{ m|title }} <span class="count">{{ counts.get(m, 0) }}</span>
     </a>
-</div>
+    {% endfor %}
+</nav>
 
-<div class="huds-controls">
-    <form method="GET" action="{{ url_for('huds_menu') }}" class="filter-form">
-        <div class="filter-group">
-            <label for="date">Date</label>
-            <input type="date" id="date" name="date" value="{{ selected_date }}">
+{% if stations %}
+<div class="stations" id="menuStations" data-meal-type="{{ meal }}" data-meal-date="{{ day.isoformat() }}" data-day-label="{{ 'today' if is_today else day.strftime('%A') }}">
+    {% for station in stations %}
+    <section class="station meal-section" aria-labelledby="station-{{ loop.index }}">
+        <div class="station__head">
+            <h2 id="station-{{ loop.index }}">{{ station.name }}</h2>
+            <button type="button" class="btn btn-quiet select-all-btn" aria-label="Select all in {{ station.name }}">Select all</button>
         </div>
-        <div class="filter-group">
-            <label for="location">Location</label>
-            <select id="location" name="location">
-                <option value="all" {% if selected_location == 'all' %}selected{% endif %}>All Locations</option>
-                {% for loc in locations %}
-                <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <div class="filter-group">
-            <label for="meal_type">Meal</label>
-            <select id="meal_type" name="meal_type">
-                <option value="all" {% if selected_meal == 'all' %}selected{% endif %}>All Meals</option>
-                <option value="breakfast" {% if selected_meal == 'breakfast' %}selected{% endif %}>Breakfast</option>
-                <option value="lunch" {% if selected_meal == 'lunch' %}selected{% endif %}>Lunch</option>
-                <option value="dinner" {% if selected_meal == 'dinner' %}selected{% endif %}>Dinner</option>
-            </select>
-        </div>
-        <button type="submit" class="btn btn-primary">Filter</button>
-    </form>
-    
-    <form method="POST" action="{{ url_for('scrape_huds') }}" class="refresh-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit" class="btn btn-secondary">🔄 Refresh Menu</button>
-    </form>
-</div>
-
-<!-- Selection info bar -->
-<div id="selectionBar" class="selection-bar" style="display: none;">
-    <div class="selection-info">
-        <span id="selectionCount">0</span> items selected
-        <span id="selectionMealType" class="selection-meal-type"></span>
-    </div>
-    <div class="selection-actions">
-        <button type="button" class="btn btn-sm btn-secondary" onclick="clearSelection()">Clear</button>
-        <button type="button" class="btn btn-sm btn-add" onclick="addSelectedMeals()">Add selected</button>
-    </div>
-</div>
-
-{% if grouped_menu %}
-<div class="huds-menu-grid">
-    {% for location, meals in grouped_menu.items() %}
-    <div class="location-card">
-        <h3 class="location-name">📍 {{ location }}</h3>
-        {% for meal_type, items in meals.items() %}
-        <div class="meal-section" data-meal-type="{{ meal_type }}">
-            <div class="meal-section-header">
-                <h4 class="meal-type-header">{{ meal_type|title }}</h4>
-                <button type="button" class="btn btn-sm select-all-btn">Select All</button>
-            </div>
-            <div class="menu-items">
-                {% for item in items %}
-                <div class="menu-item {% if item['item_name'] in favorite_items %}is-favorite{% endif %}" 
-                     data-meal-type="{{ meal_type }}" 
-                     data-item-name="{{ item['item_name'] }}">
-                    <label class="item-checkbox">
-                        <input type="checkbox" 
-                               class="meal-checkbox" 
-                               data-meal-type="{{ meal_type }}"
-                               data-item-name="{{ item['item_name'] }}">
-                    </label>
-                    <span class="item-name">{{ item['item_name'] }}</span>
-                    <span class="item-category">{{ item['category'] }}</span>
-                    <button class="favorite-huds-btn" 
-                            data-item-name="{{ item['item_name'] }}"
-                            title="{% if item['item_name'] in favorite_items %}Remove from favorites{% else %}Add to favorites{% endif %}">
-                        {% if item['item_name'] in favorite_items %}
-                        <span class="heart filled">❤️</span>
-                        {% else %}
-                        <span class="heart">🤍</span>
-                        {% endif %}
+        <ul class="menu-list">
+            {% for name in station['items'] %}
+            {% set fav = name in favorite_items %}
+            <li class="menu-item" data-item-name="{{ name }}">
+                <label class="item-pick">
+                    <input type="checkbox" class="meal-checkbox" data-item-name="{{ name }}">
+                    <span class="item-name"><span>{{ name }}</span></span>
+                </label>
+                <div class="item-actions">
+                    <button type="button" class="toggle favorite-huds-btn{% if fav %} active{% endif %}" data-item-name="{{ name }}"
+                            aria-pressed="{{ 'true' if fav else 'false' }}" aria-label="Notify me when {{ name }} is served">
+                        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
                     </button>
-                    <a href="{{ url_for('add_meal', meal_name=item['item_name'], meal_type=meal_type) }}" 
-                       class="btn btn-sm btn-add" title="Add single item">+</a>
+                    <a class="btn btn-quiet add-one" href="{{ url_for('add_meal', meal_name=name, meal_type=meal, date=day.isoformat()) }}"
+                       aria-label="Add {{ name }} to {{ meal }}">Add</a>
                 </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% endfor %}
-    </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
     {% endfor %}
 </div>
-{% else %}
-<div class="empty-state">
-    <div class="empty-icon">🍽️</div>
-    <h3>No menu items found</h3>
-    <p>Try refreshing the menu or adjusting your filters.</p>
-    <form method="POST" action="{{ url_for('scrape_huds') }}">
+
+<div class="selection-bar" id="selectionBar" hidden>
+    <p><strong id="selectionCount" class="num">0</strong> selected</p>
+    <div>
+        <button type="button" class="btn btn-quiet" id="clearSelection">Clear</button>
+        <button type="button" class="btn btn-primary" id="addSelected">Add to {{ 'today' if is_today else day.strftime('%A') }}'s {{ meal }}</button>
+    </div>
+</div>
+{% elif not saved_at %}
+<div class="empty">
+    <h2>No HUDS menu saved yet</h2>
+    <p>Fetch this week's menu to see what {{ location or 'Annenberg' }} is serving. Then add dishes to your plan in one go.</p>
+    <form method="POST" action="{{ url_for('scrape_huds') }}" data-busy-label="Fetching the menu">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit" class="btn btn-primary">Fetch the menu again</button>
+        <button type="submit" class="btn btn-primary"><span class="btn-label">Fetch the menu</span></button>
     </form>
+</div>
+{% else %}
+<div class="empty">
+    <h2>No {{ meal }} listed for {{ 'today' if is_today else day_label }}</h2>
+    <p>HUDS may not have posted it yet. Try another day or meal, or fetch the menu again.</p>
+    <a class="btn" href="{{ url_for('huds_menu') }}">Back to today</a>
 </div>
 {% endif %}
 {% endblock %}

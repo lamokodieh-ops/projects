@@ -1,22 +1,20 @@
 /**
- * Harvard Meal Planner - Main JavaScript
- * =======================================
- * 
- * Consolidated JavaScript for the entire application.
- * Uses event delegation and data attributes for clean separation.
- * 
- * Modules:
- * 1. Theme Management
- * 2. Flash Messages
- * 3. Navigation (Hamburger menu)
- * 4. Meal Actions (Dashboard)
- * 5. HUDS Menu Multi-Select
- * 6. Notifications Multi-Select
- * 7. Utility Functions
+ * FeedMe front-end behaviour
+ *
+ * Plain JavaScript with event delegation. Every action also works as a normal
+ * link or form where it can; this file makes the common ones instant.
+ *
+ * 1. Requests and the toast
+ * 2. Theme
+ * 3. Flash messages and confirmations
+ * 4. Meal actions (eaten, favorite, rating)
+ * 5. Add-meal picks
+ * 6. HUDS menu selection
+ * 7. Notifications
  */
 
 // =============================================================================
-// UTILITY FUNCTIONS
+// 1. REQUESTS AND THE TOAST
 // =============================================================================
 
 const MealPlanner = {
@@ -25,659 +23,425 @@ const MealPlanner = {
         return meta ? meta.getAttribute('content') || '' : '';
     },
 
-    /**
-     * Make an AJAX POST request and return JSON
-     */
+    // POST and return JSON. Throws when the server says no, so callers can recover.
     async post(url, data = null) {
         const options = {
             method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-Token': this.csrfToken()
-            }
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-Token': this.csrfToken() }
         };
-        
-        if (data) {
+        if (data instanceof FormData) {
+            options.body = data;
+        } else if (data) {
             options.headers['Content-Type'] = 'application/json';
             options.body = JSON.stringify(data);
         }
-        
         const response = await fetch(url, options);
-        return response.json();
+        let body = {};
+        try { body = await response.json(); } catch (e) { body = {}; }
+        if (!response.ok || body.success === false) {
+            throw new Error(body.error || 'Something went wrong. Try again.');
+        }
+        return body;
     },
 
-    /**
-     * Animate element removal
-     */
-    animateRemove(element, callback) {
-        element.style.transition = 'all 0.3s ease';
-        element.style.opacity = '0';
-        element.style.transform = 'translateX(20px)';
-        setTimeout(() => {
-            element.remove();
-            if (callback) callback();
-        }, 300);
+    // One toast for the whole app. Text goes in with textContent; an optional link follows.
+    toast(message, link) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.replaceChildren();
+        const text = document.createElement('span');
+        text.textContent = message;
+        el.appendChild(text);
+        if (link) {
+            const a = document.createElement('a');
+            a.href = link.href;
+            a.textContent = link.label;
+            el.appendChild(a);
+        }
+        el.classList.remove('is-hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('is-hidden'), link ? 7000 : 4000);
     },
 
-    /**
-     * Check for HUDS favorite notifications on page load
-     */
+    // Raise the notification badge when favorite HUDS dishes are on today's menu
     checkHudsFavorites() {
-        fetch('/check_huds_favorites')
-            .then(response => response.json())
+        fetch('/check_huds_favorites', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(r => r.json())
             .then(data => {
-                if (data.notifications > 0) {
-                    const badge = document.querySelector('.notification-badge');
-                    if (badge) {
-                        const current = parseInt(badge.textContent) || 0;
-                        badge.textContent = current + data.notifications;
-                        badge.style.display = 'flex';
-                    }
+                if (!data.notifications) return;
+                const bell = document.querySelector('.shell-actions a[href$="/notifications"]');
+                if (!bell) return;
+                let badge = bell.querySelector('.badge');
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'badge';
+                    badge.setAttribute('aria-hidden', 'true');
+                    badge.textContent = '0';
+                    bell.appendChild(badge);
                 }
+                const total = (parseInt(badge.textContent, 10) || 0) + data.notifications;
+                badge.textContent = total > 99 ? '99+' : total;
+                bell.setAttribute('aria-label', `Notifications, ${total} unread`);
             })
-            .catch(() => {}); // Silently fail
+            .catch(() => {});
     }
 };
 
 // =============================================================================
-// THEME MANAGEMENT
+// 2. THEME
 // =============================================================================
 
 const ThemeManager = {
+    key: 'feedme-theme',
+
+    saved() {
+        try { return localStorage.getItem(this.key) || 'system'; } catch (e) { return 'system'; }
+    },
+
+    effective() {
+        const attr = document.documentElement.getAttribute('data-theme');
+        if (attr) return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    },
+
+    apply(choice) {
+        if (choice === 'light' || choice === 'dark') {
+            document.documentElement.setAttribute('data-theme', choice);
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+            if (choice === 'system') localStorage.removeItem(this.key);
+            else localStorage.setItem(this.key, choice);
+        } catch (e) {}
+        this.label();
+    },
+
+    label() {
+        const next = this.effective() === 'dark' ? 'light' : 'dark';
+        document.querySelectorAll('.theme-toggle').forEach(btn => btn.setAttribute('aria-label', `Switch to ${next} theme`));
+        const radio = document.querySelector(`#themeChoice input[value="${this.saved()}"]`);
+        if (radio) radio.checked = true;
+    },
+
     init() {
-        const theme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        this.updateIcons(theme);
-        
-        // Bind toggle button
-        const toggleBtn = document.getElementById('themeToggle');
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', () => this.toggle());
-        }
-    },
-
-    toggle() {
-        const current = document.documentElement.getAttribute('data-theme');
-        const newTheme = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        this.updateIcons(newTheme);
-    },
-
-    updateIcons(theme) {
-        const eyeOpen = document.querySelector('.eye-open');
-        const eyeClosed = document.querySelector('.eye-closed');
-        if (eyeOpen && eyeClosed) {
-            eyeOpen.style.display = theme === 'dark' ? 'none' : 'block';
-            eyeClosed.style.display = theme === 'dark' ? 'block' : 'none';
-        }
+        this.label();
+        document.querySelectorAll('.theme-toggle').forEach(btn => {
+            btn.addEventListener('click', () => this.apply(this.effective() === 'dark' ? 'light' : 'dark'));
+        });
+        document.querySelectorAll('#themeChoice input').forEach(radio => {
+            radio.addEventListener('change', () => this.apply(radio.value));
+        });
     }
 };
 
 // =============================================================================
-// FLASH MESSAGES
+// 3. FLASH MESSAGES AND CONFIRMATIONS
 // =============================================================================
 
 const FlashMessages = {
     init() {
-        document.querySelectorAll('.flash').forEach(flash => {
+        // Success and info notes step aside after a while. Errors and warnings stay until you leave.
+        document.querySelectorAll('.flash[data-category="success"], .flash[data-category="info"]').forEach(flash => {
             setTimeout(() => {
-                flash.style.opacity = '0';
-                flash.style.transition = 'opacity 0.3s';
-                setTimeout(() => flash.remove(), 300);
-            }, 5000);
+                flash.classList.add('is-leaving');
+                setTimeout(() => flash.remove(), 220);
+            }, 6000);
+        });
+
+        // Forms that destroy something ask first
+        document.addEventListener('submit', (e) => {
+            const form = e.target.closest('form[data-confirm]');
+            if (form && !window.confirm(form.dataset.confirm)) e.preventDefault();
+        });
+
+        // Slow forms (fetching the HUDS menu) show that they're working
+        document.addEventListener('submit', (e) => {
+            const form = e.target.closest('form[data-busy-label]');
+            if (!form || e.defaultPrevented) return;
+            const button = form.querySelector('button[type="submit"]');
+            const label = button && button.querySelector('.btn-label');
+            if (button) button.setAttribute('aria-disabled', 'true');
+            if (label) label.textContent = `${form.dataset.busyLabel}…`;
         });
     }
 };
 
 // =============================================================================
-// NAVIGATION (Hamburger Menu)
-// =============================================================================
-
-const Navigation = {
-    isMenuOpen: false,
-    menuToggle: null,
-    navLinks: null,
-
-    init() {
-        this.menuToggle = document.getElementById('menuToggle');
-        this.navLinks = document.getElementById('navLinks');
-        const navbarContainer = document.querySelector('.navbar .container');
-        const navBrand = document.querySelector('.nav-brand');
-
-        if (!this.menuToggle || !this.navLinks || !navbarContainer) return;
-
-        this.menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.isMenuOpen ? this.close() : this.open();
-        });
-
-        this.navLinks.addEventListener('click', (e) => {
-            if (e.target.closest('a') && this.isMenuOpen) this.close();
-        });
-
-        document.addEventListener('click', (e) => {
-            if (this.isMenuOpen && !this.navLinks.contains(e.target) && !this.menuToggle.contains(e.target)) {
-                this.close();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && this.isMenuOpen) this.close();
-        });
-
-        this.checkFit(navbarContainer, navBrand);
-        window.addEventListener('resize', () => {
-            if (!this.isMenuOpen) this.checkFit(navbarContainer, navBrand);
-        });
-    },
-
-    open() {
-        this.navLinks.style.cssText = '';
-        this.navLinks.classList.remove('nav-hidden');
-        this.navLinks.classList.add('show');
-        document.body.classList.add('menu-open');
-        this.menuToggle.setAttribute('aria-expanded', 'true');
-        this.isMenuOpen = true;
-    },
-
-    close() {
-        this.navLinks.classList.remove('show');
-        document.body.classList.remove('menu-open');
-        this.menuToggle.setAttribute('aria-expanded', 'false');
-        this.isMenuOpen = false;
-        this.navLinks.classList.add('nav-hidden');
-        this.navLinks.style.display = 'none';
-    },
-
-    checkFit(container, brand) {
-        if (!brand || !this.navLinks || !container || this.isMenuOpen) return;
-
-        this.navLinks.classList.remove('nav-hidden', 'show');
-        this.navLinks.style.display = 'flex';
-        this.navLinks.style.position = 'static';
-        this.navLinks.style.flexDirection = 'row';
-        this.menuToggle.style.display = 'none';
-
-        const available = container.offsetWidth - brand.offsetWidth - 60;
-        const needed = this.navLinks.scrollWidth;
-
-        if (needed > available) {
-            this.navLinks.classList.add('nav-hidden');
-            this.navLinks.style.display = 'none';
-            this.menuToggle.style.display = 'inline-flex';
-        }
-    }
-};
-
-// =============================================================================
-// MEAL ACTIONS (Dashboard - favorites, ratings, eaten status)
+// 4. MEAL ACTIONS (week plan, history)
 // =============================================================================
 
 const MealActions = {
     init() {
-        // Use event delegation on the dashboard
         document.addEventListener('click', (e) => {
-            const target = e.target;
-            
-            // Toggle favorite
-            if (target.classList.contains('favorite-btn') || target.closest('.favorite-btn')) {
-                const btn = target.classList.contains('favorite-btn') ? target : target.closest('.favorite-btn');
-                const mealId = btn.dataset.mealId;
-                if (mealId) this.toggleFavorite(mealId, btn);
-            }
-            
-            // Toggle eaten
-            if (target.classList.contains('eaten-btn') || target.closest('.eaten-btn')) {
-                const btn = target.classList.contains('eaten-btn') ? target : target.closest('.eaten-btn');
-                const mealId = btn.dataset.mealId;
-                if (mealId) this.toggleEaten(mealId, btn);
-            }
-            
-            // Rate meal (star click)
-            if (target.classList.contains('star-btn')) {
-                const mealId = target.dataset.mealId;
-                const rating = target.dataset.rating;
-                if (mealId && rating) this.rateMeal(mealId, rating, target);
-            }
-        });
+            const fav = e.target.closest('.favorite-btn');
+            if (fav && fav.dataset.mealId) return this.toggle(fav, `/toggle_favorite/${fav.dataset.mealId}`, 'is_favorite');
 
-        // Confirm delete forms
-        document.querySelectorAll('form[action*="delete_meal"]').forEach(form => {
-            form.addEventListener('submit', (e) => {
-                if (!confirm('Are you sure you want to delete this meal?')) {
-                    e.preventDefault();
-                }
+            const eaten = e.target.closest('.eaten-btn');
+            if (eaten && eaten.dataset.mealId) return this.toggle(eaten, `/toggle_eaten/${eaten.dataset.mealId}`, 'is_eaten');
+
+            const star = e.target.closest('.star-btn');
+            if (star && star.dataset.mealId) return this.rate(star);
+        });
+    },
+
+    // Flip the button right away, then confirm with the server or flip back
+    async toggle(button, url, field) {
+        if (button.classList.contains('is-busy')) return;
+        const was = button.classList.contains('active');
+        this.setPressed(button, !was);
+        button.classList.add('is-busy');
+        try {
+            const data = await MealPlanner.post(url);
+            this.setPressed(button, Boolean(data[field]));
+        } catch (err) {
+            this.setPressed(button, was);
+            MealPlanner.toast("Couldn't save that change. Check your connection and try again.");
+        } finally {
+            button.classList.remove('is-busy');
+            this.refreshSummary();
+        }
+    },
+
+    setPressed(button, on) {
+        button.classList.toggle('active', on);
+        button.setAttribute('aria-pressed', String(on));
+        const meal = button.closest('.meal');
+        if (meal && button.classList.contains('eaten-btn')) meal.classList.toggle('eaten', on);
+    },
+
+    async rate(star) {
+        const group = star.closest('.rate');
+        const current = group.querySelectorAll('.star-btn.filled').length;
+        let rating = parseInt(star.dataset.rating, 10);
+        if (rating === current) rating = 0;          // tapping the current rating clears it
+        const meal = star.closest('.meal');
+        const paint = (n) => {
+            group.querySelectorAll('.star-btn').forEach((s, i) => {
+                s.classList.toggle('filled', i < n);
+                s.setAttribute('aria-pressed', String(i + 1 === n));
             });
-        });
-    },
-
-    async toggleFavorite(mealId, button) {
-        const data = await MealPlanner.post(`/toggle_favorite/${mealId}`);
-        if (data.success) {
-            button.classList.toggle('active', data.is_favorite);
-            button.setAttribute('aria-pressed', String(Boolean(data.is_favorite)));
-            button.title = data.is_favorite ? 'Remove from favorites' : 'Add to favorites';
-            
-            // Also update parent item class (for history page)
-            const historyItem = button.closest('.history-item');
-            if (historyItem) {
-                historyItem.classList.toggle('is-favorite', data.is_favorite);
-            }
+            if (meal) meal.classList.toggle('rated', n > 0);
+        };
+        paint(rating);
+        const form = new FormData();
+        form.append('rating', rating);
+        try {
+            const data = await MealPlanner.post(`/rate_meal/${star.dataset.mealId}`, form);
+            paint(data.rating);
+        } catch (err) {
+            paint(current);
+            MealPlanner.toast("Couldn't save the rating. Try again.");
         }
     },
 
-    async toggleEaten(mealId, button) {
-        const data = await MealPlanner.post(`/toggle_eaten/${mealId}`);
-        if (data.success) {
-            const mealItem = button.closest('.meal-item');
-            button.classList.toggle('active', data.is_eaten);
-            button.setAttribute('aria-pressed', String(Boolean(data.is_eaten)));
-            button.title = data.is_eaten ? 'Mark as not eaten' : 'Mark as eaten';
-            mealItem.classList.toggle('eaten', data.is_eaten);
-        }
-    },
-
-    async rateMeal(mealId, rating, starElement) {
-        const formData = new FormData();
-        formData.append('rating', rating);
-        
-        const response = await fetch(`/rate_meal/${mealId}`, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-Token': MealPlanner.csrfToken()
-            },
-            body: formData
-        });
-        const data = await response.json();
-        
-        if (data.success) {
-            const container = starElement.closest('.meal-rating-inline');
-            container.querySelectorAll('.star-btn').forEach((star, index) => {
-                star.textContent = index < data.rating ? '★' : '☆';
-                star.classList.toggle('filled', index < data.rating);
-            });
-        }
+    // Keep "6 eaten" and the progress bar in step with the plan
+    refreshSummary() {
+        const summary = document.getElementById('weekSummary');
+        if (!summary) return;
+        const meals = document.querySelectorAll('.week .meal').length;
+        const eaten = document.querySelectorAll('.week .meal.eaten').length;
+        const favorites = document.querySelectorAll('.week .favorite-btn.active').length;
+        const set = (name, value) => { const el = summary.querySelector(`[data-count="${name}"]`); if (el) el.textContent = value; };
+        set('eaten', eaten);
+        set('favorites', favorites);
+        const bar = summary.querySelector('.progress span');
+        if (bar && meals) bar.style.width = `${(100 * eaten / meals).toFixed(1)}%`;
     }
 };
 
 // =============================================================================
-// HUDS MENU MULTI-SELECT
+// 5. ADD-MEAL PICKS
+// =============================================================================
+
+const Picks = {
+    init() {
+        document.addEventListener('click', (e) => {
+            const pick = e.target.closest('[data-pick-name]');
+            if (!pick) return;
+            const name = document.getElementById('meal_name');
+            if (name) name.value = pick.dataset.pickName;
+            const type = document.getElementById(`type-${pick.dataset.pickType}`);
+            if (type) type.checked = true;
+            if (name) name.focus();
+        });
+    }
+};
+
+// =============================================================================
+// 6. HUDS MENU SELECTION
 // =============================================================================
 
 const HudsMenu = {
-    selectedItems: new Set(),
-    selectedMealType: null,
+    selected: new Set(),
 
     init() {
-        // Only initialize on HUDS menu page
-        if (!document.getElementById('selectionBar')) return;
+        this.root = document.getElementById('menuStations');
+        this.bar = document.getElementById('selectionBar');
 
         document.addEventListener('click', (e) => {
-            // Select all button
-            if (e.target.classList.contains('select-all-btn')) {
-                const section = e.target.closest('.meal-section');
-                const mealType = section.dataset.mealType;
-                this.selectAllInSection(e.target, mealType);
-            }
+            const fav = e.target.closest('.favorite-huds-btn');
+            if (fav) this.toggleFavorite(fav);
         });
+        if (!this.root || !this.bar) return;
 
-        document.addEventListener('change', (e) => {
-            if (e.target.classList.contains('meal-checkbox')) {
-                this.handleCheckboxChange(e.target);
-            }
+        this.root.addEventListener('change', (e) => {
+            if (e.target.classList.contains('meal-checkbox')) this.select(e.target, e.target.checked);
+            this.render();
         });
+        this.root.addEventListener('click', (e) => {
+            const all = e.target.closest('.select-all-btn');
+            if (!all) return;
+            const boxes = [...all.closest('.station').querySelectorAll('.meal-checkbox')];
+            const turnOn = !boxes.every(b => b.checked);
+            boxes.forEach(b => { b.checked = turnOn; this.select(b, turnOn); });
+            this.render();
+        });
+        document.getElementById('clearSelection').addEventListener('click', () => this.clear());
+        document.getElementById('addSelected').addEventListener('click', () => this.addSelected());
+    },
 
-        // HUDS favorite toggle
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('favorite-huds-btn') || e.target.closest('.favorite-huds-btn')) {
-                const btn = e.target.classList.contains('favorite-huds-btn') ? e.target : e.target.closest('.favorite-huds-btn');
-                const itemName = btn.dataset.itemName;
-                if (itemName) this.toggleFavorite(itemName, btn);
-            }
+    select(box, on) {
+        const name = box.dataset.itemName;
+        if (on) this.selected.add(name); else this.selected.delete(name);
+        box.closest('.menu-item').classList.toggle('selected', on);
+    },
+
+    render() {
+        document.getElementById('selectionCount').textContent = this.selected.size;
+        this.bar.hidden = this.selected.size === 0;
+        this.root.querySelectorAll('.station').forEach(station => {
+            const boxes = [...station.querySelectorAll('.meal-checkbox')];
+            const btn = station.querySelector('.select-all-btn');
+            if (btn) btn.textContent = boxes.length && boxes.every(b => b.checked) ? 'Clear all' : 'Select all';
         });
     },
 
-    handleCheckboxChange(checkbox) {
-        const mealType = checkbox.dataset.mealType;
-        const itemName = checkbox.dataset.itemName;
-
-        if (checkbox.checked) {
-            if (this.selectedItems.size === 0) {
-                this.selectedMealType = mealType;
-                this.enableOnlyMealType(mealType);
-            }
-            this.selectedItems.add(itemName);
-            checkbox.closest('.menu-item').classList.add('selected');
-        } else {
-            this.selectedItems.delete(itemName);
-            checkbox.closest('.menu-item').classList.remove('selected');
-            if (this.selectedItems.size === 0) {
-                this.selectedMealType = null;
-                this.enableAllMealTypes();
-            }
-        }
-        this.updateSelectionBar();
+    clear() {
+        this.root.querySelectorAll('.meal-checkbox:checked').forEach(b => { b.checked = false; this.select(b, false); });
+        this.render();
     },
 
-    enableOnlyMealType(allowedType) {
-        document.querySelectorAll('.meal-checkbox').forEach(cb => {
-            if (cb.dataset.mealType !== allowedType) {
-                cb.disabled = true;
-                cb.closest('.menu-item').classList.add('disabled');
-            }
-        });
-        document.querySelectorAll('.select-all-btn').forEach(btn => {
-            const section = btn.closest('.meal-section');
-            if (section.dataset.mealType !== allowedType) btn.disabled = true;
-        });
-    },
-
-    enableAllMealTypes() {
-        document.querySelectorAll('.meal-checkbox').forEach(cb => {
-            cb.disabled = false;
-            cb.closest('.menu-item').classList.remove('disabled');
-        });
-        document.querySelectorAll('.select-all-btn').forEach(btn => btn.disabled = false);
-    },
-
-    selectAllInSection(button, mealType) {
-        const section = button.closest('.meal-section');
-        const checkboxes = section.querySelectorAll('.meal-checkbox:not(:disabled)');
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-
-        checkboxes.forEach(cb => {
-            if (allChecked) {
-                cb.checked = false;
-                this.selectedItems.delete(cb.dataset.itemName);
-                cb.closest('.menu-item').classList.remove('selected');
-            } else {
-                if (this.selectedItems.size === 0) {
-                    this.selectedMealType = mealType;
-                    this.enableOnlyMealType(mealType);
-                }
-                cb.checked = true;
-                this.selectedItems.add(cb.dataset.itemName);
-                cb.closest('.menu-item').classList.add('selected');
-            }
-        });
-
-        button.textContent = allChecked ? 'Select All' : 'Deselect All';
-        if (this.selectedItems.size === 0) {
-            this.selectedMealType = null;
-            this.enableAllMealTypes();
-        }
-        this.updateSelectionBar();
-    },
-
-    updateSelectionBar() {
-        const bar = document.getElementById('selectionBar');
-        const countEl = document.getElementById('selectionCount');
-        const mealTypeEl = document.getElementById('selectionMealType');
-
-        if (this.selectedItems.size > 0) {
-            bar.style.display = 'flex';
-            countEl.textContent = this.selectedItems.size;
-            mealTypeEl.textContent = `(${this.selectedMealType})`;
-        } else {
-            bar.style.display = 'none';
+    async addSelected() {
+        if (!this.selected.size) return;
+        const button = document.getElementById('addSelected');
+        button.disabled = true;
+        const mealType = this.root.dataset.mealType;
+        try {
+            const data = await MealPlanner.post('/add_multiple_meals', {
+                items: [...this.selected],
+                meal_type: mealType,
+                meal_date: this.root.dataset.mealDate
+            });
+            const count = data.count;
+            MealPlanner.toast(`Added ${count} dish${count === 1 ? '' : 'es'} to ${this.root.dataset.dayLabel}'s ${mealType}.`,
+                { href: data.week_url, label: 'See your week' });
+            this.clear();
+        } catch (err) {
+            MealPlanner.toast(err.message);
+        } finally {
+            button.disabled = false;
         }
     },
 
-    clearSelection() {
-        document.querySelectorAll('.meal-checkbox').forEach(cb => {
-            cb.checked = false;
-            cb.closest('.menu-item').classList.remove('selected');
-        });
-        this.selectedItems.clear();
-        this.selectedMealType = null;
-        this.enableAllMealTypes();
-        this.updateSelectionBar();
-        document.querySelectorAll('.select-all-btn').forEach(btn => btn.textContent = 'Select All');
-    },
-
-    async addSelectedMeals() {
-        if (this.selectedItems.size === 0) {
-            alert('No items selected');
-            return;
-        }
-
-        const date = document.getElementById('date').value;
-        const data = await MealPlanner.post('/add_multiple_meals', {
-            items: Array.from(this.selectedItems),
-            meal_type: this.selectedMealType,
-            meal_date: date
-        });
-
-        if (data.success) {
-            alert(`Added ${data.count} items to your ${this.selectedMealType} plan!`);
-            this.clearSelection();
-        } else {
-            alert('Error adding meals: ' + (data.error || 'Unknown error'));
-        }
-    },
-
-    async toggleFavorite(itemName, button) {
-        const data = await MealPlanner.post(`/toggle_huds_favorite/${encodeURIComponent(itemName)}`);
-        if (data.success) {
-            const heart = button.querySelector('.heart');
-            const menuItem = button.closest('.menu-item');
-            heart.textContent = data.is_favorite ? '❤️' : '🤍';
-            heart.classList.toggle('filled', data.is_favorite);
-            menuItem.classList.toggle('is-favorite', data.is_favorite);
+    async toggleFavorite(button) {
+        const name = button.dataset.itemName;
+        const was = button.classList.contains('active');
+        button.classList.toggle('active', !was);
+        button.setAttribute('aria-pressed', String(!was));
+        try {
+            const data = await MealPlanner.post(`/toggle_huds_favorite/${encodeURIComponent(name)}`);
+            button.classList.toggle('active', data.is_favorite);
+            button.setAttribute('aria-pressed', String(Boolean(data.is_favorite)));
+            if (data.is_favorite) MealPlanner.toast(`You'll get a notification when ${name} is served.`);
+        } catch (err) {
+            button.classList.toggle('active', was);
+            button.setAttribute('aria-pressed', String(was));
+            MealPlanner.toast("Couldn't save that. Try again.");
         }
     }
 };
 
-// Global functions for onclick handlers (for backward compatibility)
-window.clearSelection = () => HudsMenu.clearSelection();
-window.addSelectedMeals = () => HudsMenu.addSelectedMeals();
-
 // =============================================================================
-// NOTIFICATIONS MULTI-SELECT
+// 7. NOTIFICATIONS
 // =============================================================================
 
 const Notifications = {
-    selectedIds: new Set(),
+    selected: new Set(),
 
     init() {
-        // Only initialize on notifications page
-        if (!document.getElementById('notificationSelectionBar')) return;
+        this.list = document.getElementById('notesList');
+        if (!this.list) return;
+        this.deleteBtn = document.getElementById('deleteSelectedNotes');
+        this.list.addEventListener('change', (e) => {
+            const box = e.target.closest('.notification-select-checkbox');
+            if (!box) return;
+            this.mark(box, box.checked);
+            this.render();
+        });
+        this.list.addEventListener('click', (e) => {
+            const del = e.target.closest('.notification-delete-btn');
+            if (del) this.remove([del.dataset.notificationId]);
+        });
+        document.getElementById('selectAllNotes').addEventListener('click', () => {
+            const boxes = [...this.list.querySelectorAll('.notification-select-checkbox')];
+            const turnOn = !boxes.every(b => b.checked);
+            boxes.forEach(b => { b.checked = turnOn; this.mark(b, turnOn); });
+            this.render();
+        });
+        this.deleteBtn.addEventListener('click', () => this.remove([...this.selected]));
+    },
 
-        document.addEventListener('change', (e) => {
-            if (e.target.classList.contains('notification-select-checkbox')) {
-                this.handleCheckboxChange(e.target);
+    mark(box, on) {
+        const id = box.dataset.notificationId;
+        if (on) this.selected.add(id); else this.selected.delete(id);
+        box.closest('.note').classList.toggle('selected', on);
+    },
+
+    render() {
+        const n = this.selected.size;
+        this.deleteBtn.disabled = n === 0;
+        document.getElementById('notificationSelectionCount').textContent = n ? ` (${n})` : '';
+        const boxes = [...this.list.querySelectorAll('.notification-select-checkbox')];
+        document.getElementById('selectAllText').textContent = boxes.length && boxes.every(b => b.checked) ? 'Clear selection' : 'Select all';
+    },
+
+    async remove(ids) {
+        if (!ids.length) return;
+        try {
+            if (ids.length === 1) await MealPlanner.post(`/delete_notification/${ids[0]}`);
+            else await MealPlanner.post('/delete_multiple_notifications', { notification_ids: ids });
+        } catch (err) {
+            MealPlanner.toast("Couldn't delete that. Try again.");
+            return;
+        }
+        ids.forEach(id => {
+            this.selected.delete(id);
+            const item = this.list.querySelector(`.note[data-notification-id="${CSS.escape(String(id))}"]`);
+            if (item) { item.classList.add('is-leaving'); setTimeout(() => item.remove(), 200); }
+        });
+        setTimeout(() => {
+            this.render();
+            if (!this.list.querySelector('.note')) {
+                this.list.remove();
+                document.getElementById('notificationSelectionBar').remove();
+                document.getElementById('notesEmpty').hidden = false;
             }
-        });
-
-        document.addEventListener('click', (e) => {
-            // Delete single notification
-            if (e.target.classList.contains('notification-delete-btn')) {
-                const id = e.target.dataset.notificationId;
-                if (id) this.deleteSingle(id, e.target);
-            }
-        });
-    },
-
-    handleCheckboxChange(checkbox) {
-        const id = checkbox.dataset.notificationId;
-        const item = checkbox.closest('.notification-item');
-
-        if (checkbox.checked) {
-            this.selectedIds.add(id);
-            item.classList.add('selected');
-        } else {
-            this.selectedIds.delete(id);
-            item.classList.remove('selected');
-        }
-        this.updateSelectionBar();
-        this.updateSelectAllButton();
-    },
-
-    updateSelectionBar() {
-        const bar = document.getElementById('notificationSelectionBar');
-        const countEl = document.getElementById('notificationSelectionCount');
-
-        if (this.selectedIds.size > 0) {
-            bar.style.display = 'flex';
-            countEl.textContent = this.selectedIds.size;
-        } else {
-            bar.style.display = 'none';
-        }
-    },
-
-    updateSelectAllButton() {
-        const checkboxes = document.querySelectorAll('.notification-select-checkbox');
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-        const btn = document.getElementById('selectAllText');
-        if (btn) btn.textContent = allChecked ? 'Deselect All' : 'Select All';
-    },
-
-    toggleSelectAll() {
-        const checkboxes = document.querySelectorAll('.notification-select-checkbox');
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-
-        checkboxes.forEach(cb => {
-            cb.checked = !allChecked;
-            const item = cb.closest('.notification-item');
-            const id = cb.dataset.notificationId;
-
-            if (!allChecked) {
-                this.selectedIds.add(id);
-                item.classList.add('selected');
-            } else {
-                this.selectedIds.delete(id);
-                item.classList.remove('selected');
-            }
-        });
-
-        this.updateSelectionBar();
-        this.updateSelectAllButton();
-    },
-
-    clearSelection() {
-        document.querySelectorAll('.notification-select-checkbox').forEach(cb => {
-            cb.checked = false;
-            cb.closest('.notification-item').classList.remove('selected');
-        });
-        this.selectedIds.clear();
-        this.updateSelectionBar();
-        this.updateSelectAllButton();
-    },
-
-    async deleteSelected() {
-        if (this.selectedIds.size === 0) return;
-
-        const ids = Array.from(this.selectedIds);
-        const data = await MealPlanner.post('/delete_multiple_notifications', { notification_ids: ids });
-
-        if (data.success) {
-            ids.forEach(id => {
-                const item = document.querySelector(`.notification-item[data-notification-id="${id}"]`);
-                if (item) MealPlanner.animateRemove(item);
-            });
-
-            this.selectedIds.clear();
-            this.updateSelectionBar();
-
-            setTimeout(() => {
-                if (document.querySelectorAll('.notification-item').length === 0) {
-                    location.reload();
-                }
-            }, 350);
-        }
-    },
-
-    async deleteSingle(id, button) {
-        const data = await MealPlanner.post(`/delete_notification/${id}`);
-        if (data.success) {
-            const item = button.closest('.notification-item');
-            this.selectedIds.delete(String(id));
-            this.updateSelectionBar();
-
-            MealPlanner.animateRemove(item, () => {
-                if (document.querySelectorAll('.notification-item').length === 0) {
-                    location.reload();
-                }
-            });
-        }
-    }
-};
-
-// Global functions for onclick handlers
-window.toggleSelectAll = () => Notifications.toggleSelectAll();
-window.clearNotificationSelection = () => Notifications.clearSelection();
-window.deleteSelectedNotifications = () => Notifications.deleteSelected();
-
-// =============================================================================
-// STAR RATING INPUT (Add/Edit Meal Forms)
-// =============================================================================
-
-const StarRatingInput = {
-    init() {
-        const ratingInput = document.getElementById('ratingInput');
-        if (!ratingInput) return;
-
-        const ratingValue = document.getElementById('rating');
-        const stars = ratingInput.querySelectorAll('.star-input');
-
-        stars.forEach(star => {
-            star.addEventListener('click', () => {
-                const value = parseInt(star.dataset.value);
-                ratingValue.value = value;
-                this.updateStars(stars, value);
-            });
-
-            star.addEventListener('mouseenter', () => {
-                const value = parseInt(star.dataset.value);
-                this.highlightStars(stars, value);
-            });
-        });
-
-        ratingInput.addEventListener('mouseleave', () => {
-            this.updateStars(stars, parseInt(ratingValue.value));
-        });
-    },
-
-    updateStars(stars, value) {
-        stars.forEach((star, index) => {
-            star.textContent = index < value ? '★' : '☆';
-            star.classList.toggle('filled', index < value);
-        });
-    },
-
-    highlightStars(stars, value) {
-        stars.forEach((star, index) => {
-            star.textContent = index < value ? '★' : '☆';
-        });
+        }, 220);
+        MealPlanner.toast(ids.length === 1 ? 'Notification deleted.' : `Deleted ${ids.length} notifications.`);
     }
 };
 
 // =============================================================================
-// INITIALIZATION
+// START
 // =============================================================================
-
-// Initialize theme immediately (before DOMContentLoaded)
-ThemeManager.init();
 
 document.addEventListener('DOMContentLoaded', () => {
+    ThemeManager.init();
     FlashMessages.init();
-    Navigation.init();
     MealActions.init();
+    Picks.init();
     HudsMenu.init();
     Notifications.init();
-    StarRatingInput.init();
-
-    document.addEventListener('submit', (event) => {
-        const form = event.target;
-        if (!(form instanceof HTMLFormElement)) return;
-        if ((form.method || 'get').toUpperCase() !== 'POST') return;
-        if (form.querySelector('input[name="csrf_token"]')) return;
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'csrf_token';
-        input.value = MealPlanner.csrfToken();
-        form.appendChild(input);
-    });
+    if (document.body.hasAttribute('data-signed-in')) MealPlanner.checkHudsFavorites();
 });

@@ -1,59 +1,72 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}Settings - Meal Planner{% endblock %}
+{% block title %}Settings{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
 
 {% block content %}
-<div class="settings-header">
-    <h2>Settings</h2>
+<div class="page-head">
+    <div><h1>Settings</h1></div>
 </div>
 
-<div class="settings-container">
-    <div class="settings-section">
-        <h3>Notification Preferences</h3>
-        <form method="POST" action="{{ url_for('settings') }}">
+<div class="settings">
+    <section class="panel" aria-labelledby="s-notify">
+        <div class="panel__head"><h2 id="s-notify">HUDS notifications</h2></div>
+        <form class="panel__body" method="POST" action="{{ url_for('settings') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <div class="form-group checkbox-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="notifications_enabled" 
-                           {% if notifications_enabled %}checked{% endif %}>
-                    <span class="checkbox-custom"></span>
-                    <span class="checkbox-text">
-                        <strong>Enable HUDS Notifications</strong>
-                        <small>Get notified when your favorite dining items are available</small>
-                    </span>
-                </label>
-            </div>
-            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <label class="check-row">
+                <input type="checkbox" name="notifications_enabled" value="1" {% if notifications_enabled %}checked{% endif %}>
+                <span><strong>Tell me when a favorite dish is served</strong><span>Checked when you open FeedMe, against the saved HUDS menu.</span></span>
+            </label>
+            <div><button type="submit" class="btn btn-primary">Save</button></div>
         </form>
-    </div>
+    </section>
 
-    <div class="settings-section">
-        <h3>Your Favorite HUDS Items</h3>
-        <p class="section-description">You'll be notified when these items are on the menu.</p>
-        {% if favorite_huds %}
-        <ul class="favorite-huds-list">
-            {% for item in favorite_huds %}
-            <li class="favorite-huds-item">
-                <span>{{ item['item_name'] }}</span>
-                <form method="POST" action="{{ url_for('toggle_huds_favorite', item_name=item['item_name']) }}" class="inline-form">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                    <button type="submit" class="btn btn-sm btn-delete">Remove</button>
-                </form>
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p class="no-items">No favorite HUDS items yet. <a href="{{ url_for('huds_menu') }}">Browse the menu</a> to add some!</p>
-        {% endif %}
-    </div>
-
-    <div class="settings-section">
-        <h3>Account Information</h3>
-        <div class="account-info">
-            <p><strong>Username:</strong> {{ username }}</p>
-            <p><strong>Email:</strong> {{ email }}</p>
+    <section class="panel" aria-labelledby="s-dishes">
+        <div class="panel__head"><h2 id="s-dishes">Hearted HUDS dishes</h2></div>
+        <div class="panel__body">
+            {% if favorite_huds %}
+            <ul class="chips">
+                {% for item in favorite_huds %}
+                <li class="chip">{{ item['item_name'] }}
+                    <form method="POST" action="{{ url_for('toggle_huds_favorite', item_name=item['item_name']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" aria-label="Remove {{ item['item_name'] }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">None yet. Tap the heart next to a dish on the <a href="{{ url_for('huds_menu') }}">HUDS menu</a>.</p>
+            {% endif %}
         </div>
-    </div>
+    </section>
+
+    <section class="panel" aria-labelledby="s-look">
+        <div class="panel__head"><h2 id="s-look">Appearance</h2></div>
+        <div class="panel__body">
+            <fieldset>
+                <legend class="visually-hidden">Theme</legend>
+                <div class="segmented theme-choice" id="themeChoice">
+                    <input type="radio" name="theme" id="theme-system" value="system"><label for="theme-system">Match my device</label>
+                    <input type="radio" name="theme" id="theme-light" value="light"><label for="theme-light">Light</label>
+                    <input type="radio" name="theme" id="theme-dark" value="dark"><label for="theme-dark">Dark</label>
+                </div>
+            </fieldset>
+            <p class="muted">Saved on this device only.</p>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="s-account">
+        <div class="panel__head"><h2 id="s-account">Account</h2></div>
+        <div class="panel__body">
+            <dl class="dl">
+                <dt>Username</dt><dd>{{ username }}</dd>
+                <dt>Email</dt><dd>{{ email }}</dd>
+            </dl>
+            <div class="form-actions">
+                <a class="btn" href="{{ url_for('export_feedback') }}" download>Export meal feedback</a>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}
-
