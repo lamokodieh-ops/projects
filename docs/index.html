@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Leonard Amo-Kodieh — Projects</title>
+  <title>Projects by Leonard Amo-Kodieh</title>
   <meta name="description" content="Selected software by Leonard Amo-Kodieh, CS + Economics at Harvard. RAG tools, fintech dashboards, and other things built along the way." />
-  <meta property="og:title" content="Leonard Amo-Kodieh — Projects" />
+  <meta property="og:title" content="Projects by Leonard Amo-Kodieh" />
   <meta property="og:description" content="CS + Economics at Harvard. A gallery of software: RAG, LLM tooling, and fintech dashboards." />
   <meta property="og:image" content="https://lamokodieh-ops.github.io/projects/previews/og.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -56,12 +56,18 @@
       border-bottom: 1px solid var(--line);
     }
     .avatar {
+      display: grid;
+      place-items: center;
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      outline: 1px solid rgba(255,255,255,0.12);
-      outline-offset: -1px;
-      background: #d8d0c4;
+      background: #241f17;
+      box-shadow: inset 0 0 0 1px rgba(212, 179, 106, 0.45);
+      color: #d4b36a;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
     h1 {
       margin: 0;
@@ -95,9 +101,7 @@
     }
     .facts span {
       color: #d4b36a;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.9rem;
       font-weight: 600;
     }
     .lede {
@@ -148,18 +152,10 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      animation: card-in var(--motion-normal) var(--motion-ease) both;
       transition: transform var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
     }
-    article:nth-child(2) { animation-delay: 0.05s; }
-    article:nth-child(3) { animation-delay: 0.1s; }
-    article:nth-child(4) { animation-delay: 0.15s; }
-    article:nth-child(5) { animation-delay: 0.2s; }
-    article:nth-child(6) { animation-delay: 0.25s; }
-    article:nth-child(7) { animation-delay: 0.3s; }
-    article:nth-child(8) { animation-delay: 0.35s; }
     article:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
       box-shadow: 0 16px 40px rgba(0,0,0,0.28);
     }
@@ -192,9 +188,7 @@
       gap: 0.4rem;
     }
     .chip {
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
       font-weight: 600;
       padding: 0.2rem 0.5rem;
       border-radius: 999px;
@@ -237,10 +231,12 @@
       font-weight: 600;
     }
     .links a.primary {
-      background: var(--accent);
-      color: var(--on-accent, #14110c);
+      background: var(--text);
+      color: #14110c;
+      transition: background-color var(--motion-fast) var(--motion-ease), transform 160ms var(--motion-ease);
     }
-    .links a.primary:hover { filter: brightness(1.06); }
+    .links a.primary:hover { background: #fffaf0; }
+    .links a:active { transform: scale(0.97); }
     .links a.ghost {
       border: 1px solid var(--line);
       color: var(--text);
@@ -254,10 +250,6 @@
       font-size: 0.85rem;
     }
     footer a { color: #d4b36a; }
-    @keyframes card-in {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
-    }
     @media (prefers-reduced-motion: reduce) {
       article, .shot img { animation: none; transition: none; }
       article:hover { transform: none; }
@@ -268,57 +260,58 @@
 <body>
   <main>
     <header class="profile">
-      <img class="avatar" src="./previews/avatar.jpg" width="88" height="88" alt="GitHub avatar for Leonard Amo-Kodieh" />
+      <span class="avatar" aria-hidden="true">LA</span>
       <div>
                 <h1>Leonard Amo-Kodieh</h1>
-        <p class="role">CS + Economics @ Harvard University · Cambridge, MA</p>
+        <p class="role">Computer Science and Economics at Harvard. Cambridge, MA.</p>
         <ul class="facts">
-          <li><span>Education</span> BA, Computer Science and Economics · Harvard · 2025–2029</li>
+          <li><span>Education</span> AB in Computer Science and Economics, Harvard College, class of 2029</li>
           <li><span>Bok Center</span> Learning Lab Undergraduate Fellow, Derek Bok Center</li>
         </ul>
         <p class="lede">
-          I like building things. Lately that’s meant RAG pipelines, LLM tooling, and a few fintech dashboards along the way. Always curious.
+          I like building things. Lately that's meant AI tools for studying, a few finance dashboards and an alumni network. These are eight of them, and most run right here in your browser.
         </p>
         <nav class="social" aria-label="Profiles">
           <a href="https://github.com/lamokodieh-ops">GitHub</a>
           <a href="https://www.linkedin.com/in/leonardamokodieh">LinkedIn</a>
-          <a href="https://github.com/lamokodieh-ops/projects">Source repo</a>
+          <a href="https://github.com/lamokodieh-ops/projects">Source code</a>
+          <a href="https://lamokodieh-ops.github.io/">My site</a>
         </nav>
       </div>
     </header>
 
     <div class="grid">
       <article style="--accent:#7ab0a5">
-        <a class="shot" href="/projects/mindcare/" aria-label="Open MindCare live demo">
+        <a class="shot" href="/projects/mindcare/" aria-label="Open the MindCare demo">
           <img width="1280" height="800" src="./previews/mindcare.webp" alt="MindCare homepage with therapy practice hero" />
         </a>
         <div class="body">
           <div class="chips">
             <span class="chip kind">Live demo</span>
-            <span class="chip">React · Vite</span>
+            <span class="chip">React, Vite, Tailwind</span>
           </div>
           <h2>MindCare</h2>
-          <p>Practice site for mental-health services — booking, FAQ, and a calm clinical layout.</p>
+          <p>A website for a therapy practice. Services, answers to common questions and a booking form.</p>
           <div class="links">
-            <a class="primary" href="/projects/mindcare/">Open MindCare demo</a>
+            <a class="primary" href="/projects/mindcare/">Open MindCare</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/mindcare">Source</a>
           </div>
         </div>
       </article>
 
       <article>
-        <a class="shot" href="/projects/fortis/" aria-label="Open Fortis browser mock">
-          <img width="1280" height="800" src="./previews/fortis.webp" alt="Fortis overview — live net worth, allocation, and holdings" />
+        <a class="shot" href="/projects/fortis/" aria-label="Open the Fortis demo">
+          <img width="1280" height="800" src="./previews/fortis.webp" alt="Fortis overview with net worth, the live chart, allocation and holdings" />
         </a>
         <div class="body">
           <div class="chips">
-            <span class="chip kind">Browser mock</span>
-            <span class="chip">React · Flask</span>
+            <span class="chip kind">Browser demo</span>
+            <span class="chip">React, Flask</span>
           </div>
           <h2>Fortis</h2>
-          <p>Personal wealth dashboard — investments, cash flow, and live-looking portfolio trends.</p>
+          <p>A dashboard for your money. Net worth, investments and spending, with prices that update while markets are open.</p>
           <div class="links">
-            <a class="primary" href="/projects/fortis/">Open Fortis mock</a>
+            <a class="primary" href="/projects/fortis/">Open Fortis</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/wealth_platform">Source</a>
           </div>
         </div>
@@ -331,10 +324,10 @@
         <div class="body">
           <div class="chips">
             <span class="chip kind">Screens</span>
-            <span class="chip">Next.js · full stack</span>
+            <span class="chip">Next.js, Prisma, NextAuth</span>
           </div>
           <h2>InLumine</h2>
-          <p>PRESEC alumni network — directory, opportunities, and admin RBAC. Needs a real server, so this page shows screens from the running app.</p>
+          <p>An alumni network for PRESEC, Legon. Directory, opportunities, a feed and admin roles. It needs a real server, so this page shows screens.</p>
           <div class="links">
             <a class="primary" href="/projects/inlumine/">See InLumine screens</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/inlumine">Source</a>
@@ -361,72 +354,72 @@
       </article>
 
       <article style="--accent:#e0b45c">
-        <a class="shot" href="/projects/cortex/" aria-label="Open Cortex study-desk mock">
+        <a class="shot" href="/projects/cortex/" aria-label="Open the Cortex demo">
           <img loading="lazy" width="1280" height="800" src="./previews/cortex.webp" alt="Cortex night-desk UI for grounded study help" />
         </a>
         <div class="body">
           <div class="chips">
-            <span class="chip kind">Browser mock</span>
-            <span class="chip">Next.js · RAG</span>
+            <span class="chip kind">Browser demo</span>
+            <span class="chip">Next.js, Flask, RAG</span>
           </div>
           <h2>Cortex</h2>
-          <p>Study desk for your own notes — streaming explanations, quizzes, and source passages in the margin.</p>
+          <p>A study desk for your own notes. Explanations, quizzes and summaries that show the passages they came from.</p>
           <div class="links">
-            <a class="primary" href="/projects/cortex/">Open Cortex desk</a>
+            <a class="primary" href="/projects/cortex/">Open Cortex</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/ai_study_assistant">Source</a>
           </div>
         </div>
       </article>
 
       <article style="--accent:#ff6b4a">
-        <a class="shot" href="/projects/quirkly/" aria-label="Open Quirkly seeded demo">
+        <a class="shot" href="/projects/quirkly/" aria-label="Open the Quirkly demo">
           <img loading="lazy" width="1280" height="800" src="./previews/quirkly.webp" alt="Quirkly habit dashboard with today’s focus and insights" />
         </a>
         <div class="body">
           <div class="chips">
             <span class="chip kind">Seeded demo</span>
-            <span class="chip">React · Vite</span>
+            <span class="chip">React, Vite</span>
           </div>
           <h2>Quirkly</h2>
-          <p>Personality-aware habits — streaks, focus sessions, and a quiz that tunes the day.</p>
+          <p>A habit tracker that adjusts to how you work. Streaks, focus sessions and a quiz that shapes your plan.</p>
           <div class="links">
-            <a class="primary" href="/projects/quirkly/">Open Quirkly demo</a>
+            <a class="primary" href="/projects/quirkly/">Open Quirkly</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/quirkly">Source</a>
           </div>
         </div>
       </article>
 
       <article style="--accent:#6fbf8f">
-        <a class="shot" href="/projects/event_manager/" aria-label="Open Kairos browser CLI demo">
-          <img loading="lazy" width="1280" height="800" src="./previews/kairos.webp" alt="Kairos event tracker running as a browser CLI" />
+        <a class="shot" href="/projects/event_manager/" aria-label="Open the Kairos demo">
+          <img loading="lazy" width="1280" height="800" src="./previews/kairos.webp" alt="Kairos running in a terminal window in the browser" />
         </a>
         <div class="body">
           <div class="chips">
-            <span class="chip kind">Browser CLI</span>
+            <span class="chip kind">Browser copy</span>
             <span class="chip">C</span>
           </div>
           <h2>Kairos</h2>
-          <p>Terminal event tracker for birthdays and anniversaries, recreated in the browser.</p>
+          <p>A command line app in C for birthdays and anniversaries. This copy runs in your browser.</p>
           <div class="links">
-            <a class="primary" href="/projects/event_manager/">Open Kairos CLI demo</a>
+            <a class="primary" href="/projects/event_manager/">Open Kairos</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/event_management_system">Source</a>
           </div>
         </div>
       </article>
 
       <article style="--accent:#8faecb">
-        <a class="shot" href="/projects/merit/" aria-label="Open Merit browser CLI demo">
-          <img loading="lazy" width="1280" height="800" src="./previews/merit.webp" alt="Merit GPA tracker main menu in a browser CLI" />
+        <a class="shot" href="/projects/merit/" aria-label="Open the Merit demo">
+          <img loading="lazy" width="1280" height="800" src="./previews/merit.webp" alt="Merit showing its menu and a GPA summary in a terminal window" />
         </a>
         <div class="body">
           <div class="chips">
-            <span class="chip kind">Browser CLI</span>
+            <span class="chip kind">Browser copy</span>
             <span class="chip">C++</span>
           </div>
           <h2>Merit</h2>
-          <p>Course and GPA tracker with weighted grades and CSV export, as an in-browser CLI.</p>
+          <p>A course and GPA tracker in C++ with weighted grades and CSV export. This copy runs in your browser.</p>
           <div class="links">
-            <a class="primary" href="/projects/merit/">Open Merit CLI demo</a>
+            <a class="primary" href="/projects/merit/">Open Merit</a>
             <a class="ghost" href="https://github.com/lamokodieh-ops/projects/tree/main/merit">Source</a>
           </div>
         </div>
