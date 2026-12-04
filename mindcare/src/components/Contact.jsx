@@ -134,7 +134,7 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                    className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                   />
                 </div>
 
@@ -149,7 +149,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                    className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                   />
                 </div>
 
@@ -163,7 +163,7 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                    className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                   />
                 </div>
 
@@ -176,7 +176,7 @@ const Contact = () => {
                     name="contactMethod"
                     value={formData.contactMethod}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light bg-white"
+                    className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light bg-white"
                   >
                     <option value="email">Email</option>
                     <option value="phone">Phone</option>
@@ -194,7 +194,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light resize-none"
+                    className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light resize-none"
                   ></textarea>
                 </div>
 

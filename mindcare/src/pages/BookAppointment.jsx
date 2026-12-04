@@ -89,7 +89,7 @@ const BookAppointment = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                 placeholder="Enter your full name"
               />
             </div>
@@ -106,7 +106,7 @@ const BookAppointment = () => {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                 placeholder="your.email@example.com"
               />
             </div>
@@ -123,7 +123,7 @@ const BookAppointment = () => {
                 value={formData.phone}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                 placeholder="(555) 123-4567"
               />
             </div>
@@ -139,7 +139,7 @@ const BookAppointment = () => {
                 value={formData.serviceType}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light bg-white"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light bg-white"
               >
                 <option value="">Select a service</option>
                 {services.map((service, index) => (
@@ -162,7 +162,7 @@ const BookAppointment = () => {
                   onChange={handleChange}
                   required
                   min={todayForDateInput()}
-                  className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
+                  className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light"
                 />
               </div>
 
@@ -176,7 +176,7 @@ const BookAppointment = () => {
                   value={formData.preferredTime}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light bg-white"
+                  className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light bg-white"
                 >
                   <option value="">Select a time</option>
                   {timeSlots.map((time, index) => (
@@ -197,7 +197,7 @@ const BookAppointment = () => {
                 value={formData.contactMethod}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light bg-white"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light bg-white"
               >
                 <option value="email">Email</option>
                 <option value="phone">Phone</option>
@@ -216,7 +216,7 @@ const BookAppointment = () => {
                 value={formData.message}
                 onChange={handleChange}
                 rows={5}
-                className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light resize-none"
+                className="w-full px-4 py-3 border border-gray-500 focus:border-gray-900 transition-colors font-light resize-none"
                 placeholder="Please share any additional information that would help us prepare for your appointment..."
               ></textarea>
             </div>
