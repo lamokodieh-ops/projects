@@ -46,7 +46,8 @@ export function SettingsPage() {
   }
 
   function onImportFile(e) {
-    const f = e.target.files?.[0];
+    const input = e.target;
+    const f = input.files?.[0];
     if (!f) return;
     const reader = new FileReader();
     reader.onload = () => {
@@ -55,10 +56,13 @@ export function SettingsPage() {
         setMsg('Import successful. Refreshing…');
         window.location.reload();
       } catch {
-        setMsg('Could not import file.');
+        setMsg('That file is not a Quirkly export. Your data has not changed.');
       }
     };
+    reader.onerror = () => setMsg('Could not read that file. Your data has not changed.');
     reader.readAsText(f);
+    // Clear the picker so the same file can be chosen again after a fix
+    input.value = '';
   }
 
   return (
@@ -153,11 +157,9 @@ export function SettingsPage() {
             </Button>
             <input ref={fileRef} type="file" accept="application/json" className="sr-only" onChange={onImportFile} />
           </div>
-          {msg ? (
-            <p className="muted" style={{ margin: 0 }}>
-              {msg}
-            </p>
-          ) : null}
+          <p className="muted" role="status" style={{ margin: 0 }}>
+            {msg}
+          </p>
         </div>
         <Button
           type="button"
