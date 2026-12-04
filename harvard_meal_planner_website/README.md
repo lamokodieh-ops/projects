@@ -33,7 +33,7 @@ FeedMe is a web application designed for Harvard students to plan, organize, and
 ### Prerequisites
 
 Before you begin, make sure you have:
-- **Python 3.7 or higher** installed on your computer
+- **Python 3.10 or higher** installed on your computer
 - **pip** (Python package manager, usually included with Python)
 - A modern web browser (Chrome, Firefox, Safari, or Edge)
 
