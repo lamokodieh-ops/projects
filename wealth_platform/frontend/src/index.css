@@ -668,6 +668,10 @@ h3 {
 
 .table-wrap {
   overflow-x: auto;
+  /* Keeps the visually hidden "Actions" header inside this scroll box. Without it the
+     panel's backdrop-filter makes the panel its containing block, the label escapes,
+     and the whole page scrolls sideways on phones. */
+  position: relative;
 }
 
 table {
