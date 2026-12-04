@@ -37,7 +37,16 @@ export default function MaterialWorkspacePage() {
       .catch((err: Error) => setError(err.message));
   }, [materialId]);
 
+  // Leaving the page stops a running answer, so it doesn't keep streaming (and costing tokens) unseen
+  useEffect(() => () => abortRef.current?.abort(), []);
+
   const canRun = useMemo(() => !!material && !busy && task !== "quiz", [material, busy, task]);
+
+  // Switching task or opening a past answer stops the one being written. Otherwise its
+  // remaining words land in the new view.
+  function stopAnswer() {
+    abortRef.current?.abort();
+  }
 
   async function run() {
     if (!material || task === "quiz") return;
@@ -71,7 +80,8 @@ export default function MaterialWorkspacePage() {
         setError(err instanceof Error ? err.message : "Generation failed");
       }
     } finally {
-      setBusy(false);
+      // A newer run may have started since. It owns the busy state now.
+      if (abortRef.current === controller) setBusy(false);
     }
   }
 
@@ -123,6 +133,7 @@ export default function MaterialWorkspacePage() {
                 type="button"
                 className={`btn btn-ghost ${task === t ? "active" : ""}`}
                 onClick={() => {
+                  stopAnswer();
                   setTask(t);
                   setError("");
                   setOutput("");
@@ -186,6 +197,7 @@ export default function MaterialWorkspacePage() {
                         type="button"
                         className="card-link"
                         onClick={() => {
+                          stopAnswer();
                           setOutput(g.output);
                           setSources(g.sources);
                           setTask(g.task as Task);
