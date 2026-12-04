@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from flask import Blueprint, Response, jsonify, stream_with_context
+from flask import Blueprint, Response, current_app, jsonify, stream_with_context
 
 from config import MAX_ANSWER_CHARS, MAX_QUESTION_CHARS
 from db import (
@@ -167,8 +167,11 @@ def api_generate():
                 mode=llm.mode,
             )
             yield _sse("done", {"generation_id": saved["id"], "output": output})
-        except Exception as exc:  # noqa: BLE001 — stream boundary
-            yield _sse("error", {"error": str(exc)})
+        except Exception:  # noqa: BLE001 - stream boundary: the 200 and headers are already sent
+            # Provider errors can carry key fragments and paths, so log them here
+            # and send the page a plain message instead.
+            current_app.logger.exception("Generation failed for material %s", material_id)
+            yield _sse("error", {"error": "The answer could not be finished. Try again."})
 
     return Response(
         event_stream(),
