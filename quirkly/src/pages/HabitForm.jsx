@@ -117,12 +117,16 @@ export function HabitForm() {
           ) : null}
           <Input id="cat" label="Category" value={category} onChange={(e) => setCategory(e.target.value)} />
           <div>
-            <span className="field__label">Preferred time</span>
-            <div className="row" style={{ marginTop: '0.35rem' }}>
+            <span className="field__label" id="time-label">
+              Preferred time
+            </span>
+            <div className="row" style={{ marginTop: '0.35rem' }} role="radiogroup" aria-labelledby="time-label">
               {['morning', 'afternoon', 'evening'].map((p) => (
                 <button
                   key={p}
                   type="button"
+                  role="radio"
+                  aria-checked={preferredTime === p}
                   className={`chip ${preferredTime === p ? 'chip--on' : ''}`}
                   onClick={() => setPreferredTime(p)}
                 >

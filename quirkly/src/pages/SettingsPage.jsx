@@ -129,13 +129,17 @@ export function SettingsPage() {
           </label>
         </div>
         <div>
-          <p className="field__label">Interface theme</p>
+          <p className="field__label" id="theme-label">
+            Interface theme
+          </p>
           <p className="muted" style={{ fontSize: '0.85rem' }}>Ink, Cloud, or Pop.</p>
-          <div className="row" style={{ marginTop: '0.5rem' }} role="group" aria-label="Theme">
+          <div className="row" style={{ marginTop: '0.5rem' }} role="radiogroup" aria-labelledby="theme-label">
             {THEMES.map((t) => (
               <button
                 key={t.id}
                 type="button"
+                role="radio"
+                aria-checked={theme === t.id}
                 className={`chip ${theme === t.id ? 'chip--on' : ''}`}
                 onClick={() => setTheme(t.id)}
               >
@@ -158,7 +162,8 @@ export function SettingsPage() {
             <Button type="button" variant="ghost" onClick={() => fileRef.current?.click()}>
               Import JSON
             </Button>
-            <input ref={fileRef} type="file" accept="application/json" className="sr-only" onChange={onImportFile} />
+            {/* Hidden: the Import JSON button opens it, so it needs no tab stop or label of its own */}
+            <input ref={fileRef} type="file" accept="application/json" hidden onChange={onImportFile} />
           </div>
           <p className="muted" role="status" style={{ margin: 0 }}>
             {msg}
