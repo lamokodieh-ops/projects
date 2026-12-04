@@ -55,7 +55,10 @@ const FAQ = () => {
                 className="bg-white border border-gray-200"
               >
                 <button
+                  type="button"
                   onClick={() => toggleFAQ(index)}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index}`}
                   className="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
                 >
                   <span className="text-lg font-light text-gray-900 pr-8">{faq.question}</span>
@@ -66,15 +69,15 @@ const FAQ = () => {
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openIndex === index && (
-                  <div className="px-6 pb-5">
-                    <p className="text-gray-600 font-light leading-relaxed">{faq.answer}</p>
-                  </div>
-                )}
+                {/* Closed answers stay in the page, hidden, so aria-controls always points at something */}
+                <div id={`faq-answer-${index}`} hidden={openIndex !== index} className="px-6 pb-5">
+                  <p className="text-gray-600 font-light leading-relaxed">{faq.answer}</p>
+                </div>
               </div>
             ))}
           </div>

@@ -96,11 +96,14 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             className="md:hidden -mr-2 p-2 text-gray-600"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} aria-hidden="true">
               {isMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -112,20 +115,23 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <ul className="md:hidden mt-6 space-y-5 pb-6 border-t border-gray-100 pt-6">
+          <ul id="mobile-menu" className="md:hidden mt-6 space-y-5 pb-6 border-t border-gray-100 pt-6">
             <li><Link to="/" onClick={(e) => { handleHomeClick(e); setIsMenuOpen(false); }} className="block text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm">Home</Link></li>
             <li>
-              <button 
+              <button
+                type="button"
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
+                aria-expanded={isServicesOpen}
+                aria-controls="mobile-services"
                 className="flex items-center justify-between w-full text-gray-600 hover:text-gray-900 transition-colors font-light tracking-wide text-sm"
               >
                 Services
-                <svg className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               {isServicesOpen && (
-                <ul className="mt-2 ml-4 space-y-3">
+                <ul id="mobile-services" className="mt-2 ml-4 space-y-3">
                   <li><button onClick={() => handleServiceClick('#services-individual')} className="block w-full text-left text-gray-500 hover:text-gray-900 transition-colors font-light text-sm">Individual Therapy</button></li>
                   <li><button onClick={() => handleServiceClick('#services-couples')} className="block w-full text-left text-gray-500 hover:text-gray-900 transition-colors font-light text-sm">Couples Therapy</button></li>
                   <li><button onClick={() => handleServiceClick('#services-family')} className="block w-full text-left text-gray-500 hover:text-gray-900 transition-colors font-light text-sm">Family Therapy</button></li>
