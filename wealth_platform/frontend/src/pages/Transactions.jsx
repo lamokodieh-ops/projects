@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, formatUsd } from '../api'
-import { useAuth } from '../AuthContext'
+import { useAuth } from '../useAuth'
 
 const EMPTY = {
   kind: 'expense',

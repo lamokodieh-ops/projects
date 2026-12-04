@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, formatPct, formatUsd } from '../api'
-import { useAuth } from '../AuthContext'
+import { useAuth } from '../useAuth'
 import LiveStatus from '../components/LiveStatus'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
