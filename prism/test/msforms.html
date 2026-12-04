@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HackHarvard 2026 Registration</title>
+<style>body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f3f2f1; margin: 0; } .office-form { max-width: 720px; margin: 24px auto; background: #fff; padding: 24px 40px; }
+.office-form-question-content { margin: 0 0 28px; } .office-form-question-title { font-size: 15px; margin-bottom: 10px; } .ordinal-number { margin-right: 6px; } .office-form-question-required { color: #a80000; margin-left: 4px; }
+.office-form-question-textbox { width: 100%; border: 0; border-bottom: 1px solid #8a8886; padding: 6px 0; } .choice { display: block; margin: 6px 0; }
+.dropdown { display: inline-flex; min-width: 220px; justify-content: space-between; border: 1px solid #8a8886; padding: 6px 8px; cursor: pointer; } .callout { position: absolute; background: #fff; border: 1px solid #c8c6c4; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.callout button { display: block; width: 100%; text-align: left; border: 0; background: #fff; padding: 8px 12px; } .callout button:hover { background: #f3f2f1; }</style></head>
+<body>
+<!-- Microsoft Forms' markup pattern: each question is a numbered heading ("1. Full name *") that the box points to through
+     aria-labelledby (no <label>); choices are radios inside labels; the dropdown is a Fluent div[role=combobox] whose options
+     open in a separate callout layer; dates are typed as M/d/yyyy. An event sign-up, not a job application. -->
+<div class="office-form" role="main"><form onsubmit="window.__submitted = true; return false">
+  <div class="office-form-title"><h1>HackHarvard 2026 Registration</h1><p>Sign up for our 36-hour hackathon. Hi, Jo. When you submit this form, the owner will see your name and email address.</p></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r1" role="heading" aria-level="2"><span class="ordinal-number">1.</span><span class="text-format-content" data-automation-id="questionTitle">Full name</span><span class="office-form-question-required" aria-label="Required">*</span></div>
+    <input data-automation-id="textInput" class="office-form-question-textbox" aria-labelledby="QuestionId_r1" placeholder="Enter your answer" type="text" maxlength="4000" id="q1"></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r2" role="heading" aria-level="2"><span class="ordinal-number">2.</span><span class="text-format-content" data-automation-id="questionTitle">School email</span><span class="office-form-question-required" aria-label="Required">*</span></div>
+    <input data-automation-id="textInput" class="office-form-question-textbox" aria-labelledby="QuestionId_r2" placeholder="Enter your answer" type="text" maxlength="4000" id="q2"></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r3" role="heading" aria-level="2"><span class="ordinal-number">3.</span><span class="text-format-content" data-automation-id="questionTitle">Graduation year</span></div>
+    <div class="dropdown" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="QuestionId_r3" id="q3"><span class="dropdown-title">Select your answer</span><span aria-hidden="true">⌄</span></div></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r4" role="heading" aria-level="2"><span class="ordinal-number">4.</span><span class="text-format-content" data-automation-id="questionTitle">Expected graduation date</span></div>
+    <input data-automation-id="dateInput" class="office-form-question-textbox" aria-labelledby="QuestionId_r4" placeholder="Please input date (M/d/yyyy)" type="text" id="q4"></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r5" role="heading" aria-level="2"><span class="ordinal-number">5.</span><span class="text-format-content" data-automation-id="questionTitle">Major</span></div>
+    <input data-automation-id="textInput" class="office-form-question-textbox" aria-labelledby="QuestionId_r5" placeholder="Enter your answer" type="text" id="q5"></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r6" role="heading" aria-level="2"><span class="ordinal-number">6.</span><span class="text-format-content" data-automation-id="questionTitle">T-shirt size</span></div>
+    <div role="radiogroup" aria-labelledby="QuestionId_r6">
+      <label class="choice"><input type="radio" name="r6" value="S" aria-label="S"> <span class="text-format-content">S</span></label><label class="choice"><input type="radio" name="r6" value="M" aria-label="M"> <span class="text-format-content">M</span></label><label class="choice"><input type="radio" name="r6" value="L" aria-label="L"> <span class="text-format-content">L</span></label></div></div>
+  <div class="office-form-question-content" data-automation-id="questionItem"><div class="office-form-question-title" id="QuestionId_r7" role="heading" aria-level="2"><span class="ordinal-number">7.</span><span class="text-format-content" data-automation-id="questionTitle">Dietary restrictions</span></div>
+    <input data-automation-id="textInput" class="office-form-question-textbox" aria-labelledby="QuestionId_r7" placeholder="Enter your answer" type="text" id="q7"></div>
+  <button type="submit" data-automation-id="submitButton">Submit</button>
+</form></div>
+<script>
+// Fluent-style dropdown: options open in a separate layer appended to <body>
+const dd = document.getElementById('q3'); let callout = null; window.__dd = '';
+function close() { if (callout) { callout.remove(); callout = null; } dd.setAttribute('aria-expanded', 'false'); }
+dd.addEventListener('click', () => {
+  if (callout) return close();
+  callout = document.createElement('div'); callout.className = 'callout'; callout.setAttribute('role', 'listbox'); callout.id = 'q3-list'; dd.setAttribute('aria-controls', 'q3-list');
+  const r = dd.getBoundingClientRect(); callout.style.left = (r.left + scrollX) + 'px'; callout.style.top = (r.bottom + scrollY) + 'px'; callout.style.minWidth = r.width + 'px';
+  callout.innerHTML = ['2026', '2027', '2028', '2029', '2030', 'Other'].map(y => `<button type="button" role="option" aria-selected="false">${y}</button>`).join('');
+  for (const b of callout.querySelectorAll('button')) b.addEventListener('click', () => { window.__dd = b.textContent; dd.querySelector('.dropdown-title').textContent = b.textContent; close(); });
+  document.body.appendChild(callout); dd.setAttribute('aria-expanded', 'true');
+});
+document.addEventListener('mousedown', e => { if (callout && !callout.contains(e.target) && !dd.contains(e.target)) close(); });
+window.__answers = () => ({ name: q1.value, email: q2.value, year: window.__dd, grad: q4.value, major: q5.value, shirt: (document.querySelector('input[name=r6]:checked') || {}).value || '', diet: q7.value });
+</script>
+</body></html>

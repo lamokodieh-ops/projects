@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Platform Engineering Intern - Kitebridge - Apply</title>
+<link rel="stylesheet" href="shoelace.bundle.css">
+<style>body { margin: 0; font-family: system-ui, sans-serif; } form { max-width: 640px; margin: 24px auto; display: grid; gap: 18px; }</style></head>
+<body>
+<!-- Shoelace web components (test/widgets-src/libs/shoelace.js): each control is a custom element with a shadow root -->
+<form onsubmit="return false">
+  <div><h1>Platform Engineering Intern</h1><p>Kitebridge · Chicago, IL</p></div>
+  <sl-input name="first" label="First name" required></sl-input>
+  <sl-input name="last" label="Last name" required></sl-input>
+  <sl-input name="email" type="email" label="Email"></sl-input>
+  <sl-input name="linkedin" label="LinkedIn URL" placeholder="https://linkedin.com/in/…"></sl-input>
+  <sl-select name="degree" label="Degree you are pursuing" placeholder="Select one">
+    <sl-option value="ba">Bachelor of Arts</sl-option><sl-option value="bs">Bachelor of Science</sl-option><sl-option value="ms">Master of Science</sl-option><sl-option value="phd">PhD</sl-option>
+  </sl-select>
+  <sl-select name="year" label="Current year in school" placeholder="Select one">
+    <sl-option value="fr">Freshman</sl-option><sl-option value="so">Sophomore</sl-option><sl-option value="jr">Junior</sl-option><sl-option value="sr">Senior</sl-option>
+  </sl-select>
+  <sl-radio-group name="auth" label="Are you legally authorized to work in the United States?">
+    <sl-radio value="yes">Yes</sl-radio><sl-radio value="no">No</sl-radio>
+  </sl-radio-group>
+  <sl-radio-group name="sponsor" label="Will you require visa sponsorship now or in the future?">
+    <sl-radio value="yes">Yes</sl-radio><sl-radio value="no">No</sl-radio>
+  </sl-radio-group>
+  <sl-checkbox name="relocate">I am willing to relocate</sl-checkbox>
+  <sl-textarea name="project" label="Tell us about a project you are proud of"></sl-textarea>
+  <sl-button variant="primary" id="submitBtn">Submit application</sl-button>
+</form>
+<script src="shoelace.bundle.js"></script>
+</body></html>

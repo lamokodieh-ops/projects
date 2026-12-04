@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Research Intern - Application - Northwind Labs</title>
+<style>body{font:15px system-ui;margin:24px;max-width:640px}.f{margin:14px 0}label{font-weight:600}table td,table th{padding:3px 8px 3px 0;text-align:left}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style></head><body>
+<h1>Research Intern</h1><h2>Apply for this job</h2>
+<p>Northwind Labs is hiring a research intern for summer 2027. The form builder behind this page labels its boxes loosely.</p>
+<form id="app">
+<!-- 1 the question is a heading; the box's own label is a generic word -->
+<div class="f"><h4>What is your first name?</h4><label for="g1">Answer</label><br><input id="g1"></div>
+<!-- 2 a generic aria-label on the box, the real caption beside it -->
+<div class="f"><div class="cap">School or university</div><div><input id="g2" aria-label="Search" placeholder="Search"></div></div>
+<!-- 3 a generic placeholder is the only "own" text; the caption is a sibling -->
+<div class="f"><span>Email address</span><input id="g3" placeholder="Type your answer here"></div>
+<!-- 4 "Your answer" aria-label, the question in the block above (a form builder) -->
+<div class="f"><div class="q"><div class="title">What is your cumulative GPA?</div></div><div class="a"><input id="g4" aria-label="Your answer"></div></div>
+<!-- 5 a select whose aria-label is "Select" -->
+<div class="f"><div class="title">How did you hear about this opportunity?</div><select id="g5" aria-label="Select"><option value="">Select an option</option><option>Handshake</option><option>LinkedIn</option><option>Other</option></select></div>
+<!-- 6 a fieldset with a legend around one box -->
+<fieldset class="f"><legend>Phone number</legend><input id="g6"></fieldset>
+<!-- 7 a row header cell -->
+<table class="f"><tr><th scope="row">LinkedIn profile URL</th><td><input id="g7"></td></tr></table>
+<!-- 8 a matrix: one question per row, the choices are the column headers, the radios have no text of their own -->
+<table class="f" id="matrix"><thead><tr><th></th><th>Yes</th><th>No</th></tr></thead><tbody>
+<tr><th scope="row">Are you legally authorized to work in the United States?</th><td><input type="radio" name="m1" value="a"></td><td><input type="radio" name="m1" value="b"></td></tr>
+<tr><th scope="row">Will you require visa sponsorship now or in the future?</th><td><input type="radio" name="m2" value="a"></td><td><input type="radio" name="m2" value="b"></td></tr>
+<tr><th scope="row">Are you at least 18 years old?</th><td><input type="radio" name="m3" value="a"></td><td><input type="radio" name="m3" value="b"></td></tr>
+</tbody></table>
+<!-- 9 tick boxes with bare text: "select all that apply" -->
+<div class="f" id="langs"><div>Which programming languages do you know? (select all that apply)</div>
+<input type="checkbox" name="pl" value="1"> Python<br><input type="checkbox" name="pl" value="2"> Java<br><input type="checkbox" name="pl" value="3"> COBOL<br><input type="checkbox" name="pl" value="4"> C++</div>
+<!-- 10 a label with a character counter inside -->
+<div class="f"><label for="g10">City <span class="count">(0/50)</span></label><input id="g10" maxlength="50"></div>
+<!-- 11 duplicate ids in two cloned blocks (bad HTML, common): each box still has its own label before it -->
+<div class="f blk"><label for="dup">Degree</label><select id="dup"><option value="">Select</option><option>Bachelor's</option><option>Master's</option></select></div>
+<div class="f blk"><label for="dup">Major</label><input id="dup" class="second"></div>
+<!-- 12 the caption is the first cell of a definition-like grid row, three levels up -->
+<div class="f row" style="display:flex;gap:12px"><div class="c1"><span>Expected graduation year</span></div><div class="c2"><div class="grp"><div class="w"><input id="g12"></div></div></div></div>
+<!-- 13 an "Other (please specify)" box behind a radio list must stay empty -->
+<div class="f" id="src"><div>Gender</div><input type="radio" name="gen" value="m"> Male <input type="radio" name="gen" value="f"> Female <input type="radio" name="gen" value="x"> Prefer not to say</div>
+<button type="button" id="next">Next</button>
+</form>
+<script>
+window.__read = () => { const o = {}; for (const e of document.querySelectorAll('#app input, #app select')) { const k = e.type === 'radio' || e.type === 'checkbox' ? e.name : (e.classList.contains('second') ? 'dup2' : e.id); if (e.type === 'radio') { if (e.checked) o[k] = e.value; else if (!(k in o)) o[k] = ''; } else if (e.type === 'checkbox') { o[k] = (o[k] || []).concat(e.checked ? [e.value] : []); } else o[k] = e.value; } return o; };
+</script>
+</body></html>

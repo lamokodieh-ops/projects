@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Job Application for Software Development Engineer in Test Intern - Undergraduate at US Internships Public Careers Site</title>
+<style>
+body{font-family:sans-serif;max-width:640px;margin:20px auto}
+.field{margin:14px 0}.select__control{display:flex;border:1px solid #999;min-height:32px;position:relative;cursor:default}
+.select__value-container{flex:1;display:grid;padding:4px}.select__single-value,.select__input-container{grid-area:1/1}
+.select__input{border:0;outline:0;background:transparent;min-width:2px}
+.select__menu{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ccc;z-index:5}
+.select__option{padding:4px 8px}.req{opacity:0;position:absolute;height:1px;width:100%;left:0;bottom:0;pointer-events:none}
+.select-shell{position:relative}.hidden{display:none}
+</style></head><body>
+<h1>Software Development Engineer in Test Intern - Undergraduate</h1>
+<div class="job__description"><p>Role Summary: Join the engineering teams at Sony Interactive Entertainment (SIE) and gain hands-on experience.</p></div>
+<form id="app">
+<div class="field"><label for="first_name">First Name*</label><input id="first_name" class="input" type="text"></div>
+<div class="field"><label for="last_name">Last Name*</label><input id="last_name" class="input" type="text"></div>
+<div class="field"><label for="preferred_name">Preferred First Name</label><input id="preferred_name" class="input" type="text"></div>
+<div class="field"><label for="email">Email*</label><input id="email" class="input" type="text"></div>
+<div class="field" data-rs="country" data-label="Country*" data-opts="Canada +1|Ghana +233|United Kingdom +44|United States +1"></div>
+<div class="field"><label for="phone">Phone*</label><div class="iti"><input id="iti-0__search-input" type="search" role="combobox" class="hidden" aria-hidden="true" tabindex="-1"><input id="phone" type="tel" aria-label="Phone"></div></div>
+<div class="field" data-rs="candidate-location" data-label="Location (City)*" data-async="loc"></div>
+<div class="field-wrapper"><div class="file-upload" role="group" aria-labelledby="upload-label-resume"><div id="upload-label-resume" class="label upload-label">Resume/CV<span>*</span></div>
+  <div class="file-upload__wrapper"><div class="button-container"><div class="secondary-button"><div><label for="resume">Attach</label><input id="resume" type="file" class="visually-hidden" style="position:absolute;opacity:0;width:1px;height:1px"></div></div><button type="button">Dropbox</button><button type="button">Enter manually</button></div></div>
+  <p>Accepted file types: pdf, doc, docx, txt, rtf</p></div></div>
+<div class="field-wrapper"><div class="file-upload" role="group" aria-labelledby="upload-label-cover_letter"><div id="upload-label-cover_letter" class="label upload-label">Cover Letter</div>
+  <div class="file-upload__wrapper"><div class="button-container"><div class="secondary-button"><div><label for="cover_letter">Attach</label><input id="cover_letter" type="file" style="position:absolute;opacity:0;width:1px;height:1px"></div></div><button type="button">Dropbox</button><button type="button">Enter manually</button></div></div>
+  <p>Accepted file types: pdf, doc, docx, txt, rtf</p></div></div>
+<h3>Education</h3>
+<div class="field" data-rs="school--0" data-label="School*" data-async="school"></div>
+<div class="field" data-rs="degree--0" data-label="Degree*" data-opts="Associate's Degree|Bachelor's Degree|Master's Degree|Master of Business Administration (M.B.A.)|Doctor of Philosophy (Ph.D.)|High School|Other"></div>
+<div class="field" data-rs="discipline--0" data-label="Discipline*" data-opts="Accounting|Applied Mathematics|Biology|Computer Science|Economics|Engineering|Finance|Mathematics|Statistics|Other"></div>
+<div class="field" data-rs="start-month--0" data-label="Start date month*" data-opts="January|February|March|April|May|June|July|August|September|October|November|December"></div>
+<div class="field"><label for="start-year--0">Start date year*</label><input id="start-year--0" class="input" type="number" aria-label="Start date year"></div>
+<div class="field" data-rs="end-month--0" data-label="End date month*" data-opts="January|February|March|April|May|June|July|August|September|October|November|December"></div>
+<div class="field"><label for="end-year--0">End date year*</label><input id="end-year--0" class="input" type="number" aria-label="End date year"></div>
+<h3>Questions</h3>
+<div class="field"><label for="question_1">LinkedIn Profile URL</label><input id="question_1" class="input" type="text"></div>
+<div class="field" data-rs="question_9" data-label="What degree are you currently pursuing? *" data-opts="Bachelor's|Master's|PhD|Other"></div>
+<div class="field" data-rs="question_2" data-label="Are you currently enrolled in an accredited university, or recent grad within 12 months of graduation?*" data-opts="Yes|No"></div>
+<div class="field" data-rs="question_3" data-label="Are you projected to graduate between May 2026 and December 2029?*" data-opts="Yes|No"></div>
+<div class="field" data-rs="question_4" data-label="Have you ever worked for a Sony company previously?*" data-opts="Yes|No"></div>
+<div class="field" data-rs="question_5" data-label="Are you related to, or in a close personal relationship with, anyone who currently works for Sony?*" data-opts="Yes|No"></div>
+<div class="field" data-rs="question_6" data-label="By selecting &quot;Yes&quot;, I am certifying that, to the best of my knowledge, the information I have provided is true and complete.*" data-opts="Yes|No"></div>
+<h3>Voluntary Self-Identification</h3>
+<div class="field" data-rs="4024662004" data-label="Gender*" data-opts="Male|Female|Non-binary|I don't wish to answer"></div>
+<div class="field" data-rs="4024668004" data-label="Are you a protected veteran?*" data-opts="I am a protected veteran|I am not a protected veteran|Decline To Self Identify"></div>
+<button type="button" id="submitBtn">Submit application</button>
+</form>
+<script>
+// Minimal react-select clone with Greenhouse's quirk: the menu opens only on mouseup over the control
+// (focus, typing and ArrowDown do nothing while it is closed). Async boards show "Loading..." first.
+const ASYNC = {
+  // like the real board: with nothing typed it shows the first 100 schools alphabetically (Harvard isn't among them)
+  school: q => q ? ['Harvard University', 'Harvard Extension School', 'Howard University', 'Harding University'].filter(s => s.toLowerCase().includes(q.toLowerCase())) : Array.from({ length: 100 }, (_, i) => `Aa${String(i).padStart(3, '0')} University`),
+  loc: q => q ? ['South Cambridgeshire District, England, United Kingdom', 'Cambridge, England, United Kingdom', 'Cambridge, Ontario, Canada', 'Cambridge, Massachusetts, United States', 'Cambridge, Maryland, United States'].filter(s => s.toLowerCase().includes(q.split(',')[0].trim().toLowerCase())) : []
+};
+window.__rs = {};
+document.querySelectorAll('[data-rs]').forEach(f => {
+  const id = f.dataset.rs;
+  f.innerHTML = `<label for="${id}" id="${id}-label"></label><div class="select__container"><div class="select-shell"><div class="wrap"><div class="select__control"><div class="select__value-container"><div class="select__single-value"></div><div class="select__input-container"><input class="select__input" id="${id}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-haspopup="true" type="text" autocomplete="off"></div></div><div class="select__indicators">▾</div></div></div><input class="req" aria-hidden="true" tabindex="-1" type="text"></div></div>`;
+  f.querySelector('label').textContent = f.dataset.label;
+  const input = f.querySelector('input.select__input'), ctl = f.querySelector('.select__control'), wrap = f.querySelector('.wrap'), sv = f.querySelector('.select__single-value');
+  let menu = null, timer = null;
+  const static_ = f.dataset.opts ? f.dataset.opts.split('|') : null;
+  const close = () => { if (menu) menu.remove(); menu = null; input.setAttribute('aria-expanded', 'false'); };
+  const render = () => {
+    if (!menu) return;
+    const q = input.value;
+    const show = list => { menu.innerHTML = ''; const ml = document.createElement('div'); ml.className = 'select__menu-list'; menu.appendChild(ml);
+      if (!list.length) { const n = document.createElement('div'); n.className = 'select__menu-notice select__menu-notice--no-options'; n.textContent = 'No options'; ml.appendChild(n); return; }
+      list.forEach(t => { const o = document.createElement('div'); o.className = 'select__option'; o.setAttribute('role', 'option'); o.textContent = t;
+        o.addEventListener('click', () => { sv.textContent = t; f.querySelector('.req').value = t; window.__rs[id] = t; input.value = ''; close(); }); ml.appendChild(o); }); };
+    if (static_) return show(static_.filter(t => t.toLowerCase().includes(q.toLowerCase())));
+    menu.innerHTML = '<div class="select__menu-notice select__menu-notice--loading">Loading...</div>';
+    clearTimeout(timer); timer = setTimeout(() => menu && show(ASYNC[f.dataset.async](q)), 700);
+  };
+  wrap.addEventListener('mouseup', () => { if (menu) return; menu = document.createElement('div'); menu.className = 'select__menu'; ctl.appendChild(menu); input.setAttribute('aria-expanded', 'true'); input.focus(); render(); });
+  input.addEventListener('input', () => { if (menu) { sv.textContent = ''; render(); } });
+  // react-select: Backspace on an empty search box removes the chosen value (backspaceRemovesValue)
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Backspace' && !input.value && window.__rs[id]) { sv.textContent = ''; f.querySelector('.req').value = ''; delete window.__rs[id]; window.__cleared = (window.__cleared || []).concat(id); } });
+  f.__set = t => { sv.textContent = t; f.querySelector('.req').value = t; window.__rs[id] = t; };
+});
+</script>
+<script>
+// like the real board: after a resume upload the widget is re-rendered — the original <input> is gone and a new one
+// (with a new identity) sits next to the file name. The old scan id no longer exists.
+document.getElementById('resume').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return; const w = e.target.closest('.file-upload__wrapper');
+  setTimeout(() => { const keep = new DataTransfer(); keep.items.add(f); w.innerHTML = `<div class="file-name">${f.name}</div><input id="resume" type="file" style="position:absolute;opacity:0;width:1px;height:1px">`; w.querySelector('input').files = keep.files; window.__rerendered = true; }, 300);
+  // …and the board's resume parser guesses the School: the first entry of its list ("Aalto University" on the live board)
+  setTimeout(() => { document.querySelector('[data-rs="school--0"]').__set('Aalto University'); window.__parserSchool = true; }, 650);
+  // …and a slow second pass of the parser lands while/after the form is being filled: caps name, the wrong school again
+  setTimeout(() => { document.getElementById('first_name').value = 'JORDAN'; document.querySelector('[data-rs="school--0"]').__set('Aalto University'); window.__lateParser = Date.now(); }, 3200);
+});
+</script>
+</body></html>

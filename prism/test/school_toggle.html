@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for 2028 Summer Analyst at Fabrikam Partners</title>
+<!-- Greenhouse's School (seen Nov. 30, 2026 on two forms) the way it behaved under Prism: the first 100 schools load when
+     the menu first opens; a mousedown on the control toggles the menu, so after Prism had opened it to read the first
+     page, the click that should have opened it for the search closed it, and a click just after it closed is ignored; a name typed while the menu is closed opens it on "No options" and is never
+     searched. Prism typed "Harvard University", "Harvard College" and "Harvard" into the closed menu and gave up. -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 720px; margin: 24px auto; }
+  .field { margin: 12px 0; } label { display: block; font-weight: 600; margin-bottom: 4px; }
+  input[type=text], input[type=email] { width: 70%; padding: 6px; }
+  .select__control { border: 1px solid #999; width: 70%; padding: 4px; position: relative; }
+  .select__input { border: 0; outline: 0; width: 90%; }
+  .select__menu { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #999; z-index: 5; max-height: 200px; overflow: auto; }
+  .select__option { padding: 3px 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>2028 Summer Analyst</h1>
+<p>Fabrikam Partners is hiring 2028 summer analysts in New York. Apply below.</p>
+<form id="app" onsubmit="return false">
+  <div class="field"><label for="first_name">First Name*</label><input id="first_name" name="first_name" type="text"></div>
+  <div class="field"><label for="last_name">Last Name*</label><input id="last_name" name="last_name" type="text"></div>
+  <div class="field"><label for="email">Email*</label><input id="email" name="email" type="email"></div>
+  <div class="field"><label for="resume">Resume/CV*</label><input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx"></div>
+  <h3>Education</h3>
+  <div class="field" id="school-field"><label for="school--0" id="school--0-label">School*</label>
+    <div class="select__container"><div class="select__control"><div class="select__value-container"><div class="select__single-value"></div>
+      <input class="select__input" id="school--0" role="combobox" aria-expanded="false" aria-haspopup="true" aria-autocomplete="list" autocomplete="off" type="text"></div></div></div></div>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+const ALL = ['Harvard Business School', 'Harvard College', 'Harvard Extension School', 'Harvard University', 'Howard University', 'Harding University'];
+const PAGE = Array.from({ length: 100 }, (_, i) => `Aa${String(i).padStart(3, '0')} University`);
+const inp = document.getElementById('school--0'), ctl = inp.closest('.select__control'), sv = ctl.querySelector('.select__single-value');
+let menu = null, loadedPage = false, t1 = null, closedAt = 0;
+window.__school = ''; window.__searches = 0;
+const show = list => { if (!menu) return; menu.innerHTML = ''; if (!list.length) { menu.innerHTML = '<div class="select__menu-notice select__menu-notice--no-options">No options</div>'; return; }
+  list.forEach((t, i) => { const o = document.createElement('div'); o.className = 'select__option'; o.setAttribute('role', 'option'); o.id = 'react-select-school--0-option-' + i; o.textContent = t;
+    o.addEventListener('click', () => { sv.textContent = t; window.__school = t; inp.value = ''; close(); }); menu.appendChild(o); }); };
+const open = () => { if (menu) return; menu = document.createElement('div'); menu.className = 'select__menu'; menu.id = 'react-select-school--0-listbox'; menu.setAttribute('role', 'listbox'); ctl.appendChild(menu);
+  inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-controls', menu.id);
+  if (!loadedPage) { menu.innerHTML = '<div class="select__menu-notice select__menu-notice--loading">Loading...</div>'; setTimeout(() => { loadedPage = true; if (menu && !inp.value) show(PAGE); }, 80); } else show(inp.value ? [] : PAGE); };
+const close = () => { clearTimeout(t1); if (menu) { menu.remove(); closedAt = Date.now(); } menu = null; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-controls'); };
+ctl.addEventListener('mousedown', e => { if (e.target !== inp) e.preventDefault(); if (menu) close(); else if (Date.now() - closedAt > 400) open(); });   // a mousedown toggles it (and is ignored just after it closed)
+inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowDown' && !menu) open(); });
+inp.addEventListener('input', () => {
+  if (!menu) { open(); show([]); return; }                                   // typed while closed: "No options", never searched
+  const q = inp.value; clearTimeout(t1); if (!q) { show(PAGE); return; }
+  const local = PAGE.filter(t => t.toLowerCase().includes(q.toLowerCase())); show(local);
+  t1 = setTimeout(() => { if (!menu) return; menu.innerHTML = '<div class="select__menu-notice select__menu-notice--loading">Loading...</div>'; window.__searches++; setTimeout(() => show(ALL.filter(s => s.toLowerCase().includes(q.toLowerCase()))), 300); }, 120);
+});
+inp.addEventListener('blur', () => { inp.value = ''; close(); });
+window.__read = () => ({ school: window.__school, searches: window.__searches, first: document.getElementById('first_name').value });
+</script>
+</body></html>

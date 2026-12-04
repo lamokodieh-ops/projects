@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Operations Intern - Application - Woodgrove Logistics</title>
+<style>body{font:15px system-ui;margin:24px;max-width:640px}label{display:block;margin-top:10px;font-weight:600}h3{margin-top:26px}table{border-collapse:collapse;margin-top:6px}th{text-align:left;font-size:13px;padding:2px 8px 2px 0}td{padding:2px 8px 2px 0}td input{width:120px}</style></head><body>
+<h1>Operations Intern</h1><h2>Application form</h2>
+<p>Woodgrove Logistics is hiring an operations intern for summer 2027.</p>
+<form id="app">
+<h3>Personal information</h3>
+<label for="p_first">First name</label><input id="p_first">
+<label for="p_last">Last name</label><input id="p_last">
+<label for="p_email">Email</label><input id="p_email" type="email">
+<label for="p_phone">Phone number (including area code)</label><input id="p_phone">
+<label for="p_reach">Best phone number for our recruiters to reach you</label><input id="p_reach">
+
+<h3>Emergency contact</h3>
+<label for="e_name">Name</label><input id="e_name">
+<label for="e_rel">Relationship</label><input id="e_rel">
+<label for="e_phone">Phone</label><input id="e_phone">
+<label for="e_email">Email</label><input id="e_email" type="email">
+
+<h3>Work experience</h3>
+<label for="w_emp">Employer</label><input id="w_emp">
+<label for="w_title">Job title</label><input id="w_title">
+<label for="w_city">City</label><input id="w_city">
+<label for="w_sup">Supervisor name</label><input id="w_sup">
+<label for="w_supphone">Supervisor phone</label><input id="w_supphone">
+<label for="w_cophone">Company phone</label><input id="w_cophone">
+
+<h3>Education</h3>
+<!-- a header row over a row of boxes: each box belongs to the caption of its column -->
+<table id="edu"><thead><tr><th>School</th><th>Degree</th><th>Major</th><th>GPA</th></tr></thead>
+<tbody><tr><td><input id="t_school"></td><td><select id="t_degree"><option value="">Select</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option></select></td><td><input id="t_major"></td><td><input id="t_gpa"></td></tr></tbody></table>
+
+<h3>References</h3>
+<table id="refs"><tr><td>Name</td><td>Company</td><td>Phone</td><td>Email</td></tr>
+<tr><td><input id="r1_name"></td><td><input id="r1_co"></td><td><input id="r1_phone"></td><td><input id="r1_email"></td></tr>
+<tr><td><input id="r2_name"></td><td><input id="r2_co"></td><td><input id="r2_phone"></td><td><input id="r2_email"></td></tr></table>
+
+<h3>Eligibility</h3>
+<!-- radios with nothing but loose text behind them -->
+<div class="q" id="q_auth"><div>Are you legally authorized to work in the United States?</div>
+  <input type="radio" name="auth" value="1"> Yes <input type="radio" name="auth" value="0"> No</div>
+<!-- radios whose caption is a block right behind each -->
+<div class="q" id="q_spons" style="margin-top:12px"><div>Will you now or in the future require visa sponsorship?</div>
+  <div class="o"><input type="radio" name="spons" value="A"><div>Yes</div></div><div class="o"><input type="radio" name="spons" value="B"><div>No</div></div></div>
+<label for="rel_name">If a relative works here, give the name of your relative</label><input id="rel_name">
+
+<h3>Signature</h3>
+<label for="s_name">Full name</label><input id="s_name">
+<button type="button" id="next">Next</button>
+</form>
+<script>
+window.__read = () => { const o = {}; for (const e of document.querySelectorAll('#app input, #app select')) { if (e.type === 'radio') { if (e.checked) o[e.name] = e.value; else if (!(e.name in o)) o[e.name] = ''; } else o[e.id] = e.value; } return o; };
+</script>
+</body></html>

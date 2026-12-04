@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 Investment Banking Summer Analyst Program | Halberd &amp; Co. Careers</title>
+<!-- Oracle Recruiting Cloud "Candidate Experience" apply flow look-alike (one-page flow, 25B style): sections Personal
+     Info / Job Application Questions / Experience / More About You, list-of-value questions with 10 or fewer values
+     drawn as pills (buttons with aria-pressed in ul > li, no radiogroup), longer lists as ARIA comboboxes whose list is
+     a portal in <body>, a mm/dd/yyyy date box that throws away anything else, inline Education block, supporting
+     documents, US diversity / veteran / CC-305 disability blocks and the e-signature. Fictional firm, fictional data.
+     Every control reports into window.__model; window.__read() returns the lot. -->
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+  .apply-flow { max-width: 820px; margin: 0 auto; padding: 16px 20px 80px; background: #fff; }
+  .apply-flow-header__title { font-size: 22px; margin: 8px 0 2px; }
+  .apply-flow-section { border-top: 1px solid #ddd; margin-top: 18px; padding-top: 8px; }
+  .apply-flow-section__title { font-size: 18px; }
+  .apply-flow-block__title { font-size: 15px; margin: 16px 0 4px; }
+  .input-row { margin: 12px 0; position: relative; }
+  .input-row__label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .input-row__control { width: 70%; padding: 6px 8px; box-sizing: border-box; border: 1px solid #999; border-radius: 4px; font-size: 14px; }
+  .cx-select-pills-container { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cx-select-pill-section { border: 1px solid #777; background: #fff; border-radius: 16px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+  .cx-select-pill-section[aria-pressed="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+  .cx-select-list { list-style: none; margin: 0; padding: 4px 0; background: #fff; border: 1px solid #aaa; box-shadow: 0 4px 14px rgba(0,0,0,.15); max-height: 220px; overflow: auto; z-index: 40; position: absolute; width: 320px; }
+  .cx-select-list li { padding: 5px 10px; cursor: pointer; }
+  .cx-select-list li:hover { background: #eef; }
+  .err { color: #b00; font-size: 12px; }
+  .file-upload__button { border: 1px dashed #777; padding: 6px 10px; background: #fafafa; cursor: pointer; }
+  .file-upload__list { font-size: 12px; color: #333; }
+  .cx-checkbox { display: flex; gap: 6px; align-items: center; margin: 8px 0; }
+  .statement { font-size: 12px; color: #444; background: #f4f4f4; padding: 8px; }
+</style>
+</head>
+<body>
+<div class="apply-flow" id="apply">
+  <div class="apply-flow-header">
+    <h1 class="apply-flow-header__title">2027 Investment Banking Summer Analyst Program</h1>
+    <div class="apply-flow-header__subtitle">New York, NY, United States · Halberd &amp; Co.</div>
+    <p class="job-description">Halberd &amp; Co. is hiring Summer 2027 Investment Banking Summer Analysts in New York.
+    Summer Analysts join industry and product coverage teams and work on live M&amp;A and capital markets transactions.
+    Candidates must be pursuing a bachelor's degree with an expected graduation date between December 2027 and June 2029,
+    with a strong academic record and an interest in corporate finance. Analysts are placed after the summer based on
+    business needs and their preferences. Halberd &amp; Co. is an Equal Opportunity Employer, including Disability/Veterans.</p>
+  </div>
+
+  <section class="apply-flow-section" id="sec-personal">
+    <h2 class="apply-flow-section__title">Personal Info</h2>
+    <div class="apply-flow-block" data-block="legal-disclaimer">
+      <div class="cx-checkbox"><input type="checkbox" id="legalAgree"><label for="legalAgree">I agree with the <a href="#terms">terms and conditions</a></label></div>
+      <div class="cx-checkbox"><input type="checkbox" id="campaignOptIn"><label for="campaignOptIn">I agree to receive marketing communications.</label></div>
+    </div>
+
+    <div class="apply-flow-block" data-block="contact-info">
+      <h3 class="apply-flow-block__title">Contact Information</h3>
+      <div class="input-row"><span class="input-row__label" id="lbl-title">Title</span><ul class="cx-select-pills-container" data-pills="title" aria-labelledby="lbl-title"></ul></div>
+      <div class="input-row"><label class="input-row__label" for="firstName">First Name *</label><input class="input-row__control" id="firstName" type="text" aria-required="true"></div>
+      <div class="input-row"><label class="input-row__label" for="middleNames">Middle Name</label><input class="input-row__control" id="middleNames" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="lastName">Last Name *</label><input class="input-row__control" id="lastName" type="text" aria-required="true"></div>
+      <div class="input-row"><label class="input-row__label" for="knownAs">Preferred Name</label><input class="input-row__control" id="knownAs" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="email">Email Address *</label><input class="input-row__control" id="email" type="email" aria-required="true"></div>
+      <div class="input-row phone-row">
+        <label class="input-row__label" for="phoneCountry">Country Code *</label><input class="input-row__control" id="phoneCountry" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="phoneCountry-list" autocomplete="off">
+        <label class="input-row__label" for="phoneNumber">Phone Number *</label><input class="input-row__control" id="phoneNumber" type="tel">
+      </div>
+    </div>
+
+    <div class="apply-flow-block" data-block="address">
+      <h3 class="apply-flow-block__title">Address</h3>
+      <div class="input-row"><label class="input-row__label" for="country">Country *</label><input class="input-row__control" id="country" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" autocomplete="off"></div>
+      <div class="input-row"><label class="input-row__label" for="addressLine1">Address Line 1 *</label><input class="input-row__control" id="addressLine1" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="addressLine2">Address Line 2</label><input class="input-row__control" id="addressLine2" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="postalCode">ZIP Code *</label><input class="input-row__control" id="postalCode" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="townOrCity">City *</label><input class="input-row__control" id="townOrCity" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="region2">State *</label><input class="input-row__control" id="region2" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region2-list" autocomplete="off"></div>
+    </div>
+  </section>
+
+  <section class="apply-flow-section" id="sec-questions">
+    <h2 class="apply-flow-section__title">Job Application Questions</h2>
+    <div class="input-row"><span class="input-row__label" id="q-auth">Are you legally authorized to work in the country for which you are applying? *</span><ul class="cx-select-pills-container" data-pills="qAuth" aria-labelledby="q-auth"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-spons">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)? *</span><ul class="cx-select-pills-container" data-pills="qSponsor" aria-labelledby="q-spons"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-imm">Which of the following best describes your current immigration status? *</span><ul class="cx-select-pills-container" data-pills="qImmigration" aria-labelledby="q-imm"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-hear">How did you hear about this opportunity? *</span><ul class="cx-select-pills-container" data-pills="qHear" aria-labelledby="q-hear"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-year">What is your current class year? *</span><ul class="cx-select-pills-container" data-pills="qClassYear" aria-labelledby="q-year"></ul></div>
+    <div class="input-row"><label class="input-row__label" for="qGradDate">What is your expected graduation date? *</label><input class="input-row__control" id="qGradDate" type="text" placeholder="mm/dd/yyyy" autocomplete="off"><div class="err" id="qGradDate-err" hidden>Enter a date in the format mm/dd/yyyy.</div></div>
+    <div class="input-row"><span class="input-row__label" id="q-prev">Have you previously been employed by or interned at Halberd &amp; Co.? *</span><ul class="cx-select-pills-container" data-pills="qPrevEmployed" aria-labelledby="q-prev"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-applied">Have you previously applied to a Halberd &amp; Co. program? *</span><ul class="cx-select-pills-container" data-pills="qPrevApplied" aria-labelledby="q-applied"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-rel">Do you have any relatives or household members currently employed by Halberd &amp; Co.? *</span><ul class="cx-select-pills-container" data-pills="qRelatives" aria-labelledby="q-rel"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-nc">Are you subject to any agreement (such as a non-compete or non-solicitation agreement) that could restrict your ability to work for Halberd &amp; Co.? *</span><ul class="cx-select-pills-container" data-pills="qNonCompete" aria-labelledby="q-nc"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-crim">Have you ever been convicted of a felony or misdemeanor? (Exclude minor traffic violations.) *</span><ul class="cx-select-pills-container" data-pills="qCriminal" aria-labelledby="q-crim"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-18">Are you at least 18 years of age? *</span><ul class="cx-select-pills-container" data-pills="qAge" aria-labelledby="q-18"></ul></div>
+    <div class="input-row"><span class="input-row__label" id="q-insight">Have you participated in a Halberd &amp; Co. early insight or diversity program? *</span><ul class="cx-select-pills-container" data-pills="qInsight" aria-labelledby="q-insight"></ul></div>
+    <p class="statement">Please rank your top three program choices. Your first choice should be the program you are applying to.</p>
+    <div class="input-row"><label class="input-row__label" for="qRank1">Program Preference - First Choice *</label><input class="input-row__control" id="qRank1" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qRank1-list" autocomplete="off"></div>
+    <div class="input-row"><label class="input-row__label" for="qRank2">Program Preference - Second Choice</label><input class="input-row__control" id="qRank2" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qRank2-list" autocomplete="off"></div>
+    <div class="input-row"><label class="input-row__label" for="qRank3">Program Preference - Third Choice</label><input class="input-row__control" id="qRank3" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qRank3-list" autocomplete="off"></div>
+    <div class="apply-flow-block" data-block="preferred-locations">
+      <h3 class="apply-flow-block__title">Preferred Locations</h3>
+      <div class="input-row"><span class="input-row__label" id="q-loc">Select the locations you would like to be considered for</span><ul class="cx-select-pills-container" data-pills="prefLocations" data-multi="1" aria-labelledby="q-loc"></ul></div>
+    </div>
+  </section>
+
+  <section class="apply-flow-section" id="sec-experience">
+    <h2 class="apply-flow-section__title">Experience</h2>
+    <div class="apply-flow-block" data-block="education">
+      <h3 class="apply-flow-block__title">Education</h3>
+      <div class="input-row"><label class="input-row__label" for="eduSchool">School *</label><input class="input-row__control" id="eduSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="eduSchool-list" autocomplete="off"></div>
+      <div class="input-row"><label class="input-row__label" for="eduDegree">Degree *</label><input class="input-row__control" id="eduDegree" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="eduDegree-list" autocomplete="off"></div>
+      <div class="input-row"><label class="input-row__label" for="eduMajor">Major</label><input class="input-row__control" id="eduMajor" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="eduStart">Start Date</label><input class="input-row__control" id="eduStart" type="text" placeholder="mm/yyyy" autocomplete="off"><div class="err" id="eduStart-err" hidden>Enter a date in the format mm/yyyy.</div></div>
+      <div class="input-row"><label class="input-row__label" for="eduEnd">End Date (or expected)</label><input class="input-row__control" id="eduEnd" type="text" placeholder="mm/yyyy" autocomplete="off"><div class="err" id="eduEnd-err" hidden>Enter a date in the format mm/yyyy.</div></div>
+      <div class="input-row"><label class="input-row__label" for="eduGpa">Cumulative GPA</label><input class="input-row__control" id="eduGpa" type="text"></div>
+    </div>
+    <div class="apply-flow-block" data-block="supporting-documents">
+      <h3 class="apply-flow-block__title">Supporting Documents and URLs</h3>
+      <div class="input-row file-upload" id="resumeZone"><span class="input-row__label">Resume *</span><button type="button" class="file-upload__button" onclick="document.getElementById('resumeUpload').click()">Upload Resume</button><input type="file" id="resumeUpload" accept=".pdf,.doc,.docx,.txt,.rtf" style="display:none"><div class="file-upload__list" id="resumeList"></div></div>
+      <div class="input-row file-upload" id="coverZone"><span class="input-row__label">Cover Letter</span><button type="button" class="file-upload__button" onclick="document.getElementById('coverUpload').click()">Upload Cover Letter</button><input type="file" id="coverUpload" style="display:none"><div class="file-upload__list" id="coverList"></div></div>
+      <div class="input-row"><label class="input-row__label" for="linkedinUrl">LinkedIn Profile URL</label><input class="input-row__control" id="linkedinUrl" type="text"></div>
+    </div>
+  </section>
+
+  <section class="apply-flow-section" id="sec-more">
+    <h2 class="apply-flow-section__title">More About You</h2>
+    <div class="apply-flow-block" data-block="diversity">
+      <h3 class="apply-flow-block__title">Diversity</h3>
+      <div class="input-row"><span class="input-row__label" id="q-gender">Gender</span><ul class="cx-select-pills-container" data-pills="gender" aria-labelledby="q-gender"></ul></div>
+      <div class="input-row"><span class="input-row__label" id="q-eth">Ethnicity</span><ul class="cx-select-pills-container" data-pills="ethnicity" aria-labelledby="q-eth"></ul></div>
+    </div>
+    <div class="apply-flow-block" data-block="veteran">
+      <h3 class="apply-flow-block__title">Veteran</h3>
+      <div class="input-row"><span class="input-row__label" id="q-vet">Veteran Status</span><ul class="cx-select-pills-container" data-pills="veteran" aria-labelledby="q-vet"></ul></div>
+    </div>
+    <div class="apply-flow-block" data-block="disability">
+      <h3 class="apply-flow-block__title">Voluntary Self-Identification of Disability (Form CC-305)</h3>
+      <fieldset><legend>Do you have a disability?</legend>
+        <label><input type="radio" name="disab" value="yes"> Yes, I have a disability (or previously had a disability)</label><br>
+        <label><input type="radio" name="disab" value="no"> No, I do not have a disability and have not had one in the past</label><br>
+        <label><input type="radio" name="disab" value="decline"> I do not want to answer</label>
+      </fieldset>
+      <div class="input-row"><label class="input-row__label" for="disName">Name</label><input class="input-row__control" id="disName" type="text"></div>
+      <div class="input-row"><label class="input-row__label" for="disDate">Date</label><input class="input-row__control" id="disDate" type="text"></div>
+    </div>
+    <div class="apply-flow-block" data-block="esignature">
+      <h3 class="apply-flow-block__title">E-Signature</h3>
+      <p class="statement">By typing my name below, I certify that the information provided in this application is true and complete to the best of my knowledge.</p>
+      <div class="input-row"><label class="input-row__label" for="esigName">Full Name *</label><input class="input-row__control" id="esigName" type="text"></div>
+    </div>
+  </section>
+  <button type="button" id="submitApp" onclick="window.__submitted = true">Submit</button>
+</div>
+<script>
+window.__model = {};
+const M = window.__model;
+// ---- pills: list-of-value questions with 10 or fewer values (single choice; data-multi = several)
+const PILLS = {
+  title: ['Mr.', 'Ms.', 'Mrs.', 'Miss', 'Dr.'],
+  qAuth: ['Yes', 'No'], qSponsor: ['Yes', 'No'],
+  qImmigration: ['U.S. Citizen or National', 'U.S. Lawful Permanent Resident', 'F-1 Student Visa (CPT/OPT)', 'H-1B Visa', 'Other'],
+  qHear: ['Campus Event', 'Career Fair', 'Firm Website', 'LinkedIn', 'Handshake', 'Employee Referral', 'Other'],
+  qClassYear: ['Freshman', 'Sophomore', 'Junior', 'Senior', 'Graduate Student'],
+  qPrevEmployed: ['Yes', 'No'], qPrevApplied: ['Yes', 'No'], qRelatives: ['Yes', 'No'], qNonCompete: ['Yes', 'No'], qCriminal: ['Yes', 'No'], qAge: ['Yes', 'No'], qInsight: ['Yes', 'No'],
+  prefLocations: ['New York, NY', 'Chicago, IL', 'Houston, TX', 'San Francisco, CA', 'Boston, MA'],
+  gender: ['Female', 'Male', 'Non-binary', "I don't wish to answer"],
+  ethnicity: ['Hispanic or Latino', 'White', 'Black or African American', 'Asian', 'Native Hawaiian or Other Pacific Islander', 'American Indian or Alaska Native', 'Two or More Races', "I don't wish to answer"],
+  veteran: ['I am not a protected veteran', 'I identify as one or more of the classifications of protected veteran', "I don't wish to answer"]
+};
+for (const ul of document.querySelectorAll('[data-pills]')) {
+  const key = ul.dataset.pills, multi = !!ul.dataset.multi;
+  M[key] = multi ? [] : '';
+  for (const t of PILLS[key]) {
+    const li = document.createElement('li');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cx-select-pill-section'; b.setAttribute('aria-pressed', 'false');
+    const s = document.createElement('span'); s.className = 'cx-select-pill-name'; s.textContent = t; b.appendChild(s);
+    b.addEventListener('click', () => {
+      if (multi) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); M[key] = on ? M[key].concat([t]) : M[key].filter(x => x !== t); return; }
+      for (const o of ul.querySelectorAll('button')) o.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', 'true'); M[key] = t;
+    });
+    li.appendChild(b); ul.appendChild(li);
+  }
+}
+// ---- ARIA comboboxes: a list of values in a portal under <body>; typed text that isn't a value is thrown away on blur
+function combo(id, list, { min = 0, delay = 150, search = false } = {}) {
+  const inp = document.getElementById(id);
+  const lb = document.createElement('ul'); lb.id = id + '-list'; lb.setAttribute('role', 'listbox'); lb.className = 'cx-select-list'; lb.style.display = 'none'; document.body.appendChild(lb);
+  let picked = '', timer = 0;
+  M[id] = '';
+  const close = () => { lb.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); };
+  const show = q => {
+    q = (q || '').trim().toLowerCase();
+    const hits = list.filter(s => !q || q.split(/\s+/).every(w => s.toLowerCase().includes(w))).slice(0, 40);
+    lb.innerHTML = '';
+    if (!hits.length) { const li = document.createElement('li'); li.textContent = 'No results found'; li.className = 'cx-empty'; lb.appendChild(li); }
+    for (const h of hits) { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = h; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => { inp.value = h; picked = h; M[id] = h; close(); }); lb.appendChild(li); }
+    const r = inp.getBoundingClientRect(); lb.style.left = (r.left + scrollX) + 'px'; lb.style.top = (r.bottom + scrollY) + 'px';
+    lb.style.display = 'block'; inp.setAttribute('aria-expanded', 'true');
+  };
+  const open = () => { if (!search) show(''); };
+  inp.addEventListener('click', open); inp.addEventListener('mousedown', open);
+  inp.addEventListener('input', () => {
+    clearTimeout(timer); const q = inp.value;
+    if (search && q.trim().length < min) { close(); return; }
+    timer = setTimeout(() => show(q), delay);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowDown' && lb.style.display === 'none') show(search ? inp.value : ''); });
+  inp.addEventListener('blur', () => setTimeout(() => { close(); if (inp.value !== picked) inp.value = picked; }, 200));
+  return v => { inp.value = v; picked = v; M[id] = v; };
+}
+const COUNTRIES = ['Afghanistan', 'Argentina', 'Australia', 'Brazil', 'Canada', 'China', 'France', 'Germany', 'Ghana', 'Hong Kong', 'India', 'Ireland', 'Japan', 'Kenya', 'Mexico', 'Nigeria', 'Singapore', 'South Africa', 'United Arab Emirates', 'United Kingdom', 'United States', 'United States Minor Outlying Islands'];
+const CODES = ['+1 Canada', '+1 United States', '+1 United States Minor Outlying Islands', '+44 United Kingdom', '+233 Ghana', '+234 Nigeria', '+254 Kenya', '+27 South Africa', '+33 France', '+49 Germany', '+61 Australia', '+65 Singapore', '+81 Japan', '+86 China', '+91 India', '+852 Hong Kong', '+971 United Arab Emirates'];
+const STATES = ['Alabama', 'Alaska', 'Arizona', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Florida', 'Georgia', 'Illinois', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'New Hampshire', 'New Jersey', 'New York', 'Pennsylvania', 'Rhode Island', 'Texas', 'Vermont', 'Virginia', 'Washington'];
+const PROGRAMS = ['Investment Banking', 'Global Markets - Sales & Trading', 'Global Research', 'Asset & Wealth Management', 'Commercial Banking', 'Corporate Analyst Development Program', 'Software Engineer Program', 'Data & Analytics', 'Quantitative Research', 'Risk Management', 'Operations', 'Finance & Business Management'];
+const SCHOOLS = ['Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Harvard-Westlake School', 'Howard University', 'Massachusetts Institute of Technology', 'Northeastern University', 'Tufts University', 'University of Ghana', 'Yale University'];
+const DEGREES = ["Associate's Degree", 'Bachelor of Arts', 'Bachelor of Science', 'Bachelor of Business Administration', 'Bachelor of Engineering', 'Master of Arts', 'Master of Science', 'Master of Business Administration', 'Juris Doctor', 'Doctor of Philosophy', 'High School Diploma', 'Other'];
+combo('phoneCountry', CODES);
+combo('country', COUNTRIES)('United States');           // defaults from the requisition's country
+combo('region2', STATES);
+for (const r of ['qRank1', 'qRank2', 'qRank3']) combo(r, PROGRAMS);
+combo('eduSchool', SCHOOLS, { search: true, min: 2, delay: 400 });
+combo('eduDegree', DEGREES);
+// ---- date boxes: mm/dd/yyyy or mm/yyyy, anything else is cleared on blur (like an Oracle JET date converter)
+function dateBox(id, re) {
+  const inp = document.getElementById(id), err = document.getElementById(id + '-err');
+  M[id] = '';
+  const check = () => { const v = inp.value.trim(); if (!v) { M[id] = ''; return; } if (re.test(v)) { M[id] = v; err.hidden = true; } else { inp.value = ''; M[id] = ''; err.hidden = false; } };
+  inp.addEventListener('blur', check); inp.addEventListener('change', check);
+}
+dateBox('qGradDate', /^(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/\d{4}$/);
+dateBox('eduStart', /^(0[1-9]|1[0-2])\/\d{4}$/);
+dateBox('eduEnd', /^(0[1-9]|1[0-2])\/\d{4}$/);
+// ---- uploads list the attached file
+for (const [inp, list] of [['resumeUpload', 'resumeList'], ['coverUpload', 'coverList']]) {
+  const el = document.getElementById(inp);
+  el.addEventListener('change', () => { document.getElementById(list).textContent = Array.from(el.files || []).map(f => f.name).join(', '); });
+}
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#apply input')) {
+    if (!el.id) continue;
+    if (el.type === 'checkbox') out[el.id] = el.checked;
+    else if (el.type === 'file') out[el.id] = Array.from(el.files || []).map(f => f.name).join('|');
+    else if (el.type !== 'radio' && el.getAttribute('role') !== 'combobox') out[el.id] = el.value;
+  }
+  for (const [k, v] of Object.entries(M)) out[k] = Array.isArray(v) ? v.join('|') : v;
+  const d = document.querySelector('input[name=disab]:checked'); out.disability = d ? d.value : '';
+  out.submitted = !!window.__submitted;
+  return out;
+};
+</script>
+</body>
+</html>

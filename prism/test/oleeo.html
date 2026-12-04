@@ -1,0 +1,26 @@
+<!doctype html><html><head><title>Employment Experience - Example &amp; Co</title>
+<style>.select2-hidden-accessible{border:0;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.s2{display:inline-block;width:200px;height:24px;border:1px solid #999}.hid{display:none}</style></head><body>
+<form id="login"><h3>Already registered?</h3><label for="lem">Email</label><input type="email" id="lem"><label for="lpw">Password</label><input type="password" id="lpw"><button type="button">Log in</button></form>
+<h2>Employment Experience</h2>
+<form id="main">
+<h3>Employment Experience 1</h3>
+<div class="form-group"><label for="e1">Employer name <span class="sr">Instance 1</span> *</label><input type="text" id="e1" name="datafield_1_1_1"></div>
+<div class="form-group"><label for="t1">Job title <span class="sr">Instance 1</span> *</label><input type="text" id="t1" name="datafield_2_1_1"></div>
+<div class="form-group"><label for="cur1">Is this your current employer? *</label><select id="cur1" name="datafield_5_1_1" class="select2-hidden-accessible"><option value="">Select</option><option value="1">Yes</option><option value="2">No</option></select><span class="select2 select2-container s2"><span class="select2-selection" role="combobox" aria-expanded="false"><span id="s2cur1">Choose one...</span></span></span></div>
+<div class="form-group"><label for="rl1">Reason for leaving / wanting to leave *</label><textarea id="rl1" name="datafield_6_1_1"></textarea></div>
+<h3>Employment Experience 2</h3>
+<div class="form-group"><label for="e2">Employer name <span class="sr">Instance 2</span></label><input type="text" id="e2" name="datafield_3_1_1"></div>
+<div class="form-group"><label for="t2">Job title <span class="sr">Instance 2</span></label><input type="text" id="t2" name="datafield_4_1_1"></div>
+<div class="form-group"><label for="ph">Phone Number</label><input type="tel" id="ph" pattern="^\s*(?:\+?(\d{1,3}))?[-. (]*(\d{3})[-. )]*(\d{3})[-. ]*(\d{4})(?: *x(\d+))?\s*$"></div>
+<h3>Education</h3>
+<div class="form-group"><label for="nat1">Primary Nationality</label><select id="nat1" class="select2-hidden-accessible"><option value="">Select</option><option value="h">Hungarian</option><option value="g">Ghanaian</option><option value="a">American</option></select><span class="select2 select2-container s2"></span></div>
+<div class="form-group"><label for="nat2">Additional Nationality</label><select id="nat2" class="select2-hidden-accessible"><option value="">Select</option><option value="h">Hungarian</option><option value="g">Ghanaian</option></select><span class="select2 select2-container s2"></span></div>
+<div class="form-group"><label for="gs">GPA Scale Out Of *</label><select id="gs"><option value="">Select</option><option value="1">GPA out of 4</option><option value="2">GPA out of 4.3</option><option value="3">GPA out of 5</option></select></div>
+<div class="form-group"><label for="ttl">Title</label><select id="ttl"><option value="">Select</option><option>Miss</option><option>Ms.</option><option>Mr.</option></select></div>
+<div class="form-group"><label for="js">When we receive an application, we consider it for all available positions worldwide. Please tell us why you're interested in Jane Street, how you heard about us, and if you have a job now, why you're looking for a new one.</label><textarea id="js"></textarea></div>
+<fieldset><legend>Are you considering taking a Masters?</legend><input type="radio" class="hid" name="ms" id="msy" value="y"><label for="msy">Yes</label><input type="radio" class="hid" name="ms" id="msn" value="n"><label for="msn">No</label></fieldset>
+</form>
+<script>
+// a select2 stand-in: mirror the native select's choice into the widget on 'change'
+document.querySelectorAll('select.select2-hidden-accessible').forEach(s => s.addEventListener('change', () => { const w = s.nextElementSibling; w.textContent = s.options[s.selectedIndex].text; w.dataset.picked = s.value; }));
+</script></body></html>

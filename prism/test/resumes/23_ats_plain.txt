@@ -1,0 +1,20 @@
+Name: Fatima Al-Sayed
+Email: fatima.alsayed@example.com
+Phone: +971 50 555 0147
+Location: Dubai, United Arab Emirates
+
+Summary:
+Finance graduate with four years in corporate banking and audit, CFA Level II candidate.
+
+Experience:
+Financial Analyst — Contoso Capital (Dubai) — 2023-2025
+- Built the quarterly credit-review pack for 40 corporate clients.
+- Automated covenant monitoring in Python, cutting review time by half.
+Junior Accountant — Woodgrove Bank (Abu Dhabi) — 2021-2023
+- Reconciled nostro accounts and prepared IFRS 9 provisioning schedules.
+
+Education:
+BSc Finance — University of Eastbridge, Dubai campus — 2017-2021
+
+Skills: Excel, Bloomberg, SQL, Python, IFRS
+Languages: Arabic (native), English (fluent), French (basic)

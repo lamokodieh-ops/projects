@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Apply — Quant Research Intern | Acme Capital</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:20px auto">
+<h1>Quant Research Intern</h1>
+<div id="app"></div>
+<script>
+const steps = [
+  '<h2>My Information</h2><label>First Name <input id="first" type="text"></label><br><label>Last Name <input id="last" type="text"></label><br><label>Email Address <input id="email" type="email"></label><br><label>Resume <input id="cv" type="file"></label><br><button id="next">Save and Continue</button>',
+  '<h2>Education</h2><label>School or University <input id="school" type="text"></label><br><label>Phone Number <input id="phone" type="tel"></label><br><label>LinkedIn <input id="lnk" type="text"></label><br><button id="next">Save and Continue</button>',
+  '<h2>Review</h2><p>Review your application.</p><button id="submit">Submit</button>'
+];
+let i = 0; const draw = () => { document.getElementById('app').innerHTML = steps[i]; const n = document.getElementById('next'); if (n) n.onclick = () => { i++; history.pushState({}, '', '?step=' + (i + 1)); draw(); }; };
+draw();
+</script>
+</body></html>

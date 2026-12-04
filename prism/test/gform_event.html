@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Spring Hackathon RSVP</title>
+<meta property="og:site_name" content="Google Docs"><meta property="og:title" content="Spring Hackathon RSVP">
+<style>
+body{font-family:Roboto,Arial,sans-serif;background:#f0ebf8;margin:0}
+.wrap{max-width:640px;margin:12px auto}
+.card{background:#fff;border-radius:8px;padding:24px;margin-bottom:12px;border:1px solid #dadce0}
+.head{border-top:10px solid #673ab7}
+.qt{font-size:16px;margin-bottom:16px}
+.req{color:#d93025}
+.answer{position:relative}
+.answer input,.answer textarea{border:0;border-bottom:1px solid #ccc;width:60%;font-size:14px;padding:4px 0;background:transparent}
+.answer textarea{width:100%;height:24px}
+.ph{position:absolute;left:0;top:4px;color:#70757a;font-size:14px;pointer-events:none}
+.answer.has .ph{display:none}
+.opt{display:flex;align-items:center;gap:12px;margin:10px 0;cursor:pointer}
+.rad,.chk{width:20px;height:20px;border:2px solid #5f6368;border-radius:50%;box-sizing:border-box}
+.chk{border-radius:2px}
+.rad[aria-checked="true"]{border-color:#673ab7;box-shadow:inset 0 0 0 4px #fff;background:#673ab7}
+.chk[aria-checked="true"]{background:#673ab7;border-color:#673ab7}
+.lb{display:inline-flex;border:1px solid #dadce0;border-radius:4px;padding:8px 12px;min-width:160px;cursor:pointer}
+.lb [role="option"]{display:none}
+.lb [role="option"][aria-selected="true"]{display:block}
+.pop{position:absolute;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);border-radius:4px;padding:8px 0;z-index:5}
+.pop [role="option"]{padding:8px 16px;cursor:pointer}
+.pop [role="option"]:hover{background:#eee}
+.btn{display:inline-block;background:#673ab7;color:#fff;border-radius:4px;padding:8px 24px;cursor:pointer}
+</style></head>
+<body>
+<!-- Shaped like a Google Forms "viewform" page (docs.google.com/forms/…/viewform): questions are role=listitem blocks;
+     each title is a role=heading the input points at with aria-labelledby (no <label>, no name); multiple choice is
+     div[role=radio] with the choice only in aria-label/data-value (the visible text is a sibling span); dropdowns are a
+     div[role=listbox] whose options pop up in a separate layer; the real answers live in hidden entry.N inputs that the
+     page's script updates from those widgets. Nothing here is ever submitted. -->
+<div class="wrap">
+<form id="mG61Hd" action="/formResponse" method="POST" onsubmit="window.__submitted = true; return false">
+<div class="card head"><div role="heading" aria-level="1" style="font-size:32px">Spring Hackathon RSVP</div>
+<div style="margin-top:12px;font-size:14px">Join us on April 12 at the SEC. Food and swag provided!</div>
+<div style="margin-top:8px;font-size:14px;color:#d93025">* Indicates required question</div></div>
+<div role="list">
+  <div role="listitem" class="card" data-q="text" data-entry="1001"><div class="qt" id="i1" role="heading" aria-level="3"><span>Full name</span><span class="req" id="i2" aria-label="Required question"> *</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i1 i2" aria-describedby="i3" required dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div><div id="i3"></div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1002"><div class="qt" id="i5" role="heading" aria-level="3"><span>Email address</span><span class="req" id="i6" aria-label="Required question"> *</span></div>
+    <div class="answer"><input type="email" autocomplete="off" aria-labelledby="i5 i6" required dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1003"><div class="qt" id="i9" role="heading" aria-level="3"><span>Phone number</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i9" dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1004"><div class="qt" id="i13" role="heading" aria-level="3"><span>University</span><span class="req" id="i14" aria-label="Required question"> *</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i13 i14" required dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1005"><div class="qt" id="i17" role="heading" aria-level="3"><span>Major</span><span class="req" id="i18" aria-label="Required question"> *</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i17 i18" required dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="radio" data-entry="1006"><div class="qt" id="i21" role="heading" aria-level="3"><span>Expected graduation year</span><span class="req" id="i22" aria-label="Required question"> *</span></div>
+    <div role="radiogroup" aria-labelledby="i21 i22" aria-required="true">
+      <label class="opt"><div class="rad" role="radio" aria-label="2027" data-value="2027" aria-checked="false" tabindex="0"></div><span>2027</span></label>
+      <label class="opt"><div class="rad" role="radio" aria-label="2028" data-value="2028" aria-checked="false" tabindex="-1"></div><span>2028</span></label>
+      <label class="opt"><div class="rad" role="radio" aria-label="2029" data-value="2029" aria-checked="false" tabindex="-1"></div><span>2029</span></label>
+      <label class="opt"><div class="rad" role="radio" aria-label="2030" data-value="2030" aria-checked="false" tabindex="-1"></div><span>2030</span></label>
+    </div></div>
+  <div role="listitem" class="card" data-q="radio" data-entry="1007"><div class="qt" id="i25" role="heading" aria-level="3"><span>Are you legally authorized to work in the United States?</span><span class="req" id="i26" aria-label="Required question"> *</span></div>
+    <div role="radiogroup" aria-labelledby="i25 i26" aria-required="true">
+      <label class="opt"><div class="rad" role="radio" aria-label="Yes" data-value="Yes" aria-checked="false" tabindex="0"></div><span>Yes</span></label>
+      <label class="opt"><div class="rad" role="radio" aria-label="No" data-value="No" aria-checked="false" tabindex="-1"></div><span>No</span></label>
+    </div></div>
+  <div role="listitem" class="card" data-q="radio" data-entry="1008"><div class="qt" id="i29" role="heading" aria-level="3"><span>Will you now or in the future require visa sponsorship?</span><span class="req" id="i30" aria-label="Required question"> *</span></div>
+    <div role="radiogroup" aria-labelledby="i29 i30" aria-required="true">
+      <label class="opt"><div class="rad" role="radio" aria-label="Yes" data-value="Yes" aria-checked="false" tabindex="0"></div><span>Yes</span></label>
+      <label class="opt"><div class="rad" role="radio" aria-label="No" data-value="No" aria-checked="false" tabindex="-1"></div><span>No</span></label>
+    </div></div>
+  <div role="listitem" class="card" data-q="list" data-entry="1009"><div class="qt" id="i33" role="heading" aria-level="3"><span>How did you hear about this opportunity?</span></div>
+    <div class="lb" role="listbox" aria-labelledby="i33" tabindex="0" aria-expanded="false">
+      <div role="option" data-value="" aria-selected="true">Choose</div>
+      <div role="option" data-value="LinkedIn" aria-selected="false">LinkedIn</div>
+      <div role="option" data-value="Handshake" aria-selected="false">Handshake</div>
+      <div role="option" data-value="Career fair" aria-selected="false">Career fair</div>
+      <div role="option" data-value="Friend or colleague" aria-selected="false">Friend or colleague</div>
+      <div role="option" data-value="Other" aria-selected="false">Other</div>
+    </div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1010"><div class="qt" id="i37" role="heading" aria-level="3"><span>LinkedIn profile URL</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i37" dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1011"><div class="qt" id="i41" role="heading" aria-level="3"><span>GitHub or portfolio link</span></div>
+    <div class="answer"><input type="text" autocomplete="off" aria-labelledby="i41" dir="auto"><div class="ph" aria-hidden="true">Your answer</div></div></div>
+  <div role="listitem" class="card" data-q="checkbox" data-entry="1012"><div class="qt" id="i45" role="heading" aria-level="3"><span>Which teams interest you? (select all that apply)</span></div>
+    <div role="list" aria-labelledby="i45">
+      <label class="opt"><div class="chk" role="checkbox" aria-label="Perception" data-answer-value="Perception" aria-checked="false" tabindex="0"></div><span>Perception</span></label>
+      <label class="opt"><div class="chk" role="checkbox" aria-label="Controls" data-answer-value="Controls" aria-checked="false" tabindex="0"></div><span>Controls</span></label>
+      <label class="opt"><div class="chk" role="checkbox" aria-label="Backend infrastructure" data-answer-value="Backend infrastructure" aria-checked="false" tabindex="0"></div><span>Backend infrastructure</span></label>
+    </div></div>
+  <div role="listitem" class="card" data-q="text" data-entry="1013"><div class="qt" id="i49" role="heading" aria-level="3"><span>What would you like to build at the hackathon?</span><span class="req" id="i50" aria-label="Required question"> *</span></div>
+    <div class="answer"><textarea aria-labelledby="i49 i50" required dir="auto"></textarea><div class="ph" aria-hidden="true">Your answer</div></div></div>
+</div>
+<div style="margin:12px 0"><div role="button" class="btn" id="submitBtn" tabindex="0"><span><span>Submit</span></span></div></div>
+<div id="hidden"></div>
+</form></div>
+<script>
+// "Google's" page script: the real answers live in hidden entry.N inputs, kept in sync with the widgets
+const H = document.getElementById('hidden');
+const entry = n => { let h = H.querySelector(`input[name="entry.${n}"]`); if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'entry.' + n; H.appendChild(h); } return h; };
+for (const q of document.querySelectorAll('[role="listitem"][data-entry]')) entry(q.dataset.entry);
+document.addEventListener('input', e => {
+  const q = e.target.closest('[role="listitem"][data-entry]'); if (!q || !e.target.matches('input,textarea')) return;
+  entry(q.dataset.entry).value = e.target.value; e.target.closest('.answer').classList.toggle('has', !!e.target.value);
+});
+document.addEventListener('click', e => {
+  const opt = e.target.closest('label.opt'); if (opt) {
+    e.preventDefault();
+    const q = opt.closest('[role="listitem"]');
+    const r = opt.querySelector('[role="radio"]');
+    if (r) { for (const x of q.querySelectorAll('[role="radio"]')) { x.setAttribute('aria-checked', String(x === r)); x.tabIndex = x === r ? 0 : -1; } entry(q.dataset.entry).value = r.dataset.value; }
+    const c = opt.querySelector('[role="checkbox"]');
+    if (c) { c.setAttribute('aria-checked', String(c.getAttribute('aria-checked') !== 'true')); entry(q.dataset.entry).value = [...q.querySelectorAll('[role="checkbox"][aria-checked="true"]')].map(x => x.dataset.answerValue).join(','); }
+    return;
+  }
+  // dropdown: clicking the listbox opens a separate popup layer with the options; picking one closes it
+  const pick = e.target.closest('.pop [role="option"]');
+  if (pick) {
+    const lb = document.querySelector('[role="listbox"][aria-expanded="true"]');
+    for (const o of lb.querySelectorAll('[role="option"]')) o.setAttribute('aria-selected', String(o.dataset.value === pick.dataset.value));
+    entry(lb.closest('[role="listitem"]').dataset.entry).value = pick.dataset.value;
+    lb.setAttribute('aria-expanded', 'false'); document.querySelectorAll('.pop').forEach(p => p.remove()); return;
+  }
+  const lb = e.target.closest('[role="listbox"]');
+  document.querySelectorAll('.pop').forEach(p => p.remove());
+  if (lb) {
+    const open = lb.getAttribute('aria-expanded') === 'true';
+    lb.setAttribute('aria-expanded', String(!open));
+    if (!open) {
+      const pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'presentation');
+      for (const o of lb.querySelectorAll('[role="option"]')) { const c = document.createElement('div'); c.setAttribute('role', 'option'); c.dataset.value = o.dataset.value; c.setAttribute('aria-selected', o.getAttribute('aria-selected')); c.textContent = o.textContent; pop.appendChild(c); }
+      const r = lb.getBoundingClientRect(); pop.style.left = (r.left + scrollX) + 'px'; pop.style.top = (r.top + scrollY) + 'px';
+      document.body.appendChild(pop);
+    }
+  } else document.querySelectorAll('[role="listbox"][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+});
+document.getElementById('submitBtn').addEventListener('click', () => { window.__submitted = true; });
+window.__answers = () => Object.fromEntries([...H.querySelectorAll('input')].map(h => [h.name, h.value]));
+</script>
+</body></html>

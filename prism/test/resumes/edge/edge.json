@@ -1,0 +1,125 @@
+{
+ "empty.pdf": {
+  "error": "empty"
+ },
+ "truncated.docx": {
+  "error": "damaged|could not read"
+ },
+ "random_bytes.pdf": {
+  "error": "can't be read|could not read"
+ },
+ "really_a_pdf.docx": {
+  "kind": "pdf",
+  "firstName": "Aaliyah",
+  "lastName": "Brooks"
+ },
+ "really_a_docx.pdf": {
+  "kind": "docx",
+  "firstName": "Maya",
+  "school": "Northfield University"
+ },
+ "UPPERCASE.DOCX": {
+  "kind": "docx",
+  "firstName": "Priya"
+ },
+ "password.pdf": {
+  "error": "password"
+ },
+ "no_copy_allowed.pdf": {
+  "kind": "pdf",
+  "firstName": "Maya",
+  "email": "maya.okafor@example.com"
+ },
+ "picture_only.docx": {
+  "kind": "docx",
+  "noText": true
+ },
+ "prefix_ns0.docx": {
+  "kind": "docx",
+  "firstName": "Maya",
+  "email": "maya.okafor@example.com",
+  "school": "Northfield University",
+  "experiences.length": 3
+ },
+ "default_ns.docx": {
+  "kind": "docx",
+  "firstName": "Maya",
+  "email": "maya.okafor@example.com",
+  "experiences.length": 3
+ },
+ "utf16_bom.txt": {
+  "kind": "txt",
+  "firstName": "James",
+  "lastName": "O'Connor",
+  "phone": "617-555-0177"
+ },
+ "spanish_cv.txt": {
+  "kind": "txt",
+  "firstName": "Lucía",
+  "lastName": "Ramírez Ortega",
+  "email": "lucia.ramirez@example.com",
+  "phone": "+34 612 555 019",
+  "city": "Madrid",
+  "country": "Spain",
+  "school": "Universidad de Valmont",
+  "gradYear": "2022",
+  "startYear": "2018",
+  "skills>=": [
+   "Java",
+   "Spring Boot",
+   "Python",
+   "SQL",
+   "Docker",
+   "Power BI"
+  ],
+  "otherLanguages": "Spanish, French",
+  "experiences.length": 2,
+  "experiences[0]": {
+   "company": "Contoso Ibérica",
+   "title": "Desarrolladora Backend",
+   "location": "Madrid",
+   "start": "Jan 2023",
+   "end": "Present"
+  },
+  "experiences[1]": {
+   "company": "Fabrikam Datos",
+   "title": "Becaria de Datos",
+   "start": "Jun 2022",
+   "end": "Dec 2022"
+  }
+ },
+ "long_cv.pdf": {
+  "kind": "pdf",
+  "firstName": "Tomasz",
+  "lastName": "Wiśniewski",
+  "email": "tomasz.w@example.org",
+  "school": "Riverside Institute of Technology",
+  "degree": "Doctor of Philosophy",
+  "experiences.length": 2,
+  "experiences!~": [
+   "Physical Review",
+   "Lattice"
+  ],
+  "skills>=": [
+   "C++",
+   "CUDA",
+   "MPI"
+  ],
+  "maxMs": 8000
+ },
+ "document2.docx": {
+  "kind": "docx",
+  "firstName": "Maya",
+  "school": "Northfield University",
+  "experiences.length": 3
+ },
+ "grades.xlsx": {
+  "error": "Excel or PowerPoint"
+ },
+ "resume.pages": {
+  "error": "Pages"
+ },
+ "phone_photo.jpg": {
+  "error": "picture"
+ }
+}

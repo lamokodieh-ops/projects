@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for Summer 2028 Origination Internship at Northwind Credit</title>
+<!-- A Greenhouse job board's Employment section as Prism met it on Dec. 1, 2026 (a credit firm's 2028 internship), in
+     one page. Fictional firm.
+     - each job is a .employment-form under .employment--container: company-name-N · title-N · start/end month lists and
+       year boxes · "Current role", headed by a plain "Employment" paragraph (not a heading)
+     - one "Add another" for the whole section adds the next job's block; Education has an "Add another" of its own
+     - only the first job was filled (by the current-job rules) and "Add another" was never pressed -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; }
+  .input-wrapper, .select__container { margin: 8px 0; } label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .date-row { display: flex; gap: 12px; align-items: end; } input[type=text], select { padding: 5px; min-width: 220px; }
+  .header-row { display: flex; justify-content: space-between; } .body--medium { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Summer 2028 Origination Internship</h1>
+<form id="application-form" onsubmit="return false">
+  <div class="text-input-wrapper"><div class="input-wrapper"><label for="first_name">First Name*</label><input id="first_name" type="text"></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label for="last_name">Last Name*</label><input id="last_name" type="text"></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label for="email">Email*</label><input id="email" type="text"></div></div>
+
+  <div class="employment--container" id="emp"></div>
+
+  <div class="education--container" id="edu">
+    <div class="education-form">
+      <hr><div class="header-row"><p class="body body--medium">Education</p></div>
+      <div class="text-input-wrapper"><div class="input-wrapper"><label for="school--0">School</label><input id="school--0" type="text"></div></div>
+    </div>
+    <button type="button" class="add-another-button" id="eduAdd">Add another</button>
+  </div>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const monthSel = id => `<select id="${id}"><option value="">Select...</option>${MONTHS.map(m => `<option>${m}</option>`).join('')}</select>`;
+const emp = document.getElementById('emp');
+function block(i) {
+  const d = document.createElement('div'); d.className = 'employment-form';
+  d.innerHTML = `<hr><div class="header-row"><p class="body body--medium">Employment</p><button type="button" class="icon-button icon-button--sm" aria-label="Remove employment ${i + 1}">🗑</button></div>
+    <div class="text-input-wrapper"><div class="input-wrapper"><label id="company-name-${i}-label" for="company-name-${i}">Company name</label><input id="company-name-${i}" class="input input__single-line" type="text"></div></div>
+    <div class="text-input-wrapper"><div class="input-wrapper"><label id="title-${i}-label" for="title-${i}">Title</label><input id="title-${i}" class="input input__single-line" type="text"></div></div>
+    <div class="date-row">
+      <div class="select"><div class="select__container"><label for="start-date-month-${i}">Start date month</label>${monthSel('start-date-month-' + i)}</div></div>
+      <div class="text-input-wrapper"><div class="input-wrapper"><label for="start-date-year-${i}">Start date year</label><input id="start-date-year-${i}" type="text"></div></div>
+    </div>
+    <div class="date-row">
+      <div class="select"><div class="select__container"><label for="end-date-month-${i}">End date month</label>${monthSel('end-date-month-' + i)}</div></div>
+      <div class="text-input-wrapper"><div class="input-wrapper"><label for="end-date-year-${i}">End date year</label><input id="end-date-year-${i}" type="text"></div></div>
+      <div class="checkbox"><input type="checkbox" id="current-role-${i}_1"><label for="current-role-${i}_1">Current role</label></div>
+    </div>`;
+  return d;
+}
+let n = 0;
+const add = document.createElement('button'); add.type = 'button'; add.className = 'add-another-button'; add.textContent = 'Add another';
+emp.appendChild(block(n++)); emp.appendChild(add);
+add.addEventListener('click', () => emp.insertBefore(block(n++), add));
+let eduAdds = 0;
+document.getElementById('eduAdd').addEventListener('click', () => { eduAdds++; });
+window.__read = () => ({
+  jobs: Array.from(document.querySelectorAll('.employment-form')).map((f, i) => ({
+    company: document.getElementById('company-name-' + i).value, title: document.getElementById('title-' + i).value,
+    sm: document.getElementById('start-date-month-' + i).value, sy: document.getElementById('start-date-year-' + i).value,
+    em: document.getElementById('end-date-month-' + i).value, ey: document.getElementById('end-date-year-' + i).value,
+    cur: document.getElementById('current-role-' + i + '_1').checked })),
+  eduAdds });
+</script>
+</body></html>

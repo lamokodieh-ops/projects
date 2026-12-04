@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>2027 Sophomore Internship Program - Software Engineer Intern, Foster City</title></head>
+<body><div id="root"></div>
+<script>
+// Workday renders the posting client-side a moment after load
+setTimeout(() => { document.getElementById('root').innerHTML = `
+<h2 data-automation-id="jobPostingHeader">2027 Sophomore Internship Program - Software Engineer Intern, Foster City</h2>
+<a data-automation-id="adventureButton" href="#" onclick="event.preventDefault(); document.getElementById('startModal').style.display='block'; window.__applyClicked = true;">Apply</a>
+<div id="startModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4)"><div style="background:#fff;margin:80px auto;width:420px;padding:24px"><h3>Start Your Application</h3>
+  <a data-automation-id="autofillWithResume" href="#" style="display:block;margin:8px 0">Autofill with Resume</a>
+  <a data-automation-id="applyManually" href="#" style="display:block;margin:8px 0" onclick="event.preventDefault(); window.__manual = true; location.href = '/en-US/Acme_Early_Careers/apply/applyManually';">Apply Manually</a>
+  <a data-automation-id="useMyLastApplication" href="#" style="display:block;margin:8px 0">Use My Last Application</a></div></div>
+<div data-automation-id="jobPostingDescription"><p><b>Job Description</b></p><p>At Visa, we believe exceptional talent develops over time. Our Sophomore Internship Program is designed to give high-potential students an early start, providing meaningful work experiences, mentorship, and a pathway to continue growing with Visa.</p>
+<p>As a Sophomore intern program Software Engineer Intern, you will contribute to Visa's technology teams. Some job duties: self-serve deployment of Kafka clusters using Docker and Kubernetes; developing a natural language chatbot; creating testing tools to identify system errors; designing, coding, and testing software solutions.</p>
+<p><b>Qualifications</b></p><p>Basic Qualifications: Pursuing a Bachelor's or Master's Degree in Computer Science. Graduating December 2028 – August 2029. Preferred: Java, C/C++, C#, .NET, Python, JavaScript, HTML; automation/testing tools such as Selenium, REST; software testing principles; problem-solving and analytical skills.</p></div>`; }, 1500);
+</script></body></html>

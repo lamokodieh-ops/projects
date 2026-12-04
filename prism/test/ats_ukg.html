@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opportunity Apply - Investment Analyst Intern | Meridian Mutual Insurance</title>
+<!-- A UKG Pro (UltiPro) Recruiting application (recruiting.ultipro.com/<tenant>/JobBoard/<id>/OpportunityApply):
+     a Knockout page with data-automation hooks, labels with for=, the experience and education entries as
+     role="group" boxes named by aria-label ("Experience 1", "Education 1"), dates typed as MM/YYYY into masked boxes
+     with a calendar button, a "Current position" switch, a school search box that lists matches under it, a degree
+     list, questions as radio lists and selects, and voluntary disclosures. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Investment Analyst Intern","hiringOrganization":{"@type":"Organization","name":"Meridian Mutual Insurance"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Hartford","addressRegion":"CT","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.4 "Segoe UI", Arial, sans-serif; margin: 0; background: #eef1f4; color: #222; }
+  .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 16px 26px 36px; }
+  h2 { font-size: 18px; margin-top: 26px; border-bottom: 1px solid #dde; padding-bottom: 3px; }
+  .form-group { margin: 10px 0; } .control-label { display: block; font-weight: 600; margin-bottom: 2px; } .required-asterisk { color: #b30000; }
+  .form-control { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #aab; border-radius: 3px; font: inherit; }
+  .entry { border: 1px solid #d5d9de; border-radius: 4px; margin: 10px 0; padding: 4px 14px 10px; }
+  .entry-title { font-weight: 700; margin: 6px 0; } .row { display: flex; gap: 12px; } .row > .form-group { flex: 1; }
+  .input-group { display: flex; } .input-group .btn { border: 1px solid #aab; background: #f5f5f5; }
+  .typeahead { list-style: none; margin: 0; padding: 0; border: 1px solid #999; background: #fff; position: absolute; z-index: 9; width: 60%; }
+  .typeahead li { padding: 4px 8px; cursor: pointer; } .pos { position: relative; } .radio-inline { margin-right: 14px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="container" data-automation="opportunity-apply">
+  <h1 data-automation="opportunity-title">Investment Analyst Intern</h1>
+  <p data-automation="job-description">Hartford, CT · Full time · Internship. Meridian Mutual's investment office manages a
+  fixed-income and equity portfolio for our policyholders. Summer interns support the portfolio managers with credit
+  research, Excel models and a capstone presentation.</p>
+  <form id="applyForm" data-bind="submit: submitApplication" novalidate>
+    <h2>Contact information</h2>
+    <div class="row"><div class="form-group"><label class="control-label" for="FirstName" data-automation="first-name-label">First name<span class="required-asterisk">*</span></label><input class="form-control" id="FirstName" data-automation="first-name-input" data-bind="value: FirstName"></div>
+    <div class="form-group"><label class="control-label" for="LastName" data-automation="last-name-label">Last name<span class="required-asterisk">*</span></label><input class="form-control" id="LastName" data-automation="last-name-input" data-bind="value: LastName"></div></div>
+    <div class="form-group"><label class="control-label" for="EmailAddress">Email<span class="required-asterisk">*</span></label><input class="form-control" id="EmailAddress" type="email" data-automation="email-input"></div>
+    <div class="row"><div class="form-group"><label class="control-label" for="PhoneNumber">Phone number<span class="required-asterisk">*</span></label><input class="form-control" id="PhoneNumber" type="tel" data-automation="phone-number-input"></div>
+    <div class="form-group"><label class="control-label" for="PhoneType">Phone type</label><select class="form-control" id="PhoneType" data-automation="phone-type-select"><option value="">Select</option><option>Mobile</option><option>Home</option><option>Work</option></select></div></div>
+    <div class="form-group"><label class="control-label" for="AddressLine1">Address line 1</label><input class="form-control" id="AddressLine1" data-automation="address-line-1-input"></div>
+    <div class="form-group"><label class="control-label" for="AddressLine2">Address line 2</label><input class="form-control" id="AddressLine2" data-automation="address-line-2-input"></div>
+    <div class="row"><div class="form-group"><label class="control-label" for="City">City</label><input class="form-control" id="City" data-automation="city-input"></div>
+    <div class="form-group"><label class="control-label" for="State">State</label><select class="form-control" id="State" data-automation="state-select"><option value="">Select</option><option value="CT">Connecticut</option><option value="MA">Massachusetts</option><option value="NY">New York</option><option value="RI">Rhode Island</option></select></div>
+    <div class="form-group"><label class="control-label" for="ZipCode">ZIP code</label><input class="form-control" id="ZipCode" data-automation="zip-code-input"></div></div>
+
+    <h2>Resume</h2>
+    <div class="form-group"><label class="control-label" for="ResumeFile">Upload resume<span class="required-asterisk">*</span></label><input type="file" id="ResumeFile" data-automation="resume-upload-input" accept=".pdf,.doc,.docx,.rtf,.txt"></div>
+
+    <h2>Experience</h2>
+    <div id="experienceList" data-bind="foreach: Experiences"></div>
+    <button type="button" class="btn btn-link" id="AddExperience" data-automation="add-experience-button">Add experience</button>
+
+    <h2>Education</h2>
+    <div id="educationList" data-bind="foreach: Educations"></div>
+
+    <h2>Questions</h2>
+    <div class="form-group" role="radiogroup" aria-labelledby="Q1Label"><span class="control-label" id="Q1Label">Are you legally authorized to work in the United States?<span class="required-asterisk">*</span></span><label class="radio-inline"><input type="radio" name="Q1" value="Y"> Yes</label><label class="radio-inline"><input type="radio" name="Q1" value="N"> No</label></div>
+    <div class="form-group" role="radiogroup" aria-labelledby="Q2Label"><span class="control-label" id="Q2Label">Will you now or in the future require sponsorship for employment visa status?<span class="required-asterisk">*</span></span><label class="radio-inline"><input type="radio" name="Q2" value="Y"> Yes</label><label class="radio-inline"><input type="radio" name="Q2" value="N"> No</label></div>
+    <div class="form-group"><label class="control-label" for="Q3">What is your expected graduation date?</label><input class="form-control" id="Q3" placeholder="MM/YYYY"></div>
+    <div class="form-group"><label class="control-label" for="Q4">Highest level of education completed</label><select class="form-control" id="Q4"><option value="">Select</option><option>High school diploma or GED</option><option>Some college</option><option>Associate's degree</option><option>Bachelor's degree</option><option>Master's degree</option></select></div>
+    <div class="form-group"><label class="control-label" for="Q5">Please provide your proficiency level in Microsoft Excel</label><select class="form-control" id="Q5"><option value="">Select</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+    <div class="form-group"><label class="control-label" for="Q6">Why are you interested in insurance investment management?<span class="required-asterisk">*</span></label><textarea class="form-control" id="Q6" rows="5"></textarea></div>
+
+    <h2>Voluntary disclosures</h2>
+    <div class="form-group"><label class="control-label" for="Gender">Gender</label><select class="form-control" id="Gender" data-automation="gender-select"><option value="">Select</option><option>Female</option><option>Male</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group"><label class="control-label" for="Ethnicity">Ethnicity</label><select class="form-control" id="Ethnicity" data-automation="ethnicity-select"><option value="">Select</option><option>Hispanic or Latino</option><option>Not Hispanic or Latino</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group"><label class="control-label" for="Race">Race</label><select class="form-control" id="Race" data-automation="race-select"><option value="">Select</option><option>American Indian or Alaska Native</option><option>Asian</option><option>Black or African American</option><option>Native Hawaiian or Other Pacific Islander</option><option>White</option><option>Two or more races</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group"><label class="control-label" for="Veteran">Protected veteran status</label><select class="form-control" id="Veteran" data-automation="veteran-select"><option value="">Select</option><option>I identify as one or more of the classifications of protected veteran</option><option>I am not a protected veteran</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group"><label><input type="checkbox" id="Attest" data-automation="attestation-checkbox"> I certify that the information provided in this application is true and complete.</label></div>
+    <button type="submit" class="btn btn-primary" data-automation="submit-application-button">Submit application</button>
+  </form>
+</div>
+<script>
+window.__submits = 0; window.__adds = 0;
+const SCHOOLS = ['Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Trinity College', 'University of Connecticut'];
+// a masked MM/YYYY box: digits only, "/" inserted after the month; anything that is not a month and a year is cleared on leaving
+function mask(inp) {
+  inp.addEventListener('input', () => { const d = inp.value.replace(/\D/g, '').slice(0, 6); inp.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; });
+  inp.addEventListener('blur', () => { if (inp.value && !/^(0[1-9]|1[0-2])\/\d{4}$/.test(inp.value)) inp.value = ''; });
+}
+function addExperience() {
+  const list = document.getElementById('experienceList'), n = list.children.length + 1, p = 'Experience' + n;
+  const d = document.createElement('div'); d.className = 'entry'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Experience ' + n); d.dataset.automation = 'experience-item';
+  d.innerHTML = `<div class="row"><div class="form-group"><label class="control-label" for="${p}_Employer">Employer<span class="required-asterisk">*</span></label><input class="form-control" id="${p}_Employer" data-automation="experience-employer-input"></div>
+    <div class="form-group"><label class="control-label" for="${p}_JobTitle">Job title<span class="required-asterisk">*</span></label><input class="form-control" id="${p}_JobTitle" data-automation="experience-job-title-input"></div></div>
+    <div class="row"><div class="form-group"><label class="control-label" for="${p}_StartDate">Start date</label><div class="input-group"><input class="form-control" id="${p}_StartDate" placeholder="MM/YYYY" data-automation="experience-start-date-input"><button type="button" class="btn" aria-label="Choose date">📅</button></div></div>
+    <div class="form-group"><label class="control-label" for="${p}_EndDate">End date</label><div class="input-group"><input class="form-control" id="${p}_EndDate" placeholder="MM/YYYY" data-automation="experience-end-date-input"><button type="button" class="btn" aria-label="Choose date">📅</button></div></div></div>
+    <div class="form-group"><label><input type="checkbox" id="${p}_Current" data-automation="experience-current-checkbox"> Current position</label></div>
+    <div class="form-group"><label class="control-label" for="${p}_Description">Description</label><textarea class="form-control" id="${p}_Description" rows="3"></textarea></div>
+    ${n > 1 ? `<button type="button" class="btn btn-link rm" data-automation="remove-experience-button">Remove</button>` : ''}`;
+  const rm = d.querySelector('.rm'); if (rm) rm.onclick = () => d.remove();
+  list.appendChild(d);
+  d.querySelectorAll('[placeholder="MM/YYYY"]').forEach(mask);
+}
+function addEducation() {
+  const list = document.getElementById('educationList'), n = list.children.length + 1, p = 'Education' + n;
+  const d = document.createElement('div'); d.className = 'entry'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Education ' + n);
+  d.innerHTML = `<div class="form-group pos"><label class="control-label" for="${p}_School">School<span class="required-asterisk">*</span></label><input class="form-control" id="${p}_School" placeholder="Start typing to search" autocomplete="off" data-automation="education-school-input"><ul class="typeahead" hidden></ul></div>
+    <div class="row"><div class="form-group"><label class="control-label" for="${p}_Degree">Degree</label><select class="form-control" id="${p}_Degree"><option value="">Select</option><option>Associates Degree</option><option>Bachelors Degree</option><option>Masters Degree</option><option>Doctorate</option><option>High School</option></select></div>
+    <div class="form-group"><label class="control-label" for="${p}_Major">Major</label><input class="form-control" id="${p}_Major"></div></div>
+    <div class="row"><div class="form-group"><label class="control-label" for="${p}_GraduationDate">Graduation date</label><input class="form-control" id="${p}_GraduationDate" placeholder="MM/YYYY"></div>
+    <div class="form-group"><label class="control-label" for="${p}_GPA">GPA</label><input class="form-control" id="${p}_GPA"></div></div>`;
+  list.appendChild(d);
+  d.querySelectorAll('[placeholder="MM/YYYY"]').forEach(mask);
+  const inp = d.querySelector(`#${p}_School`), ul = d.querySelector('.typeahead'); let t = 0;
+  inp.addEventListener('input', () => { clearTimeout(t); const q = inp.value.trim().toLowerCase(); if (q.length < 3) { ul.hidden = true; return; }
+    t = setTimeout(() => { ul.innerHTML = ''; for (const s of SCHOOLS.filter(s => s.toLowerCase().includes(q))) { const li = document.createElement('li'); li.textContent = s; li.addEventListener('mousedown', e => { e.preventDefault(); inp.value = s; ul.hidden = true; }); ul.appendChild(li); } ul.hidden = !ul.children.length; }, 250); });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
+}
+addExperience(); addEducation();
+document.getElementById('AddExperience').onclick = () => { window.__adds++; addExperience(); };
+document.getElementById('Q3').addEventListener('blur', function () { if (this.value && !/^\d{2}\/\d{4}$/.test(this.value)) this.value = ''; });
+document.getElementById('applyForm').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const v = id => { const e = document.getElementById(id); return !e ? null : e.type === 'checkbox' ? e.checked : e.type === 'file' ? Array.from(e.files || []).map(f => f.name).join('|') : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const r = n => { const x = document.querySelector(`input[name="${n}"]:checked`); return x ? x.parentElement.textContent.trim() : ''; };
+  return { first: v('FirstName'), last: v('LastName'), email: v('EmailAddress'), phone: v('PhoneNumber'), phoneType: v('PhoneType'), address1: v('AddressLine1'), address2: v('AddressLine2'), city: v('City'), state: v('State'), zip: v('ZipCode'), resume: v('ResumeFile'),
+    jobs: Array.from(document.querySelectorAll('#experienceList > .entry')).map((b, i) => { const p = 'Experience' + (i + 1); return { employer: v(p + '_Employer'), title: v(p + '_JobTitle'), start: v(p + '_StartDate'), end: v(p + '_EndDate'), current: v(p + '_Current'), desc: v(p + '_Description') }; }),
+    edu: Array.from(document.querySelectorAll('#educationList > .entry')).map((b, i) => { const p = 'Education' + (i + 1); return { school: v(p + '_School'), degree: v(p + '_Degree'), major: v(p + '_Major'), grad: v(p + '_GraduationDate'), gpa: v(p + '_GPA') }; }),
+    auth: r('Q1'), sponsor: r('Q2'), gradDate: v('Q3'), eduLevel: v('Q4'), excel: v('Q5'), essay: v('Q6'), gender: v('Gender'), ethnicity: v('Ethnicity'), race: v('Race'), veteran: v('Veteran'), attest: v('Attest'), adds: window.__adds, submits: window.__submits };
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// Stand-in for the `claude` command, for testing the Prism bridge without Claude Code.
+// It answers like `claude -p --output-format json` and never touches the network.
+//
+// Pick a behaviour with STUB_CLAUDE_MODE, or per request with a marker in the
+// prompt such as [[stub:limit]] or [[stub:slow:5]] (the marker wins):
+//   ok (default)   answers "Echo: <prompt> | System: <system prompt>"
+//   not-signed-in  is_error result "Not logged in · Please run /login", exit 1
+//   limit          is_error result "Claude AI usage limit reached|<epoch>", exit 1
+//   no-access      is_error result about the organisation, exit 1
+//   slow:N         waits N seconds, then answers
+//   hang           never answers; also starts a child process that never ends
+//   crash          stderr only, exit 2
+//   badflag        "error: unknown option" on stderr, exit 1 (an old claude)
+//   huge           answer of about 1.2 MB
+//   nonjson        plain text instead of JSON, exit 0
+//   maxturns       error_max_turns result, exit 1
+// `claude --version` prints a version; `claude auth status` answers from
+// STUB_CLAUDE_AUTH (claude.ai | none | api_key | missing).
+//
+// If STUB_CLAUDE_LOG is set, every call appends one JSON line with argv, cwd,
+// the files in cwd, the system prompt file, stdin size and the env switches,
+// so tests can check exactly how the host ran it. Prompt text is not logged.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const argv = process.argv.slice(2);
+const ENV_KEYS = ['CLAUDE_CODE_SAFE_MODE', 'CLAUDE_CODE_DISABLE_CLAUDE_MDS', 'CLAUDE_CODE_DISABLE_AUTO_MEMORY',
+  'CLAUDE_CODE_SKIP_PROMPT_HISTORY', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'PRISM_ORIGIN'];
+
+function log(extra) {
+  const file = process.env.STUB_CLAUDE_LOG;
+  if (!file) return;
+  let files = [];
+  try { files = fs.readdirSync(process.cwd()).sort().slice(0, 50); } catch {}
+  const env = {};
+  for (const k of ENV_KEYS) env[k] = process.env[k] === undefined ? null : process.env[k];
+  fs.appendFileSync(file, JSON.stringify({ argv, cwd: process.cwd(), files, env, pid: process.pid, ...extra }) + '\n');
+}
+
+function flag(name) {
+  const i = argv.indexOf(name);
+  return i >= 0 && i + 1 < argv.length ? argv[i + 1] : undefined;
+}
+
+if (argv[0] === '--version' || argv[0] === '-v') {
+  log({ cmd: 'version' });
+  process.stdout.write('2.1.300 (Claude Code)\n');
+  process.exit(0);
+}
+
+if (argv[0] === 'auth' && argv[1] === 'status') {
+  log({ cmd: 'auth' });
+  const how = process.env.STUB_CLAUDE_AUTH || 'claude.ai';
+  if (how === 'missing') { process.stderr.write("error: unknown command 'auth'\n"); process.exit(1); }
+  const loggedIn = how !== 'none';
+  process.stdout.write(JSON.stringify({ loggedIn, authMethod: how, apiProvider: 'firstParty' }) + '\n');
+  process.exit(loggedIn ? 0 : 1);
+}
+
+if (!argv.includes('-p') && !argv.includes('--print')) {
+  log({ cmd: 'other' });
+  process.stderr.write('stub claude: only -p, --version and auth status are supported\n');
+  process.exit(2);
+}
+
+const chunks = [];
+process.stdin.on('data', (c) => chunks.push(c));
+process.stdin.on('end', () => main(Buffer.concat(chunks)));
+
+function result(text, extra = {}) {
+  return JSON.stringify({
+    type: 'result', subtype: 'success', is_error: false, duration_ms: 1234, duration_api_ms: 1100, num_turns: 1,
+    result: text, session_id: '00000000-0000-4000-8000-000000000000', total_cost_usd: 0.0123,
+    usage: { input_tokens: 42, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 7 },
+    modelUsage: { 'claude-stub-5': { inputTokens: 42, outputTokens: 7, costUSD: 0.0123 } },
+    permission_denials: [], ...extra,
+  }) + '\n';
+}
+
+function fail(text, code = 1, subtype = 'success') {
+  process.stdout.write(result(text, { is_error: true, subtype }));
+  process.exit(code);
+}
+
+function main(input) {
+  const prompt = input.toString('utf8');
+  const spFile = flag('--system-prompt-file');
+  let system = null;
+  try { if (spFile) system = fs.readFileSync(path.resolve(process.cwd(), spFile), 'utf8'); } catch { system = null; }
+  let mcp = null;
+  try { const m = flag('--mcp-config'); if (m) mcp = fs.readFileSync(path.resolve(process.cwd(), m), 'utf8'); } catch { mcp = null; }
+  const marker = /\[\[stub:([a-z-]+)(?::(\d+))?\]\]/.exec(prompt);
+  const mode = marker ? marker[1] : (process.env.STUB_CLAUDE_MODE || 'ok').split(':')[0];
+  const n = marker ? Number(marker[2] || 0) : Number((process.env.STUB_CLAUDE_MODE || '').split(':')[1] || 0);
+  log({ cmd: 'print', mode, stdinBytes: input.length, systemPrompt: system, mcpConfig: mcp, stdinHasBom: input[0] === 0xef });
+
+  const answer = () => process.stdout.write(result('Echo: ' + prompt + ' | System: ' + (system ?? '(none)')));
+  switch (mode) {
+    case 'ok': answer(); process.exit(0); break;
+    case 'not-signed-in': fail('Not logged in · Please run /login'); break;
+    case 'limit': fail('Claude AI usage limit reached|1763337600'); break;
+    case 'no-access': fail('API Error: 403 {"type":"error","error":{"type":"permission_error","message":"OAuth authentication is currently not allowed for this organization."}} (oauth_org_not_allowed)'); break;
+    case 'slow': setTimeout(() => { answer(); process.exit(0); }, n * 1000); break;
+    case 'hang': {
+      const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
+      log({ cmd: 'hang-child', childPid: child.pid });
+      setInterval(() => {}, 1000);
+      break;
+    }
+    case 'crash': process.stderr.write('Error: stub crashed on purpose\n'); process.exit(2); break;
+    case 'badflag': process.stderr.write("error: unknown option '--disable-slash-commands'\n"); process.exit(1); break;
+    case 'huge': process.stdout.write(result('x'.repeat(1200 * 1024)), () => process.exit(0)); break;   // (exit only once the pipe has it all)
+    case 'nonjson': process.stdout.write('hello, not json\n'); process.exit(0); break;
+    case 'maxturns': fail('', 1, 'error_max_turns'); break;
+    default: process.stderr.write('stub claude: unknown mode ' + mode + '\n'); process.exit(3);
+  }
+}

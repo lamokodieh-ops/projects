@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Apply for Litware Securities Spark – U.S. - Litware Securities</title>
+<style>body{font:15px system-ui;margin:24px;max-width:760px}h2{margin-top:28px}label{display:block;font-weight:600;margin-top:10px}.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1 1 220px}input,textarea,select{width:100%;box-sizing:border-box;padding:6px}button{margin-top:12px}</style></head><body>
+<h1>Litware Securities Spark – U.S.</h1>
+<p>A two-day program for first- and second-year students. The form below is built the way some firms build their own: a repeated block is numbered in its field names (employment.0.title, employment.1.title …), not in a heading.</p>
+<form id="app" novalidate>
+<div class="flex w-full flex-col gap-6"><h2>Personal <span>Information</span></h2>
+  <div class="row"><div><label for="_r_a_"><span>First Name</span><span aria-hidden="true">*</span></label><div><input id="_r_a_" name="firstName" value=""></div></div>
+  <div><label for="_r_b_"><span>Last Name</span><span aria-hidden="true">*</span></label><div><input id="_r_b_" name="lastName" value=""></div></div></div>
+  <div class="row"><div><label for="_r_d_"><span>Email Address</span><span aria-hidden="true">*</span></label><div><input id="_r_d_" type="email" name="email" value=""></div></div>
+  <div><label for="_r_e_"><span>Phone Number</span></label><div><input id="_r_e_" type="tel" name="phones" value=""></div></div></div>
+</div>
+<div class="flex w-full flex-col gap-6"><h2>Education <span>History</span></h2>
+  <div class="row"><div><label for="_r_i_"><span>College / University / School</span><span aria-hidden="true">*</span></label><div><input id="_r_i_" name="education.0.school" value=""></div></div>
+  <div><label for="_r_o_"><span>GPA</span><span aria-hidden="true">*</span></label><div><input id="_r_o_" name="education.0.gpaValue" value=""></div></div></div>
+  <div class="row"><div><label for="_r_r_"><span>Start Date</span><span aria-hidden="true">*</span></label><div><input inputmode="search" placeholder="mm/dd/yyyy" id="_r_r_" type="date" name="education.0.from"><button type="button" aria-label="Open date picker"></button></div></div>
+  <div><label for="_r_s_"><span>Graduation Date</span><span aria-hidden="true">*</span></label><div><input inputmode="search" placeholder="mm/dd/yyyy" id="_r_s_" type="date" name="education.0.to"><button type="button" aria-label="Open date picker"></button></div></div></div>
+</div>
+<div class="flex w-full flex-col gap-6" id="employment"><h2>Employment <span>History</span></h2>
+  <div id="blocks"></div>
+  <div><div><button type="button" id="addExp"><span aria-hidden="true"></span><span><span aria-hidden="true">Add Experience</span><span>Add Experience</span><span aria-hidden="true">Add Experience</span></span></button></div>
+  <div><div><label for="_r_13_"><span></span><span aria-hidden="true">*</span></label><div><input type="checkbox" id="_r_13_"><label for="_r_13_"><span>I have checked and verified the above information is correct.</span></label></div></div></div></div>
+</div>
+<button type="submit" id="submit">Submit Application</button>
+</form>
+<script>
+// one block per entry, numbered in the field names; the Description box has an id but no name (as on the real form)
+let n = 0; window.__submits = 0; window.__adds = 0;
+function block(i) {
+  const d = document.createElement('div'); d.dataset.block = i;
+  d.innerHTML = `<div class="row"><div><label for="t${i}"><span>Job Title</span><span aria-hidden="true">*</span></label><div><input inputmode="search" placeholder="E.g. Software Developer" id="t${i}" value="" name="employment.${i}.title"></div></div>
+    <div><label for="c${i}"><span>Company</span><span aria-hidden="true">*</span></label><div><div><input id="c${i}" placeholder="E.g. ACME Inc." autocomplete="off" role="combobox" aria-haspopup="listbox" aria-autocomplete="list" aria-expanded="false" type="text" value="" name="employment.${i}.company"></div></div></div></div>
+    <div class="row"><div><label for="f${i}"><span>From</span><span aria-hidden="true">*</span></label><div><input inputmode="search" placeholder="mm/dd/yyyy" id="f${i}" type="date" value="" name="employment.${i}.from"><button type="button" aria-label="Open date picker"></button></div></div>
+    <div><label for="e${i}"><span>To (Leave empty if currently employed)</span></label><div><input inputmode="search" placeholder="mm/dd/yyyy" id="e${i}" type="date" value="" name="employment.${i}.to"><button type="button" aria-label="Open date picker"></button></div></div></div>
+    <div><label for="description-${i}"><span>Description</span><span aria-hidden="true">*</span></label><div><textarea rows="4" id="description-${i}"></textarea></div></div>` + (i ? `<button type="button" class="rm" aria-label="Remove experience ${i + 1}">Remove</button>` : '');
+  const rm = d.querySelector('.rm'); if (rm) rm.onclick = () => d.remove();
+  return d;
+}
+const blocks = document.getElementById('blocks'); blocks.appendChild(block(n++));
+document.getElementById('addExp').onclick = () => { window.__adds++; blocks.appendChild(block(n++)); };
+document.getElementById('app').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => ({ first: document.getElementById('_r_a_').value, email: document.getElementById('_r_d_').value, school: document.getElementById('_r_i_').value, gpa: document.getElementById('_r_o_').value, eduFrom: document.getElementById('_r_r_').value, eduTo: document.getElementById('_r_s_').value, verified: document.getElementById('_r_13_').checked, adds: window.__adds, submits: window.__submits,
+  jobs: [...blocks.children].map(b => ({ title: b.querySelector('[name$=".title"]').value, company: b.querySelector('[name$=".company"]').value, from: b.querySelector('[name$=".from"]').value, to: b.querySelector('[name$=".to"]').value, description: b.querySelector('textarea').value })) });
+</script>
+</body></html>

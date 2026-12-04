@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism</title>
+  <link rel="stylesheet" href="../ui/glass.css">
+  <link rel="stylesheet" href="../ui/bits.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-mode="tech">
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="" width="22" height="22">
+      <span>Prism</span>
+    </div>
+    <!-- two toggle buttons (one is pressed), like the card's switch: a tab list here had no panels to go with it -->
+    <div class="mode" role="group" aria-label="Mode: which resume and profile Prism uses">
+      <button type="button" class="mode-btn" data-mode="tech" aria-pressed="true">Tech</button>
+      <button type="button" class="mode-btn" data-mode="finance" aria-pressed="false">Finance</button>
+    </div>
+    <button class="icon-btn" id="dashBtn" title="Tracker &amp; job alerts" aria-label="Tracker and job alerts">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- one tab stop for the strip: the arrow keys move between tabs (popup.js) -->
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="tab active" id="tab-fill" data-tab="fill" role="tab" aria-selected="true" aria-controls="panel-fill">Fill</button>
+    <button type="button" class="tab" id="tab-essays" data-tab="essays" role="tab" aria-selected="false" aria-controls="panel-essays" tabindex="-1">Essays <span class="badge" id="essayBadge" hidden>0</span></button>
+    <button type="button" class="tab" id="tab-learned" data-tab="learned" role="tab" aria-selected="false" aria-controls="panel-learned" tabindex="-1">Learned</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-fill" role="tabpanel" aria-labelledby="tab-fill">
+      <div class="target">
+        <div class="target-label">Current page</div>
+        <div class="target-host" id="pageHost">—</div>
+      </div>
+      <div class="notice" id="hiddenNotice" hidden>The Prism card is hidden on this site. <button class="ghost small" id="unhideBtn">Show it again</button></div>
+      <button class="primary" id="scanBtn">
+        <span class="btn-label">Scan &amp; fill this page</span>
+        <span class="spinner" hidden></span>
+      </button>
+      <div class="notice" id="setupNotice" hidden></div>
+      <section class="cover-box" id="coverBox" aria-labelledby="coverTitle" hidden>
+        <!-- View / Hide sits with the title (it opens the letter right under it); the three actions then fit one row -->
+        <div class="cover-head"><span class="cover-name"><span class="cover-title" id="coverTitle">Cover letter</span> <span class="cover-for" id="coverFor"></span></span>
+          <button class="ghost small" id="coverView" aria-expanded="false" aria-controls="coverText">View</button></div>
+        <div class="cover-meta" id="coverMeta"></div>
+        <pre class="cover-text" id="coverText" tabindex="0" hidden></pre>
+        <div class="cover-actions">
+          <button class="ghost small" id="coverCopy">Copy</button>
+          <button class="ghost small" id="coverDl">Download .docx</button>
+          <button class="ghost small" id="coverOpen" title="Open it in AI documents to edit">Edit</button>
+        </div>
+        <div class="cover-others" id="coverOthers" hidden></div>
+      </section>
+      <div class="chips" id="summary" hidden></div>
+      <div class="list" id="fieldList"></div>
+      <div class="row" id="fillActions" hidden>
+        <button class="ghost" id="undoBtn">Undo fill</button>
+        <button class="ghost" id="rescanBtn">Fill again</button>
+      </div>
+      <div class="row">
+        <button class="ghost" id="importBtn" title="Read the details already on this page (e.g. your Simplify, LinkedIn or Workday profile) into your Prism profile">Import from this page</button>
+      </div>
+      <div id="importPanel" hidden></div>
+    </section>
+
+    <section class="panel" id="panel-essays" role="tabpanel" aria-labelledby="tab-essays">
+      <div class="empty" id="essayEmpty">Scan a page first. Long-answer questions will show up here.</div>
+      <div class="list" id="essayList"></div>
+    </section>
+
+    <section class="panel" id="panel-learned" role="tabpanel" aria-labelledby="tab-learned">
+      <label class="switch-row">
+        <span>Learn from what I type</span>
+        <input type="checkbox" id="learnToggle" role="switch">
+      </label>
+      <div class="muted small" id="learnedCount">—</div>
+      <div class="list" id="learnedList"></div>
+      <div class="row">
+        <button class="ghost" id="manageLearned">Manage all in settings</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="status" id="status" role="status" aria-live="polite" aria-atomic="true"><span class="st-text">Ready.</span></footer>
+
+  <script src="../lib/util.js"></script>
+  <script src="../lib/mapper.js"></script>
+  <script src="../lib/prompts.js"></script>
+  <script src="../lib/answers.js"></script>
+  <script src="../data/coverLetters.js"></script>
+  <script src="../lib/docx.js"></script>
+  <script src="../lib/brain.js"></script>
+  <script src="../ui/glass.js"></script>
+  <script src="../ui/bits.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

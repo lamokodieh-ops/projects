@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2028 NY Summer Internship @ Fabrikam Advisors</title>
+<!-- An advisory firm's Ashby application as Prism met it on Dec. 1, 2026, in one page. Fictional firm.
+     - each Yes / No question is two buttons with a tick box beside them that only mirrors them (checked = Yes). The tick
+       box is hidden by its look (no size, no opacity), not by display:none, and is out of the tab order.
+     - Prism read the tick box as a question of its own and ticked it, so "Are you currently or have you ever been a
+       registered representative in the securities industry?" ended up Yes -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; }
+  .entry { margin: 14px 0; } label { display: block; font-weight: 600; margin-bottom: 6px; }
+  ._yesno { display: flex; gap: 0; position: relative; } ._yesno button { padding: 6px 14px; border: 1px solid #99a; background: #fff; }
+  ._yesno button._active { background: #1b2a5e; color: #fff; }
+  ._input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; pointer-events: none; }
+  input[type=text], input[type=email] { padding: 5px; min-width: 260px; }
+</style>
+</head>
+<body>
+<h1>2028 NY Summer Internship</h1>
+<form onsubmit="return false">
+  <div class="entry ashby-application-form-field-entry"><label for="_systemfield_name">First and last name</label><input id="_systemfield_name" name="_systemfield_name" type="text"></div>
+  <div class="entry ashby-application-form-field-entry"><label for="_systemfield_email">Email</label><input id="_systemfield_email" name="_systemfield_email" type="email"></div>
+  <div class="entry ashby-application-form-field-entry"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel"></div>
+  <div class="entry ashby-application-form-field-entry"><label for="school">School / University</label><input id="school" name="school" type="text"></div>
+  <div class="entry ashby-application-form-field-entry"><label for="_systemfield_resume">Please upload your resume</label><input id="_systemfield_resume" name="_systemfield_resume" type="file"></div>
+  <h3>Work Authorization</h3>
+  <div id="q"></div>
+  <button type="submit">Submit Application</button>
+</form>
+<script>
+const QS = [
+  ['rr', 'Are you currently or have you ever been a registered representative in the securities industry?'],
+  ['auth', 'Are you authorized to work in the United States?'],
+  ['future', 'Will you in the future require sponsorship for employment visa status?']
+];
+const host = document.getElementById('q');
+for (const [k, text] of QS) {
+  const d = document.createElement('div'); d.className = 'entry ashby-application-form-field-entry';
+  d.innerHTML = `<label class="_heading _required" for="${k}-uuid">${text}<span>*</span></label>
+    <div class="_container _yesno ashby-application-form-input-yesno"><button type="submit" class="_option ashby-application-form-input-yesno">Yes</button><button type="submit" class="_option ashby-application-form-input-yesno">No</button><input type="checkbox" id="${k}-uuid" name="${k}-uuid" class="_input" tabindex="-1"></div>`;
+  host.appendChild(d);
+  const [yes, no] = d.querySelectorAll('button'), box = d.querySelector('input');
+  const show = v => { yes.classList.toggle('_active', v === true); no.classList.toggle('_active', v === false); yes.setAttribute('aria-pressed', String(v === true)); no.setAttribute('aria-pressed', String(v === false)); };
+  yes.addEventListener('click', e => { e.preventDefault(); box.checked = true; show(true); });
+  no.addEventListener('click', e => { e.preventDefault(); box.checked = false; show(false); });
+  // the mirror also works the other way: ticking the box picks Yes, as on Ashby
+  box.addEventListener('change', () => show(box.checked));
+  box.addEventListener('click', () => setTimeout(() => show(box.checked), 0));
+}
+window.__read = () => Object.fromEntries(QS.map(([k]) => { const d = document.getElementById(k + '-uuid').closest('.entry'); const a = d.querySelector('button._active'); return [k, a ? a.textContent : '']; }));
+</script>
+</body></html>

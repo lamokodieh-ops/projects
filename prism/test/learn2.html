@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Data Analyst Intern - Application - Contoso Analytics</title>
+<style>body{font:15px system-ui;margin:24px;max-width:520px}label,legend{display:block;margin-top:12px;font-weight:600}.opt{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer;width:200px}.opt .dot{width:14px;height:14px;border:1px solid #555;border-radius:50%}.opt.on .dot{background:#333}</style></head><body>
+<h1>Data Analyst Intern</h1><h2>Apply for this job</h2>
+<p>Contoso Analytics is hiring a data analyst intern for summer 2027. Fill in the form below.</p>
+<form id="app">
+<label for="fn">First Name</label><input id="fn" name="first_name">
+<label for="em">Email</label><input id="em" type="email" name="email">
+<label for="ph">Phone</label><input id="ph" type="tel" name="phone">
+<label for="school">School</label><input id="school" name="school">
+<label for="web">Website</label><input id="web" name="website">
+<label for="rel">Are you willing to relocate?</label><select id="rel"><option value="">Select</option><option>Yes</option><option>No</option></select>
+<label for="hear">How did you hear about this opportunity?</label><select id="hear"><option value="">Select</option><option>LinkedIn</option><option>Handshake</option><option>Company website</option></select>
+<fieldset><legend>Are you legally authorized to work in the United States?</legend>
+  <label style="font-weight:400"><input type="radio" name="auth" value="1"> Yes</label><label style="font-weight:400"><input type="radio" name="auth" value="0"> No</label></fieldset>
+<label for="club">Which campus club are you most involved in?</label><input id="club">
+<label for="team">Which team do you root for?</label><input id="team">
+<!-- styled radios: no <label>, a hidden input and a row you click -->
+<fieldset id="shiftBox"><legend>Which shift do you prefer?</legend>
+  <div class="opt" data-v="Early"><input type="radio" name="shift" value="Early" style="position:absolute;opacity:0;width:1px;height:1px"><span class="dot"></span><span>Early</span></div>
+  <div class="opt" data-v="Late"><input type="radio" name="shift" value="Late" style="position:absolute;opacity:0;width:1px;height:1px"><span class="dot"></span><span>Late</span></div>
+  <div class="opt" data-v="Night"><input type="radio" name="shift" value="Night" style="position:absolute;opacity:0;width:1px;height:1px"><span class="dot"></span><span>Night</span></div>
+  <div class="opt" data-v="Any"><input type="radio" name="shift" value="Any" style="position:absolute;opacity:0;width:1px;height:1px"><span class="dot"></span><span>Any</span></div>
+</fieldset>
+<button type="button" id="next">Next</button>
+</form>
+<script>
+// what a website does to its own form, none of it by the person applying:
+// 1) a phone mask rewrites the number and announces it with a change event
+const ph = document.getElementById('ph');
+ph.addEventListener('input', () => { const d = ph.value.replace(/\D/g, '').slice(-10); if (d.length === 10) setTimeout(() => { ph.value = `+1 (${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`; ph.dispatchEvent(new Event('change', { bubbles: true })); window.__masked = true; }, 60); });
+// 2) the styled radios: a click on the row checks the hidden input through a script click()
+document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', e => { if (e.target.tagName === 'INPUT') return; o.querySelector('input').click(); }));
+document.querySelectorAll('input[name=shift]').forEach(r => r.addEventListener('change', () => document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o.querySelector('input').checked))));
+// 3) a "resume parser" that lands after the form was filled: it rewrites School, empties Website and ticks a radio —
+//    with change events, like a framework would (started by the test: window.__siteActs())
+window.__siteActs = () => {
+  const school = document.getElementById('school'); school.value = 'Aalto University'; school.dispatchEvent(new Event('input', { bubbles: true })); school.dispatchEvent(new Event('change', { bubbles: true }));
+  const web = document.getElementById('web'); web.value = ''; web.dispatchEvent(new Event('input', { bubbles: true })); web.dispatchEvent(new Event('change', { bubbles: true }));
+  document.querySelector('input[name=shift][value=Night]').click();          // a script's click(): its change event is "trusted"
+  const hear = document.getElementById('hear'); hear.value = 'Company website'; hear.dispatchEvent(new Event('change', { bubbles: true }));
+  window.__acted = true;
+};
+window.__read = () => ({ fn: document.getElementById('fn').value, ph: ph.value, school: document.getElementById('school').value, web: document.getElementById('web').value, rel: document.getElementById('rel').value, hear: document.getElementById('hear').value,
+  auth: (document.querySelector('input[name=auth]:checked') || {}).value || '', club: document.getElementById('club').value, team: document.getElementById('team').value, shift: (document.querySelector('input[name=shift]:checked') || {}).value || '' });
+</script>
+</body></html>

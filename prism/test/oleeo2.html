@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Application 2028 Restructuring Advisory Summer Analyst – NY - Fabrikam Partners</title>
+<!-- An advisory firm's tal.net (Oleeo) application as Prism met it on Dec. 1, 2026, in one page. Fictional firm.
+     - the phone's country code list gives Canada and the United States the same value ("1"): setting the value picked
+       Canada, the first of them
+     - the mailing country list has "United States Minor Outlying Islands" before "United States of America", and its
+       state list loads only once a country is chosen
+     - "Subject / Major 1" and "Subject / Major 2": a double major goes one in each (both got the first)
+     - the graduation date is two lists labelled only "Month" and "Year" under "Please enter your graduation date."
+       (a model put December 2026)
+     - "Result Scale" → "GPA Scale Out Of" → "Result" over "GPA 3.5 /4 · GPA 3.6 /4 …", each list shown by the one before
+     - a dropdown's own "— Type to Search —" box is part of that list, not a question (it was listed as "needs you") -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; }
+  .form-group { margin: 12px 0; } label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input[type=text], input[type=email], select { padding: 5px; min-width: 260px; }
+  .dropdown-search { border: 1px solid #aaa; padding: 6px; width: 300px; }
+</style>
+</head>
+<body>
+<h1>Application 2028 Restructuring Advisory Summer Analyst – NY</h1>
+<p>Fabrikam Partners is hiring 2028 summer analysts for its New York restructuring team. Apply below.</p>
+<form id="eform" onsubmit="return false">
+  <h2>Personal Information</h2>
+  <div class="form-group"><label for="title">Title</label><select id="title"><option value="">Select</option><option>Miss</option><option>Ms.</option><option>Mrs.</option><option>Mr.</option></select></div>
+  <div class="form-group"><label for="first">First name *</label><input id="first" type="text"></div>
+  <div class="form-group"><label for="pref">Preferred first name</label><input id="pref" type="text"></div>
+  <div class="form-group"><label for="middle">Middle name</label><input id="middle" type="text"></div>
+  <div class="form-group"><label for="last">Last name *</label><input id="last" type="text"></div>
+  <div class="form-group"><label for="email">Email *</label><input id="email" type="email"></div>
+  <div class="form-group"><label for="phone">Phone number (mobile) *</label><input id="phone" type="text">
+    <label for="dial" class="sr-only">Country Code</label>
+    <select id="dial"><option value="">Choose one...</option><option value="93">Afghanistan +93</option><option value="1">Canada +1</option><option value="233">Ghana +233</option><option value="44">United Kingdom +44</option><option value="1">United States of America +1</option><option value="1">United States Minor Outlying Islands +1</option><option value="1">Virgin Islands, U.S. +1</option></select></div>
+
+  <h3>Mailing Address</h3>
+  <p>Please make sure it is correct for the upcoming school year as this is the address we will send communication to.</p>
+  <div class="form-group"><label for="country">Country *</label><select id="country"><option value="">Select</option><option value="CA">Canada</option><option value="GH">Ghana</option><option value="GB">United Kingdom</option><option value="UM">United States Minor Outlying Islands</option><option value="US">United States of America</option><option value="UY">Uruguay</option></select></div>
+  <div class="form-group"><label for="addr1">Address line 1 *</label><input id="addr1" type="text"></div>
+  <div class="form-group"><label for="addr2">Address line 2</label><input id="addr2" type="text"></div>
+  <div class="form-group"><label for="city">City/Town *</label><input id="city" type="text"></div>
+  <div class="form-group"><label for="state">County / State / Province *</label><select id="state"><option value="">Select</option></select></div>
+  <div class="form-group"><label for="zip">Postcode/Zipcode *</label><input id="zip" type="text"></div>
+  <div class="dropdown-search"><label for="srch">— Type to Search —</label><input id="srch" type="text"></div>
+
+  <h2>Current/Most Recent University/School</h2>
+  <div class="form-group"><label for="maj1">Subject / Major 1 *</label><select id="maj1"><option value="">Select</option><option>Accounting</option><option>Computer Science</option><option>Economics</option><option>Engineering - Computer</option><option>Mathematics</option><option>Other</option></select></div>
+  <div class="form-group"><label for="maj2">Subject / Major 2</label><select id="maj2"><option value="">Select</option><option>Accounting</option><option>Computer Science</option><option>Economics</option><option>Engineering - Computer</option><option>Mathematics</option><option>Other</option></select></div>
+  <div class="form-group"><label for="grad">Have you graduated? *</label><select id="grad"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+  <div class="form-group"><p>Please enter your graduation date.</p>
+    <label for="gm" class="sr-only">Month</label><select id="gm"><option value="">mm</option></select>
+    <label for="gy" class="sr-only">Year</label><select id="gy"><option value="">yyyy</option></select></div>
+  <h3>Results</h3>
+  <div class="form-group"><label for="scale">Result Scale *</label><select id="scale"><option value="">Select</option><option>GPA</option><option>0 - 100 score</option><option>0.0 to 10.0</option><option>Numeric scale out of</option><option>Other</option></select></div>
+  <div class="form-group" id="outofBox" style="display:none"><label for="outof">GPA Scale Out Of *</label><select id="outof"><option value="">Select</option><option>GPA out of 4</option><option>GPA out of 4.3</option><option>GPA out of 5</option><option>Other</option></select></div>
+  <div class="form-group" id="resultBox" style="display:none"><label for="result">Result *</label><select id="result"><option value="">Select</option></select></div>
+  <button type="submit">Save and Continue</button>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+['January','February','March','April','May','June','July','August','September','October','November','December'].forEach(m => $('gm').add(new Option(m, m)));
+for (let y = 2022; y <= 2030; y++) $('gy').add(new Option(String(y), String(y)));
+// the state list arrives once a country is chosen, a moment later
+$('country').addEventListener('change', () => { const s = $('state'); s.length = 1; if ($('country').value !== 'US') return;
+  setTimeout(() => ['Maryland', 'Massachusetts', 'Michigan', 'New York', 'Pennsylvania', 'Texas'].forEach(n => s.add(new Option(n, n))), 300); });
+$('scale').addEventListener('change', () => { $('outofBox').style.display = $('scale').value === 'GPA' ? '' : 'none'; });
+$('outof').addEventListener('change', () => { const r = $('result'); r.length = 1; if ($('outof').value !== 'GPA out of 4') { $('resultBox').style.display = 'none'; return; }
+  r.add(new Option('Below 2.0 /4', 'b')); for (let g = 20; g <= 40; g++) r.add(new Option(`GPA ${(g / 10).toFixed(1)} /4`, String(g))); $('resultBox').style.display = ''; });
+window.__read = () => { const t = id => { const s = $(id); return s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ''; };
+  return { title: t('title'), first: $('first').value, pref: $('pref').value, middle: $('middle').value, last: $('last').value, email: $('email').value,
+    phone: $('phone').value, dial: t('dial'), country: t('country'), addr1: $('addr1').value, city: $('city').value, state: t('state'), zip: $('zip').value,
+    srch: $('srch').value, maj1: t('maj1'), maj2: t('maj2'), grad: t('grad'), gm: t('gm'), gy: t('gy'), scale: t('scale'), outof: t('outof'), result: t('result') }; };
+</script>
+</body></html>

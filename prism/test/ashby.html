@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Applied Scientist Intern @ Ramp</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:20px auto}._fieldEntry{margin:14px 0}._option_x1{margin-right:6px;padding:6px 14px}._active_x1_2{background:#333;color:#fff}</style></head>
+<body>
+<h1>Applied Scientist Intern</h1>
+<div class="ashby-application-form-container">
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="_heading ashby-application-form-question-title" for="_systemfield_resume">Resume</label><input type="file" id="_systemfield_resume"></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_name">Legal Name</label><input type="text" id="_systemfield_name"></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_email">Email</label><input type="email" id="_systemfield_email"></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="li">LinkedIn Profile</label><input type="text" id="li"></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry" id="q1"><label class="ashby-application-form-question-title">Are you currently enrolled in a Bachelor’s, Master’s, or PhD program?</label>
+  <div class="_container_x1 _yesno_x1 ashby-application-form-input-yesno"><button type="submit" class="_container _option_x1 ashby-application-form-input-yesno-option">Yes</button><button type="submit" class="_container _option_x1 ashby-application-form-input-yesno-option">No</button><input type="checkbox" class="_input" style="display:none"></div></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title">Will you now or in the future require sponsorship for an employment visa?</label>
+  <div class="_container_x1 _yesno_x1 ashby-application-form-input-yesno"><button type="submit" class="_container _option_x1 ashby-application-form-input-yesno-option">Yes</button><button type="submit" class="_container _option_x1 ashby-application-form-input-yesno-option">No</button><input type="checkbox" class="_input" style="display:none"></div></div>
+<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_education_history">School</label>
+  <div class="_repeatableEducationEntry"><div><label class="_educationLabel" for="degree">Degree</label><input id="_systemfield_education_history-degree" type="text" value="Yes" placeholder="e.g. Bachelor of Science"></div>
+  <div><label class="_educationLabel" for="major">Field of Study</label><input id="_systemfield_education_history-major" type="text" placeholder="e.g. Computer Science"></div>
+  <div><label class="_educationLabel">End Date</label><select id="endm"><option value="">Month...</option><option value="1">January</option><option value="5">May</option><option value="12">December</option></select><select id="endy"><option value="">Year...</option><option>2027</option><option>2026</option><option>2025</option></select></div>
+  <label><input type="checkbox" id="_systemfield_education_history-isCurrent"> Still Student </label></div></div>
+<div id="cond"></div>
+</div>
+<script>
+// Resume parser: 1.5s after upload, overwrite the name in CAPS and clear LinkedIn (like Ashby's autofill-from-resume).
+document.getElementById('_systemfield_resume').addEventListener('change', () => {
+  const setV = (el, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+  setTimeout(() => { setV(document.getElementById('_systemfield_name'), 'JORDAN ELLIS-MARLOWE'); setV(document.getElementById('li'), ''); window.__parsed = true; }, 1500);
+});
+document.querySelectorAll('.ashby-application-form-input-yesno').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault(); g.querySelectorAll('button').forEach(x => x.classList.remove('_active_x1_2')); b.classList.add('_active_x1_2'); g.querySelector('input').checked = b.textContent === 'Yes';
+  if (g.closest('#q1') && b.textContent === 'Yes' && !document.getElementById('gy')) document.getElementById('cond').innerHTML = '<div class="_fieldEntry_ab1_2 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="gy">Expected graduation year</label><select id="gy"><option value="">Select…</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>';
+})));
+</script>
+</body></html>

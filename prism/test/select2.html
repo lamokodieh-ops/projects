@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply — Investment Banking Summer Analyst 2027 | Halvorsen &amp; Reed</title>
+<link rel="stylesheet" href="libs/select2/select2.min.css">
+<style>body { font: 14px system-ui, sans-serif; max-width: 720px; margin: 24px auto; } label { display: block; margin: 12px 0 4px; font-weight: 600; } input { width: 70%; padding: 6px; } select { width: 70%; }</style>
+</head>
+<body>
+<h1>Investment Banking Summer Analyst 2027</h1>
+<p>Halvorsen &amp; Reed is hiring 2027 Investment Banking Summer Analysts in New York and Boston. You are pursuing a bachelor's degree and graduate between December 2027 and June 2029.</p>
+<!-- select2 (jQuery) the way many career sites use it: School searches the server after two letters; the native <select>
+     starts empty and gets the chosen school as an option -->
+<form id="app" onsubmit="return false">
+  <label for="first_name">First name *</label><input id="first_name" name="first_name">
+  <label for="last_name">Last name *</label><input id="last_name" name="last_name">
+  <label for="email">Email *</label><input id="email" name="email" type="email">
+  <label for="s2school">School *</label><select id="s2school" name="school"></select>
+  <label for="s2college">University attended</label><select id="s2college" name="university"></select>
+  <label for="s2degree">Degree *</label><select id="s2degree" name="degree"><option value=""></option><option value="bs">BS</option><option value="ba">BA</option><option value="ms">MS</option><option value="mba">MBA</option><option value="phd">PhD</option></select>
+  <label for="s2country">Country *</label><select id="s2country" name="country"><option value=""></option><option>Canada</option><option>Ghana</option><option>United Kingdom</option><option>United States</option></select>
+  <button type="submit">Submit application</button>
+</form>
+<script src="edu_schools.js"></script>
+<script src="libs/select2/jquery.min.js"></script>
+<script src="libs/select2/select2.min.js"></script>
+<script>
+// a server search: 400 ms round trip, at most 20 results (like a real /schools?q= endpoint)
+const remote = list => ({
+  delay: 250, minimumInputLength: 2, placeholder: 'Search for your school',
+  ajax: { transport: (params, ok) => { const q = String((params.data && params.data.q) || '').toLowerCase(); const t = setTimeout(() => ok({ results: list.filter(s => s.toLowerCase().includes(q)).slice(0, 20).map((s, i) => ({ id: 'id-' + list.indexOf(s), text: s })) }), 400); return { abort: () => clearTimeout(t) }; },
+    data: params => ({ q: params.term }), processResults: d => d }
+});
+$('#s2school').select2(remote(window.EDU_SCHOOLS));
+$('#s2college').select2(remote(window.EDU_SCHOOLS_NO_HU));
+$('#s2degree').select2({ placeholder: 'Select a degree', minimumResultsForSearch: Infinity });
+$('#s2country').select2({ placeholder: 'Select a country' });
+window.__read = () => {
+  const txt = id => { const s = document.getElementById(id); const o = s.options[s.selectedIndex]; return o && s.value ? o.text : ''; };
+  const shown = id => { const r = document.getElementById('select2-' + id + '-container'); return r ? r.textContent.replace(/^×/, '').trim() : ''; };
+  return { first_name: document.getElementById('first_name').value, school: txt('s2school'), college: txt('s2college'), degree: txt('s2degree'), country: txt('s2country'),
+    shown: [shown('s2school'), shown('s2college'), shown('s2degree'), shown('s2country')] };
+};
+</script>
+</body>
+</html>

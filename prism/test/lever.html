@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Palantir Technologies - Deployment Strategist, Internship</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:20px auto}.application-question{margin:12px 0}.dropdown-results div{padding:4px;cursor:pointer;border-bottom:1px solid #eee}</style></head>
+<body>
+<div class="posting-headline"><h2>Deployment Strategist, Internship</h2><div class="posting-categories"><div class="sort-by-time posting-category medium-category-label location">Denver, CO</div><div class="posting-category medium-category-label commitment">Internship</div></div></div>
+<form id="f">
+<ul>
+<li class="application-question"><div class="application-label">Resume/CV <span class="required">✱</span></div><div class="application-field"><input type="file" name="resume" id="resume-upload-input"></div></li>
+<li class="application-question"><div class="application-label">Full name <span class="required">✱</span></div><div class="application-field"><input type="text" name="name"></div></li>
+<li class="application-question"><div class="application-label">Email <span class="required">✱</span></div><div class="application-field"><input type="email" name="email"></div></li>
+<li class="application-question"><div class="application-label">Current location <span class="required">✱</span></div><div class="application-field"><input class="location-input" id="location" type="text" name="location" autocomplete="off"><input type="hidden" name="selectedLocation" id="selectedLocation"><div class="dropdown-container"><div class="dropdown-results"></div><div class="dropdown-no-results" style="display:none">No location found</div></div></div></li>
+<li class="application-question"><div class="application-label">LinkedIn URL</div><div class="application-field"><input type="text" name="urls[LinkedIn]"></div></li>
+<li class="application-question"><div class="application-label">Twitter URL</div><div class="application-field"><input type="text" name="urls[Twitter]"></div></li>
+<li class="application-question custom-question"><div class="application-label">Language Skill(s) (Check all that apply) <span class="required">✱</span></div>
+  <div class="application-field"><ul>
+  <li><label><input type="checkbox" name="cards[x][field0]" value="English (ENG)"> English (ENG)</label></li>
+  <li><label><input type="checkbox" name="cards[x][field0]" value="Spanish (SPA)"> Spanish (SPA)</label></li>
+  <li><label><input type="checkbox" name="cards[x][field0]" value="French (FRA)"> French (FRA)</label></li>
+  <li><label><input type="checkbox" name="cards[x][field0]" value="Choose not to disclose"> Choose not to disclose</label></li></ul></div></li>
+<li class="application-question custom-question"><div class="application-label">If you are accepted for this in-person position, what city will you be working from? <span class="required">✱</span></div><div class="application-field"><input type="text" name="cards[w][field0]"></div></li>
+<li class="application-question custom-question"><div class="application-label">Do you now or will you ever require sponsorship for a work visa? <span class="required">✱</span></div><div class="application-field"><select name="cards[w][field1]"><option value="">Select...</option><option>I require sponsorship to work in the US at this time</option><option>I do not and will not require sponsorship at any point in the future in order to work in the US</option><option>I am in the process of obtaining permanent work authorization but the process is not complete</option><option>I do not require sponsorship right now, but will at some point in the future</option></select></div></li>
+<li class="application-question custom-question"><div class="application-label">Name Pronunciation | How do you pronounce your name?</div><div class="application-field"><input type="text" name="cards[y][field2]"></div></li>
+<li class="application-question custom-question"><div class="application-label">Please tell us how you heard about this internship opportunity. <span class="required">✱</span></div><div class="application-field"><select name="cards[z][field0]"><option value="">Please select one...</option><option>Glassdoor</option><option>Handshake</option><option>LinkedIn</option><option>Palantir Website</option><option>Other</option></select></div></li>
+</ul>
+</form>
+<script>
+// like the real board: abbreviated suggestions
+const CITIES = ['Cambridge, Cambridgeshire, UK', 'Cambridge, MA, USA', 'Cambridge, ON, Canada', 'Cambridgeshire, UK'];
+const loc = document.getElementById('location'), res = document.querySelector('.dropdown-results'); let t;
+loc.addEventListener('input', () => { clearTimeout(t); res.innerHTML = ''; document.getElementById('selectedLocation').value = ''; const q = loc.value.split(',')[0].trim().toLowerCase(); if (!q) return;
+  t = setTimeout(() => { CITIES.filter(c => c.toLowerCase().includes(q)).forEach(c => { const d = document.createElement('div'); d.className = 'break-word dropdown-location'; d.textContent = c; d.addEventListener('click', () => { loc.value = c; document.getElementById('selectedLocation').value = JSON.stringify({ name: c }); res.innerHTML = ''; }); res.appendChild(d); }); }, 400); });
+</script>
+</body></html>

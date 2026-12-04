@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Example Labs - Software Engineer, Internship (fixture)</title></head><body>
+<h2>Software Engineer, Internship</h2><div class="posting-categories">New York, NY · Internship</div>
+<form id="application-form" onsubmit="return false">
+<ul>
+<li class="application-question"><div class="application-label"><div class="text">Full name<span class="required">✱</span></div></div><div class="application-field"><input type="text" name="name"></div></li>
+<li class="application-question"><div class="application-label"><div class="text">Email<span class="required">✱</span></div></div><div class="application-field"><input type="email" name="email"></div></li>
+<li class="application-question"><div class="application-label"><div class="text">Resume/CV<span class="required">✱</span></div></div><div class="application-field"><input type="file" name="resume"></div></li>
+<li class="application-question"><div class="application-label"><div class="text">Phone</div></div><div class="application-field"><input type="text" name="phone"></div></li>
+<li class="application-question"><div class="application-label"><div class="text">Current location<span class="required">✱</span></div></div><div class="application-field"><input type="text" name="location"></div></li>
+<li class="application-question"><div class="application-label"><div class="text">LinkedIn URL</div></div><div class="application-field"><input type="text" name="urls[LinkedIn]"></div></li>
+<li class="application-question custom-question"><div class="application-label full-width"><div class="text">What are your preferred office location(s) to work from in addition to the location you are applying to? Select 1-3 from below.<span class="required">✱</span></div></div>
+<div class="application-field full-width"><ul data-qa="checkboxes">
+<li><label><input type="checkbox" name="cards[a][field0]" value="New York, NY"><span class="application-answer-alternative">New York, NY</span></label></li>
+<li><label><input type="checkbox" name="cards[a][field0]" value="Washington, DC"><span class="application-answer-alternative">Washington, DC</span></label></li>
+<li><label><input type="checkbox" name="cards[a][field0]" value="Palo Alto, CA"><span class="application-answer-alternative">Palo Alto, CA</span></label></li>
+<li><label><input type="checkbox" name="cards[a][field0]" value="Seattle, WA"><span class="application-answer-alternative">Seattle, WA</span></label></li>
+<li><label><input type="checkbox" name="cards[a][field0]" value="Denver, CO"><span class="application-answer-alternative">Denver, CO</span></label></li>
+</ul></div></li>
+<li class="application-question custom-question"><div class="application-label full-width"><div class="text">Insert other preferred location(s) and/or further context on preference. Note: we are not offering fully remote work at this time for this opportunity.<span class="required">✱</span></div></div>
+<div class="application-field full-width"><textarea name="cards[a][field1]"></textarea></div></li>
+</ul></form>
+<script>window.__read = () => ({ offices: [...document.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value), context: document.querySelector('textarea').value });</script>
+</body></html>

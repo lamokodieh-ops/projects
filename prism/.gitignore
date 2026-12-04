@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test/out/
+*.zip
+*.crx
+*.pem
+*.log
+.DS_Store
+Thumbs.db
+# a private working copy keeps its notes and its seed builder out of the public tree (tools/publish.mjs)
+docs/dev-notes.md
+tools/build_seed.py
+tools/publish.local.json

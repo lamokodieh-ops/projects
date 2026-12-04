@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism settings</title>
+  <link rel="stylesheet" href="../ui/glass.css">
+  <link rel="stylesheet" href="../ui/bits.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="shell">
+  <aside class="side glass-r" data-glass-scale="-50">
+    <div class="brand"><img src="../icons/icon48.png" width="28" height="28" alt=""><div><div class="name">Prism</div><div class="sub">Settings</div></div></div>
+    <div class="side-search" role="search">
+      <input id="setSearch" type="search" placeholder="Search settings" autocomplete="off" spellcheck="false" aria-label="Search settings" role="combobox" aria-expanded="false" aria-controls="setResults" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd>
+      <div class="search-results" id="setResults" role="listbox" aria-label="Matching settings" hidden></div>
+    </div>
+    <nav>
+      <a href="#start" class="active">Get started <span class="pill" id="startLeft" hidden></span></a>
+      <div class="nav-h">You</div>
+      <a href="#profile">Profile</a>
+      <a href="#resumes">Resumes &amp; modes</a>
+      <a href="#samples">Essay samples</a>
+      <div class="nav-h">Answers</div>
+      <a href="#standard">Standard answers</a>
+      <a href="#learned">Learned answers</a>
+      <div class="nav-h">AI &amp; automation</div>
+      <a href="#claude">Claude connection</a>
+      <a href="#autopilot">Autopilot</a>
+      <div class="nav-h">Data</div>
+      <a href="#data">Backup &amp; reset</a>
+      <a href="#privacy">Privacy &amp; data</a>
+      <div class="nav-h">Dashboard</div>
+      <a href="../tracker/tracker.html" class="ext">Applications &amp; alerts ↗</a>
+      <a href="../tracker/tracker.html#brain" class="ext">Memory ↗</a>
+    </nav>
+    <div class="side-foot" id="saveState">All changes save automatically.</div>
+  </aside>
+
+  <main class="content">
+    <section id="claude" class="sec">
+      <h1>Claude connection</h1>
+      <p class="lead">Form filling and learning never need Claude. Essays do. Pick how essays reach Claude.</p>
+      <div class="card">
+        <label class="radio"><input type="radio" name="connection" value="claudeai"><div><b>claude.ai (no API key)</b><div class="hint">Uses your claude.ai account, a school one too. Prism opens a new chat with the prompt (question, job description, your resume, your writing samples) already in the message box. A long prompt is copied instead: paste it with Ctrl+V (Cmd+V on a Mac). You press Send; Prism brings the answer back where it is needed. “Paste answer” still works if it can’t.</div></div></label>
+        <label class="radio"><input type="radio" name="connection" value="claudecode"><div><b>Claude Code on this computer (no API key)</b><div class="hint">Fully automatic: Prism hands the prompt to Claude Code, Anthropic’s command-line tool, through a small helper you install once, and puts the answer where it belongs. Uses your Claude plan (Pro, Max, Team or Enterprise), not API billing.</div></div></label>
+        <label class="radio"><input type="radio" name="connection" value="local"><div><b>Local model (Ollama, free)</b><div class="hint">Runs on your computer through Ollama (ollama.com) — free and private. Install it, run <code>ollama pull llama3.2</code>, and set the environment variable <code>OLLAMA_ORIGINS=chrome-extension://*</code> so the extension may talk to it. Essays are weaker than Claude's; check them carefully.</div></div></label>
+        <label class="radio"><input type="radio" name="connection" value="api"><div><b>API key (fully automatic)</b><div class="hint">Drafts essays, maps unknown fields and reads resumes without leaving the page. Needs a key from the Claude Console (platform.claude.com) — billed per use, typically a few cents per essay. Prism shows this month's usage below.</div></div></label>
+        <p class="hint" id="routesHint">No API key either way: with claude.ai you press Send and Prism brings the answer back; with Claude Code it all happens by itself and uses your plan’s limits.</p>
+      </div>
+      <div class="card" id="ccCard" hidden>
+        <h2>Set up Claude Code (once)</h2>
+        <p class="hint">Prism’s helper runs Claude Code with every tool switched off, in an empty folder, and keeps no transcript. Your prompt goes to Anthropic through your own Claude Code sign-in.</p>
+        <ol class="setup-list" id="ccSteps">
+          <li class="setup-item" data-step="installed"><span class="tick" aria-hidden="true">1</span><div class="si-text"><b>Install Claude Code</b><p class="hint">Follow <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Anthropic’s install page</a>. You do this yourself; Prism never installs it.</p></div></li>
+          <li class="setup-item" data-step="signed-in"><span class="tick" aria-hidden="true">2</span><div class="si-text"><b>Sign in once</b><p class="hint">Open a terminal (PowerShell on Windows), type <code>claude</code> and follow the sign-in in your browser. Prism never sees your password.</p></div></li>
+          <li class="setup-item" data-step="helper"><span class="tick" aria-hidden="true">3</span><div class="si-text"><b>Install Prism’s helper</b><p class="hint">Download it, then double-click <code>Prism-Claude-Setup.cmd</code> in your Downloads folder. Chrome may ask whether to keep the file: choose Keep. If Windows asks whether to run it, choose Run (or More info, then Run anyway). It is made for this copy of Prism (id <code id="ccExtId"></code>), installs for your Windows user only and needs no admin rights. <span class="muted" id="ccDlResult"></span></p></div><button class="btn small" id="ccDownload" type="button">Download the helper</button></li>
+          <li class="setup-item" data-step="test"><span class="tick" aria-hidden="true">4</span><div class="si-text"><b>Test it</b><p class="hint" id="ccResult" role="status" aria-live="polite">Checks the helper, Claude Code, your sign-in and your plan’s limit with one tiny request.</p></div><button class="btn small" id="ccTest" type="button">Test</button></li>
+        </ol>
+      </div>
+      <div class="card" id="apiCard">
+        <div class="grid2">
+          <label>API key<input type="password" id="apiKey" placeholder="sk-ant-… (Claude) or vck_… (Vercel AI Gateway)" autocomplete="off"></label>
+          <label id="gatewayRow" hidden>Gateway model (Vercel key)<select id="gatewayModel"><option value="google/gemini-2.5-flash">google/gemini-2.5-flash — free tier</option><option value="openai/gpt-5.4-mini">openai/gpt-5.4-mini — free tier</option><option value="anthropic/claude-haiku-5.5">anthropic/claude-haiku-5.5 — needs paid credit</option><option value="anthropic/claude-sonnet-5">anthropic/claude-sonnet-5 — needs paid credit</option></select><span class="hint">Vercel's free $5/month only covers its free-tier models. Claude models there need purchased credit.</span></label>
+          <label class="model-pick">Essays &amp; cover letters<select id="essayModel"><option value="claude-opus-5-5">Claude Opus 5.5 — recommended</option><option value="claude-fable-5-2">Claude Fable 5.2 — most capable, twice the price</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — faster, half the price</option></select></label>
+          <label class="model-pick">Field mapping<select id="mapModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 — recommended: fastest, cheapest</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option></select></label>
+          <label class="model-pick">Resume reading &amp; eligibility checks<select id="fastModel"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — recommended</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — cheapest</option><option value="claude-opus-5-5">Claude Opus 5.5</option></select></label>
+          <label class="check"><input type="checkbox" id="aiMapping"> Ask Claude about fields the rules can’t match</label>
+        </div>
+        <p class="hint" id="modelHint">The lists show the recommended models first, then every model your key can use.</p>
+        <div class="grid2" id="ollamaCard" style="margin-top:10px">
+          <label>Ollama address<input id="ollamaUrl" placeholder="http://localhost:11434"></label>
+          <label>Ollama model<select id="ollamaModel"><option value="">(first installed model)</option></select></label>
+          <label class="check"><input type="checkbox" id="ollamaBackup"> Use Ollama as a backup when the API fails (no credit, rate limit, offline)</label>
+          <div class="row"><button class="btn" id="ollamaDetect">Find my Ollama models</button><span class="muted" id="ollamaResult"></span></div>
+          <label class="check" style="grid-column: 1 / -1"><input type="checkbox" id="autoEssays"> When I press Fill, let the local model write the essay answers and put them in their boxes (each is marked “check” — read them before you submit)</label>
+          <label class="check" id="autoEssaysCCRow" style="grid-column: 1 / -1; margin-left: 26px" hidden><input type="checkbox" id="autoEssaysClaudeCode"> Let Claude Code write them when it is set up. It uses your Claude plan’s usage limits, not API credit.</label>
+          <div id="ollamaVoiceBox" style="grid-column: 1 / -1">
+            <label class="check"><input type="checkbox" id="ollamaVoiceOn"> Tell Claude and the local model how I write (essays, cover letters, outreach notes)</label>
+            <details class="paste" id="ollamaVoiceDetails"><summary>How I write: the background instructions</summary>
+              <p class="hint">Added behind every writing request, whoever answers it (Claude Code, the Claude API or Ollama), so it sounds like you and not like a model. Never added to field mapping, resume reading or eligibility checks. Built from your own essays and cover letters; edit it freely. Your <a href="#samples">essay samples</a> go with every essay as well. <a href="#" id="ollamaVoiceReset">Reset to the built-in guide</a> <span class="muted" id="ollamaVoiceSaved"></span></p>
+              <textarea id="ollamaVoice" rows="16" spellcheck="false"></textarea>
+            </details>
+          </div>
+        </div>
+        <div class="row"><button class="btn" id="testApi">Test connection</button><span class="muted" id="testResult"></span></div>
+        <div id="aiUsageBox" style="margin-top:10px">
+          <div class="row"><span><b id="aiUsageTitle">This month</b> <span class="muted" id="aiUsage">No AI requests yet.</span></span><button class="btn small" id="aiUsageReset" type="button">Reset</button></div>
+          <div class="hint" id="aiUsageModels"></div>
+          <div class="hint" id="aiLast"></div>
+        </div>
+        <p class="hint">The key is stored only in this browser profile (chrome.storage.local) and sent only to api.anthropic.com (a Vercel key only to Vercel's AI Gateway). Costs are estimates from Anthropic's list prices; your bill is at platform.claude.com.</p>
+      </div>
+      <div class="card">
+        <label class="check"><input type="checkbox" id="panelEnabled"> Show the Prism card on job applications (checks each page locally; nothing is filled until you click)</label>
+        <label class="check"><input type="checkbox" id="basicForms"> Also offer “Fill my details” on other forms — Google Forms, sign-ups, contact and event forms (only your name, email, phone, address, school and links; nothing is submitted)</label>
+        <div class="row" id="hiddenSitesRow" style="margin-top:4px"><span class="muted" id="hiddenSites"></span><button class="btn small" id="resetHidden">Show on all sites again</button></div>
+        <label class="check"><input type="checkbox" id="autoCloseSubmitted"> Close an application's tab 8 seconds after I submit it (you can keep it open from the card)</label>
+        <label class="check"><input type="checkbox" id="learnFromEdits"> Learn from what I type into forms (only on pages where I ran Scan &amp; fill)</label>
+        <label class="check"><input type="checkbox" id="overwrite"> Overwrite fields that already have a value</label>
+      </div>
+    </section>
+
+    <section id="profile" class="sec">
+      <h1>Profile</h1>
+      <p class="lead">Shared by both modes. Fields marked <span class="pill warn">check</span> were pre-filled with sensible defaults — please confirm them.</p>
+      <div class="card import-card" id="resumeImport">
+        <h2>Fill your profile from your resume</h2>
+        <p class="hint">Choose or drop your resume or CV — PDF, Word (.docx or the older .doc), OpenDocument, RTF, Markdown or plain text. It is read right here in your browser (nothing is sent anywhere), empty fields below are filled from it, and anything that differs from what you already have is listed so you can choose.</p>
+        <div class="row import-row">
+          <button class="btn primary" id="resumeImportBtn" type="button">Choose a resume…</button><input type="file" id="resumeImportFile" hidden>
+          <label class="inline">as the <select id="resumeImportMode"><option value="tech">Tech</option><option value="finance">Finance</option></select> resume</label>
+          <label class="check inline"><input type="checkbox" id="resumeImportAttach" checked> also attach it to “Resume/CV” upload fields</label>
+        </div>
+        <details class="paste">
+          <summary>…or paste your resume as text</summary>
+          <textarea id="resumePasteText" rows="6" placeholder="Paste the text of your resume — from Word, Google Docs, a LinkedIn profile or an email."></textarea>
+          <div class="row"><button class="btn small" id="resumePasteBtn" type="button">Read the pasted text</button></div>
+        </details>
+        <div class="hint" data-role="status"></div>
+        <div data-role="diff"></div>
+      </div>
+      <div id="profileForm"></div>
+    </section>
+
+    <section id="resumes" class="sec">
+      <h1>Resumes &amp; modes</h1>
+      <p class="lead">Each mode has its own resume, major wording, headline, skills and experience list. Upload a new resume at any time — PDF, Word, OpenDocument, RTF or text — and Prism re-reads it in your browser (no Claude needed).</p>
+      <div class="modes">
+        <div class="card mode-card" data-mode="tech"><h2>Tech</h2><div class="mode-body"></div></div>
+        <div class="card mode-card" data-mode="finance"><h2>Finance</h2><div class="mode-body"></div></div>
+      </div>
+    </section>
+
+    <section id="samples" class="sec">
+      <h1>Essay samples</h1>
+      <p class="lead">Paste 2–5 pieces of your own writing (past application answers, a personal statement, a cover letter). Claude matches their voice: every sample goes with each essay, cover letters whole and a longer piece from its opening. 300–800 words each works best.</p>
+      <div id="sampleList"></div>
+      <div class="card">
+        <label>Title<input id="sampleTitle" placeholder="e.g. Why this college — 2025 application essay"></label>
+        <label>Text<textarea id="sampleText" rows="8" placeholder="Paste the sample…"></textarea></label>
+        <div class="row"><button class="btn primary" id="addSample">Add sample</button><span class="muted" id="sampleCount"></span></div>
+      </div>
+    </section>
+
+    <section id="standard" class="sec">
+      <h1>Standard answers</h1>
+      <p class="lead">The built-in question bank, distilled from real Greenhouse, Workday, Eightfold, tal.net and LinkedIn applications. Your own learned answers always win over these. Edit an answer or switch one off.</p>
+      <input id="stdFilter" class="filter" placeholder="Filter questions…">
+      <div id="standardList"></div>
+    </section>
+
+    <section id="autopilot" class="sec">
+      <h1>Autopilot</h1>
+      <p class="lead">While Chrome is open, Autopilot reads new internship postings, <b>keeps only the ones you are eligible for</b> (sponsorship, citizenship, graduation window / class year, degree level), opens each application as a tab in your Chrome window (green group “Prism · review &amp; submit”), fills it, drafts the essays in your voice, and waits for you. At most the number below are open at once; when you submit one or close its tab, the next is prepared. <b>It never presses Submit and never creates accounts.</b></p>
+      <div class="card">
+        <div class="grid2">
+          <label class="check"><input type="checkbox" id="apEnabled"> Autopilot on</label>
+          <label>Most open at once<input type="number" id="apMaxOpen" min="1" max="10"></label>
+          <label>Look for new postings every (minutes)<input type="number" id="apInterval" min="15" max="720"></label>
+          <label class="check"><input type="checkbox" id="apEssays"> Draft essays with AI</label>
+          <label class="check"><input type="checkbox" id="apAiElig"> Ask the AI when the posting's eligibility is unclear</label>
+          <label class="check"><input type="checkbox" id="apUnclear"> Still open postings whose eligibility stays unclear (flagged for you to check)</label>
+          <label class="check"><input type="checkbox" id="apVideo"> Leave out applications that ask for a video of you</label>
+          <label class="check"><input type="checkbox" id="apClose"> Close the tab after the "application received" page</label>
+          <label class="check"><input type="checkbox" id="apSignIn"> Also open sites that need sign-in (Workday etc.) — they wait for you to log in</label>
+          <label class="check"><input type="checkbox" id="apOnePer"> One role per company: skip companies you have already applied to (you can still apply to more of their roles yourself)</label>
+        </div>
+        <div class="row"><button class="btn primary" id="apRun">Run now</button><span class="muted" id="apStatus"></span></div>
+        <div class="muted" id="apAi" style="margin-top:6px"></div>
+        <div class="muted" id="apCounts" style="margin-top:4px"></div>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="apShowInelig"> Show postings skipped as not eligible (and why)</label>
+      </div>
+      <div id="apQueue"></div>
+    </section>
+
+    <section id="learned" class="sec">
+      <h1>Learned answers</h1>
+      <p class="lead">Everything you answered on a form that the rules didn’t know. These are reused automatically when a similar question appears.</p>
+      <div class="row"><input id="learnedFilter" class="filter" placeholder="Filter…"><button class="btn" id="exportLearned">Export</button><button class="btn danger" id="clearLearned">Forget all</button></div>
+      <div id="learnedList"></div>
+    </section>
+
+    <section id="data" class="sec">
+      <h1>Backup &amp; reset</h1>
+      <p class="lead">Everything Prism knows lives only in this browser. Save a backup before you switch computers or reinstall.</p>
+      <div class="card">
+        <h2>Backup</h2>
+        <div class="row" style="margin-top:0"><button class="btn primary" id="exportAll">Export everything (JSON)</button><button class="btn" id="importAll">Import JSON…</button><input type="file" id="importFile" accept="application/json" hidden></div>
+        <p class="hint">Includes your profile, both resumes, samples, learned answers, standard-answer overrides, settings, <b>every application in your tracker, your memory, your AI documents and job alerts</b> (the API key is never exported). Importing merges: an older backup never erases newer applications or memories.</p>
+      </div>
+      <div class="card danger-zone">
+        <h2>Danger zone</h2>
+        <div class="dz-row"><div><b>Restore the bundled profile &amp; resumes</b><div class="hint">Replaces your profile and both resumes with the ones Prism shipped with. Learned answers and samples stay.</div></div><button class="btn" id="restoreSeed" aria-label="Restore the bundled profile and resumes">Restore…</button></div>
+        <div class="dz-row"><div><b>Clear all data</b><div class="hint">Deletes your profile, resumes, tracker, memory, alerts and settings in this browser. Export a backup first — this cannot be undone.</div></div><button class="btn danger" id="clearAll" aria-label="Clear all data">Clear all data…</button></div>
+      </div>
+    </section>
+
+    <!-- Every statement here was checked against the code (background.js: storage, fetches, AI requests). If what Prism
+         sends or keeps changes, change this section too. -->
+    <section id="privacy" class="sec" data-keywords="privacy personal data storage stored kept where server account cloud sync analytics tracking ads cookies sent share send delete erase remove export">
+      <h1>Privacy &amp; data</h1>
+      <p class="lead">Prism has no server and no account. Everything it knows is kept in this browser, on this computer, and leaves it only in the cases below.</p>
+      <div class="card priv">
+        <h2>What Prism stores</h2>
+        <ul class="priv-list two">
+          <li><b>Profile and resumes</b> — the details you entered and the files you uploaded, for Tech and Finance.</li>
+          <li><b>Answers</b> — learned answers, your changes to the standard answers, and your essay samples.</li>
+          <li><b>Memory</b> — essays, cover letters and other documents written for you, and what Prism learned about each company.</li>
+          <li><b>Jobs</b> — saved jobs and applications, your job alerts and the openings they found.</li>
+          <li><b>Settings</b> — your choices, a tally of your AI requests and their cost, and your API key if you added one.</li>
+        </ul>
+        <p class="hint">All of it sits in this browser’s extension storage. Nothing is synced to your other devices.</p>
+      </div>
+      <div class="card priv">
+        <h2>What leaves your browser, and when</h2>
+        <p>Your details go to an AI only when you use an AI feature: an essay, a cover letter, outreach or interview prep, a tailored resume, a field Prism can’t match, reading a resume, or an eligibility check. The AI you chose under <a href="#claude">Claude connection</a> then receives the profile, resume, posting and question text that request needs:</p>
+        <ul class="priv-list two">
+          <li><b>Claude API</b> (your own key) — sent from this browser straight to Anthropic.</li>
+          <li><b>claude.ai</b> — a claude.ai tab opens in front of you with the prompt in it (a long prompt is copied for you to paste).</li>
+          <li><b>Vercel AI Gateway</b> (a Vercel key) — Vercel, and the company whose model it passes the request to.</li>
+          <li><b>Ollama</b> — the model running on your own computer, or at the address you set.</li>
+        </ul>
+        <p>Job matches, job alerts and Autopilot also download public job listings from this browser: the internship list on GitHub, the boards and careers pages you choose to watch, and the postings Autopilot reads. These requests carry nothing from your profile. LinkedIn searches (Referrals on an application) open in a tab you can see, with the company and your school in the search.</p>
+        <p class="hint">Finding application forms on a page and scoring a posting against your resume happen in your browser. When Prism fills in a form, your details go into that page, as if you had typed them.</p>
+      </div>
+      <div class="card priv">
+        <h2>What Prism never collects</h2>
+        <p>No analytics, no tracking, no ads. Prism doesn’t report how you use it, which pages you visit or where you apply — there is no Prism server to report to.</p>
+      </div>
+      <div class="card priv">
+        <h2>Export or delete everything</h2>
+        <p><b>Export everything</b> under Backup &amp; reset saves your profile, resumes, answers, applications, memory, AI documents, job alerts and settings to a file on your computer — never your API key.</p>
+        <p><b>Clear all data</b>, in the same place, deletes all of it from this browser, your API key included. Removing Prism from Chrome deletes it too.</p>
+        <div class="row"><a class="btn" href="#data">Open Backup &amp; reset</a></div>
+      </div>
+    </section>
+
+    <section id="start" class="sec">
+      <h1>Get started</h1>
+      <p class="lead">What Prism still needs before recruiting gets busy. Each item ticks itself as soon as the information is saved.</p>
+      <div class="card setup" id="setup"></div>
+      <div class="card week" id="week" hidden></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../ui/glass.js"></script>
+  <script src="../ui/bits.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="../lib/util.js"></script>
+  <script src="../lib/mapper.js"></script>
+  <script src="../lib/prompts.js"></script>
+  <script src="../lib/voice.js"></script>
+  <script src="../lib/resumeParse.js"></script>
+  <script src="../data/standardAnswers.js"></script>
+  <script src="../data/coverLetters.js"></script>
+  <script src="../lib/brain.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

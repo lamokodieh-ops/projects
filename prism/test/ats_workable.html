@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backend Engineering Intern (Summer 2027) - Pebblebrook Labs</title>
+<!-- A Workable application (apply.workable.com/<account>/j/<shortcode>/apply/): React with data-ui hooks, labels with an
+     id that the box points at (aria-labelledby), an intl-tel phone box, one free-text Address box, Education and
+     Experience that stay empty until "+ Add" opens an entry (Save / Cancel, never pressed by Prism), MM/YYYY dates,
+     yes/no questions as radio groups named QA_<id>, a dropdown question, a multiple-choice question, a resume drop
+     zone with a hidden file box, and the US voluntary self-identification block. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Backend Engineering Intern (Summer 2027)","hiringOrganization":{"@type":"Organization","name":"Pebblebrook Labs"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Boston","addressRegion":"MA","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; color: #1d1d1d; }
+  header { padding: 16px 28px; border-bottom: 1px solid #e3e3e3; }
+  main { max-width: 760px; margin: 18px auto; padding: 0 16px; }
+  section[data-ui="section"] { border-top: 1px solid #ececec; padding: 8px 0 14px; }
+  section h3 { font-size: 16px; margin: 10px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; }
+  .styles--field { margin: 12px 0; }
+  .styles--field label, fieldset legend { display: block; font-weight: 600; margin-bottom: 4px; }
+  .styles--field input[type=text], .styles--field input[type=email], .styles--field input[type=tel], .styles--field textarea, .styles--field select { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #c9c9c9; border-radius: 4px; font: inherit; }
+  .styles--req { color: #c4001d; margin-left: 2px; }
+  .iti { display: flex; gap: 6px; } .iti__flag-container { border: 1px solid #c9c9c9; border-radius: 4px; padding: 6px; }
+  .entry { border: 1px solid #dcdcdc; border-radius: 6px; padding: 4px 12px 10px; margin: 8px 0; }
+  .row2 { display: flex; gap: 12px; } .row2 > div { flex: 1; }
+  fieldset { border: 0; padding: 0; margin: 12px 0; }
+  .styles--radio { display: inline-flex; gap: 6px; margin-right: 18px; font-weight: 400; }
+  .dropzone { border: 1px dashed #9a9a9a; border-radius: 6px; padding: 18px; text-align: center; position: relative; }
+  .dropzone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  ul[role=listbox] { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #bbb; background: #fff; position: absolute; z-index: 5; width: 60%; }
+  ul[role=listbox] li { padding: 4px 10px; cursor: pointer; }
+  .pos { position: relative; }
+</style>
+</head>
+<body>
+<header><strong>Pebblebrook Labs</strong> · <a href="#overview">Overview</a> · <a href="#app" aria-current="page">Application</a></header>
+<main>
+<h1>Backend Engineering Intern (Summer 2027)</h1>
+<p id="overview">Boston, Massachusetts, United States · Engineering · Internship. Pebblebrook Labs builds data infrastructure for
+climate research teams. Our backend interns ship Go and Python services, work with Postgres and Kafka, and pair with a
+mentor for twelve weeks. We are looking for students who enjoy distributed systems and clear writing.</p>
+<form id="app" data-ui="application-form" novalidate>
+  <section data-ui="section"><h3>Personal information</h3>
+    <div class="styles--field" data-ui="firstname"><label for="firstname" id="firstname_label"><span>First name</span><span class="styles--req" aria-hidden="true">*</span></label><input id="firstname" name="firstname" type="text" aria-required="true" aria-labelledby="firstname_label" data-ui="firstname-input"></div>
+    <div class="styles--field" data-ui="lastname"><label for="lastname" id="lastname_label"><span>Last name</span><span class="styles--req" aria-hidden="true">*</span></label><input id="lastname" name="lastname" type="text" aria-required="true" aria-labelledby="lastname_label"></div>
+    <div class="styles--field" data-ui="email"><label for="email" id="email_label"><span>Email</span><span class="styles--req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" aria-required="true" aria-labelledby="email_label"></div>
+    <div class="styles--field" data-ui="headline"><label for="headline" id="headline_label"><span>Headline</span><span> (Optional)</span></label><input id="headline" name="headline" type="text" aria-labelledby="headline_label"></div>
+    <div class="styles--field" data-ui="phone"><label for="phone" id="phone_label"><span>Phone</span><span class="styles--req" aria-hidden="true">*</span></label>
+      <div class="iti iti--allow-dropdown"><div class="iti__flag-container"><div class="iti__selected-flag" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="iti-0__country-listbox" title="United States: +1"><div class="iti__flag iti__us"></div></div></div><input id="phone" name="phone" type="tel" class="iti__tel-input" aria-required="true" aria-labelledby="phone_label" placeholder="201-555-0123"></div></div>
+    <div class="styles--field" data-ui="address"><label for="address" id="address_label"><span>Address</span><span> (Optional)</span></label><input id="address" name="address" type="text" aria-labelledby="address_label"></div>
+  </section>
+  <section data-ui="section"><h3>Profile</h3>
+    <div data-ui="education"><div class="sec-head"><h3>Education</h3><span id="eduAddSlot"><button type="button" data-ui="add-section" id="eduAdd">+ Add</button></span></div><div id="eduList"></div></div>
+    <div data-ui="experience"><div class="sec-head"><h3>Experience</h3><span id="expAddSlot"><button type="button" data-ui="add-section" id="expAdd">+ Add</button></span></div><div id="expList"></div></div>
+    <div class="styles--field" data-ui="summary"><label for="summary" id="summary_label"><span>Summary</span><span> (Optional)</span></label><textarea id="summary" name="summary" rows="4" aria-labelledby="summary_label"></textarea></div>
+    <div class="styles--field" data-ui="resume"><label id="resume_label"><span>Resume</span><span class="styles--req" aria-hidden="true">*</span></label>
+      <div class="dropzone" data-ui="dropzone"><span id="resumeName">Upload a file or drag and drop here</span><br><small>Accepted files: PDF, DOC, DOCX, ODT, RTF up to 5MB</small><input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx,.odt,.rtf" aria-labelledby="resume_label"></div></div>
+  </section>
+  <section data-ui="section"><h3>Details</h3>
+    <div class="styles--field" data-ui="cover_letter"><label for="cover_letter" id="cover_letter_label"><span>Cover letter</span><span> (Optional)</span></label><textarea id="cover_letter" name="cover_letter" rows="5" aria-labelledby="cover_letter_label"></textarea></div>
+  </section>
+  <section data-ui="section"><h3>Questions</h3>
+    <fieldset data-ui="QA_8211401"><legend id="QA_8211401_label"><span>Are you legally authorized to work in the United States?</span><span class="styles--req" aria-hidden="true">*</span></legend>
+      <div role="radiogroup" aria-labelledby="QA_8211401_label"><label class="styles--radio"><input type="radio" name="QA_8211401" value="true"><span>Yes</span></label><label class="styles--radio"><input type="radio" name="QA_8211401" value="false"><span>No</span></label></div></fieldset>
+    <fieldset data-ui="QA_8211402"><legend id="QA_8211402_label"><span>Will you now or in the future require sponsorship for employment visa status (e.g. H-1B)?</span><span class="styles--req" aria-hidden="true">*</span></legend>
+      <div role="radiogroup" aria-labelledby="QA_8211402_label"><label class="styles--radio"><input type="radio" name="QA_8211402" value="true"><span>Yes</span></label><label class="styles--radio"><input type="radio" name="QA_8211402" value="false"><span>No</span></label></div></fieldset>
+    <div class="styles--field" data-ui="QA_8211403"><label for="QA_8211403" id="QA_8211403_label"><span>Which internship term are you applying for?</span><span class="styles--req" aria-hidden="true">*</span></label><select id="QA_8211403" name="QA_8211403" aria-labelledby="QA_8211403_label"><option value="">Select...</option><option value="1">Spring 2028</option><option value="2">Summer 2028</option><option value="3">Fall 2028</option></select></div>
+    <div class="styles--field" data-ui="QA_8211404"><label for="QA_8211404" id="QA_8211404_label"><span>LinkedIn profile URL</span></label><input id="QA_8211404" name="QA_8211404" type="text" aria-labelledby="QA_8211404_label"></div>
+    <div class="styles--field" data-ui="QA_8211405"><label for="QA_8211405" id="QA_8211405_label"><span>GitHub or portfolio link</span></label><input id="QA_8211405" name="QA_8211405" type="text" aria-labelledby="QA_8211405_label"></div>
+    <div class="styles--field" data-ui="QA_8211406"><label for="QA_8211406" id="QA_8211406_label"><span>What is your current cumulative GPA?</span></label><input id="QA_8211406" name="QA_8211406" type="text" aria-labelledby="QA_8211406_label"></div>
+    <fieldset data-ui="QA_8211407"><legend id="QA_8211407_label"><span>Which of these languages have you used in a project?</span></legend>
+      <div><label class="styles--radio"><input type="checkbox" name="QA_8211407" value="go"><span>Go</span></label><label class="styles--radio"><input type="checkbox" name="QA_8211407" value="python"><span>Python</span></label><label class="styles--radio"><input type="checkbox" name="QA_8211407" value="rust"><span>Rust</span></label><label class="styles--radio"><input type="checkbox" name="QA_8211407" value="java"><span>Java</span></label></div></fieldset>
+    <div class="styles--field" data-ui="QA_8211408"><label for="QA_8211408" id="QA_8211408_label"><span>Tell us about a system you built that you are proud of, and what you would do differently today.</span><span class="styles--req" aria-hidden="true">*</span></label><textarea id="QA_8211408" name="QA_8211408" rows="6" aria-labelledby="QA_8211408_label"></textarea></div>
+  </section>
+  <section data-ui="section"><h3>Voluntary Self-Identification</h3>
+    <p>Pebblebrook Labs is an equal opportunity employer. Submission of this information is voluntary and refusal to provide it will not subject you to any adverse treatment.</p>
+    <div class="styles--field"><label for="eeo_gender" id="eeo_gender_label"><span>Gender</span></label><select id="eeo_gender" name="eeo_gender" aria-labelledby="eeo_gender_label"><option value="">Select...</option><option>Male</option><option>Female</option><option>Decline to self-identify</option></select></div>
+    <div class="styles--field"><label for="eeo_race" id="eeo_race_label"><span>Race / Ethnicity</span></label><select id="eeo_race" name="eeo_race" aria-labelledby="eeo_race_label"><option value="">Select...</option><option>American Indian or Alaska Native</option><option>Asian</option><option>Black or African American</option><option>Hispanic or Latino</option><option>Native Hawaiian or Other Pacific Islander</option><option>White</option><option>Two or More Races</option><option>Decline to self-identify</option></select></div>
+    <div class="styles--field"><label for="eeo_veteran" id="eeo_veteran_label"><span>Veteran status</span></label><select id="eeo_veteran" name="eeo_veteran" aria-labelledby="eeo_veteran_label"><option value="">Select...</option><option>I am a protected veteran</option><option>I am not a protected veteran</option><option>I don't wish to answer</option></select></div>
+    <div class="styles--field"><label for="eeo_disability" id="eeo_disability_label"><span>Disability status</span></label><select id="eeo_disability" name="eeo_disability" aria-labelledby="eeo_disability_label"><option value="">Select...</option><option>Yes, I have a disability (or previously had a disability)</option><option>No, I do not have a disability</option><option>I do not want to answer</option></select></div>
+  </section>
+  <button type="submit" data-ui="submit">Submit application</button>
+</form>
+</main>
+<script>
+window.__submits = 0; window.__adds = { edu: 0, exp: 0 };
+const SCHOOLS = ['Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Harvey Mudd College', 'Howard University'];
+// "+ Add" opens one entry in place; while it is open the section shows no Add button (React renders one or the other)
+function openEntry(kind) {
+  const list = document.getElementById(kind + 'List'), slot = document.getElementById(kind + 'AddSlot');
+  window.__adds[kind]++;
+  slot.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'entry'; d.dataset.ui = kind + '-form';
+  if (kind === 'edu') d.innerHTML = `
+    <div class="styles--field pos" data-ui="school"><label for="school" id="school_label"><span>School</span><span class="styles--req" aria-hidden="true">*</span></label><input id="school" name="school" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="school-listbox" autocomplete="off" aria-labelledby="school_label"><ul role="listbox" id="school-listbox" hidden></ul></div>
+    <div class="styles--field" data-ui="field_of_study"><label for="field_of_study" id="field_of_study_label"><span>Field of study</span></label><input id="field_of_study" name="field_of_study" type="text" aria-labelledby="field_of_study_label"></div>
+    <div class="styles--field" data-ui="degree"><label for="degree" id="degree_label"><span>Degree</span></label><input id="degree" name="degree" type="text" aria-labelledby="degree_label"></div>
+    <div class="row2"><div class="styles--field" data-ui="start_date"><label for="edu_start" id="edu_start_label"><span>Start date</span></label><input id="edu_start" name="start_date" type="text" placeholder="MM/YYYY" aria-labelledby="edu_start_label"></div>
+    <div class="styles--field" data-ui="end_date"><label for="edu_end" id="edu_end_label"><span>End date</span></label><input id="edu_end" name="end_date" type="text" placeholder="MM/YYYY" aria-labelledby="edu_end_label"></div></div>
+    <button type="button" data-ui="cancel">Cancel</button> <button type="button" data-ui="save">Save</button>`;
+  else d.innerHTML = `
+    <div class="styles--field" data-ui="title"><label for="exp_title" id="exp_title_label"><span>Title</span><span class="styles--req" aria-hidden="true">*</span></label><input id="exp_title" name="title" type="text" aria-labelledby="exp_title_label"></div>
+    <div class="styles--field" data-ui="company"><label for="exp_company" id="exp_company_label"><span>Company</span></label><input id="exp_company" name="company" type="text" aria-labelledby="exp_company_label"></div>
+    <div class="styles--field" data-ui="industry"><label for="exp_industry" id="exp_industry_label"><span>Industry</span></label><select id="exp_industry" name="industry" aria-labelledby="exp_industry_label"><option value="">Select...</option><option>Computer Software</option><option>Financial Services</option><option>Higher Education</option><option>Research</option></select></div>
+    <div class="styles--field" data-ui="summary"><label for="exp_summary" id="exp_summary_label"><span>Summary</span></label><textarea id="exp_summary" name="summary" rows="3" aria-labelledby="exp_summary_label"></textarea></div>
+    <div class="row2"><div class="styles--field" data-ui="start_date"><label for="exp_start" id="exp_start_label"><span>Start date</span></label><input id="exp_start" name="start_date" type="text" placeholder="MM/YYYY" aria-labelledby="exp_start_label"></div>
+    <div class="styles--field" data-ui="end_date"><label for="exp_end" id="exp_end_label"><span>End date</span></label><input id="exp_end" name="end_date" type="text" placeholder="MM/YYYY" aria-labelledby="exp_end_label"></div></div>
+    <div class="styles--field" data-ui="current"><label class="styles--radio"><input type="checkbox" id="exp_current" name="current"><span>I currently work here</span></label></div>
+    <button type="button" data-ui="cancel">Cancel</button> <button type="button" data-ui="save">Save</button>`;
+  list.appendChild(d);
+  for (const b of d.querySelectorAll('button')) b.onclick = () => { window.__saved = (window.__saved || []).concat(kind + ':' + b.dataset.ui); };
+  if (kind === 'edu') {
+    const inp = d.querySelector('#school'), ul = d.querySelector('#school-listbox'); let t = 0;
+    inp.addEventListener('input', () => { clearTimeout(t); const q = inp.value.trim().toLowerCase(); if (q.length < 2) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); return; }
+      t = setTimeout(() => { ul.innerHTML = ''; for (const s of SCHOOLS.filter(s => s.toLowerCase().includes(q))) { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = s; li.addEventListener('mousedown', e => { e.preventDefault(); inp.value = s; ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }); ul.appendChild(li); } ul.hidden = !ul.children.length; inp.setAttribute('aria-expanded', String(!ul.hidden)); }, 200); });
+    inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }, 150));
+  }
+}
+document.getElementById('eduAdd').onclick = () => openEntry('edu');
+document.getElementById('expAdd').onclick = () => openEntry('exp');
+document.getElementById('resume').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('resumeName').textContent = f ? f.name : 'Upload a file or drag and drop here'; });
+document.getElementById('app').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const v = id => { const e = document.getElementById(id); return !e ? null : e.type === 'checkbox' ? e.checked : e.type === 'file' ? Array.from(e.files || []).map(f => f.name).join('|') : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const radio = n => { const r = document.querySelector(`input[name="${n}"]:checked`); return r ? r.parentElement.textContent.trim() : ''; };
+  return { first: v('firstname'), last: v('lastname'), email: v('email'), headline: v('headline'), phone: v('phone'), address: v('address'),
+    school: v('school'), field: v('field_of_study'), degree: v('degree'), eduStart: v('edu_start'), eduEnd: v('edu_end'),
+    title: v('exp_title'), company: v('exp_company'), industry: v('exp_industry'), expSummary: v('exp_summary'), expStart: v('exp_start'), expEnd: v('exp_end'), expCurrent: v('exp_current'),
+    summary: v('summary'), resume: v('resume'), cover: v('cover_letter'),
+    auth: radio('QA_8211401'), sponsor: radio('QA_8211402'), term: v('QA_8211403'), linkedin: v('QA_8211404'), github: v('QA_8211405'), gpa: v('QA_8211406'),
+    langs: Array.from(document.querySelectorAll('input[name="QA_8211407"]:checked')).map(x => x.value).join('|'), essay: v('QA_8211408'),
+    gender: v('eeo_gender'), race: v('eeo_race'), veteran: v('eeo_veteran'), disability: v('eeo_disability'),
+    adds: Object.assign({}, window.__adds), saved: (window.__saved || []).join('|'), submits: window.__submits };
+};
+</script>
+</body>
+</html>

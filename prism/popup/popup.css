@@ -1,0 +1,238 @@
+/* ApplyPilot popup — layout on top of ui/glass.css */
+body { width: 400px; min-height: 440px; max-height: 600px; overflow: hidden; display: flex; flex-direction: column; }
+html.mobile body { width: auto; min-height: min(440px, 100dvh); max-height: 100dvh; }   /* a phone: the whole screen (popup.js sets the class) */
+/* inside the card on the page: fill the frame */
+html.embed, html.embed body { width: 100%; height: 100%; min-height: 0; max-height: none; }
+/* the header, the tab strip and the status bar keep their size; only the middle scrolls (in a 300px-tall frame too) */
+.top, .tabs, .status { flex: none; }
+
+/* small coloured text on a tint (tags, chips, counts, links): a deeper shade of the same colour in light mode, so it
+   reads at 4.5:1 on the frosted sheets (the tokens themselves are tuned for icons and larger text) */
+body { --accent-text: color-mix(in srgb, var(--accent) 84%, #000); --ok-text: color-mix(in srgb, var(--ok) 82%, #000); --warn-text: color-mix(in srgb, var(--warn) 80%, #000); --info-text: color-mix(in srgb, var(--info) 88%, #000); }
+@media (prefers-color-scheme: dark) { body { --accent-text: var(--accent); --ok-text: var(--ok); --warn-text: var(--warn); --info-text: var(--info); } }
+
+/* ---------- header */
+.top { display: flex; align-items: center; gap: 6px; padding: 12px 14px 8px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 740; letter-spacing: -.02em; font-size: 14.5px; padding: 0; }
+.brand img { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 2px 6px rgba(10, 14, 40, .25); }
+.mode { margin: 0 4px 0 auto; }
+body[data-mode="finance"] .mode::before { transform: translateX(100%); }
+.mode-btn { padding: 5px 13px; }
+.mode button[aria-pressed="true"] { color: var(--accent-ink); }   /* (glass.css colours the option by aria-selected) */
+.icon-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; color: var(--ink-2); border: 0; background: transparent; transition: background .15s, color .15s; }
+.icon-btn:hover { background: var(--glass-hover); color: var(--ink); }
+
+/* ---------- tabs */
+.tabs { display: flex; gap: 4px; margin: 0 14px 10px; padding: 4px; border-radius: var(--r-pill); }
+.tab { flex: 1; min-width: 0; white-space: nowrap; padding: 7px 10px; font-weight: 620; font-size: 12.5px; color: var(--ink-2); border-radius: var(--r-pill); border: 1px solid transparent; background: transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background .2s, color .2s; }
+.tab:hover { background: var(--glass-hover); color: var(--ink); }
+.tab.active { color: var(--ink); background: var(--glass-strong); border-color: var(--stroke); box-shadow: var(--shadow-sm), inset 0 1px 0 var(--hl); }
+.tab:focus-visible { outline-offset: 0; }                          /* the ring stays inside the strip */
+.badge { background: var(--accent-text); color: var(--accent-ink); font-size: 10.5px; font-weight: 700; border-radius: var(--r-pill); padding: 1px 6px; min-width: 18px; justify-content: center; font-variant-numeric: tabular-nums; }
+
+main { flex: 1; min-height: 0; overflow: auto; padding: 2px 14px 12px; scrollbar-width: thin; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeup .25s var(--ease); }
+
+.target { display: flex; align-items: baseline; gap: 8px; margin: 2px 2px 10px; min-width: 0; }
+.target-label { flex: none; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); font-weight: 700; }
+.target-host { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- buttons */
+.primary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: var(--r-md); border: 0; font-weight: 700; font-size: 14px; letter-spacing: -.01em; transition: transform .12s var(--ease), filter .15s; position: relative; overflow: hidden; }
+.primary:hover { transform: translateY(-1px); }
+.primary:active { transform: translateY(0) scale(.995); }
+.link-btn { flex: none; color: var(--accent-text); font-weight: 600; font-size: 12px; padding: 2px 7px; margin: -1px -5px 0 0; border: 0; border-radius: 7px; background: none; transition: background .15s; }
+.link-btn:hover { background: var(--accent-tint); }
+/* small secondary buttons (the cover letter's, "Show it again"): the size of .small-btn, not of a full button */
+.ghost.small { padding: 5px 11px; border-radius: 9px; }
+.lnk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }   /* (.lnk's "all: unset" drops the ring) */
+.row { display: flex; gap: 8px; margin-top: 10px; }
+.row > * { flex: 1; }
+.spinner { border-color: color-mix(in srgb, currentColor 38%, transparent); border-top-color: currentColor; }   /* follows the button's text: dark mode's light button has dark text */
+
+.notice { margin-top: 10px; padding: 9px 12px 9px 14px; border-radius: var(--r-md); font-size: 12.5px; position: relative; overflow: hidden; }
+.notice::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.notice a { color: var(--accent-text); font-weight: 600; cursor: pointer; }
+.notice .ghost.small { margin-left: 4px; }
+
+/* ---------- chips & cards */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.chip { font-size: 12px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.chip.ok { color: var(--ok-text); } .chip.warn { color: var(--warn-text); } .chip.info { color: var(--info-text); }
+button.chip { cursor: pointer; font-family: inherit; line-height: 1.4; }
+button.chip:hover { filter: brightness(1.04); text-decoration: underline; text-underline-offset: 2px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.group-title { display: flex; align-items: center; gap: 6px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); font-weight: 700; margin: 14px 2px 3px; }
+.group-title .n { flex: none; padding: 0 6px; border-radius: var(--r-pill); background: var(--stroke-2); letter-spacing: 0; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.card { padding: 10px 12px; border-radius: var(--r-md); transition: transform .15s var(--ease), box-shadow .2s; }
+.card:hover { box-shadow: var(--shadow), inset 0 1px 0 var(--hl); }
+.field { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.field > div { min-width: 0; }
+/* a row that needs an answer from you: an amber rim sets it apart from the filled ones below */
+.card.field[data-status="needs-you"], .card.field[data-status="unmatched"] { border-color: color-mix(in srgb, var(--warn) 34%, var(--stroke)); }
+.field .ico { width: 20px; height: 20px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; border-radius: 6px; margin-top: 1px; }
+.ico.ok { background: var(--ok-tint); color: var(--ok); }
+.ico.warn { background: var(--warn-tint); color: var(--warn); }
+.ico.info { background: var(--info-tint); color: var(--info); }
+.ico.muted { background: var(--stroke-2); color: var(--ink-3); }
+/* the label's text is cut short with "…"; its tags never are (they move under it when the line is full) */
+.field .label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-weight: 620; letter-spacing: -.005em; }
+.field .label .lt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field .label .tag { margin-left: 0; }
+.field .val { color: var(--ink-2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field .val.full { white-space: normal; overflow-wrap: anywhere; }
+.tag { display: inline-block; flex: none; font-size: 10.5px; line-height: 1.5; font-weight: 700; padding: 0 7px; border-radius: 6px; background: var(--accent-tint); color: var(--accent-text); margin-left: 6px; vertical-align: middle; letter-spacing: .01em; white-space: nowrap; }
+.tag.warn { background: var(--warn-tint); color: var(--warn-text); }
+.answer { grid-column: 2 / span 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; min-width: 0; }
+.answer .small-btn { white-space: nowrap; flex-shrink: 0; }
+.answer input, .answer select { flex: 1 1 150px; min-width: 0; padding: 7px 10px; }   /* (narrow frame: the button goes under the box) */
+.note { grid-column: 2 / span 2; color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+/* empty states ("Nothing learned yet", "Nothing to fill here", the import panel's notes): a dashed outline, not a bare line */
+.empty { padding: 18px 16px; text-align: center; color: var(--ink-2); line-height: 1.5; border: 1px dashed color-mix(in srgb, var(--ink-3) 50%, transparent); border-radius: var(--r-md); background: color-mix(in srgb, var(--glass) 55%, transparent); }
+
+/* ---------- essays */
+.essay { display: flex; flex-direction: column; gap: 8px; }
+.essay .q { font-weight: 700; letter-spacing: -.01em; line-height: 1.4; overflow-wrap: anywhere; }
+.essay .meta { color: var(--ink-2); font-size: 12px; }
+.essay textarea { min-height: 110px; }
+.essay input.guid { padding: 7px 10px; }
+.essay .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+/* one size for a card's buttons: the tinted one (the next step) and the glass ones (other ways) used to differ in height */
+.essay .btns > button { flex: 1 1 auto; min-height: 32px; padding: 6px 12px; font-size: 13px; border-radius: 9px; }   /* (a row that wraps stays even) */
+.essay .counts { margin-top: -3px; color: var(--ink-2); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; }
+.essay .counts.over { color: var(--warn-text); font-weight: 650; }
+.essay .mem { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ok-text); font-weight: 600; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ok-tint); }
+.essay .mem .lnk { margin-left: auto; flex: none; color: var(--accent-text); }
+.essay .mem.warn { color: var(--warn-text); background: var(--warn-tint); }
+/* where a card's answer is: claude.ai waiting for Send or writing (a pulsing dot), nothing came back (amber: paste it),
+   or the draft below and whose it is (a tag) */
+.essay .job { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; line-height: 1.4; padding: 6px 10px; border-radius: var(--r-sm); background: var(--accent-tint); color: var(--ink); overflow-wrap: anywhere; }
+.essay .job .txt { flex: 1 1 160px; min-width: 0; }
+.essay .job .tag { margin-left: 0; }
+.essay .job .lnk { flex: none; margin-left: auto; color: var(--accent-text); }
+.essay .job.live::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); animation: dotpulse 1s ease-in-out infinite; }
+.essay .job.warn { background: var(--warn-tint); color: var(--warn-text); font-weight: 600; }
+.essay .job.quiet { background: var(--stroke-2); color: var(--ink-2); }
+.essay .job.done { background: none; padding: 0 2px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .essay .job.live::before { animation: none; } }
+/* every long question at once (one claude.ai chat): an accent bar like the notices' */
+.essay.batch::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); z-index: 2; }
+
+/* ---------- learned */
+/* (a label is a column in glass.css: the switch went under its text) */
+.switch-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 13px; border-radius: var(--r-md); font-size: inherit; font-weight: 620; color: var(--ink); margin-bottom: 8px; cursor: pointer; }
+.switch-row input { flex: none; width: 38px; height: 22px; appearance: none; background: var(--stroke-2); border-radius: var(--r-pill); position: relative; cursor: pointer; transition: background .2s; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12); margin: 0; }
+.switch-row input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s var(--ease); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.switch-row input:checked { background: var(--accent); }
+.switch-row input:checked::after { left: 18px; }
+#learnedCount { margin: 0 4px 10px; }
+#learnedCount.empty { margin: 4px 0 10px; }
+.learned-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.learned-item .q { font-weight: 620; font-size: 12.5px; overflow-wrap: anywhere; }
+.learned-item .a { color: var(--ink-2); font-size: 12px; overflow-wrap: anywhere; }
+.learned-item .x-btn { color: var(--ink-2); }
+
+/* ---------- footer */
+.status { margin: 0 10px 10px; padding: 7px 12px; border-radius: 16px; color: var(--ink-2); font-size: 12px; line-height: 1.35; }
+.status .st-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.status.err { color: var(--danger); }
+
+/* ---------- import review rows */
+.imp-row { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; }
+.imp-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); }
+.imp-row .label { white-space: normal; }
+
+/* ---------- React Bits touches (ui/bits.js) */
+.tabs.ap-seg .tab.active { background: transparent; border-color: transparent; box-shadow: none; }
+.tabs.ap-seg .tab, .mode.ap-seg .mode-btn { position: relative; z-index: 1; }
+.status { display: flex; align-items: center; gap: 8px; }
+.status::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-tint); transition: background .2s; }
+/* an error is not told by colour alone: its dot carries a "!" (an icon only: the live region does not read it out) */
+.status.err::before { content: "!" / ""; width: 14px; height: 14px; display: grid; place-items: center; font: 800 10px/1 var(--font); color: #fff; background: var(--danger); box-shadow: 0 0 0 3px var(--danger-tint); }
+@media (prefers-color-scheme: dark) { .status.err::before { color: #0b0d15; } }
+.status.busy::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); animation: dotpulse 1s ease-in-out infinite; }
+@keyframes dotpulse { 50% { transform: scale(.6); opacity: .6; } }
+@media (prefers-color-scheme: dark) { .primary .ap-shiny { --shiny-base: rgba(11, 13, 21, .5); --shiny-hi: #0b0d15; } }
+@media (prefers-reduced-motion: reduce) { .status.busy::before { animation: none; } }
+
+/* the cover letter written for this job (letters are kept 24 hours; the base letter stays) */
+.cover-box { margin: 10px 0 2px; padding: 10px 12px; border-radius: var(--r-md); background: var(--glass-input); border: 1px solid var(--stroke-2); }
+.cover-head { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.35; }
+.cover-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cover-head .ghost { flex: none; margin: -2px -2px -2px 0; }
+.cover-title { font-weight: 700; }
+.cover-for { color: var(--ink-2); }
+.cover-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.cover-text { margin: 8px 0 0; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 var(--font, system-ui), sans-serif; color: var(--ink); padding: 8px 10px; border-radius: 9px; background: var(--glass); border: 1px solid var(--stroke-2); user-select: text; scrollbar-width: thin; }
+.cover-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.cover-actions .ghost { flex: none; }
+.cover-others { margin-top: 8px; font-size: 11.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.cover-others button { border: 0; background: none; padding: 0; font: inherit; color: var(--accent-text); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+/* "Not put on the page: …" (an essay your local model wrote): a callout like the memory line, not a bare amber line */
+.essay .meta.warn { color: var(--warn-text); background: var(--warn-tint); padding: 6px 10px; border-radius: var(--r-sm); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- inside the card ("Review & essays")
+   The drawer's own bar names it and has the close button, and the page it acts on is the one around it: no logo and
+   no "Current page" line here, a tighter header, and room for the list in a frame 300px wide or tall. */
+html.embed .brand, html.embed .target { display: none; }
+html.embed .top { padding: 8px 10px 6px; }
+html.embed .mode { margin-left: 0; }
+html.embed #dashBtn { margin-left: auto; }
+html.embed .tabs { margin: 0 10px 8px; }
+html.embed main { padding: 2px 10px 10px; }
+html.embed .status { margin: 0 8px 8px; }
+/* a short frame: less air around the parts that stay put */
+@media (max-height: 420px) {
+  html.embed .top { padding: 6px 10px 4px; }
+  html.embed .tabs { margin-bottom: 6px; }
+  html.embed .status { padding: 5px 11px; }
+}
+/* a narrow frame: the tabs share what is left */
+@media (max-width: 340px) { .tab { padding: 7px 6px; gap: 4px; } }
+
+/* ---------- touch screens: targets a finger can hit (glass.css sizes the plain buttons, tabs and boxes) */
+@media (pointer: coarse) {
+  .icon-btn { width: 40px; height: 40px; }
+  .link-btn, .x-btn, button.chip, .cover-others button, .lnk { min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .essay .job { padding-top: 2px; padding-bottom: 2px; }            /* (its Cancel is 40px tall now) */
+  .link-btn { margin: -8px -6px -8px 0; }                         /* (a bigger target, the row no taller) */
+  .essay .btns > button { min-height: 40px; }
+  .switch-row, .imp-row { min-height: 44px; }
+  .imp-row { align-items: center; }
+  .switch-row input { width: 46px; height: 28px; }
+  .switch-row input::after { width: 24px; height: 24px; }
+  .switch-row input:checked::after { left: 20px; }
+}
+
+/* ---------- more contrast: an edge on every tinted mark, deeper status colours, underlined text links */
+@media (prefers-contrast: more) {
+  .tag, .chip.ok, .chip.warn, .chip.info, .badge, .ico, .essay .mem, .essay .meta.warn, .essay .job:not(.done) { box-shadow: inset 0 0 0 1px currentColor; }
+  .small-btn { border-color: currentColor; }
+  .switch-row input { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+  .switch-row input:checked { box-shadow: none; }
+  .link-btn, .notice a { text-decoration: underline; text-underline-offset: 2px; }
+  .status, .essay .counts, .group-title .n { color: var(--ink); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  body { --ok: #0d6534; --warn: #8a4500; --info: #1a4fd0; --danger: #a51f2a; }
+}
+
+/* ---------- Windows contrast themes: the system's colours; marks drawn with fills (tags, chips, the switch, the status
+   dot) get an outline or system colours, since forced colours drop the fills */
+@media (forced-colors: active) {
+  .chip, #summary .chip, .tag, .badge, .ico, .group-title .n, .cover-box, .empty, .essay .mem, .essay .meta.warn, .essay .job:not(.done), .status { border: 1px solid CanvasText; }
+  .essay .job.live::before { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .icon-btn, .link-btn, .x-btn, .lnk, .cover-others button, #summary button.chip { border: 1px solid ButtonText; }   /* (#summary: past .chip.ok's transparent edge) */
+  .card.field[data-status="needs-you"], .card.field[data-status="unmatched"] { border: 2px solid CanvasText !important; }
+  .essay .counts.over { text-decoration: underline; }
+  .switch-row input { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  .switch-row input::after { forced-color-adjust: none; background: CanvasText; box-shadow: none; top: 1px; left: 1px; }
+  .switch-row input:checked { background: Highlight; border-color: Highlight; }
+  .switch-row input:checked::after { background: HighlightText; left: 17px; }
+  .status::before, .essay.batch::before, .notice::before { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .status.err::before { color: Canvas; }
+  .primary .ap-shiny { color: inherit; background: none; }          /* ("Scanning…" is clipped gradient text otherwise) */
+  .spinner { forced-color-adjust: none; border-color: GrayText; border-top-color: ButtonText; }
+}
+@media (forced-colors: active) and (pointer: coarse) { .switch-row input:checked::after { left: 19px; } }

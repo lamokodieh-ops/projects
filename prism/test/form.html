@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quantitative Trader Internship 2027 - Virtu Financial</title>
+<meta property="og:site_name" content="Virtu Financial">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 30px auto; color: #222; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; border-bottom: 1px solid #ddd; }
+  label.f { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea { width: 100%; padding: 6px; }
+  .combo { position: relative; }
+  .listbox { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #999; z-index: 5; display: none; }
+  .listbox[data-open="true"] { display: block; }
+  .listbox [role=option] { padding: 6px; cursor: pointer; }
+  .listbox [role=option]:hover { background: #eef; }
+  .radio-group label { font-weight: 400; display: inline-block; margin-right: 14px; }
+  .jd { background: #f5f5f5; padding: 12px; }
+</style>
+</head>
+<body>
+<h1>2027 Internship – Quantitative Trading</h1>
+<div class="jd"><p>Virtu is seeking rising juniors for a 10-week summer internship in New York, Chicago and Austin. Interns work alongside traders and quantitative researchers on live trading problems, building models in Python and working with large datasets.</p></div>
+
+<form id="app">
+<h2>Basic Information</h2>
+<label class="f" for="first_name">First Name <span>*</span></label>
+<input type="text" id="first_name" name="first_name" required>
+<label class="f" for="last_name">Last Name *</label>
+<input type="text" id="last_name" name="last_name" required>
+<label class="f" for="preferred_name">Preferred First Name</label>
+<input type="text" id="preferred_name" name="preferred_name">
+<label class="f" for="email">Email *</label>
+<input type="email" id="email" name="email" required>
+<label class="f" for="country">Country *</label>
+<select id="country" name="country"><option value="">Select...</option><option>Canada</option><option>Ghana</option><option>United Kingdom</option><option>United States</option></select>
+<label class="f" for="phone">Phone *</label>
+<input type="tel" id="phone" name="phone">
+<label class="f" for="title">Title</label>
+<select id="title" name="title"><option value="">Select...</option><option>Mr.</option><option>Ms.</option><option>Mx.</option><option>Dr.</option></select>
+<label class="f" for="location">Location (City) *</label>
+<input type="text" id="location" name="location" placeholder="City, State, Country">
+<label class="f" for="resume">Resume/CV *</label>
+<input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+<label class="f" for="cover">Cover Letter</label>
+<input type="file" id="cover" name="cover_letter" accept=".pdf,.doc,.docx">
+<label class="f" for="linkedin">LinkedIn Profile</label>
+<input type="text" id="linkedin" name="linkedin">
+<label class="f" for="website">Website</label>
+<input type="text" id="website" name="website">
+
+<h2>Education</h2>
+<label class="f" for="school_combo">School *</label>
+<div class="combo">
+  <input type="text" id="school_combo" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Select...">
+  <div class="listbox" id="school_list" role="listbox">
+    <div role="option" data-value="1">Harvard Business School</div>
+    <div role="option" data-value="2">Harvard University</div>
+    <div role="option" data-value="3">Howard University</div>
+    <div role="option" data-value="4">Yale University</div>
+  </div>
+</div>
+<label class="f" for="degree">Degree *</label>
+<select id="degree" name="degree"><option value="">Select...</option><option>High School</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select>
+<label class="f" for="discipline">Discipline *</label>
+<select id="discipline" name="discipline"><option value="">Select...</option><option>Accounting</option><option>Computer Science</option><option>Economics</option><option>Mathematics</option><option>Physics</option></select>
+<label class="f" for="edu_start_year">Start date year *</label>
+<select id="edu_start_year" name="edu_start_year"><option value="">Select...</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select>
+<label class="f" for="edu_end_year">End date year *</label>
+<select id="edu_end_year" name="edu_end_year"><option value="">Select...</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select>
+
+<h2>Additional Questions</h2>
+<label class="f" for="transcript">Most recent transcript *</label>
+<input type="file" id="transcript" name="transcript" accept=".pdf">
+<label class="f" for="coursework">Relevant coursework</label>
+<textarea id="coursework" name="coursework" rows="2"></textarea>
+<label class="f" for="gpa">Overall GPA *</label>
+<select id="gpa" name="gpa"><option value="">Select...</option><option>3.9 - 4.0</option><option>3.7 - 3.89</option><option>3.5 - 3.69</option><option>Below 3.5</option></select>
+<label class="f" for="grad_year">What is your expected graduation year? *</label>
+<select id="grad_year" name="grad_year"><option value="">Select...</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select>
+<label class="f" for="ft2028">Will you be ready for full-time employment in 2028? *</label>
+<select id="ft2028" name="ft2028"><option value="">Select...</option><option>Yes</option><option>No</option></select>
+<label class="f" for="offers">Do you have any outstanding offers or deadlines? *</label>
+<select id="offers" name="offers"><option value="">Select...</option><option>Yes</option><option>No</option></select>
+<label class="f" for="office">What is your office location preference? *</label>
+<select id="office" name="office"><option value="">Select...</option><option>Austin</option><option>Chicago</option><option>New York</option><option>No preference</option></select>
+<label class="f" for="hear">How did you hear about this internship? *</label>
+<select id="hear" name="hear"><option value="">Select...</option><option>Career Fair</option><option>Handshake</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select>
+<label class="f" for="women">Are you interested in our Women's Winternship program? *</label>
+<select id="women" name="women"><option value="">Select...</option><option>Yes</option><option>No</option></select>
+<label class="f" for="sponsor">Do you now, or will you in the future, need sponsorship from an employer in order to obtain, extend or renew your authorization to work in the United States? *</label>
+<select id="sponsor" name="sponsor"><option value="">Select...</option><option>Yes</option><option>No</option></select>
+<label class="f" for="applied">Have you previously applied to work at Virtu? *</label>
+<select id="applied" name="applied"><option value="">Select...</option><option>Yes</option><option>No</option></select>
+<label class="f" for="lang">In which language(s) are you fluent (written) other than English? *</label>
+<select id="lang" name="lang"><option value="">Select...</option><option>None</option><option>Spanish</option><option>Mandarin</option><option>French</option></select>
+<label class="f" for="dept">Which department are you most interested in? *</label>
+<select id="dept" name="dept"><option value="">Select...</option><option>Quantitative Trading</option><option>Software Development</option><option>Trading Operations</option></select>
+
+<fieldset class="radio-group">
+  <legend>Are you legally authorized to work in the United States? *</legend>
+  <label><input type="radio" name="auth" value="1"> Yes</label>
+  <label><input type="radio" name="auth" value="0"> No</label>
+</fieldset>
+
+<label class="f" for="phone_type">Phone Device Type *</label>
+<button type="button" id="phone_type" aria-haspopup="listbox" aria-expanded="false">Select One</button>
+<div class="listbox" id="phone_type_list" role="listbox">
+  <div role="option" data-automation-id="promptOption">Home</div>
+  <div role="option" data-automation-id="promptOption">Mobile</div>
+  <div role="option" data-automation-id="promptOption">Work</div>
+</div>
+
+<label class="f" for="cl">Cover Letter (paste)</label>
+<textarea id="cl" name="cover_letter_text" rows="6"></textarea>
+<label class="f" for="why">Why do you want to work at Virtu? *</label>
+<textarea id="why" name="why" rows="5"></textarea>
+<label class="f" for="project">Tell us about a project you are proud of (max 1500 characters)</label>
+<textarea id="project" name="project" rows="5" maxlength="1500"></textarea>
+<label class="f" for="pwd">Create a password *</label>
+<input type="password" id="pwd" name="pwd">
+
+<h2>Consent</h2>
+<label><input type="checkbox" id="privacy" name="privacy"> I consent to the processing of my data as described in the Privacy Policy *</label><br>
+<label><input type="checkbox" id="alerts" name="alerts"> I would like to receive job alerts and marketing emails</label>
+
+<h2>U.S. Standard Demographic Questions</h2>
+<label class="f" for="gender">How would you describe your gender identity?</label>
+<select id="gender" name="gender"><option value="">Select...</option><option>Man</option><option>Woman</option><option>Non-binary</option><option>I don't wish to answer</option></select>
+<label class="f" for="race">How would you describe your racial/ethnic background?</label>
+<select id="race" name="race"><option value="">Select...</option><option>Black or of African descent</option><option>East Asian</option><option>White or European</option><option>I don't wish to answer</option></select>
+<label class="f" for="vet">Are you a veteran or active member of the United States Armed Forces?</label>
+<select id="vet" name="vet"><option value="">Select...</option><option>Yes, I am a veteran</option><option>No, I am not a veteran</option><option>I don't wish to answer</option></select>
+<label class="f" for="dis">Do you have a disability or chronic condition?</label>
+<select id="dis" name="dis"><option value="">Select...</option><option>Yes</option><option>No</option><option>I don't wish to answer</option></select>
+
+<p><button type="submit">Submit application</button></p>
+</form>
+<script>
+  // react-select-like combobox
+  const combo = document.getElementById('school_combo'), list = document.getElementById('school_list');
+  function filterList() { const q = combo.value.toLowerCase(); let any = false; list.querySelectorAll('[role=option]').forEach(o => { const show = !q || o.textContent.toLowerCase().includes(q); o.style.display = show ? '' : 'none'; any = any || show; }); list.dataset.open = any ? 'true' : 'false'; combo.setAttribute('aria-expanded', String(any)); }
+  combo.addEventListener('focus', filterList); combo.addEventListener('input', filterList);
+  combo.addEventListener('keydown', e => { if (e.key === 'Escape') { list.dataset.open = 'false'; } });
+  list.querySelectorAll('[role=option]').forEach(o => o.addEventListener('click', () => { combo.value = o.textContent; combo.dataset.value = o.dataset.value; list.dataset.open = 'false'; combo.dispatchEvent(new Event('change', { bubbles: true })); }));
+  document.addEventListener('click', e => { if (!e.target.closest('.combo')) list.dataset.open = 'false'; });
+  // workday-like button dropdown
+  const pt = document.getElementById('phone_type'), ptl = document.getElementById('phone_type_list');
+  pt.addEventListener('click', () => { ptl.dataset.open = ptl.dataset.open === 'true' ? 'false' : 'true'; pt.setAttribute('aria-expanded', ptl.dataset.open); });
+  ptl.querySelectorAll('[role=option]').forEach(o => o.addEventListener('click', () => { pt.textContent = o.textContent; ptl.dataset.open = 'false'; pt.dataset.value = o.textContent; }));
+  document.getElementById('app').addEventListener('submit', e => e.preventDefault());
+</script>
+</body>
+</html>

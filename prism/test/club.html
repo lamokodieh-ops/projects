@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Member Sign-up | Harvard Robotics Club</title>
+<style>body{font-family:system-ui;max-width:720px;margin:24px auto;padding:0 12px}.row{margin:12px 0}label{display:block;font-weight:600;margin-bottom:4px}input,select,textarea{padding:6px;width:60%}</style></head>
+<body>
+<h1>Join the Harvard Robotics Club</h1>
+<p>Sign up for our mailing list, build nights and the spring competition team.</p>
+<!-- Not a job application: the card should offer "Fill my details" (basics only) and leave the club's own questions alone -->
+<form id="signup" onsubmit="window.__submitted = true; return false">
+  <div class="row"><label for="fn">First name</label><input id="fn" name="first_name"></div>
+  <div class="row"><label for="ln">Last name</label><input id="ln" name="last_name"></div>
+  <div class="row"><label for="em">Email</label><input id="em" name="email" type="email"></div>
+  <div class="row"><label for="ph">Phone</label><input id="ph" name="phone" type="tel"></div>
+  <div class="row"><label for="yr">Class year</label><select id="yr" name="class_year"><option value="">Select…</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+  <div class="row"><label for="cc">Concentration</label><input id="cc" name="concentration"></div>
+  <div class="row"><label for="ts">T-shirt size</label><select id="ts" name="tshirt"><option value="">Select…</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div>
+  <div class="row"><label for="dr">Dietary restrictions</label><input id="dr" name="dietary"></div>
+  <div class="row"><label for="hw">How did you hear about us?</label><select id="hw" name="hear"><option value="">Select…</option><option>Activities fair</option><option>A friend</option><option>LinkedIn</option><option>Instagram</option></select></div>
+  <div class="row"><label for="ex">Anything else you'd like us to know?</label><textarea id="ex" name="extra" rows="3"></textarea></div>
+  <button type="submit">Sign up</button>
+</form>
+<!-- a newsletter box elsewhere on the page (name + email only) is not what the card is about -->
+<form id="news" onsubmit="return false" style="margin-top:40px"><label for="nl">Newsletter</label><input id="nl" type="email" placeholder="Email"><button>Subscribe</button></form>
+</body></html>

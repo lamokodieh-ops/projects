@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>(3) Software Engineer Intern - Summer 2027 | Northwind Capital | LinkedIn</title>
+<style>
+body { font: 14px -apple-system, system-ui, sans-serif; margin: 0; background: #f4f2ee; }
+.job { max-width: 760px; margin: 24px auto; background: #fff; padding: 20px; border-radius: 8px; }
+.artdeco-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-start; justify-content: center; padding-top: 40px; }
+.artdeco-modal { background: #fff; width: 744px; max-height: 85vh; overflow: auto; border-radius: 8px; }
+.artdeco-modal__header { padding: 16px 24px; border-bottom: 1px solid #e8e8e8; } .artdeco-modal__content { padding: 16px 24px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+.fb-dash-form-element { margin: 0 0 16px; } label, legend { display: block; margin-bottom: 4px; color: #666; }
+.artdeco-text-input--input, select { width: 100%; padding: 6px 8px; border: 1px solid #8c8c8c; border-radius: 4px; box-sizing: border-box; }
+fieldset { border: 0; padding: 0; } [data-test-text-selectable-option] { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; border-top: 1px solid #e8e8e8; }
+.artdeco-button { border-radius: 16px; padding: 6px 16px; border: 1px solid #0a66c2; background: #fff; color: #0a66c2; font-weight: 600; } .artdeco-button--primary { background: #0a66c2; color: #fff; }
+.basic-typeahead__triggered-content { border: 1px solid #ccc; background: #fff; } .basic-typeahead__selectable { padding: 6px 8px; cursor: pointer; }
+</style></head>
+<body>
+<!-- LinkedIn "Easy Apply": a multi-step modal (Contact info → Additional questions → Review). Each step is rendered only when
+     you reach it; labels are read twice (<span aria-hidden> + <span class=visually-hidden>); dropdowns start on "Select an
+     option"; radio questions are fieldsets; City is a typeahead. Names and email come prefilled from the LinkedIn profile. -->
+<div class="job"><h1 class="t-24">Software Engineer Intern - Summer 2027</h1><div>Northwind Capital · New York, NY · Internship</div>
+  <p>Northwind Capital is hiring Software Engineer Interns to build trading and risk systems in Python and Java.</p></div>
+<div class="artdeco-modal-overlay"><div class="artdeco-modal jobs-easy-apply-modal" role="dialog" aria-labelledby="jobs-apply-header" tabindex="-1">
+  <div class="artdeco-modal__header"><h2 id="jobs-apply-header">Apply to Northwind Capital</h2></div>
+  <div class="artdeco-modal__content jobs-easy-apply-modal__content"><form id="easyApply" onsubmit="return false"><div id="step"></div></form></div>
+  <footer id="foot"></footer>
+</div></div>
+<script>
+const U = 'urn:li:jobs_applyformcommon_easyApplyFormElement:(urn:li:fsd_jobPosting:4012345678,';
+let stepNo = 0; const saved = {};
+const twice = t => `<span aria-hidden="true">${t}</span><span class="visually-hidden">${t}</span>`;
+const text = (id, lab, val = '') => `<div class="fb-dash-form-element"><div data-test-single-line-text-form-component class="artdeco-text-input--container"><label for="${id}" class="artdeco-text-input--label">${lab}</label><input id="${id}" class="artdeco-text-input--input" type="text" required aria-required="true" value="${val}"></div></div>`;
+const sel = (id, lab, opts) => `<div class="fb-dash-form-element" data-test-text-entity-list-form-component><label for="${id}" class="fb-dash-form-element__label">${twice(lab)}</label><select id="${id}" aria-required="true" required data-test-text-entity-list-form-select><option value="Select an option">Select an option</option>${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+const radios = (id, q) => `<fieldset class="fb-dash-form-element" data-test-form-builder-radio-button-form-component="true" id="${id}"><legend><span class="fb-dash-form-element__label">${twice(q)}</span></legend>` +
+  ['Yes', 'No'].map((o, i) => `<div data-test-text-selectable-option="${i}"><input type="radio" id="${id}-${i}" name="${id}" value="${o}" data-test-text-selectable-option__input="${o}"><label for="${id}-${i}" data-test-text-selectable-option__label="${o}">${o}</label></div>`).join('') + '</fieldset>';
+const STEPS = [
+  { title: 'Contact info', html: () => '<h3 class="t-16 t-bold">Contact info</h3>' +
+      text(U + 'firstName)', 'First name', 'Jordan') + text(U + 'lastName)', 'Last name', 'Ellis-Marlowe') +
+      sel(U + 'phoneNumber-country)', 'Phone country code', ['Canada (+1)', 'Ghana (+233)', 'United Kingdom (+44)', 'United States (+1)']) +
+      text(U + 'phoneNumber-nationalNumber)', 'Mobile phone number') +
+      sel(U + 'multipleChoice-email)', 'Email address', ['jellismarlowe@harvard.example.edu', 'jo.ak@example.com']),
+    next: 'Continue to next step', nextText: 'Next' },
+  { title: 'Additional Questions', html: () => '<h3 class="t-16 t-bold">Additional Questions</h3>' +
+      `<div class="fb-dash-form-element"><div data-test-single-line-text-form-component class="artdeco-text-input--container"><label for="${U}numeric-python)" class="artdeco-text-input--label">${twice('How many years of work experience do you have with Python?')}</label><input id="${U}numeric-python)" class="artdeco-text-input--input" type="text" aria-describedby="${U}numeric-python)-error"></div></div>` +
+      radios('auth', 'Are you legally authorized to work in the United States?') +
+      radios('sponsor', 'Will you now, or in the future, require sponsorship for employment visa status (e.g. H-1B visa status)?') +
+      sel(U + 'multipleChoice-english)', 'What is your level of proficiency in English?', ['None', 'Conversational', 'Professional', 'Native or bilingual']) +
+      `<div class="fb-dash-form-element"><div class="search-basic-typeahead search-vertical-typeahead"><label for="${U}city)">${twice('City')}</label><input id="${U}city)" class="artdeco-text-input--input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" type="text" autocomplete="off"><div id="city-list" role="listbox" class="basic-typeahead__triggered-content" hidden></div></div></div>`,
+    back: true, next: 'Review your application', nextText: 'Review' },
+  { title: 'Review your application', html: () => '<h3 class="t-16 t-bold">Review your application</h3><p>The employer will also receive a copy of your profile.</p><pre id="summary"></pre>',
+    back: true, next: 'Submit application', nextText: 'Submit application' }
+];
+const CITIES = ['Cambridge, Massachusetts, United States', 'Cambridge, England, United Kingdom', 'Cambridge, Ontario, Canada', 'Boston, Massachusetts, United States'];
+function collect() { for (const el of document.querySelectorAll('#step input, #step select')) { if (el.type === 'radio') { if (el.checked) saved[el.name] = el.value; } else saved[el.id] = el.value; } }
+function render() {
+  const s = STEPS[stepNo];
+  document.getElementById('step').innerHTML = s.html();
+  for (const el of document.querySelectorAll('#step input, #step select')) { if (el.type === 'radio') el.checked = saved[el.name] === el.value; else if (saved[el.id] != null) el.value = saved[el.id]; }
+  document.getElementById('foot').innerHTML = (s.back ? '<button type="button" class="artdeco-button" aria-label="Back to previous step" id="back">Back</button>' : '') +
+    `<button type="button" class="artdeco-button artdeco-button--primary" aria-label="${s.next}" id="next"><span class="artdeco-button__text">${s.nextText}</span></button>`;
+  if (s.back) document.getElementById('back').onclick = () => { collect(); stepNo--; render(); };
+  document.getElementById('next').onclick = () => { collect(); if (stepNo === STEPS.length - 1) { window.__submitted = true; return; } stepNo++; render(); };
+  if (stepNo === 2) document.getElementById('summary').textContent = JSON.stringify(saved, null, 1);
+  const city = document.getElementById(U + 'city)');
+  if (city) {
+    const list = document.getElementById('city-list');
+    const show = () => { const q = city.value.trim().toLowerCase(); const hits = q.length >= 2 ? CITIES.filter(c => c.toLowerCase().startsWith(q)) : [];
+      list.innerHTML = hits.map((c, i) => `<div role="option" id="city-opt-${i}" class="basic-typeahead__selectable">${c}</div>`).join(''); list.hidden = !hits.length; city.setAttribute('aria-expanded', String(!!hits.length));
+      for (const o of list.querySelectorAll('[role=option]')) o.addEventListener('mousedown', e => { e.preventDefault(); city.value = o.textContent; saved.cityPicked = o.textContent; list.hidden = true; city.setAttribute('aria-expanded', 'false'); }); };
+    city.addEventListener('input', () => { saved.cityPicked = ''; setTimeout(show, 150); });   // results arrive a moment later, like a server search
+  }
+}
+render();
+window.__answers = () => { collect(); return { ...saved, step: stepNo, submitted: !!window.__submitted }; };
+</script>
+</body></html>

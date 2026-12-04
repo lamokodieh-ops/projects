@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Working Student / Intern Software Development (m/f/d) - Boston | Kestrel Mobility GmbH</title>
+<!-- A Personio job page with its application form (<company>.jobs.personio.com/job/<id>#apply): a Next.js form whose
+     boxes carry the attribute keys (first_name, last_name, email, phone, custom_attribute_<n>) with <label for>,
+     dates typed the German way as DD.MM.YYYY, a salary-expectation box, a "How did you hear about us?" list, an
+     upload area where each file gets a category (CV, cover letter, certificates), US eligibility questions the
+     company added for its Boston office, and the privacy-policy consent. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Working Student / Intern Software Development (m/f/d)","hiringOrganization":{"@type":"Organization","name":"Kestrel Mobility GmbH"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Boston","addressRegion":"MA","addressCountry":"US"}}}</script>
+<style>
+  body { font: 15px/1.5 "Inter", Arial, sans-serif; margin: 0; color: #1a1a1a; }
+  .job-container { max-width: 700px; margin: 0 auto; padding: 22px 24px 50px; }
+  .form-field { margin: 15px 0; } .form-field label { display: block; font-weight: 600; margin-bottom: 4px; } .asterisk { color: #e5484d; }
+  .form-input { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #d0d0d0; border-radius: 6px; font: inherit; }
+  .upload-zone { border: 1px dashed #a0a0a0; border-radius: 6px; padding: 16px; text-align: center; position: relative; } .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; }
+  .file-row { display: flex; gap: 10px; align-items: center; margin-top: 8px; } .file-row select { width: 200px; }
+  .checkbox-label { display: flex; gap: 8px; font-weight: 400 !important; }
+</style>
+</head>
+<body>
+<div class="job-container">
+  <h1>Working Student / Intern Software Development (m/f/d)</h1>
+  <p class="job-meta">Boston · Internship · Full-time</p>
+  <div class="job-description"><p>Kestrel Mobility builds fleet software for e-scooter and e-bike operators in Europe and the US.
+  At our Boston office you will work on our routing service (Kotlin, PostgreSQL) and the operator dashboard (React).</p></div>
+  <h2 id="apply">Apply for this position</h2>
+  <form id="job-application-form" novalidate>
+    <div class="form-field"><label for="first_name">First name<span class="asterisk">*</span></label><input class="form-input" id="first_name" name="first_name" type="text" autocomplete="given-name"></div>
+    <div class="form-field"><label for="last_name">Last name<span class="asterisk">*</span></label><input class="form-input" id="last_name" name="last_name" type="text" autocomplete="family-name"></div>
+    <div class="form-field"><label for="email">Email<span class="asterisk">*</span></label><input class="form-input" id="email" name="email" type="email" autocomplete="email"></div>
+    <div class="form-field"><label for="phone">Phone</label><input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="form-field"><label for="custom_attribute_901">Available from<span class="asterisk">*</span></label><input class="form-input" id="custom_attribute_901" name="custom_attribute_901" type="text" placeholder="DD.MM.YYYY"></div>
+    <div class="form-field"><label for="custom_attribute_902">Salary expectations (USD per hour)</label><input class="form-input" id="custom_attribute_902" name="custom_attribute_902" type="text"></div>
+    <div class="form-field"><label for="custom_attribute_903">LinkedIn profile</label><input class="form-input" id="custom_attribute_903" name="custom_attribute_903" type="text"></div>
+    <div class="form-field"><label for="custom_attribute_904">University</label><input class="form-input" id="custom_attribute_904" name="custom_attribute_904" type="text"></div>
+    <div class="form-field"><label for="custom_attribute_905">Field of study</label><input class="form-input" id="custom_attribute_905" name="custom_attribute_905" type="text"></div>
+    <div class="form-field"><label for="custom_attribute_906">Expected graduation date</label><input class="form-input" id="custom_attribute_906" name="custom_attribute_906" type="text" placeholder="DD.MM.YYYY"></div>
+    <div class="form-field"><label for="custom_attribute_907">Are you legally authorized to work in the United States?<span class="asterisk">*</span></label><select class="form-input" id="custom_attribute_907" name="custom_attribute_907"><option value="">Please choose</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+    <div class="form-field"><label for="custom_attribute_908">Will you now or in the future require visa sponsorship (e.g. H-1B)?<span class="asterisk">*</span></label><select class="form-input" id="custom_attribute_908" name="custom_attribute_908"><option value="">Please choose</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+    <div class="form-field"><label for="custom_attribute_909">How did you hear about us?</label><select class="form-input" id="custom_attribute_909" name="custom_attribute_909"><option value="">Please choose</option><option>Company website</option><option>LinkedIn</option><option>Indeed</option><option>University</option><option>Friends / Network</option><option>Other</option></select></div>
+    <div class="form-field"><label for="message">Message to the hiring team</label><textarea class="form-input" id="message" name="message" rows="5"></textarea></div>
+    <div class="form-field"><label for="documents">Documents<span class="asterisk">*</span></label><div class="upload-zone"><span>Drop files here or click to upload (CV, cover letter, certificates)</span><input type="file" id="documents" name="documents" multiple accept=".pdf,.doc,.docx,.jpg,.png"></div><div id="fileRows"></div></div>
+    <div class="form-field"><label class="checkbox-label"><input type="checkbox" id="privacy_policy_acceptance" name="privacy_policy_acceptance"> I have read and understood the privacy policy and agree to the processing of my data.<span class="asterisk">*</span></label></div>
+    <button type="submit" id="submitBtn">Send application</button>
+  </form>
+</div>
+<script>
+window.__submits = 0;
+// each uploaded file gets a category list ("CV" for the first one)
+document.getElementById('documents').addEventListener('change', e => {
+  const rows = document.getElementById('fileRows'); rows.innerHTML = '';
+  Array.from(e.target.files).forEach((f, i) => { const d = document.createElement('div'); d.className = 'file-row'; d.innerHTML = `<span class="file-name">${f.name}</span><select aria-label="Document category" name="categories[${i}]"><option value="cv">CV</option><option value="cover-letter">Cover letter</option><option value="certificates">Certificates</option><option value="other">Other</option></select>`; rows.appendChild(d); });
+});
+// DD.MM.YYYY boxes: anything else is cleared when the box loses focus
+for (const id of ['custom_attribute_901', 'custom_attribute_906']) document.getElementById(id).addEventListener('blur', function () { if (this.value && !/^\d{2}\.\d{2}\.\d{4}$/.test(this.value.trim())) this.value = ''; });
+document.getElementById('job-application-form').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#job-application-form input, #job-application-form select, #job-application-form textarea')) out[el.name] = el.type === 'checkbox' ? el.checked : el.type === 'file' ? Array.from(el.files || []).map(f => f.name).join('|') : el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

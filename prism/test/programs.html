@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Job Application for LINK 2027 at Fabrikam Rings</title>
+<style>
+body { font: 14px system-ui, sans-serif; margin: 24px; max-width: 760px; }
+.field { margin: 14px 0; position: relative; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.select__control { border: 1px solid #999; border-radius: 4px; min-height: 34px; display: flex; align-items: center; padding: 0 8px; position: relative; }
+.select__single-value { position: absolute; left: 8px; }
+.select__input { border: 0; outline: 0; width: 100%; background: transparent; }
+.select__menu { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #ccc; z-index: 5; max-height: 220px; overflow: auto; }
+.select__option, [role=option] { padding: 6px 8px; cursor: pointer; }
+.portal { position: absolute; background: #fff; border: 1px solid #ccc; z-index: 9; max-height: 180px; overflow: auto; width: 300px; }
+input[type=text], textarea { width: 100%; padding: 6px; }
+</style></head><body>
+<h1>LINK 2027: Software Development Intensive Program</h1>
+<p>Fabrikam Rings — New York. A one-week program for first- and second-year students.</p>
+<form id="f" onsubmit="return false">
+<h3>Education</h3>
+<!-- Greenhouse's School: the first 100 schools until you type; typing first filters that page ("No options" for a
+     school after it) and only ~350 ms later shows "Loading..." and the server's answer -->
+<div class="field" data-rs="school--0" data-label="School*" data-async="school"></div>
+<!-- Five Rings: a GPA over ranges in a react-select (its choices are only there once it is open) -->
+<div class="field" data-rs="question_gpa" data-label="Please indicate your overall GPA.*" data-opts="< 3.0|3.0 - 3.4|3.5 - 3.9|4.0 - 4.4|4.5 - 5.0|First-Class Honours|Upper Second-Class Honours"></div>
+<!-- …and a yes/no react-select with an "If you answered yes" box under it -->
+<div class="field" data-rs="question_offers" data-label="Are you holding any outstanding offers?*" data-opts="Yes|No"></div>
+<div class="field"><label for="question_offer_details">If you answered yes to the above, please provide details on competing offers [offer deadline, organization, role].</label><input type="text" id="question_offer_details"></div>
+
+<h3>Lists whose choices are only known once they are open</h3>
+<!-- HRT's talent community: a term list for "May 2029" (it got "Fall 2029") -->
+<div class="field" data-rs="question_gradterm" data-label="What is your expected graduation date?*" data-opts="Spring/Summer 2027|Fall 2027|Winter 2028|Spring/Summer 2028|Fall 2028|Winter 2029|Spring/Summer 2029|Fall 2029"></div>
+<!-- Bridgewater: GPA ranges written to one decimal, with gaps between them -->
+<div class="field" data-rs="question_gpa_gap" data-label="What is/was your undergraduate GPA on a 4.0 scale?*" data-opts="3.7-4.0|3.3-3.6|2.9-3.2|2.5-2.8|0 – 2.4"></div>
+<!-- Point72: single values, "closest to your rounded GPA" -->
+<div class="field" data-rs="question_gpa_round" data-label="What is your current cumulative GPA?*" data-hint="Please select the option closest to your rounded GPA." data-opts="Less than 2.8|2.8|2.9|3.0|3.1|3.2|3.3|3.4|3.5|3.6|3.7|3.8|3.9|4.0|Greater than 4.0|Other"></div>
+<!-- Bridgewater: none of your sources is offered; the box under it asks how -->
+<div class="field" data-rs="question_hear" data-label="How did you hear about Fabrikam Rings?*" data-opts="From an employee|Other"></div>
+<div class="field"><label for="question_hear_other">If "Other", how?</label><input type="text" id="question_hear_other"></div>
+<!-- …and a question only you can answer, with a "please elaborate" box under it (it got an AI paragraph) -->
+<div class="field" data-rs="question_engaged" data-label="Have you ever been engaged in the recruiting process, spoken to anyone about a role at Fabrikam Rings or interviewed for a position?*" data-opts="Yes|No"></div>
+<div class="field"><label for="question_engaged_more">If "Yes", please elaborate.</label><textarea id="question_engaged_more" rows="3"></textarea></div>
+<!-- HRT: the engineering choice in your first language -->
+<div class="field" data-rs="question_areas" data-label="What are your areas of interest?*" data-opts="Business Development|Data Analysis &amp; Quantitative Research|Finance &amp; Accounting|Hardware|Software Engineering - C++|Software Engineering - Python|Systems &amp; Site Reliability Engineering|Other"></div>
+
+<!-- Five Rings LINK: further education, and the list under it that only applies to a Yes (it got a degree) -->
+<div class="field" data-rs="question_further" data-label="Are you considering or committed to pursuing further education (e.g., a Master's or PhD)?*" data-opts="Yes|No"></div>
+<div class="field" data-rs="question_further_degree" data-label="If so, please specify the type of degree you plan to pursue." data-opts="Master's|PhD|MBA|JD|Other"></div>
+<!-- Five Rings LINK (Nov. 30): the department the posting itself names; a tick-box list of sessions called LINK (no
+     web link); and how you heard, as tick boxes where your source is worded another way -->
+<div class="field" data-rs="question_dept" data-label="Which department are you most interested in at Fabrikam Rings?*" data-opts="Quantitative Trading|Research|Software Development"></div>
+<div class="field" data-rs="question_sessions" data-label="Please indicate which LINK sessions you will be available for.*" data-opts="LINK[0]: January 4-8, 2027|LINK[1]: January 11-15, 2027|Both sessions"></div>
+<fieldset class="field checkbox" id="heardBoxes"><legend>How did you first hear about Fabrikam Rings? *</legend>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_0" name="hb[]" value="0"></div><label for="hb_0">Coffee Chat</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_1" name="hb[]" value="1"></div><label for="hb_1">Conference</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_2" name="hb[]" value="2"></div><label for="hb_2">GitHub</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_3" name="hb[]" value="3"></div><label for="hb_3">Handshake</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_4" name="hb[]" value="4"></div><label for="hb_4">LinkedIn</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_5" name="hb[]" value="5"></div><label for="hb_5">Student Organization Newsletter or Event</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_6" name="hb[]" value="6"></div><label for="hb_6">University Career Fair / Networking Event</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_7" name="hb[]" value="7"></div><label for="hb_7">Word of Mouth</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_8" name="hb[]" value="8"></div><label for="hb_8">Information Session</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hb_9" name="hb[]" value="9"></div><label for="hb_9">Other</label></div>
+</fieldset>
+<!-- …and a list where your source is worded another way (it is "LinkedIn Job Posting" before it is "Other") -->
+<fieldset class="field checkbox" id="heardBoxes2"><legend>Where did you see this posting? *</legend>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hc_0" name="hc[]" value="0"></div><label for="hc_0">Career Fair</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hc_1" name="hc[]" value="1"></div><label for="hc_1">Handshake</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hc_2" name="hc[]" value="2"></div><label for="hc_2">LinkedIn Job Posting</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hc_3" name="hc[]" value="3"></div><label for="hc_3">Word of Mouth</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="hc_4" name="hc[]" value="4"></div><label for="hc_4">Other</label></div>
+</fieldset>
+
+<!-- HRT's Campus Talent Community (Dec. 2026): a required tick-box question about which updates you want -->
+<fieldset class="field checkbox" id="updates"><legend>What types of updates would you like to receive? *</legend>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_0" name="up[]" value="0"></div><label for="up_0">New Blog Posts</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_1" name="up[]" value="1"></div><label for="up_1">Company Updates</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_2" name="up[]" value="2"></div><label for="up_2">DEI Student Programs (e.g. Inside Fabrikam, Women in Trading and Technology Day)</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_3" name="up[]" value="3"></div><label for="up_3">Early Student Programs (First and second year undergraduate students, e.g. Explore Fabrikam)</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_4" name="up[]" value="4"></div><label for="up_4">Events</label></div>
+  <div class="checkbox__wrapper"><div class="checkbox__input"><input type="checkbox" id="up_5" name="up[]" value="5"></div><label for="up_5">Internship / Job Openings</label></div>
+</fieldset>
+
+<h3>Discover-style questions</h3>
+<!-- Discover Citadel: a Radix-style list whose button is aria-label'd "Dropdown trigger" — its <label for> says Degree -->
+<div class="field" data-form-field="true">
+  <label for="degreeType-0"><span>Degree</span><span aria-hidden="true">*</span></label>
+  <div data-dropdown-mode-wrapper="true">
+    <button type="button" role="combobox" aria-expanded="false" aria-autocomplete="none" data-state="closed" aria-label="Dropdown trigger" id="degreeType-0"><span data-dropdown-value="true">Select an option</span> ▾</button>
+    <select aria-hidden="true" tabindex="-1" style="position:absolute;border:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)" id="degree-native"><option value=""></option></select>
+  </div>
+</div>
+<!-- …and its employer search: a box that offers "Not listed? Click here to enter" for a company it doesn't know, and
+     empties itself when you leave it without choosing -->
+<div class="field">
+  <label for="employer">Current or Most Recent Employer</label>
+  <input type="text" id="employer" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="employer-listbox" placeholder="Search for a company" autocomplete="off">
+</div>
+<fieldset class="field"><legend>If you completed an internship this summer, please indicate whether you received a return offer: *</legend>
+  <label><input type="radio" name="returnOffer" value="true"> Yes</label><label><input type="radio" name="returnOffer" value="false"> No</label></fieldset>
+<fieldset class="field"><legend>Are you in any late stage processes with competing companies, including offer stage? *</legend>
+  <label><input type="radio" name="lateStage" value="true"> Yes</label><label><input type="radio" name="lateStage" value="false"> No</label></fieldset>
+<button type="button" id="submitBtn">Submit application</button>
+</form>
+<script>
+// react-select clone (Greenhouse: the menu opens on mouseup over the control)
+const PAGE = Array.from({ length: 100 }, (_, i) => `Aa${String(i).padStart(3, '0')} University`);
+const ASYNC = { school: q => ['Harvard University', 'Harvard Extension School', 'Howard University', 'Harding University'].filter(s => s.toLowerCase().includes(q.toLowerCase())) };
+window.__rs = {}; window.__noneFlash = 0;
+document.querySelectorAll('[data-rs]').forEach(f => {
+  const id = f.dataset.rs;
+  f.innerHTML = `<label for="${id}" id="${id}-label"></label><div class="select__container"><div class="select-shell"><div class="wrap"><div class="select__control"><div class="select__value-container"><div class="select__single-value"></div><div class="select__input-container"><input class="select__input" id="${id}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-haspopup="true" type="text" autocomplete="off"${f.dataset.hint ? ` aria-describedby="${id}-description"` : ''}></div></div><div class="select__indicators">▾</div></div></div><input class="req" aria-hidden="true" tabindex="-1" type="text"></div></div>${f.dataset.hint ? `<p class="field-description" id="${id}-description"></p>` : ''}`;
+  f.querySelector('label').textContent = f.dataset.label;
+  if (f.dataset.hint) f.querySelector('.field-description').textContent = f.dataset.hint;
+  const input = f.querySelector('input.select__input'), ctl = f.querySelector('.select__control'), wrap = f.querySelector('.wrap'), sv = f.querySelector('.select__single-value');
+  let menu = null, t1 = null, t2 = null;
+  const static_ = f.dataset.opts ? f.dataset.opts.split('|') : null;
+  const close = () => { clearTimeout(t1); clearTimeout(t2); if (menu) menu.remove(); menu = null; input.setAttribute('aria-expanded', 'false'); };
+  const show = list => { if (!menu) return; menu.innerHTML = ''; const ml = document.createElement('div'); ml.className = 'select__menu-list'; menu.appendChild(ml);
+    if (!list.length) { const n = document.createElement('div'); n.className = 'select__menu-notice select__menu-notice--no-options'; n.textContent = 'No options'; ml.appendChild(n); return; }
+    list.forEach(t => { const o = document.createElement('div'); o.className = 'select__option'; o.setAttribute('role', 'option'); o.textContent = t;
+      o.addEventListener('click', () => { sv.textContent = t; f.querySelector('.req').value = t; window.__rs[id] = t; input.value = ''; close(); }); ml.appendChild(o); }); };
+  const render = () => {
+    if (!menu) return;
+    const q = input.value;
+    if (static_) return show(static_.filter(t => t.toLowerCase().includes(q.toLowerCase())));
+    clearTimeout(t1); clearTimeout(t2);
+    if (!q) return show(PAGE);
+    // the page it has, filtered: nothing → "No options" for a moment, then the server's answer
+    const local = PAGE.filter(t => t.toLowerCase().includes(q.toLowerCase()));
+    show(local); if (!local.length) window.__noneFlash++;
+    t1 = setTimeout(() => { if (menu) menu.innerHTML = '<div class="select__menu-notice select__menu-notice--loading">Loading...</div>'; t2 = setTimeout(() => show(ASYNC[f.dataset.async](q)), 400); }, 350);
+  };
+  wrap.addEventListener('mouseup', () => { if (menu) return; menu = document.createElement('div'); menu.className = 'select__menu'; ctl.appendChild(menu); input.setAttribute('aria-expanded', 'true'); input.focus(); render(); });
+  input.addEventListener('input', () => { if (menu) { sv.textContent = ''; render(); } });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Backspace' && !input.value && window.__rs[id]) { sv.textContent = ''; f.querySelector('.req').value = ''; delete window.__rs[id]; } });
+  input.addEventListener('blur', () => { input.value = ''; close(); });   // react-select empties its search and closes on blur
+});
+
+// Radix-style Select: a button role=combobox + a listbox in a portal; a hidden native <select> mirrors the choice
+const DEGREES = ['Associate', 'Bachelors', 'Certificate', 'Diploma', 'Doctorate', 'Post-Doctorate', 'Masters', 'J.D.', 'M.D.', 'LL.M.', 'Other'];
+(() => {
+  const btn = document.getElementById('degreeType-0'), val = btn.querySelector('[data-dropdown-value]'), nat = document.getElementById('degree-native');
+  DEGREES.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; nat.appendChild(o); });
+  let portal = null;
+  const close = () => { if (portal) portal.remove(); portal = null; btn.setAttribute('aria-expanded', 'false'); btn.dataset.state = 'closed'; };
+  const open = () => {
+    if (portal) return; portal = document.createElement('div'); portal.className = 'portal'; portal.setAttribute('role', 'listbox'); portal.id = 'degree-listbox';
+    const r = btn.getBoundingClientRect(); portal.style.left = (r.left + scrollX) + 'px'; portal.style.top = (r.bottom + scrollY) + 'px';
+    DEGREES.forEach(d => { const o = document.createElement('div'); o.setAttribute('role', 'option'); o.tabIndex = -1; o.textContent = d;
+      o.addEventListener('click', () => { val.textContent = d; nat.value = d; window.__degree = d; close(); btn.focus(); }); portal.appendChild(o); });
+    document.body.appendChild(portal); btn.setAttribute('aria-expanded', 'true'); btn.dataset.state = 'open'; btn.setAttribute('aria-controls', 'degree-listbox');
+  };
+  btn.addEventListener('click', () => (portal ? close() : open()));
+  btn.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+// Discover Citadel's employer search
+(() => {
+  const box = document.getElementById('employer'); let list = null, chosen = '';
+  const KNOWN = ['Citadel', 'Citadel Securities', 'Goldman Sachs', 'Jane Street'];
+  const close = () => { if (list) list.remove(); list = null; box.setAttribute('aria-expanded', 'false'); };
+  box.addEventListener('input', () => {
+    chosen = ''; window.__employerChosen = false; const q = box.value.trim(); close(); if (!q) return;
+    list = document.createElement('ul'); list.id = 'employer-listbox'; list.setAttribute('role', 'listbox'); list.className = 'portal';
+    const hits = KNOWN.filter(k => k.toLowerCase().includes(q.toLowerCase()));
+    hits.concat(['Not listed? Click here to enter']).forEach(t => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = t;
+      li.addEventListener('mousedown', e => e.preventDefault());
+      li.addEventListener('click', () => { if (!/^Not listed/.test(t)) box.value = t; chosen = box.value; window.__employerChosen = true; close(); }); list.appendChild(li); });
+    box.parentElement.appendChild(list); box.setAttribute('aria-expanded', 'true');
+  });
+  box.addEventListener('blur', () => setTimeout(() => { if (!chosen) box.value = ''; close(); }, 150));   // left without choosing: emptied
+})();
+
+window.__read = () => ({
+  school: window.__rs['school--0'] || '', gpa: window.__rs.question_gpa || '', offers: window.__rs.question_offers || '',
+  offerDetails: document.getElementById('question_offer_details').value, degree: window.__degree || '', degreeNative: document.getElementById('degree-native').value,
+  employer: document.getElementById('employer').value, employerChosen: !!window.__employerChosen,
+  returnOffer: (document.querySelector('[name=returnOffer]:checked') || {}).value || '', lateStage: (document.querySelector('[name=lateStage]:checked') || {}).value || '',
+  noneFlash: window.__noneFlash,
+  gradTerm: window.__rs.question_gradterm || '', gpaGap: window.__rs.question_gpa_gap || '', gpaRound: window.__rs.question_gpa_round || '',
+  hear: window.__rs.question_hear || '', hearOther: document.getElementById('question_hear_other').value,
+  engaged: window.__rs.question_engaged || '', engagedMore: document.getElementById('question_engaged_more').value, areas: window.__rs.question_areas || '',
+  further: window.__rs.question_further || '', furtherDegree: window.__rs.question_further_degree || '',
+  dept: window.__rs.question_dept || '', sessions: window.__rs.question_sessions || '',
+  heardBoxes: [...document.querySelectorAll('#heardBoxes input:checked')].map(c => document.querySelector(`label[for="${c.id}"]`).textContent),
+  heardBoxes2: [...document.querySelectorAll('#heardBoxes2 input:checked')].map(c => document.querySelector(`label[for="${c.id}"]`).textContent),
+  updates: [...document.querySelectorAll('#updates input:checked')].map(c => document.querySelector(`label[for="${c.id}"]`).textContent.split(' (')[0])
+});
+</script>
+</body></html>

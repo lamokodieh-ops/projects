@@ -1,0 +1,32 @@
+﻿MAYA R. OKAFOR
+14 Linden Street, Apt 3 • Cambridge, MA 02138 • maya.okafor@example.com • (617) 555-0142 • linkedin.com/in/maya-okafor
+EDUCATION
+NORTHFIELD UNIVERSITY	Cambridge, MA
+Bachelor of Arts in Economics, Minor in Computer Science	Expected May 2027
+GPA: 3.82/4.00. Relevant Coursework: Econometrics, Intermediate Microeconomics, Data Structures, Linear Algebra, Probability.
+WESTBROOK HIGH SCHOOL	Lagos, Nigeria
+International Baccalaureate Diploma (42/45)	Jun 2023
+EXPERIENCE
+CONTOSO CAPITAL	New York, NY
+Summer Analyst, Investment Banking Division	Jun 2025 – Aug 2025
+    • Built a three-statement model and DCF for a $1.2B consumer-goods sell-side mandate; the model went to the client deck.
+    • Screened 60+ strategic buyers and wrote two-page profiles for the 12 most likely bidders.
+    • Automated the weekly comparable-companies refresh in Excel VBA, saving the team about four hours a week.
+NORTHFIELD UNIVERSITY DEPARTMENT OF ECONOMICS	Cambridge, MA
+Research Assistant	Sep 2024 – Present
+    • Clean and merge 15 years of household-survey data in Stata and R for a study of mobile-money adoption.
+    • Produce regression tables and figures for a working paper on remittances and school enrollment.
+FOURTH COFFEE	Boston, MA
+Barista	Jun 2024 – Aug 2024
+    • Served 300+ customers a day during peak hours and trained three new hires on the register and the espresso bar.
+LEADERSHIP & ACTIVITIES
+NORTHFIELD INVESTMENT CLUB	Cambridge, MA
+Treasurer	Jan 2024 – Present
+    • Manage the $45,000 student-run portfolio budget and present quarterly performance to 80 members.
+AFRICAN STUDENTS ASSOCIATION	Cambridge, MA
+Events Coordinator	Sep 2023 – Present
+    • Organize the annual Afrofest showcase for 600 attendees and a 25-person volunteer team.
+SKILLS & INTERESTS
+Technical: Python (pandas, NumPy), R, Stata, SQL, Excel (VBA, financial modeling), Tableau
+Language: French (fluent), Yoruba (native)
+Interests: Afrobeat drumming, long-distance running, chess

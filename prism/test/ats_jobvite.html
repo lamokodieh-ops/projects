@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Engineer Intern | Bluefin Logistics | Jobvite</title>
+<!-- A Jobvite application (jobs.jobvite.com/<company>/job/<id>/apply): an AngularJS form with jv-* classes — labels with
+     for=, a full address block (Address, Address 2, City, State/Province, Postal Code, Country lists), a resume that is
+     either uploaded or pasted, a cover letter box, custom questions for school, degree, major, graduation (MM/YYYY)
+     and GPA, a date picker for the start date, work authorization questions as selects, and the U.S. EEO step whose
+     disability question is the CC-305 form's three tick boxes. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Software Engineer Intern","hiringOrganization":{"@type":"Organization","name":"Bluefin Logistics"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.45 "Helvetica Neue", Arial, sans-serif; margin: 0; color: #333; }
+  .jv-page-body { max-width: 780px; margin: 0 auto; padding: 16px 24px 40px; }
+  .jv-header { font-size: 18px; border-bottom: 1px solid #ddd; margin-top: 24px; padding-bottom: 4px; }
+  .jv-form-field { margin: 11px 0; } .jv-form-field-label { display: block; font-weight: bold; margin-bottom: 3px; } .jv-form-required { color: #c00; }
+  .jv-form-field-control { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #bbb; border-radius: 3px; font: inherit; }
+  .jv-checkbox { display: block; font-weight: normal; margin: 4px 0; } .jv-help { color: #777; font-size: 12px; }
+  .ui-datepicker { position: absolute; background: #fff; border: 1px solid #999; padding: 6px; display: none; }
+</style>
+</head>
+<body>
+<div class="jv-page-body" ng-app="jv.careersite">
+  <h1 class="jv-header-title">Software Engineer Intern</h1>
+  <p class="jv-job-detail-meta">Engineering · Chicago, Illinois</p>
+  <div class="jv-job-detail-description"><p>Bluefin Logistics moves refrigerated freight across North America. Our interns
+  build routing services in Java and Kotlin, and data tools in Python, for a ten-week summer program.</p></div>
+  <form name="jvApplyForm" class="jv-apply-form" novalidate>
+    <h2 class="jv-header">Personal Information</h2>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-firstName">First Name<span class="jv-form-required">*</span></label><input class="jv-form-field-control" id="jv-field-firstName" name="firstName" type="text" ng-model="application.firstName"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-lastName">Last Name<span class="jv-form-required">*</span></label><input class="jv-form-field-control" id="jv-field-lastName" name="lastName" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-email">Email<span class="jv-form-required">*</span></label><input class="jv-form-field-control" id="jv-field-email" name="email" type="email"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-phone">Phone<span class="jv-form-required">*</span></label><input class="jv-form-field-control" id="jv-field-phone" name="phone" type="tel"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-address">Address</label><input class="jv-form-field-control" id="jv-field-address" name="address" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-address2">Address 2</label><input class="jv-form-field-control" id="jv-field-address2" name="address2" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-city">City</label><input class="jv-form-field-control" id="jv-field-city" name="city" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-state">State/Province</label><select class="jv-form-field-control" id="jv-field-state" name="state"><option value="">Select one</option><option value="IL">Illinois</option><option value="MA">Massachusetts</option><option value="NY">New York</option><option value="ON">Ontario</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-postalCode">Postal Code</label><input class="jv-form-field-control" id="jv-field-postalCode" name="postalCode" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-country">Country</label><select class="jv-form-field-control" id="jv-field-country" name="country"><option value="">Select one</option><option value="CA">Canada</option><option value="GH">Ghana</option><option value="US">United States</option></select></div>
+
+    <h2 class="jv-header">Resume and Cover Letter</h2>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-resume">Resume<span class="jv-form-required">*</span></label><input id="jv-field-resume" name="resume" type="file" accept=".pdf,.doc,.docx,.txt,.rtf"><div class="jv-help">Or <a href="#" id="pasteLink">paste your resume</a></div></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-coverLetter">Cover Letter</label><textarea class="jv-form-field-control" id="jv-field-coverLetter" name="coverLetter" rows="5"></textarea></div>
+
+    <h2 class="jv-header">Additional Information</h2>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf1">College or University<span class="jv-form-required">*</span></label><input class="jv-form-field-control" id="jv-field-cf1" name="customField_10501" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf2">Degree<span class="jv-form-required">*</span></label><select class="jv-form-field-control" id="jv-field-cf2" name="customField_10502"><option value="">Select one</option><option>Associate</option><option>Bachelor of Arts</option><option>Bachelor of Science</option><option>Master's</option><option>Doctorate</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf3">Major</label><input class="jv-form-field-control" id="jv-field-cf3" name="customField_10503" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf4">Graduation Date</label><input class="jv-form-field-control" id="jv-field-cf4" name="customField_10504" type="text" placeholder="MM/YYYY"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf5">GPA</label><select class="jv-form-field-control" id="jv-field-cf5" name="customField_10505"><option value="">Select one</option><option>Below 3.0</option><option>3.0 - 3.49</option><option>3.5 - 3.79</option><option>3.8 - 4.0</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf6">Earliest Start Date</label><input class="jv-form-field-control hasDatepicker" id="jv-field-cf6" name="customField_10506" type="text" placeholder="mm/dd/yyyy"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf7">Are you legally authorized to work in the United States?<span class="jv-form-required">*</span></label><select class="jv-form-field-control" id="jv-field-cf7" name="customField_10507"><option value="">Select one</option><option>Yes</option><option>No</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf8">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?<span class="jv-form-required">*</span></label><select class="jv-form-field-control" id="jv-field-cf8" name="customField_10508"><option value="">Select one</option><option>Yes</option><option>No</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf9">How did you hear about this position?</label><select class="jv-form-field-control" id="jv-field-cf9" name="source"><option value="">Select one</option><option>Career Fair</option><option>Company Website</option><option>Handshake</option><option>LinkedIn</option><option>Referral</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf10">Please list three professional references (name, title, phone).</label><textarea class="jv-form-field-control" id="jv-field-cf10" name="customField_10510" rows="3"></textarea></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-cf11">What is one logistics problem you would like to solve with software?</label><textarea class="jv-form-field-control" id="jv-field-cf11" name="customField_10511" rows="5"></textarea></div>
+
+    <h2 class="jv-header">Voluntary Self-Identification</h2>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-gender">Gender</label><select class="jv-form-field-control" id="jv-field-gender" name="eeoGender"><option value="">Select one</option><option>Female</option><option>Male</option><option>Decline to Self Identify</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-race">Race/Ethnicity</label><select class="jv-form-field-control" id="jv-field-race" name="eeoRace"><option value="">Select one</option><option>Hispanic or Latino</option><option>White</option><option>Black or African American</option><option>Asian</option><option>Two or More Races</option><option>Decline to Self Identify</option></select></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-veteran">Veteran Status</label><select class="jv-form-field-control" id="jv-field-veteran" name="eeoVeteran"><option value="">Select one</option><option>I identify as one or more of the classifications of protected veteran listed above</option><option>I am not a protected veteran</option><option>I decline to self-identify for protected veteran status</option></select></div>
+    <fieldset class="jv-form-field" style="border:0;padding:0"><legend class="jv-form-field-label">Disability Status (Form CC-305)</legend>
+      <label class="jv-checkbox"><input type="checkbox" id="dis-yes" name="disability" value="yes"> Yes, I have a disability (or previously had a disability)</label>
+      <label class="jv-checkbox"><input type="checkbox" id="dis-no" name="disability" value="no"> No, I do not have a disability</label>
+      <label class="jv-checkbox"><input type="checkbox" id="dis-decline" name="disability" value="decline"> I do not want to answer</label></fieldset>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-sig">Your Name</label><input class="jv-form-field-control" id="jv-field-sig" name="disabilitySignature" type="text"></div>
+    <div class="jv-form-field"><label class="jv-form-field-label" for="jv-field-sigdate">Today's Date</label><input class="jv-form-field-control" id="jv-field-sigdate" name="disabilityDate" type="text" placeholder="mm/dd/yyyy"></div>
+    <button type="submit" class="jv-button jv-button-primary" id="jv-submit">Send Application</button>
+  </form>
+</div>
+<div id="ui-datepicker-div" class="ui-datepicker"></div>
+<script>
+window.__submits = 0;
+document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+// the three CC-305 boxes act as one choice
+for (const c of document.querySelectorAll('input[name=disability]')) c.addEventListener('change', () => { if (c.checked) for (const o of document.querySelectorAll('input[name=disability]')) if (o !== c) o.checked = false; });
+{ const inp = document.getElementById('jv-field-cf6'), cal = document.getElementById('ui-datepicker-div');
+  inp.addEventListener('focus', () => { cal.style.display = 'block'; }); inp.addEventListener('blur', () => { setTimeout(() => { cal.style.display = 'none'; }, 100); if (inp.value && !/^\d{2}\/\d{2}\/\d{4}$/.test(inp.value.trim())) inp.value = ''; }); }
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('form input, form select, form textarea')) {
+    if (el.type === 'checkbox') { out[el.id] = el.checked; continue; }
+    out[el.name] = el.type === 'file' ? Array.from(el.files || []).map(f => f.name).join('|') : el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  }
+  out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

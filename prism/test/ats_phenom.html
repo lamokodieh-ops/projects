@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply | Data Science Intern - Summer 2027 | Corvina Health Careers</title>
+<!-- A Phenom People application (careers.<company>.com/us/en/apply?jobSeqNo=…): the single-page "Apply" flow of a
+     Phenom career site — phw-* form groups with data-ph-at-id hooks and <label for>, a School box that suggests
+     schools as you type and keeps only one you pick, numbered "Work Experience 1" / "Education 1" entries with
+     "Add Another" buttons, From / To dates as Month + Year lists under a legend, application questions as native
+     selects, a voluntary disclosures step with a gender radio list and a self-identification check box, and a resume
+     drop zone. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Data Science Intern - Summer 2027","hiringOrganization":{"@type":"Organization","name":"Corvina Health"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.45 Lato, Arial, sans-serif; margin: 0; color: #212121; background: #fafafa; }
+  .phs-apply { max-width: 800px; margin: 0 auto; background: #fff; padding: 18px 28px 40px; }
+  .phw-step-title { font-size: 20px; margin: 28px 0 6px; } .phw-section-title { font-size: 16px; margin: 18px 0 4px; }
+  .phw-form-group { margin: 10px 0; } .phw-form-label { display: block; font-weight: 700; margin-bottom: 3px; } .phw-required { color: #c62828; }
+  .phw-form-control { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #b0b0b0; border-radius: 3px; font: inherit; }
+  fieldset.phw-date { border: 0; padding: 0; margin: 10px 0; } fieldset.phw-date legend { font-weight: 700; padding: 0; } fieldset.phw-date select { width: 48%; }
+  .phw-block { border: 1px solid #e0e0e0; border-radius: 4px; padding: 6px 16px 12px; margin: 10px 0; }
+  .phw-btn-link { background: none; border: 0; color: #00639a; cursor: pointer; padding: 0; font-weight: 700; }
+  .phw-suggest { list-style: none; margin: 0; padding: 0; border: 1px solid #aaa; background: #fff; position: absolute; z-index: 9; width: 60%; }
+  .phw-suggest li { padding: 5px 9px; cursor: pointer; } .pos { position: relative; }
+  .phw-radio { display: block; font-weight: 400; } .drop { border: 2px dashed #b0b0b0; padding: 16px; text-align: center; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="phs-apply" data-ph-at-id="apply-page">
+  <h1>Data Science Intern - Summer 2027</h1>
+  <p class="phw-job-description">Nashville, Tennessee · Job ID R-20318 · Corvina Health runs outpatient clinics across the
+  South. Data science interns build forecasting models for clinic staffing with Python, SQL and scikit-learn, and present
+  their work to operations leaders at the end of the summer.</p>
+  <form id="applyForm" data-ph-at-id="apply-form" novalidate>
+    <h2 class="phw-step-title">My Information</h2>
+    <div class="phw-form-group" data-ph-at-id="form-group"><label class="phw-form-label" for="cust_firstName">First Name<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="cust_firstName" name="firstName" data-ph-at-id="firstName-input" aria-required="true"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_lastName">Last Name<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="cust_lastName" name="lastName" data-ph-at-id="lastName-input" aria-required="true"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_email">Email Address<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="cust_email" name="email" type="email" data-ph-at-id="email-input" aria-required="true"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_phoneType">Phone Device Type</label><select class="phw-form-control" id="cust_phoneType" name="phoneDeviceType"><option value="">Please Select</option><option>Home</option><option>Mobile</option><option>Work</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_phone">Phone Number<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="cust_phone" name="phoneNumber" type="tel" data-ph-at-id="phone-input" aria-required="true"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_country">Country<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="cust_country" name="country"><option value="">Please Select</option><option value="CA">Canada</option><option value="GH">Ghana</option><option value="IN">India</option><option value="GB">United Kingdom</option><option value="US">United States of America</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_addressLine1">Address Line 1</label><input class="phw-form-control" id="cust_addressLine1" name="addressLine1"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_city">City</label><input class="phw-form-control" id="cust_city" name="city"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_state">State</label><select class="phw-form-control" id="cust_state" name="region"><option value="">Please Select</option><option value="MA">Massachusetts</option><option value="NY">New York</option><option value="TN">Tennessee</option><option value="TX">Texas</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_zip">Postal Code</label><input class="phw-form-control" id="cust_zip" name="postalCode"></div>
+
+    <h2 class="phw-step-title">My Experience</h2>
+    <h3 class="phw-section-title">Work Experience</h3>
+    <div id="workList"></div>
+    <button type="button" class="phw-btn-link" id="addWork" data-ph-at-id="add-work-experience">Add Another Work Experience</button>
+    <h3 class="phw-section-title">Education</h3>
+    <div id="eduList"></div>
+    <h3 class="phw-section-title">Resume</h3>
+    <div class="phw-form-group"><div class="drop" data-ph-at-id="resume-dropzone"><label for="resumeUpload" id="resumeLabel">Upload Resume</label> <span id="resumeName">or drag and drop it here (.pdf, .doc, .docx)</span><input type="file" id="resumeUpload" name="resume" accept=".pdf,.doc,.docx" style="position:absolute;left:-9999px"></div></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_linkedin">LinkedIn Profile</label><input class="phw-form-control" id="cust_linkedin" name="linkedInUrl"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="cust_website">Personal Website</label><input class="phw-form-control" id="cust_website" name="websiteUrl"></div>
+
+    <h2 class="phw-step-title">Application Questions</h2>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_auth">Are you legally authorized to work in the country in which this job is located?<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="q_auth" name="q_auth"><option value="">Please Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_spons">Will you now, or in the future, require sponsorship for employment visa status (e.g., H-1B status)?<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="q_spons" name="q_spons"><option value="">Please Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_age">Are you at least 18 years of age?<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="q_age" name="q_age"><option value="">Please Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_prev">Have you previously been employed by Corvina Health?<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="q_prev" name="q_prev"><option value="">Please Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_sql">How many years of experience do you have with SQL?</label><select class="phw-form-control" id="q_sql" name="q_sql"><option value="">Please Select</option><option>Less than 1 year</option><option>1-2 years</option><option>3+ years</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="q_essay">Tell us about a dataset you cleaned that taught you something unexpected.<span class="phw-required" aria-hidden="true">*</span></label><textarea class="phw-form-control" id="q_essay" name="q_essay" rows="5"></textarea></div>
+
+    <h2 class="phw-step-title">Voluntary Disclosures</h2>
+    <fieldset class="phw-form-group" style="border:0;padding:0"><legend class="phw-form-label">Gender</legend><label class="phw-radio"><input type="radio" name="gender" value="F"> Female</label><label class="phw-radio"><input type="radio" name="gender" value="M"> Male</label><label class="phw-radio"><input type="radio" name="gender" value="D"> I do not wish to disclose</label></fieldset>
+    <div class="phw-form-group"><label class="phw-form-label" for="eeo_hisp">Are you Hispanic or Latino?</label><select class="phw-form-control" id="eeo_hisp" name="hispanicOrLatino"><option value="">Please Select</option><option>Yes</option><option>No</option><option>I do not wish to disclose</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="eeo_race">Race</label><select class="phw-form-control" id="eeo_race" name="race"><option value="">Please Select</option><option>American Indian or Alaska Native</option><option>Asian</option><option>Black or African American</option><option>Native Hawaiian or Other Pacific Islander</option><option>White</option><option>Two or More Races</option><option>I do not wish to disclose</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="eeo_vet">Veteran Status</label><select class="phw-form-control" id="eeo_vet" name="veteranStatus"><option value="">Please Select</option><option>I identify as one or more of the classifications of protected veterans</option><option>I am not a protected veteran</option><option>I do not wish to disclose</option></select></div>
+    <div class="phw-form-group"><label class="phw-radio"><input type="checkbox" id="eeo_ack" name="selfIdAck"> I acknowledge that I have read the voluntary self-identification information above.</label></div>
+    <button type="button" class="phw-btn" id="btnSubmit" data-ph-at-id="submit-button">Submit</button>
+  </form>
+</div>
+<script>
+window.__clicks = []; window.__adds = 0;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SCHOOLS = ['Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Harvey Mudd College', 'Howard University', 'Vanderbilt University'];
+const mSel = (id, lab) => `<select class="phw-form-control" id="${id}" aria-label="${lab} Month"><option value="">Month</option>${MONTHS.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('')}</select>`;
+const ySel = (id, lab) => { let o = ''; for (let y = 2031; y >= 2010; y--) o += `<option>${y}</option>`; return ` <select class="phw-form-control" id="${id}" aria-label="${lab} Year"><option value="">Year</option>${o}</select>`; };
+function addWork() {
+  const list = document.getElementById('workList'), n = list.children.length + 1, p = 'work' + n;
+  const d = document.createElement('div'); d.className = 'phw-block'; d.dataset.phAtId = 'work-experience-block';
+  d.innerHTML = `<h4>Work Experience ${n}</h4>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_title">Job Title<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="${p}_title"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_company">Company<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="${p}_company"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_location">Location</label><input class="phw-form-control" id="${p}_location"></div>
+    <div class="phw-form-group"><label class="phw-radio"><input type="checkbox" id="${p}_current"> I currently work here</label></div>
+    <fieldset class="phw-date"><legend>From</legend>${mSel(p + '_fromM', 'From')}${ySel(p + '_fromY', 'From')}</fieldset>
+    <fieldset class="phw-date"><legend>To</legend>${mSel(p + '_toM', 'To')}${ySel(p + '_toY', 'To')}</fieldset>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_desc">Role Description</label><textarea class="phw-form-control" id="${p}_desc" rows="3"></textarea></div>
+    ${n > 1 ? '<button type="button" class="phw-btn-link rm">Delete</button>' : ''}`;
+  const rm = d.querySelector('.rm'); if (rm) rm.onclick = () => d.remove();
+  list.appendChild(d);
+}
+function addEdu() {
+  const list = document.getElementById('eduList'), n = list.children.length + 1, p = 'edu' + n;
+  const d = document.createElement('div'); d.className = 'phw-block';
+  d.innerHTML = `<h4>Education ${n}</h4>
+    <div class="phw-form-group pos"><label class="phw-form-label" for="${p}_school">School or University<span class="phw-required" aria-hidden="true">*</span></label><input class="phw-form-control" id="${p}_school" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${p}_school_list" autocomplete="off"><ul class="phw-suggest" id="${p}_school_list" role="listbox" hidden></ul></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_degree">Degree<span class="phw-required" aria-hidden="true">*</span></label><select class="phw-form-control" id="${p}_degree"><option value="">Please Select</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_field">Field of Study</label><input class="phw-form-control" id="${p}_field"></div>
+    <div class="phw-form-group"><label class="phw-form-label" for="${p}_gpa">GPA</label><input class="phw-form-control" id="${p}_gpa"></div>
+    <fieldset class="phw-date"><legend>From</legend>${mSel(p + '_fromM', 'From')}${ySel(p + '_fromY', 'From')}</fieldset>
+    <fieldset class="phw-date"><legend>To (Actual or Expected)</legend>${mSel(p + '_toM', 'To')}${ySel(p + '_toY', 'To')}</fieldset>`;
+  list.appendChild(d);
+  const inp = d.querySelector(`#${p}_school`), ul = d.querySelector('ul'); let picked = '', t = 0;
+  inp.addEventListener('input', () => { clearTimeout(t); const q = inp.value.trim().toLowerCase(); if (q.length < 2) { ul.hidden = true; return; }
+    t = setTimeout(() => { ul.innerHTML = ''; for (const s of SCHOOLS.filter(s => s.toLowerCase().includes(q))) { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = s; li.addEventListener('mousedown', e => { e.preventDefault(); inp.value = s; picked = s; ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }); ul.appendChild(li); } ul.hidden = !ul.children.length; inp.setAttribute('aria-expanded', String(!ul.hidden)); }, 200); });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); if (inp.value !== picked) inp.value = picked; }, 150));
+}
+addWork(); addEdu();
+document.getElementById('addWork').onclick = () => { window.__adds++; addWork(); };
+document.getElementById('resumeUpload').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('resumeName').textContent = f ? f.name : ''; });
+document.getElementById('btnSubmit').onclick = () => window.__clicks.push('submit');
+window.__read = () => {
+  const v = id => { const e = document.getElementById(id); return !e ? null : e.type === 'checkbox' ? e.checked : e.type === 'file' ? Array.from(e.files || []).map(f => f.name).join('|') : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const my = (p, k) => `${v(p + '_' + k + 'M') || ''} ${v(p + '_' + k + 'Y') || ''}`.trim();
+  const g = document.querySelector('input[name=gender]:checked');
+  return { first: v('cust_firstName'), last: v('cust_lastName'), email: v('cust_email'), phoneType: v('cust_phoneType'), phone: v('cust_phone'), country: v('cust_country'), address1: v('cust_addressLine1'), city: v('cust_city'), state: v('cust_state'), zip: v('cust_zip'),
+    jobs: Array.from(document.querySelectorAll('#workList > .phw-block')).map((b, i) => { const p = 'work' + (i + 1); return { title: v(p + '_title'), company: v(p + '_company'), location: v(p + '_location'), current: v(p + '_current'), from: my(p, 'from'), to: my(p, 'to'), desc: v(p + '_desc') }; }),
+    edu: Array.from(document.querySelectorAll('#eduList > .phw-block')).map((b, i) => { const p = 'edu' + (i + 1); return { school: v(p + '_school'), degree: v(p + '_degree'), field: v(p + '_field'), gpa: v(p + '_gpa'), from: my(p, 'from'), to: my(p, 'to') }; }),
+    resume: v('resumeUpload'), linkedin: v('cust_linkedin'), website: v('cust_website'), auth: v('q_auth'), sponsor: v('q_spons'), age: v('q_age'), prev: v('q_prev'), sql: v('q_sql'), essay: v('q_essay'),
+    gender: g ? g.parentElement.textContent.trim() : '', hispanic: v('eeo_hisp'), race: v('eeo_race'), veteran: v('eeo_vet'), ack: v('eeo_ack'), adds: window.__adds, clicks: window.__clicks.join('|') };
+};
+</script>
+</body>
+</html>

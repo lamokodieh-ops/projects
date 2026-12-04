@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Intern - Summer 2027 | Tidewater Robotics</title>
+<!-- A Breezy HR application (<company>.breezy.hr/p/<id>-<title>/apply): an AngularJS form where every question is an
+     <h3> over a box that has only a placeholder, one "Full Name" box, a resume button in front of a hidden file box,
+     Education and Work History entries (one open entry each, "+ Add Education" / "+ Add Position" for more) with
+     Month / Year lists that have no labels of their own, a "Current Position" tick, a questionnaire of radio lists
+     (ul.options), and a Diversity section. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Software Intern - Summer 2027","hiringOrganization":{"@type":"Organization","name":"Tidewater Robotics"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Providence","addressRegion":"RI","addressCountry":"US"}}}</script>
+<style>
+  body { font: 15px/1.45 "Open Sans", Arial, sans-serif; margin: 0; background: #f1f3f5; color: #2b2b2b; }
+  .apply-form { max-width: 720px; margin: 20px auto; background: #fff; padding: 20px 30px; border-radius: 6px; }
+  .section { margin-top: 24px; } .section-title { font-size: 19px; border-bottom: 2px solid #e8e8e8; padding-bottom: 4px; }
+  .form-group { margin: 14px 0; } h3 { font-size: 14px; margin: 0 0 5px; font-weight: 600; } .required { color: #e04545; margin-left: 2px; }
+  input.input, textarea.input, select { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccd; border-radius: 4px; font: inherit; }
+  .dates { display: flex; gap: 8px; align-items: center; } .dates select { width: auto; } .dates .caption { width: 50px; color: #666; font-size: 13px; }
+  .hide { display: none; } .button { background: #3b82f6; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+  .add { background: none; border: 0; color: #3b82f6; cursor: pointer; padding: 4px 0; }
+  ul.profile-list { list-style: none; padding: 0; margin: 0; } ul.profile-list > li { border: 1px solid #e3e3e3; border-radius: 5px; padding: 10px 14px; margin: 8px 0; }
+  ul.options { list-style: none; padding: 0; margin: 0; } ul.options li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="apply-form" ng-app="breezy">
+  <h1>Software Intern - Summer 2027</h1>
+  <p class="description">Providence, RI · Internship. Tidewater Robotics builds autonomous survey boats. Interns write ROS 2 and
+  Python code for navigation and the fleet dashboard, and spend a week on the water in August.</p>
+  <form name="vm.applyForm" id="applyForm" novalidate>
+    <div class="section"><h2 class="section-title">Personal Details</h2>
+      <div class="form-group"><h3>Full Name<span class="required">*</span></h3><input class="input" type="text" name="cName" placeholder="Full Name" ng-model="vm.candidate.name"></div>
+      <div class="form-group"><h3>Email Address<span class="required">*</span></h3><input class="input" type="email" name="cEmail" placeholder="Email Address" ng-model="vm.candidate.email_address"></div>
+      <div class="form-group"><h3>Phone Number</h3><input class="input" type="text" name="cPhoneNumber" placeholder="Phone Number" ng-model="vm.candidate.phone_number"></div>
+      <div class="form-group"><h3>Address</h3><input class="input" type="text" name="cAddress" placeholder="Address" ng-model="vm.candidate.address"></div>
+    </div>
+    <div class="section"><h2 class="section-title">Profile</h2>
+      <div class="form-group"><h3>Resume<span class="required">*</span></h3><div class="upload-resume"><button type="button" class="button" id="resumeBtn">Upload Resume</button> <span id="resumeName" class="file-name"></span><input type="file" class="hide" name="resume" id="resume" accept=".pdf,.doc,.docx,.rtf,.txt,.odt"></div></div>
+      <div class="form-group"><h3>Education</h3><ul class="profile-list" id="eduList"></ul><button type="button" class="add" id="addEdu">+ Add Education</button></div>
+      <div class="form-group"><h3>Work History</h3><ul class="profile-list" id="posList"></ul><button type="button" class="add" id="addPos">+ Add Position</button></div>
+      <div class="form-group"><h3>Social Profiles</h3><input class="input" type="text" name="linkedin" placeholder="LinkedIn URL" style="margin-bottom:6px"><input class="input" type="text" name="github" placeholder="GitHub URL"></div>
+      <div class="form-group"><h3>Cover Letter</h3><textarea class="input" rows="5" name="coverLetter" placeholder="Cover Letter"></textarea></div>
+    </div>
+    <div class="section"><h2 class="section-title">Questionnaire</h2>
+      <div class="question form-group"><h3>Are you legally authorized to work in the United States?<span class="required">*</span></h3><ul class="options"><li><label><input type="radio" name="q_auth" value="Yes"> <span>Yes</span></label></li><li><label><input type="radio" name="q_auth" value="No"> <span>No</span></label></li></ul></div>
+      <div class="question form-group"><h3>Will you now or in the future require visa sponsorship to work in the United States?<span class="required">*</span></h3><ul class="options"><li><label><input type="radio" name="q_spons" value="Yes"> <span>Yes</span></label></li><li><label><input type="radio" name="q_spons" value="No"> <span>No</span></label></li></ul></div>
+      <div class="question form-group"><h3>What is your current GPA?</h3><input class="input" type="text" name="q_gpa" placeholder="Your answer"></div>
+      <div class="question form-group"><h3>Which of these have you worked with? (select all that apply)</h3><ul class="options"><li><label><input type="checkbox" name="q_tools" value="ROS"> <span>ROS</span></label></li><li><label><input type="checkbox" name="q_tools" value="Python"> <span>Python</span></label></li><li><label><input type="checkbox" name="q_tools" value="C++"> <span>C++</span></label></li><li><label><input type="checkbox" name="q_tools" value="MATLAB"> <span>MATLAB</span></label></li></ul></div>
+      <div class="question form-group"><h3>What draws you to marine robotics?<span class="required">*</span></h3><textarea class="input" rows="5" name="q_essay" placeholder="Your answer"></textarea></div>
+    </div>
+    <div class="section"><h2 class="section-title">Diversity</h2>
+      <p>Tidewater Robotics is an equal opportunity employer. Answering is voluntary.</p>
+      <div class="form-group"><h3>Gender</h3><select name="eeo_gender"><option value="">Select an option</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+      <div class="form-group"><h3>Race</h3><select name="eeo_race"><option value="">Select an option</option><option>Asian</option><option>Black or African American</option><option>Hispanic or Latino</option><option>White</option><option>Two or more races</option><option>Prefer not to say</option></select></div>
+      <div class="form-group"><h3>Veteran Status</h3><select name="eeo_veteran"><option value="">Select an option</option><option>I am a veteran</option><option>I am not a veteran</option><option>Prefer not to say</option></select></div>
+      <div class="form-group"><h3>Disability</h3><select name="eeo_disability"><option value="">Select an option</option><option>Yes</option><option>No</option><option>Prefer not to say</option></select></div>
+    </div>
+    <button type="submit" class="button" id="submit">Submit Application</button>
+  </form>
+</div>
+<script>
+window.__submits = 0; window.__adds = { edu: 0, pos: 0 };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthSel = n => `<select name="${n}"><option value="">Month</option>${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>`;
+const yearSel = (n, a, b) => { let o = ''; for (let y = b; y >= a; y--) o += `<option>${y}</option>`; return `<select name="${n}"><option value="">Year</option>${o}</select>`; };
+function addEdu() {
+  const li = document.createElement('li'); li.className = 'education';
+  li.innerHTML = `<div class="form-group"><input class="input" type="text" name="school" placeholder="School"></div>
+    <div class="form-group"><input class="input" type="text" name="field" placeholder="Field of Study"></div>
+    <div class="form-group"><input class="input" type="text" name="degree" placeholder="Degree"></div>
+    <div class="form-group dates"><span class="caption">Start</span>${monthSel('startMonth')}${yearSel('startYear', 2015, 2030)}</div>
+    <div class="form-group dates"><span class="caption">End</span>${monthSel('endMonth')}${yearSel('endYear', 2015, 2032)}</div>
+    <button type="button" class="add rm">Remove</button>`;
+  li.querySelector('.rm').onclick = () => li.remove();
+  document.getElementById('eduList').appendChild(li);
+}
+function addPos() {
+  const li = document.createElement('li'); li.className = 'position';
+  li.innerHTML = `<div class="form-group"><input class="input" type="text" name="title" placeholder="Title"></div>
+    <div class="form-group"><input class="input" type="text" name="company" placeholder="Company"></div>
+    <div class="form-group"><textarea class="input" rows="3" name="summary" placeholder="Summary"></textarea></div>
+    <div class="form-group dates"><span class="caption">Start</span>${monthSel('startMonth')}${yearSel('startYear', 2015, 2030)}</div>
+    <div class="form-group dates"><span class="caption">End</span>${monthSel('endMonth')}${yearSel('endYear', 2015, 2030)}</div>
+    <div class="form-group"><label><input type="checkbox" name="current"> Current Position</label></div>
+    <button type="button" class="add rm">Remove</button>`;
+  li.querySelector('.rm').onclick = () => li.remove();
+  document.getElementById('posList').appendChild(li);
+}
+addEdu(); addPos();                                // an empty entry of each is open when the page loads
+document.getElementById('addEdu').onclick = () => { window.__adds.edu++; addEdu(); };
+document.getElementById('addPos').onclick = () => { window.__adds.pos++; addPos(); };
+document.getElementById('resumeBtn').onclick = () => document.getElementById('resume').click();
+document.getElementById('resume').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('resumeName').textContent = f ? f.name : ''; });
+document.getElementById('applyForm').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const f = document.getElementById('applyForm');
+  const v = (scope, n) => { const e = scope.querySelector(`[name="${n}"]`); return !e ? null : e.type === 'checkbox' ? e.checked : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const radio = n => { const r = f.querySelector(`input[name="${n}"]:checked`); return r ? r.value : ''; };
+  return { name: v(f, 'cName'), email: v(f, 'cEmail'), phone: v(f, 'cPhoneNumber'), address: v(f, 'cAddress'), resume: Array.from(document.getElementById('resume').files || []).map(x => x.name).join('|'),
+    edu: Array.from(document.querySelectorAll('#eduList > li')).map(li => ({ school: v(li, 'school'), field: v(li, 'field'), degree: v(li, 'degree'), start: `${v(li, 'startMonth')} ${v(li, 'startYear')}`.trim(), end: `${v(li, 'endMonth')} ${v(li, 'endYear')}`.trim() })),
+    jobs: Array.from(document.querySelectorAll('#posList > li')).map(li => ({ title: v(li, 'title'), company: v(li, 'company'), summary: v(li, 'summary'), start: `${v(li, 'startMonth')} ${v(li, 'startYear')}`.trim(), end: `${v(li, 'endMonth')} ${v(li, 'endYear')}`.trim(), current: v(li, 'current') })),
+    linkedin: v(f, 'linkedin'), github: v(f, 'github'), cover: v(f, 'coverLetter'), auth: radio('q_auth'), sponsor: radio('q_spons'), gpa: v(f, 'q_gpa'),
+    tools: Array.from(f.querySelectorAll('input[name="q_tools"]:checked')).map(x => x.value).join('|'), essay: v(f, 'q_essay'),
+    gender: v(f, 'eeo_gender'), race: v(f, 'eeo_race'), veteran: v(f, 'eeo_veteran'), disability: v(f, 'eeo_disability'), adds: Object.assign({}, window.__adds), submits: window.__submits };
+};
+</script>
+</body>
+</html>

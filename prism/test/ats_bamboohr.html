@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engineering Intern - Saltmarsh Media - BambooHR</title>
+<!-- A BambooHR careers application (<company>.bamboohr.com/careers/<id>): a React page built from BambooHR's "fab"
+     components — a fab-Label with for=, select fields drawn as a toggle button (aria-haspopup="listbox") that opens a
+     menu of role="option" items while a hidden <select> keeps the value, a date picker box typed as mm/dd/yyyy, the
+     standard fields (Date Available, Desired Pay, Website, LinkedIn, College/University, Highest Education Obtained,
+     Referred By, References) and the EEO block. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Engineering Intern","hiringOrganization":{"@type":"Organization","name":"Saltmarsh Media"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Portland","addressRegion":"ME","addressCountry":"US"}}}</script>
+<style>
+  body { font: 15px/1.45 "Lato", Arial, sans-serif; margin: 0; color: #222; background: #f6f6f4; }
+  .ApplicationForm { max-width: 720px; margin: 0 auto; background: #fff; padding: 18px 30px 40px; }
+  .fab-FormSection__title { font-size: 18px; margin: 26px 0 8px; } .fab-FormField { margin: 12px 0; }
+  .fab-Label { display: block; font-weight: 600; margin-bottom: 4px; } .fab-Label--required::after { content: " *"; color: #c20; }
+  .fab-TextInput, .fab-Textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #c4c4c4; border-radius: 4px; font: inherit; }
+  .fab-SelectToggle { width: 100%; text-align: left; padding: 8px; border: 1px solid #c4c4c4; border-radius: 4px; background: #fff; font: inherit; cursor: pointer; position: relative; }
+  .fab-SelectToggle::after { content: "▾"; position: absolute; right: 10px; }
+  .fab-MenuVessel { position: absolute; z-index: 50; background: #fff; border: 1px solid #c4c4c4; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.15); min-width: 260px; max-height: 260px; overflow: auto; }
+  .fab-MenuOption { padding: 7px 12px; cursor: pointer; } .fab-MenuOption:hover { background: #eef6e8; }
+  .fab-DatePicker { position: relative; } .fab-Calendar { position: absolute; display: none; background: #fff; border: 1px solid #ccc; padding: 6px; z-index: 30; }
+  .fab-FileInput { border: 1px dashed #aaa; padding: 12px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="ApplicationForm">
+  <h1 class="jss-title">Engineering Intern</h1>
+  <p class="jss-location">Portland, Maine · Internship</p>
+  <div class="jss-description"><p>Saltmarsh Media publishes local news sites across New England. Our engineering intern helps
+  build the publishing tools our newsrooms use every day (TypeScript, React, Node.js) and ships at least one feature to
+  production over the summer.</p></div>
+  <form id="bhrApply" novalidate>
+    <h2 class="fab-FormSection__title">Application</h2>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="firstName">First Name</label><input class="fab-TextInput" id="firstName" name="firstName" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="lastName">Last Name</label><input class="fab-TextInput" id="lastName" name="lastName" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="email">Email</label><input class="fab-TextInput" id="email" name="email" type="email"></div>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="phone">Phone</label><input class="fab-TextInput" id="phone" name="phone" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="streetAddress">Address</label><input class="fab-TextInput" id="streetAddress" name="streetAddress" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="city">City</label><input class="fab-TextInput" id="city" name="city" type="text"></div>
+    <div class="fab-FormField" data-field="state"><label class="fab-Label" id="stateLabel" for="stateToggle">State</label><button type="button" class="fab-SelectToggle" id="stateToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="stateLabel stateToggle">–Select–</button><select name="state" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="NH">New Hampshire</option><option value="NY">New York</option></select></div>
+    <div class="fab-FormField"><label class="fab-Label" for="zip">ZIP</label><input class="fab-TextInput" id="zip" name="zip" type="text"></div>
+    <div class="fab-FormField" data-field="countryId"><label class="fab-Label" id="countryLabel" for="countryToggle">Country</label><button type="button" class="fab-SelectToggle" id="countryToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="countryLabel countryToggle">–Select–</button><select name="countryId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option value="1">United States</option><option value="2">Canada</option><option value="3">Ghana</option></select></div>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="resumeFileId">Resume</label><div class="fab-FileInput"><input type="file" id="resumeFileId" name="resumeFileId" accept=".pdf,.doc,.docx,.txt,.rtf,.odt"></div></div>
+    <div class="fab-FormField"><label class="fab-Label" for="coverLetterFileId">Cover Letter</label><div class="fab-FileInput"><input type="file" id="coverLetterFileId" name="coverLetterFileId" accept=".pdf,.doc,.docx,.txt,.rtf,.odt"></div></div>
+    <div class="fab-FormField"><label class="fab-Label" for="dateAvailable">Date Available</label><div class="fab-DatePicker"><input class="fab-TextInput" id="dateAvailable" name="dateAvailable" type="text" placeholder="mm/dd/yyyy"><div class="fab-Calendar" role="dialog">calendar</div></div></div>
+    <div class="fab-FormField"><label class="fab-Label" for="desiredPay">Desired Pay</label><input class="fab-TextInput" id="desiredPay" name="desiredPay" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="websiteUrl">Website, Blog, or Portfolio</label><input class="fab-TextInput" id="websiteUrl" name="websiteUrl" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="linkedinUrl">LinkedIn Profile URL</label><input class="fab-TextInput" id="linkedinUrl" name="linkedinUrl" type="text"></div>
+    <div class="fab-FormField" data-field="educationLevelId"><label class="fab-Label" id="eduLabel" for="eduToggle">Highest Education Obtained</label><button type="button" class="fab-SelectToggle" id="eduToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="eduLabel eduToggle">–Select–</button><select name="educationLevelId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option value="1">High School</option><option value="2">Some College</option><option value="3">Associate's Degree</option><option value="4">Bachelor's Degree</option><option value="5">Master's Degree</option><option value="6">Doctorate</option></select></div>
+    <div class="fab-FormField"><label class="fab-Label" for="collegeName">College/University</label><input class="fab-TextInput" id="collegeName" name="collegeName" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="referredBy">Who referred you for this position?</label><input class="fab-TextInput" id="referredBy" name="referredBy" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="references">References</label><textarea class="fab-Textarea" id="references" name="references" rows="3"></textarea></div>
+
+    <h2 class="fab-FormSection__title">Questions</h2>
+    <div class="fab-FormField" data-field="q1"><label class="fab-Label fab-Label--required" id="q1Label" for="q1Toggle">Are you legally authorized to work in the United States?</label><button type="button" class="fab-SelectToggle" id="q1Toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="q1Label q1Toggle">–Select–</button><select name="q1" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>Yes</option><option>No</option></select></div>
+    <div class="fab-FormField" data-field="q2"><label class="fab-Label fab-Label--required" id="q2Label" for="q2Toggle">Will you now or in the future require sponsorship for an employment visa?</label><button type="button" class="fab-SelectToggle" id="q2Toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="q2Label q2Toggle">–Select–</button><select name="q2" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>Yes</option><option>No</option></select></div>
+    <div class="fab-FormField"><label class="fab-Label" for="q3">Expected graduation (month and year)</label><input class="fab-TextInput" id="q3" name="q3" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="q4">Major(s)</label><input class="fab-TextInput" id="q4" name="q4" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label" for="q5">Share a link to code you wrote (GitHub, GitLab, etc.)</label><input class="fab-TextInput" id="q5" name="q5" type="text"></div>
+    <div class="fab-FormField"><label class="fab-Label fab-Label--required" for="q6">What would you build for a local newsroom, and why?</label><textarea class="fab-Textarea" id="q6" name="q6" rows="5"></textarea></div>
+
+    <h2 class="fab-FormSection__title">EEO Information</h2>
+    <div class="fab-FormField" data-field="genderId"><label class="fab-Label" id="genderLabel" for="genderToggle">Gender</label><button type="button" class="fab-SelectToggle" id="genderToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="genderLabel genderToggle">–Select–</button><select name="genderId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>Male</option><option>Female</option><option>Decline to Answer</option></select></div>
+    <div class="fab-FormField" data-field="ethnicityId"><label class="fab-Label" id="ethLabel" for="ethToggle">Ethnicity</label><button type="button" class="fab-SelectToggle" id="ethToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ethLabel ethToggle">–Select–</button><select name="ethnicityId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>American Indian or Alaska Native</option><option>Asian</option><option>Black or African American</option><option>Hispanic or Latino</option><option>Native Hawaiian or Other Pacific Islander</option><option>Two or More Races</option><option>White</option><option>Decline to Answer</option></select></div>
+    <div class="fab-FormField" data-field="disabilityId"><label class="fab-Label" id="disLabel" for="disToggle">Disability</label><button type="button" class="fab-SelectToggle" id="disToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="disLabel disToggle">–Select–</button><select name="disabilityId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>Yes, I Have A Disability, Or Have A History/Record Of Having A Disability</option><option>No, I Don't Have A Disability, Or A History/Record Of Having A Disability</option><option>I Don't Wish To Answer</option></select></div>
+    <div class="fab-FormField" data-field="veteranStatusId"><label class="fab-Label" id="vetLabel" for="vetToggle">Veteran Status</label><button type="button" class="fab-SelectToggle" id="vetToggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vetLabel vetToggle">–Select–</button><select name="veteranStatusId" aria-hidden="true" tabindex="-1" style="display:none"><option value=""></option><option>Active Duty Wartime or Campaign Badge Veteran</option><option>Armed Forces Service Medal Veteran</option><option>Disabled Veteran</option><option>Recently Separated Veteran</option><option>I am not a protected veteran</option><option>Decline to Answer</option></select></div>
+    <button type="submit" class="fab-Button" id="submitApplication">Submit Application</button>
+  </form>
+</div>
+<script>
+window.__submits = 0;
+let menu = null;
+function closeMenu() { if (menu) { menu.toggle.setAttribute('aria-expanded', 'false'); menu.el.remove(); menu = null; } }
+for (const t of document.querySelectorAll('.fab-SelectToggle')) {
+  const sel = t.parentElement.querySelector('select');
+  t.addEventListener('click', () => {
+    if (menu && menu.toggle === t) { closeMenu(); return; } closeMenu();
+    const el = document.createElement('div'); el.className = 'fab-MenuVessel'; el.setAttribute('role', 'listbox'); el.id = t.id + '-menu';
+    const r = t.getBoundingClientRect(); el.style.left = r.left + scrollX + 'px'; el.style.top = r.bottom + scrollY + 'px';
+    el.innerHTML = Array.from(sel.options).slice(1).map(o => `<div class="fab-MenuOption" role="option" data-i="${o.index}" aria-selected="${o.selected}">${o.text}</div>`).join('');
+    for (const o of el.querySelectorAll('[role=option]')) o.addEventListener('click', () => { sel.selectedIndex = +o.dataset.i; t.textContent = o.textContent; closeMenu(); });
+    document.body.appendChild(el); t.setAttribute('aria-expanded', 'true'); t.setAttribute('aria-controls', el.id); menu = { toggle: t, el };
+  });
+  t.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+}
+document.addEventListener('mousedown', e => { if (menu && !menu.el.contains(e.target) && !menu.toggle.contains(e.target)) closeMenu(); });
+{ const inp = document.getElementById('dateAvailable'), cal = inp.parentElement.querySelector('.fab-Calendar');
+  inp.addEventListener('focus', () => { cal.style.display = 'block'; }); inp.addEventListener('blur', () => { setTimeout(() => { cal.style.display = 'none'; }, 100); if (inp.value && !/^\d{2}\/\d{2}\/\d{4}$/.test(inp.value.trim())) inp.value = ''; }); }
+document.getElementById('bhrApply').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#bhrApply input, #bhrApply select, #bhrApply textarea')) out[el.name] = el.type === 'file' ? Array.from(el.files || []).map(f => f.name).join('|') : el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  out.stateShown = document.getElementById('stateToggle').textContent; out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

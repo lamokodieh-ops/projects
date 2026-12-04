@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply — Summer 2027 Analyst Intern | Northwind Capital</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 12px; }
+  label, legend { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type=text], input[type=email], input:not([type]), select, .hl-input { width: 70%; padding: 6px; box-sizing: border-box; font-size: 14px; }
+  .row, .field { margin: 12px 0; position: relative; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 10px 14px; margin: 16px 0; }
+  .ta-results, .oc-list, .ui-autocomplete { list-style: none; margin: 0; padding: 4px 0; background: #fff; border: 1px solid #aaa; box-shadow: 0 4px 14px rgba(0,0,0,.15); max-height: 220px; overflow: auto; z-index: 40; }
+  .ta-results { position: absolute; left: 0; width: 70%; }
+  .ta-results li, .oc-list li, .ui-menu-item-wrapper { padding: 5px 10px; cursor: pointer; }
+  .ta-results li:hover, .oc-list li[aria-selected="true"] { background: #eef; }
+  .err { color: #b00; font-size: 12px; }
+  .wd-menu { border: 1px solid #aaa; background: #fff; max-height: 200px; overflow: auto; }
+  .wd-menu [role=option] { padding: 4px 10px; cursor: pointer; }
+  [data-automation-id="selectedItem"] { display: inline-block; background: #e8eefc; border-radius: 10px; padding: 2px 8px; margin: 2px; }
+  .hl-opts { background: #fff; border: 1px solid #ccc; padding: 4px; list-style: none; margin: 0; z-index: 50; }
+  .hl-opt { padding: 5px 10px; cursor: pointer; } .hl-opt[data-focus] { background: #eef; }
+</style>
+</head>
+<body>
+<h1>Summer 2027 Analyst Intern</h1>
+<p>Northwind Capital is hiring Summer 2027 Analyst Interns in Boston, MA. You will support our investment banking coverage
+teams on live transactions. Requirements: currently pursuing a bachelor's degree with an expected graduation date between
+December 2027 and June 2029; strong Excel skills; interest in finance.</p>
+<form id="app" onsubmit="return false">
+  <h2>Personal information</h2>
+  <label for="first_name">First name *</label><input id="first_name" name="first_name">
+  <label for="last_name">Last name *</label><input id="last_name" name="last_name">
+  <label for="email">Email *</label><input id="email" name="email" type="email">
+
+  <h2>School</h2>
+  <div class="field"><label for="selSchool">University *</label><select id="selSchool"><option value="">Select...</option></select></div>
+  <div class="field"><label for="selSchoolCollege">School *</label><select id="selSchoolCollege"><option value="">Select...</option></select></div>
+  <div class="field"><label for="selSchoolLoc">Institution</label><select id="selSchoolLoc"><option value="">-- Select --</option>
+    <option>Boston University - Boston, MA</option><option>Harvard Business School - Boston, MA</option><option>Harvard University - Cambridge, MA</option>
+    <option>Howard University - Washington, DC</option><option>Massachusetts Institute of Technology - Cambridge, MA</option><option>Tufts University - Medford, MA</option></select></div>
+  <div class="field"><label for="selSchoolAbbr">College/University</label><select id="selSchoolAbbr"><option value="">Choose one</option>
+    <option>Boston Univ.</option><option>Harvard Bus. Sch.</option><option>Harvard Ext. Sch.</option><option>Harvard Univ.</option><option>Howard Univ.</option><option>Mass. Inst. of Tech.</option></select></div>
+  <div class="field"><label for="selSchoolOther">Current school</label><select id="selSchoolOther"><option value="">Select...</option>
+    <option>Boston College</option><option>Boston University</option><option>Northeastern University</option><option>Tufts University</option><option value="other">Other</option></select>
+    <label for="selSchoolOtherText">If other, please specify</label><input id="selSchoolOtherText"></div>
+  <div class="field"><label for="txtEnrolled">Which university are you currently enrolled in?</label><input id="txtEnrolled"></div>
+  <div class="field"><label for="txtAttend">Name of the college or university you attend</label><input id="txtAttend"></div>
+
+  <!-- iCIMS / Phenom style: a plain box that suggests schools after 3 letters and empties itself unless you pick one -->
+  <div class="field typeahead" id="taBox"><label for="taSchool">School Name *</label>
+    <input id="taSchool" autocomplete="off" placeholder="Start typing your school">
+    <ul class="ta-results" hidden></ul><div class="err" hidden>Please select a school from the list.</div></div>
+  <!-- jQuery UI autocomplete: the menu is appended to <body> -->
+  <div class="field"><label for="taSchool2">College</label><input id="taSchool2" class="ui-autocomplete-input" autocomplete="off"></div>
+  <!-- Oracle Recruiting style: ARIA combobox, list in a portal, searches after 2 letters (500 ms) -->
+  <div class="field"><label for="ocSchool">School</label><input id="ocSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ocSchool-list" autocomplete="off"></div>
+
+  <h2>School (Workday)</h2>
+  <div data-automation-id="formField-school"><label for="wdSchool">School or University*</label><div data-automation-id="multiSelectContainer"><div data-automation-id="multiselectInputContainer"><div class="sel"></div><input id="wdSchool" placeholder="Search"></div></div></div>
+  <div data-automation-id="formField-school2"><label for="wdSchool2">School or University (alternate list)*</label><div data-automation-id="multiSelectContainer"><div data-automation-id="multiselectInputContainer"><div class="sel"></div><input id="wdSchool2" placeholder="Search"></div></div></div>
+  <div data-automation-id="formField-degreePrompt"><label for="wdDegreePrompt">Degree (search)*</label><div data-automation-id="multiSelectContainer"><div data-automation-id="multiselectInputContainer"><div class="sel"></div><input id="wdDegreePrompt" placeholder="Search"></div></div></div>
+  <div data-automation-id="formField-degree"><label id="wdDegree-label">Degree*</label><button type="button" id="wdDegree" aria-haspopup="listbox" aria-labelledby="wdDegree-label wdDegree" value="">Select One</button></div>
+
+  <h2>Degree</h2>
+  <div class="field"><label for="degAbbr">Degree</label><select id="degAbbr"><option value="">Select...</option><option>BS</option><option>BA</option><option>MS</option><option>MBA</option><option>PhD</option></select></div>
+  <div class="field"><label for="degDots">Degree Type</label><select id="degDots"><option value="">Select...</option><option>B.S.</option><option>B.A.</option><option>M.S.</option><option>M.A.</option></select></div>
+  <div class="field"><label for="degHarvard">Degree expected</label><select id="degHarvard"><option value="">Select...</option><option>S.B.</option><option>A.B.</option><option>A.M.</option><option>S.M.</option><option>Ph.D.</option></select></div>
+  <div class="field"><label for="degCombo">Degree you are working toward</label><select id="degCombo"><option value="">Select...</option><option>BA/BS</option><option>MA/MS</option><option>MBA</option><option>PhD</option><option>Other</option></select></div>
+  <div class="field"><label for="degFull">Degree name</label><select id="degFull"><option value="">Select...</option><option>Bachelor of Science</option><option>Bachelor of Engineering</option><option>Bachelor of Arts</option><option>Master of Science</option></select></div>
+  <div class="field"><label for="degParen">Academic degree</label><select id="degParen"><option value="">Select...</option><option>Bachelor of Science (BS)</option><option>Bachelor of Arts (BA)</option><option>Master of Arts (MA)</option></select></div>
+  <div class="field"><label for="deg4yr">Degree Pursuing</label><select id="deg4yr"><option value="">Select...</option><option>High School Diploma</option><option>2 Year Degree</option><option>4 Year Degree</option><option>Graduate Degree</option></select></div>
+  <div class="field"><label for="degUG">Type of degree</label><select id="degUG"><option value="">Select...</option><option>Undergraduate</option><option>Graduate</option><option>MBA</option><option>PhD</option></select></div>
+  <div class="field"><label for="degBachelors">Degree sought</label><select id="degBachelors"><option value="">Select...</option><option>Associates</option><option>Bachelors</option><option>Masters</option><option>Doctorate</option></select></div>
+  <div class="field"><label for="degScienceOnly">Degree program</label><select id="degScienceOnly"><option value="">Select...</option><option>Bachelor of Science</option><option>Master of Science</option><option>Doctor of Philosophy</option></select></div>
+  <div class="field"><label for="degGenericBS">Degree (current)</label><select id="degGenericBS"><option value="">Select...</option><option>Bachelor of Science</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+  <div class="field"><label for="degStatus">Degree status</label><select id="degStatus"><option value="">Select...</option><option>Bachelor's Degree - Completed</option><option>Bachelor's Degree - In Progress</option><option>Master's Degree - Completed</option><option>Master's Degree - In Progress</option></select></div>
+  <div class="field"><label for="degLevel">Degree Level</label><select id="degLevel"><option value="">Select...</option><option>Bachelor's</option><option>Master's</option><option>Doctoral</option></select></div>
+  <div class="field"><label for="ocDegree">Degree (search)</label><input id="ocDegree" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ocDegree-list" autocomplete="off"></div>
+  <fieldset id="degRadioSet"><legend>Which degree are you currently pursuing?</legend>
+    <label><input type="radio" name="degRadio" value="Bachelor's"> Bachelor's</label><label><input type="radio" name="degRadio" value="Master's"> Master's</label>
+    <label><input type="radio" name="degRadio" value="PhD"> PhD</label><label><input type="radio" name="degRadio" value="Other"> Other</label></fieldset>
+
+  <h2>Education level</h2>
+  <div class="field"><label for="eduCompleted">Highest level of education completed</label><select id="eduCompleted"><option value="">Select...</option><option>High School Diploma or GED</option><option>Some College</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+  <div class="field"><label for="eduHighestDegree">Highest degree obtained</label><select id="eduHighestDegree"><option value="">Select...</option><option>High School</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option><option>Doctorate</option></select></div>
+  <div class="field"><label for="eduCurrent">What is your current level of education?</label><select id="eduCurrent"><option value="">Select...</option><option>High School</option><option>Undergraduate (currently pursuing a Bachelor's)</option><option>Bachelor's Degree</option><option>Graduate</option></select></div>
+  <div class="field"><label for="eduHighest">Highest level of education</label><select id="eduHighest"><option value="">Select...</option><option>High School</option><option>Some College</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+  <div class="field"><label for="levelStudy">Level of study</label><select id="levelStudy"><option value="">Select...</option><option>Undergraduate</option><option>Postgraduate (Taught)</option><option>Postgraduate (Research)</option></select></div>
+
+  <h2>Next to School and Degree</h2>
+  <div class="field"><label for="degMajor">Degree &amp; Major</label><input id="degMajor"></div>
+  <div class="field"><label for="secondMajor">Second major (if any)</label><input id="secondMajor"></div>
+  <div class="field"><label for="schoolCity">School city</label><input id="schoolCity"></div>
+  <div class="field"><label for="uniCountry">University country</label><select id="uniCountry"><option value="">Select...</option><option>Canada</option><option>United Kingdom</option><option>United States</option></select></div>
+  <fieldset><legend>Are you an undergraduate or graduate student?</legend>
+    <label><input type="radio" name="ugRadio" value="Undergraduate"> Undergraduate</label><label><input type="radio" name="ugRadio" value="Graduate"> Graduate</label></fieldset>
+  <div class="field"><label for="hsGradYear">High school graduation year</label><input id="hsGradYear"></div>
+  <div class="field"><label for="hsGpa">High school GPA</label><input id="hsGpa"></div>
+
+  <fieldset><legend>Education</legend>
+    <label for="blkSchool">School</label><input id="blkSchool">
+    <label for="blkDegree">Degree Obtained</label><select id="blkDegree"><option value="">Select...</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option></select>
+    <label for="blkGrad">Graduation date (or expected)</label><input id="blkGrad">
+  </fieldset>
+
+  <div id="react-root"></div>
+  <button type="submit">Submit application</button>
+</form>
+<script src="edu_schools.js"></script>
+<script>
+window.__model = window.__model || {};
+const ALL = window.EDU_SCHOOLS, NO_HU = window.EDU_SCHOOLS_NO_HU;
+for (const [id, list] of [['selSchool', ALL], ['selSchoolCollege', NO_HU]]) { const s = document.getElementById(id); for (const n of list) s.add(new Option(n)); }
+
+// iCIMS / Phenom style typeahead: suggestions after 3 letters (350 ms); leaving the box without picking one empties it
+(function () {
+  const inp = document.getElementById('taSchool'), ul = inp.parentElement.querySelector('.ta-results'), err = inp.parentElement.querySelector('.err');
+  let picked = '', timer = 0;
+  inp.addEventListener('input', () => {
+    clearTimeout(timer); const q = inp.value.trim().toLowerCase();
+    if (q.length < 3) { ul.hidden = true; return; }
+    timer = setTimeout(() => {
+      ul.innerHTML = ''; const hits = ALL.filter(s => s.toLowerCase().includes(q)).slice(0, 8);
+      for (const h of hits) { const li = document.createElement('li'); li.textContent = h; li.addEventListener('mousedown', e => { e.preventDefault(); inp.value = h; picked = h; window.__model.taSchool = h; ul.hidden = true; err.hidden = true; }); ul.appendChild(li); }
+      ul.hidden = !hits.length;
+    }, 350);
+  });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; if (inp.value !== picked) { inp.value = ''; picked = ''; window.__model.taSchool = ''; err.hidden = false; } }, 150));
+})();
+
+// jQuery UI autocomplete look-alike: <ul class="ui-autocomplete ui-menu"> appended to <body>, positioned under the box
+(function () {
+  const inp = document.getElementById('taSchool2');
+  const ul = document.createElement('ul'); ul.className = 'ui-autocomplete ui-front ui-menu ui-widget ui-widget-content'; ul.style.cssText = 'position:absolute;display:none;width:300px'; document.body.appendChild(ul);
+  let picked = '', timer = 0;
+  inp.addEventListener('keydown', () => {}); inp.addEventListener('input', () => {
+    clearTimeout(timer); const q = inp.value.trim().toLowerCase();
+    if (q.length < 2) { ul.style.display = 'none'; return; }
+    timer = setTimeout(() => {
+      ul.innerHTML = ''; const hits = NO_HU.filter(s => s.toLowerCase().includes(q)).slice(0, 10);
+      for (const h of hits) { const li = document.createElement('li'); li.className = 'ui-menu-item'; const d = document.createElement('div'); d.className = 'ui-menu-item-wrapper'; d.tabIndex = -1; d.textContent = h; li.appendChild(d);
+        li.addEventListener('click', () => { inp.value = h; picked = h; window.__model.taSchool2 = h; ul.style.display = 'none'; }); ul.appendChild(li); }
+      const r = inp.getBoundingClientRect(); ul.style.left = (r.left + scrollX) + 'px'; ul.style.top = (r.bottom + scrollY) + 'px';
+      ul.style.display = hits.length ? 'block' : 'none';
+    }, 300);
+  });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.style.display = 'none'; if (inp.value !== picked) { inp.value = ''; picked = ''; window.__model.taSchool2 = ''; } }, 200));
+})();
+
+// Oracle-style ARIA combobox: listbox in a portal (body), filled after a debounced search
+function ariaCombo(id, list, { min = 2, delay = 500, mode = 'words' } = {}) {
+  const inp = document.getElementById(id);
+  const lb = document.createElement('ul'); lb.id = id + '-list'; lb.setAttribute('role', 'listbox'); lb.className = 'oc-list'; lb.style.cssText = 'position:absolute;display:none;width:320px'; document.body.appendChild(lb);
+  let picked = '', timer = 0;
+  const close = () => { lb.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); };
+  const show = hits => {
+    lb.innerHTML = '';
+    if (!hits.length) { const li = document.createElement('li'); li.textContent = 'No results found'; li.className = 'oc-empty'; lb.appendChild(li); }
+    for (const h of hits) { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = h; li.addEventListener('click', () => { inp.value = h; picked = h; window.__model[id] = h; close(); }); lb.appendChild(li); }
+    const r = inp.getBoundingClientRect(); lb.style.left = (r.left + scrollX) + 'px'; lb.style.top = (r.bottom + scrollY) + 'px';
+    lb.style.display = 'block'; inp.setAttribute('aria-expanded', 'true');
+  };
+  inp.addEventListener('input', () => {
+    clearTimeout(timer); const q = inp.value.trim().toLowerCase();
+    if (q.length < min) { close(); return; }
+    timer = setTimeout(() => show(list.filter(s => mode === 'words' ? q.split(/\s+/).every(w => s.toLowerCase().includes(w)) : s.toLowerCase().includes(q)).slice(0, 12)), delay);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  inp.addEventListener('blur', () => setTimeout(() => { close(); if (inp.value !== picked) { inp.value = picked; } }, 200));
+}
+ariaCombo('ocSchool', ALL, { min: 2, delay: 500 });
+ariaCombo('ocDegree', ["Associate's Degree", "Bachelor's Degree", "Master's Degree", 'Doctorate', 'High School Diploma'], { min: 1, delay: 300, mode: 'substring' });
+
+// Workday single prompt: Enter searches (substring of the whole query), results are promptOptions
+function wirePrompt(id, items) {
+  const inp = document.getElementById(id), box = inp.closest('[data-automation-id="multiselectInputContainer"]'), sel = box.querySelector('.sel');
+  const menu = document.createElement('div'); menu.setAttribute('role', 'listbox'); menu.className = 'wd-menu'; inp.parentElement.parentElement.appendChild(menu);
+  // like Workday: the chosen item is a pill with its own delete charm
+  const pick = t => { sel.innerHTML = ''; const p = document.createElement('div'); p.setAttribute('data-automation-id', 'selectedItem'); const tx = document.createElement('span'); tx.textContent = t; p.appendChild(tx);
+    const x = document.createElement('div'); x.setAttribute('data-automation-id', 'DELETE_charm'); x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Delete ' + t); x.textContent = '×'; x.onclick = () => { sel.innerHTML = ''; window.__model[id] = ''; }; p.appendChild(x);
+    sel.appendChild(p); menu.innerHTML = ''; inp.value = ''; window.__model[id] = t; };
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { menu.innerHTML = ''; return; }
+    if (e.key !== 'Enter') return; e.preventDefault();
+    const q = inp.value.trim().toLowerCase();
+    setTimeout(() => {
+      menu.innerHTML = ''; const hits = items.filter(t => t.toLowerCase().includes(q)).slice(0, 25);
+      if (!hits.length) { const o = document.createElement('div'); o.textContent = 'No Items.'; menu.appendChild(o); return; }
+      for (const t of hits) { const o = document.createElement('div'); o.setAttribute('role', 'option'); o.setAttribute('data-automation-id', 'promptOption'); o.textContent = t; o.onclick = () => pick(t); menu.appendChild(o); }
+    }, 400);
+  });
+}
+wirePrompt('wdSchool', ALL);
+wirePrompt('wdSchool2', NO_HU);
+wirePrompt('wdDegreePrompt', ["Associate's Degree", 'Bachelor of Science', 'Bachelor of Arts', 'Master of Arts', 'Master of Science']);
+
+// Workday button dropdown
+(function () {
+  const b = document.getElementById('wdDegree');
+  const items = ['Associate of Arts (A.A.)', 'Bachelor of Science (B.S.)', 'Bachelor of Arts (B.A.)', 'Master of Science (M.S.)', 'High School Diploma'];
+  b.addEventListener('click', () => {
+    let ul = document.getElementById('wdDegree-list'); if (ul) { ul.remove(); return; }
+    ul = document.createElement('ul'); ul.id = 'wdDegree-list'; ul.setAttribute('role', 'listbox'); ul.className = 'wd-menu'; b.setAttribute('aria-expanded', 'true');
+    for (const t of items) { const li = document.createElement('li'); li.setAttribute('role', 'option'); const d = document.createElement('div'); d.setAttribute('data-automation-id', 'promptOption'); d.textContent = t; li.appendChild(d); li.onclick = () => { b.textContent = t; b.value = t; window.__model.wdDegree = t; ul.remove(); b.setAttribute('aria-expanded', 'false'); }; ul.appendChild(li); }
+    b.parentElement.appendChild(ul);
+  });
+})();
+
+// everything native, read straight from the page; the widgets report what they hold into window.__model
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#app select, #app input')) if (el.id && el.type !== 'radio' && el.getAttribute('role') !== 'combobox') out[el.id] = el.value;
+  const r = document.querySelector('input[name=degRadio]:checked'); out.degRadio = r ? r.value : '';
+  const u = document.querySelector('input[name=ugRadio]:checked'); out.ugRadio = u ? u.value : '';
+  for (const id of ['taSchool', 'taSchool2', 'ocSchool', 'ocDegree', 'wdSchool', 'wdSchool2', 'wdDegreePrompt', 'wdDegree', 'ghSchool', 'ghSchool2', 'ghDegree', 'rsDegreeAbbr', 'muiSchool', 'hlDegree', 'createSchool']) out[id] = window.__model[id] || '';
+  return out;
+};
+</script>
+<script src="edu.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism dashboard</title>
+  <link rel="stylesheet" href="../ui/glass.css">
+  <link rel="stylesheet" href="../ui/bits.css">
+  <link rel="stylesheet" href="../options/options.css">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body class="shell">
+  <aside class="side glass-r" data-glass-scale="-50">
+    <div class="brand"><img src="../icons/icon48.png" width="28" height="28" alt=""><div><div class="name">Prism</div><div class="sub">Dashboard</div></div></div>
+    <nav>
+      <a href="#applications" class="active">Applications</a>
+      <a href="#jobs">Job matches <span class="pill" id="jobsNew" hidden></span></a>
+      <a href="#resumes">AI documents</a>
+      <a href="#brain">Memory <span class="pill" id="brainCount" hidden></span></a>
+      <a href="#alerts">Job alerts <span class="pill" id="alertCount" hidden></span></a>
+      <a href="#ai">Autofill, AI &amp; tracking</a>
+      <a href="../options/options.html">Profile &amp; settings ↗</a>
+    </nav>
+    <div class="side-foot">Everything stays in this browser.</div>
+  </aside>
+
+  <main class="content">
+    <section id="applications" class="sec">
+      <div class="sec-head"><h1>Applications</h1>
+        <div class="head-acts"><button class="btn primary" id="addJob">+ Add job</button><button class="btn" id="importApplied" title="Paste the internships you already applied to elsewhere so Autopilot and Job matches skip them" aria-label="Import applied…"><span>Import<span class="wide-only"> applied</span>…</span></button><button class="btn" id="exportCsv">Export CSV</button></div></div>
+      <p class="lead">Every job you save from the Prism card, and every application you submit after autofilling, lands here automatically. Update the status as you hear back.</p>
+      <div class="stats" id="stats"></div>
+      <div class="duebar" id="dueBar" hidden></div>
+      <div class="row toolbar"><input id="appFilter" class="filter" type="search" placeholder="Search company, role, notes…" aria-label="Search applications">
+        <div class="seg2" id="modeSeg" role="group" aria-label="Show applications for"><button data-m="">All</button><button data-m="tech">Tech</button><button data-m="finance">Finance</button></div>
+        <label class="sortby">Sort<select id="appSort"><option value="">Recently added</option><option value="due">Deadline or follow-up</option><option value="updated">Recently updated</option><option value="company">Company A–Z</option><option value="match">Best match</option><option value="stage">Furthest along</option></select></label>
+        <span class="grow"></span>
+        <div class="seg2" id="viewSeg" role="group" aria-label="View"><button data-v="board">Board</button><button data-v="table">Table</button></div></div>
+      <div class="card empty-state" id="appEmptyState" hidden></div>
+      <div class="card" id="importForm" hidden>
+        <h2>Already applied elsewhere?</h2>
+        <p class="hint" style="margin:0 0 8px">Paste your <b>Applied</b> list straight from LinkedIn (My jobs → Applied) or Handshake — select the list, copy, paste — or a CSV export with a header row, or one per line: a link to the posting, or <b>Company — Role</b> (also "Company | Role" or "Company, Role"). They are logged as <b>Applied</b>, so Autopilot and Job matches never open them again — and, with "one role per company" on, skip those companies.</p>
+        <label>Applications<textarea id="importText" rows="7" placeholder="https://job-boards.greenhouse.io/example/jobs/1234567&#10;Acme — Software Engineer Intern&#10;Contoso | Data Analyst Intern"></textarea></label>
+        <div class="row"><button class="btn primary" id="importSave">Add as Applied</button><button class="btn" id="importCancel">Cancel</button><span class="muted" id="importResult"></span></div>
+      </div>
+      <div class="card" id="addForm" hidden>
+        <h2>Add a job</h2>
+        <div class="grid2">
+          <label>Company<input id="nCompany"></label><label>Role<input id="nTitle"></label>
+          <label>Link<input id="nUrl" placeholder="https://…"></label>
+          <label>Status<select id="nStatus"></select></label>
+          <label>Mode<select id="nMode"><option value="tech">Tech</option><option value="finance">Finance</option></select></label>
+          <label>Deadline (optional)<input type="date" id="nDeadline"></label>
+        </div>
+        <div class="row"><button class="btn primary" id="nSave">Add</button><button class="btn" id="nCancel">Cancel</button></div>
+      </div>
+      <div class="board" id="board" hidden></div>
+      <div class="card tablecard" id="tableCard"><table class="table" id="appTable"><thead><tr><th data-sort="company">Company</th><th>Role</th><th data-sort="stage">Status</th><th data-sort="match">Match</th><th data-sort="">Date</th><th>Notes</th><th><span class="ap-sr">Remove</span></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="jobs" class="sec">
+      <h1>Job matches</h1>
+      <p class="lead">Summer 2028 internships and short programs (discovery and insight days, launchpads — Type) from the public SimplifyJobs list (updated daily, once it starts in mid-2027) plus every opening on the company boards you watch — banks’ summer analyst programs included — filtered by your dealbreakers and ranked for your <b id="jobsMode">Tech</b> profile. Roles you already saved or applied to are hidden.</p>
+      <div class="card slim" id="ibCard" hidden><div class="row" style="margin:0;align-items:center;gap:14px"><div style="flex:1;min-width:0"><b>Investment banking</b> <span class="muted" id="ibText">Banks post their summer analyst programs on their own career sites, not on the internship list. Watch 18 of them — J.P. Morgan, Houlihan Lokey, Piper Sandler, Raymond James, KeyBanc, Harris Williams, TD Securities, Barclays, Mizuho, MUFG, CIBC, BMO, LionTree, Solomon Partners, William Blair, FT Partners, GLC Advisors and Aeris Partners — and their openings appear here (Banking).</span></div><button class="btn small primary" id="packBank2" style="flex:none">Watch investment banks</button></div></div>
+      <div class="card filters">
+        <div class="grid3">
+          <label>Search<input id="fQ" placeholder="Company, role, city…"></label>
+          <label>Location<input id="fLoc" placeholder="e.g. New York, Boston, Remote"></label>
+          <label>Sort<select id="fSort"><option value="fit">Best fit</option><option value="new">Newest</option><option value="company">Company A–Z</option></select></label>
+        </div>
+        <div class="chiprow" id="fCats"></div>
+        <div class="chiprow" id="fTerms"></div>
+        <div class="chiprow" id="fKinds"></div>
+        <div class="row" style="gap:18px">
+          <label class="check"><input type="checkbox" id="fNoSponsor"> Hide roles that don’t sponsor / need U.S. citizenship</label>
+          <label class="check"><input type="checkbox" id="fSponsorOnly"> Only roles that offer sponsorship</label>
+          <label class="check"><input type="checkbox" id="fUS"> U.S. locations only</label>
+          <label class="check"><input type="checkbox" id="fRemote"> Remote only</label>
+          <label class="check"><input type="checkbox" id="fBachelor"> Open to bachelor’s students</label>
+          <label class="check" style="gap:6px;white-space:nowrap">Posted in <select id="fDays"><option value="0">any time</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between"><span class="muted" id="jobsInfo"></span><div class="row" style="margin:0"><button class="btn small" id="jobsMode2">Switch to Finance</button><button class="btn small" id="jobsRefresh">Refresh list</button></div></div>
+      <div class="card tablecard"><table class="table" id="jobsTable"><thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th></th></tr></thead><tbody></tbody></table>
+        <p class="muted empty" id="jobsEmpty" hidden>No roles match these filters.</p><div class="row" id="jobsMoreRow" hidden><button class="btn small" id="jobsMore">Show more</button></div></div>
+    </section>
+
+    <section id="resumes" class="sec">
+      <h1>AI documents</h1>
+      <p class="lead">Tailored resumes, cover letters, outreach messages and interview prep that Claude wrote for specific roles, from the card’s <b>Tailor resume</b>, <b>Cover letter</b>, <b>Outreach</b> and <b>Interview prep</b>. Your original resumes and templates never change. A finished cover letter is used automatically when you autofill that company’s application.</p>
+      <div id="versionList"></div>
+    </section>
+
+    <section id="brain" class="sec">
+      <h1>Memory</h1>
+      <p class="lead">Everything Prism has written or learned for you: essay answers, cover letters, outreach messages, and what it knows about each company. When a form asks a question you have already answered, the answer comes from here — no AI call, nothing regenerated. Claude and Ollama read this before writing anything new, so facts stay consistent and no company hears the same story twice.</p>
+      <div class="stats" id="brainStats"></div>
+      <div class="row toolbar"><input id="brainQ" class="filter" placeholder="Search questions, answers, companies…"><button class="btn" id="brainExport">Export</button><button class="btn" id="brainImport">Import…</button><input type="file" id="brainFile" hidden accept="application/json"><button class="btn" id="brainRebuild" title="Index your tracker, AI documents and learned answers again">Rebuild</button></div>
+      <div class="chiprow" id="brainTypes"></div>
+      <div class="chiprow" id="brainCompanies"></div>
+      <div class="card slim"><label class="check"><input type="checkbox" id="brainReuse"> Answer a question from memory when I have already answered it (for the same company, or a company-free answer elsewhere) instead of generating it again. Reused answers are flagged on the card so you can check them.</label></div>
+      <div id="brainList"></div>
+    </section>
+
+    <section id="alerts" class="sec">
+      <h1>Job alerts</h1>
+      <p class="lead">Watch company career boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle) — or any careers page that lists its jobs as links. Prism checks them in the background and notifies you when a matching role opens. On a company’s board, the card also offers <b>Job alerts</b>.</p>
+      <div class="card">
+        <div class="row" style="margin-top:0"><input id="watchUrl" class="filter" style="margin:0;max-width:520px" placeholder="https://job-boards.greenhouse.io/janestreet"><button class="btn primary" id="addWatch">Watch</button><button class="btn" id="checkNow">Check now</button></div>
+        <div id="watchList"></div>
+        <div class="row"><span class="muted">Starter packs:</span><button class="btn small" id="packBank">+ 18 investment banks</button><button class="btn small" id="packFin">+ 17 finance &amp; trading firms</button><button class="btn small" id="packTech">+ 20 tech companies</button></div>
+      </div>
+      <div class="card">
+        <div class="grid2">
+          <label>Titles must include one of<input id="aInclude"></label>
+          <label>Skip titles containing<input id="aExclude"></label>
+          <label>Check every<select id="aInterval"><option value="1">hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">day</option></select></label>
+          <div><label class="check"><input type="checkbox" id="aEnabled"> Check in the background</label><label class="check"><input type="checkbox" id="aNotify"> Desktop notifications</label><label class="check"><input type="checkbox" id="aDeadline"> Remind me before a saved job's deadline</label></div>
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Matching openings</h2><button class="btn small" id="markRead">Mark all as seen</button></div>
+      <div class="card tablecard"><table class="table" id="feedTable"><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Found</th><th></th></tr></thead><tbody></tbody></table>
+        <p class="muted empty" id="feedEmpty" hidden>Nothing yet. Add a board above.</p></div>
+    </section>
+
+    <section id="ai" class="sec">
+      <h1>Autofill, AI &amp; tracking</h1>
+      <p class="lead">How Claude writes your essays, cover letters and tailored resumes, and how applications are tracked.</p>
+      <div class="card">
+        <div class="grid2">
+          <label>Tone<select id="sTone"><option value="natural">Natural (match my samples)</option><option value="warm and personable">Warm and personable</option><option value="confident and direct">Confident and direct</option><option value="formal and polished">Formal and polished</option><option value="enthusiastic but grounded">Enthusiastic but grounded</option></select></label>
+          <label>Length<select id="sLength"><option value="balanced">Balanced</option><option value="concise">Concise</option><option value="detailed">Detailed</option></select></label>
+          <label>Always emphasise<input id="sEmph" placeholder="e.g. quantitative work, leadership in student orgs"></label>
+          <label>Avoid<input id="sAvoid" placeholder="e.g. mentioning my GPA, exclamation marks"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Autofill</h2>
+        <label class="check"><input type="checkbox" id="sContinuous"> Continuously autofill multi-page applications (after you press Autofill once, each next step fills itself; only empty fields are touched; you still submit)</label>
+        <h3>Fields to autofill</h3>
+        <div class="chiprow" id="fieldToggles" style="margin-top:4px"></div>
+        <p class="hint">Turn a group off to always answer it yourself.</p>
+      </div>
+      <div class="card">
+        <label class="check"><input type="checkbox" id="sAutoTrack"> Log an application in the tracker when I press Submit (or reach a “thank you for applying” page) after Prism filled it</label>
+      </div>
+    </section>
+  </main>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-label="Application details" hidden></aside>
+  <div id="toast" class="toast" hidden></div>
+  <script src="../ui/glass.js"></script>
+  <script src="../ui/bits.js"></script>
+  <script src="../options/sidebar.js"></script>
+  <script src="../lib/util.js"></script>
+  <script src="../lib/eligibility.js"></script>
+  <script src="../lib/jobs.js"></script>
+  <script src="../lib/docx.js"></script>
+  <script src="../lib/brain.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

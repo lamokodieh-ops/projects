@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Engineer, Internship - Example Labs</title>
+<meta property="og:site_name" content="Example Labs">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 30px auto; color: #222; }
+  label.f, .q { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input[type=text], input[type=email], select, textarea { width: 100%; padding: 6px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  fieldset label { display: block; font-weight: 400; }
+</style>
+</head>
+<body>
+<!-- Office choices as tick boxes, the way Greenhouse's multi-select questions render (Squarepoint's and Shield AI's
+     forms, Nov. 2026), on a fictional company (test/labels.mjs, "office tick boxes"): a list that has one of your
+     preferred cities gets it ticked, and nothing else; a "select all that apply" list with none of your cities is left
+     for you, every box unticked. Graduation dates and disciplines as tick boxes (Flow Traders, DV Trading) are answered by
+     the group's question: May 2029, and your majors; ranges (DoorDash) tick the one holding yours. -->
+<h1>Software Engineer, Internship</h1>
+<p>Example Labs builds scheduling software for clinics.</p>
+<form id="app">
+<label class="f" for="resume">Resume/CV *</label><input type="file" id="resume" name="resume">
+<label class="f" for="name">Full name *</label><input type="text" id="name" name="name">
+<label class="f" for="email">Email *</label><input type="email" id="email" name="email">
+<label class="f" for="phone">Phone</label><input type="text" id="phone" name="phone">
+
+<fieldset><legend class="q">Preferred Example Labs Office Location *</legend>
+<label><input type="checkbox" name="q8[]" value="Aarhus"> Aarhus</label>
+<label><input type="checkbox" name="q8[]" value="Bangalore"> Bangalore</label>
+<label><input type="checkbox" name="q8[]" value="Dubai"> Dubai</label>
+<label><input type="checkbox" name="q8[]" value="London"> London</label>
+<label><input type="checkbox" name="q8[]" value="New York"> New York</label>
+<label><input type="checkbox" name="q8[]" value="Paris"> Paris</label>
+<label><input type="checkbox" name="q8[]" value="Singapore"> Singapore</label></fieldset>
+
+<fieldset><legend class="q">Which office(s) would you be willing to work from or relocate to? (select all that apply) *</legend>
+<label><input type="checkbox" name="q9[]" value="Crystal City"> Crystal City, Virginia (Washington DC Metro Area)</label>
+<label><input type="checkbox" name="q9[]" value="Frisco"> Frisco, Texas (Dallas Metro Area)</label>
+<label><input type="checkbox" name="q9[]" value="San Diego"> San Diego, California (San Diego Metro Area)</label>
+<label><input type="checkbox" name="q9[]" value="Seattle"> Seattle, Washington (Seattle Metro Area)</label></fieldset>
+<fieldset><legend class="q">When is your expected graduation date? *</legend>
+<label><input type="checkbox" name="grad" value="December 2027"> December 2027</label>
+<label><input type="checkbox" name="grad" value="May 2028"> May 2028</label>
+<label><input type="checkbox" name="grad" value="December 2028"> December 2028</label>
+<label><input type="checkbox" name="grad" value="May 2029"> May 2029</label>
+<label><input type="checkbox" name="grad" value="June 2029"> June 2029</label></fieldset>
+
+<fieldset><legend class="q">Undergrad Discipline(s) *</legend>
+<label><input type="checkbox" name="disc" value="Mathematics"> Mathematics</label>
+<label><input type="checkbox" name="disc" value="Computer Science"> Computer Science</label>
+<label><input type="checkbox" name="disc" value="Data Science"> Data Science</label>
+<label><input type="checkbox" name="disc" value="Economics"> Economics</label>
+<label><input type="checkbox" name="disc" value="Finance"> Finance</label></fieldset>
+
+<fieldset><legend class="q">Please select and confirm your anticipated graduation date (Please note you must be currently enrolled in a program). *</legend>
+<label><input type="checkbox" name="q10[]" value="a"> Before September 2026</label>
+<label><input type="checkbox" name="q10[]" value="b"> September 2026 - November 2027</label>
+<label><input type="checkbox" name="q10[]" value="c"> December 2027 - August 2028</label>
+<label><input type="checkbox" name="q10[]" value="d"> September 2028 or later</label></fieldset>
+
+<fieldset><legend class="q">Please indicate your most recent GPA *</legend>
+<label><input type="checkbox" name="q11[]" value="hi"> 3.75+</label>
+<label><input type="checkbox" name="q11[]" value="mid"> 3.41 - 3.74</label>
+<label><input type="checkbox" name="q11[]" value="lo"> Below 3.4</label></fieldset>
+
+<fieldset><legend class="q">How did you hear about us? *</legend>
+<label><input type="checkbox" name="hear" value="LinkedIn"> LinkedIn</label>
+<label><input type="checkbox" name="hear" value="Handshake"> Handshake</label>
+<label><input type="checkbox" name="hear" value="Other"> Other</label></fieldset>
+<button type="button">Submit application</button>
+</form>
+<script>
+window.__read = () => { const o = {}; for (const e of document.querySelectorAll('#app input, #app select, #app textarea')) { if (e.type === 'file') continue; if (e.type === 'checkbox') { o[e.name] = (o[e.name] || []).concat(e.checked ? [e.value] : []); } else o[e.name || e.id] = e.value; } return o; };
+</script>
+</body>
+</html>

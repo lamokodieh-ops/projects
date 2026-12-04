@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply - Hardware Validation Software Intern | Arcturus Semiconductor Careers</title>
+<!-- An Eightfold.ai application (<company>.eightfold.ai/careers/apply?pid=…): a React page — a resume drop zone first,
+     a phone box with its own country-code list, a Location search box that lists matches (react-select), experience
+     entries with month inputs (type="month") and a "Currently working here" switch (role="switch"), education with a
+     degree list, yes / no questions as pill buttons in a role="radiogroup", and the voluntary self-identification
+     questions as react-select dropdowns. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Hardware Validation Software Intern","hiringOrganization":{"@type":"Organization","name":"Arcturus Semiconductor"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"San Jose","addressRegion":"CA","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.45 "Inter", Arial, sans-serif; margin: 0; color: #1f2933; background: #f5f7fa; }
+  .apply-form-container { max-width: 760px; margin: 0 auto; background: #fff; padding: 18px 28px 40px; }
+  .section-header { font-size: 17px; font-weight: 700; margin: 26px 0 8px; } .form-item { margin: 12px 0; }
+  .form-item > label, .form-label { display: block; font-weight: 600; margin-bottom: 3px; } .req { color: #d64545; }
+  .text-input { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #c5cdd5; border-radius: 6px; font: inherit; }
+  .phone-row { display: flex; gap: 8px; } .phone-row select { width: 190px; }
+  .dropzone { border: 2px dashed #9aa5b1; border-radius: 8px; padding: 22px; text-align: center; }
+  .pill-group { display: flex; gap: 8px; } .pill { border: 1px solid #9aa5b1; border-radius: 16px; padding: 4px 16px; background: #fff; cursor: pointer; } .pill[aria-checked=true] { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .card { border: 1px solid #dde3ea; border-radius: 8px; padding: 6px 14px 12px; margin: 10px 0; } .row { display: flex; gap: 12px; } .row > .form-item { flex: 1; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .switch .track { width: 34px; height: 18px; border-radius: 9px; background: #c5cdd5; display: inline-block; } .switch[aria-checked=true] .track { background: #2563eb; }
+  .rs__control { display: flex; align-items: center; border: 1px solid #c5cdd5; border-radius: 6px; min-height: 34px; padding: 0 8px; position: relative; background: #fff; }
+  .rs__value-container { flex: 1; display: flex; align-items: center; position: relative; } .rs__placeholder, .rs__single-value { color: #7b8794; position: absolute; } .rs__single-value { color: #1f2933; }
+  .rs__input { border: 0; outline: 0; font: inherit; width: 100%; background: transparent; } .rs__menu { position: absolute; z-index: 40; background: #fff; border: 1px solid #c5cdd5; border-radius: 6px; width: 100%; left: 0; top: 36px; }
+  .rs__option { padding: 6px 10px; cursor: pointer; } .rs__option:hover { background: #e8f0fe; } .rs__menu-notice { padding: 6px 10px; color: #7b8794; }
+</style>
+</head>
+<body>
+<div class="apply-form-container" id="pcs-apply">
+  <h1 class="position-title">Hardware Validation Software Intern</h1>
+  <p class="position-location">San Jose, California, United States · Internship</p>
+  <p class="position-job-description">Arcturus Semiconductor designs power-management chips for data centers. Interns write
+  Python test automation for our silicon validation lab, build dashboards for test results, and pair with a mentor on a
+  C++ driver project.</p>
+  <form id="applyForm" novalidate>
+    <div class="section-header">Resume</div>
+    <div class="form-item"><div class="dropzone" id="resumeZone"><span id="resumeText">Drag and drop your resume here or browse (PDF, DOCX, up to 10 MB)</span><input type="file" id="position-apply-resume" name="resume" accept=".pdf,.docx,.doc" style="position:absolute;left:-9999px"></div></div>
+
+    <div class="section-header">Contact Information</div>
+    <div class="row"><div class="form-item"><label for="position-apply-input-firstname">First Name <span class="req">*</span></label><input class="text-input" id="position-apply-input-firstname" name="firstname" autocomplete="given-name"></div>
+    <div class="form-item"><label for="position-apply-input-lastname">Last Name <span class="req">*</span></label><input class="text-input" id="position-apply-input-lastname" name="lastname" autocomplete="family-name"></div></div>
+    <div class="form-item"><label for="position-apply-input-email">Email <span class="req">*</span></label><input class="text-input" id="position-apply-input-email" name="email" type="email"></div>
+    <div class="form-item"><label for="position-apply-input-phone">Phone Number <span class="req">*</span></label><div class="phone-row"><select class="text-input" id="position-apply-input-phone-code" aria-label="Country code"><option value="">Code</option><option value="+1">+1 (United States)</option><option value="+44">+44 (United Kingdom)</option><option value="+233">+233 (Ghana)</option><option value="+91">+91 (India)</option></select><input class="text-input" id="position-apply-input-phone" name="phone" type="tel"></div></div>
+    <div class="form-item"><label id="loc-label" for="loc-input">Location <span class="req">*</span></label><div class="rs__container" id="loc"><div class="rs__control"><div class="rs__value-container"><div class="rs__placeholder">Start typing a city</div><input class="rs__input" id="loc-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-labelledby="loc-label" autocomplete="off"></div></div></div></div>
+    <div class="form-item"><label for="position-apply-input-linkedin">LinkedIn Profile</label><input class="text-input" id="position-apply-input-linkedin" name="linkedin"></div>
+    <div class="form-item"><label for="position-apply-input-website">Website or Portfolio</label><input class="text-input" id="position-apply-input-website" name="website"></div>
+
+    <div class="section-header">Experience</div>
+    <div id="expList"></div>
+    <button type="button" class="pill" id="addExp">Add Experience</button>
+
+    <div class="section-header">Education</div>
+    <div class="card" id="edu0">
+      <div class="form-item"><label for="edu0-school">School</label><input class="text-input" id="edu0-school"></div>
+      <div class="row"><div class="form-item"><label for="edu0-degree">Degree</label><select class="text-input" id="edu0-degree"><option value="">Select</option><option>B.S.</option><option>B.A.</option><option>B.Eng.</option><option>M.S.</option><option>Ph.D.</option></select></div>
+      <div class="form-item"><label for="edu0-major">Field of Study</label><input class="text-input" id="edu0-major"></div></div>
+      <div class="row"><div class="form-item"><label for="edu0-start">Start Date</label><input class="text-input" id="edu0-start" type="month"></div>
+      <div class="form-item"><label for="edu0-end">End Date (or expected)</label><input class="text-input" id="edu0-end" type="month"></div>
+      <div class="form-item"><label for="edu0-gpa">GPA</label><input class="text-input" id="edu0-gpa"></div></div>
+    </div>
+
+    <div class="section-header">Questions</div>
+    <div class="form-item"><span class="form-label" id="q1-label">Are you legally authorized to work in the United States? <span class="req">*</span></span><div class="pill-group" role="radiogroup" aria-labelledby="q1-label"><button type="button" class="pill" role="radio" aria-checked="false">Yes</button><button type="button" class="pill" role="radio" aria-checked="false">No</button></div></div>
+    <div class="form-item"><span class="form-label" id="q2-label">Will you now or in the future require employer sponsorship for a work visa? <span class="req">*</span></span><div class="pill-group" role="radiogroup" aria-labelledby="q2-label"><button type="button" class="pill" role="radio" aria-checked="false">Yes</button><button type="button" class="pill" role="radio" aria-checked="false">No</button></div></div>
+    <div class="form-item"><span class="form-label" id="q3-label">Are you willing to work on-site in San Jose, CA? <span class="req">*</span></span><div class="pill-group" role="radiogroup" aria-labelledby="q3-label"><button type="button" class="pill" role="radio" aria-checked="false">Yes</button><button type="button" class="pill" role="radio" aria-checked="false">No</button></div></div>
+    <div class="form-item"><label for="q4">What interests you about hardware validation?</label><textarea class="text-input" id="q4" rows="5"></textarea></div>
+
+    <div class="section-header">Voluntary Self-Identification</div>
+    <div class="form-item"><label id="eeo-gender-label">Gender</label><div class="rs__container" id="eeo-gender" data-options="Male|Female|Non-binary|Decline to self-identify"></div></div>
+    <div class="form-item"><label id="eeo-race-label">Race/Ethnicity</label><div class="rs__container" id="eeo-race" data-options="American Indian or Alaska Native|Asian|Black or African American|Hispanic or Latino|Native Hawaiian or Other Pacific Islander|White|Two or More Races|Decline to self-identify"></div></div>
+    <div class="form-item"><label id="eeo-veteran-label">Veteran Status</label><div class="rs__container" id="eeo-veteran" data-options="I am a protected veteran|I am not a protected veteran|Decline to self-identify"></div></div>
+    <div class="form-item"><label id="eeo-disability-label">Disability Status</label><div class="rs__container" id="eeo-disability" data-options="Yes, I have a disability (or previously had a disability)|No, I do not have a disability|I do not want to answer"></div></div>
+    <button type="button" class="pill" id="submitBtn">Submit Application</button>
+  </form>
+</div>
+<script>
+window.__clicks = []; window.__adds = 0; window.__model = {};
+const CITIES = ['Cambridge, Massachusetts, United States', 'Cambridge, Cambridgeshire, United Kingdom', 'Cambridge, Ontario, Canada', 'San Jose, California, United States'];
+// a react-select: the input opens a menu of options; a pick shows as rs__single-value (the input itself stays empty)
+function reactSelect(box, options, labelId, search) {
+  if (!box.querySelector('.rs__control')) box.innerHTML = `<div class="rs__control"><div class="rs__value-container"><div class="rs__placeholder">Select...</div><input class="rs__input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-labelledby="${labelId}" autocomplete="off"></div></div>`;
+  const ctl = box.querySelector('.rs__control'), inp = box.querySelector('input'), vc = box.querySelector('.rs__value-container');
+  let menu = null;
+  const close = () => { if (menu) { menu.remove(); menu = null; inp.setAttribute('aria-expanded', 'false'); } };
+  const show = list => { close(); menu = document.createElement('div'); menu.className = 'rs__menu'; menu.setAttribute('role', 'listbox'); menu.id = box.id + '-listbox';
+    menu.innerHTML = list.length ? list.map(o => `<div class="rs__option" role="option">${o}</div>`).join('') : '<div class="rs__menu-notice">No options</div>';
+    for (const o of menu.querySelectorAll('.rs__option')) o.addEventListener('click', () => { window.__model[box.id] = o.textContent; vc.querySelector('.rs__placeholder, .rs__single-value').outerHTML = `<div class="rs__single-value">${o.textContent}</div>`; inp.value = ''; close(); });
+    ctl.appendChild(menu); inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-controls', menu.id); };
+  ctl.addEventListener('mousedown', e => { if (e.target.closest('.rs__menu')) return; if (menu) close(); else if (!search) show(options); inp.focus(); });
+  inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); if (search) { if (q.length < 2) { close(); return; } setTimeout(() => show(search(q)), 150); } else show(options.filter(o => o.toLowerCase().includes(q))); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowDown' && !menu && !search) show(options); });
+  inp.addEventListener('blur', () => setTimeout(() => { close(); inp.value = ''; }, 120));
+}
+reactSelect(document.getElementById('loc'), [], 'loc-label', q => CITIES.filter(c => c.toLowerCase().includes(q)));
+for (const id of ['eeo-gender', 'eeo-race', 'eeo-veteran', 'eeo-disability']) { const b = document.getElementById(id); reactSelect(b, b.dataset.options.split('|'), id + '-label'); }
+// pill buttons: one pressed per group
+for (const g of document.querySelectorAll('[role=radiogroup]')) for (const b of g.querySelectorAll('[role=radio]')) b.addEventListener('click', () => { for (const x of g.querySelectorAll('[role=radio]')) x.setAttribute('aria-checked', String(x === b)); });
+function addExp() {
+  const list = document.getElementById('expList'), i = list.children.length;
+  const d = document.createElement('div'); d.className = 'card'; d.dataset.index = i;
+  d.innerHTML = `<div class="row"><div class="form-item"><label for="exp${i}-title">Title</label><input class="text-input" id="exp${i}-title"></div>
+    <div class="form-item"><label for="exp${i}-company">Company</label><input class="text-input" id="exp${i}-company"></div></div>
+    <div class="row"><div class="form-item"><label for="exp${i}-start">Start Date</label><input class="text-input" id="exp${i}-start" type="month"></div>
+    <div class="form-item"><label for="exp${i}-end">End Date</label><input class="text-input" id="exp${i}-end" type="month"></div></div>
+    <div class="form-item"><span class="switch" role="switch" aria-checked="false" tabindex="0" id="exp${i}-current" aria-labelledby="exp${i}-current-label"><span class="track"></span><span id="exp${i}-current-label">Currently working here</span></span></div>
+    <div class="form-item"><label for="exp${i}-desc">Description</label><textarea class="text-input" id="exp${i}-desc" rows="3"></textarea></div>`;
+  const sw = d.querySelector('[role=switch]'); sw.addEventListener('click', () => { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); d.querySelector(`#exp${i}-end`).disabled = on; if (on) d.querySelector(`#exp${i}-end`).value = ''; });
+  list.appendChild(d);
+}
+addExp();
+document.getElementById('addExp').onclick = () => { window.__adds++; addExp(); };
+document.getElementById('position-apply-resume').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('resumeText').textContent = f ? f.name : ''; });
+document.getElementById('submitBtn').onclick = () => window.__clicks.push('submit');
+window.__read = () => {
+  const v = id => { const e = document.getElementById(id); return !e ? null : e.type === 'file' ? Array.from(e.files || []).map(f => f.name).join('|') : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const pill = id => { const b = document.querySelector(`[aria-labelledby="${id}"] [aria-checked=true]`); return b ? b.textContent : ''; };
+  return { resume: v('position-apply-resume'), first: v('position-apply-input-firstname'), last: v('position-apply-input-lastname'), email: v('position-apply-input-email'), code: v('position-apply-input-phone-code'), phone: v('position-apply-input-phone'), location: window.__model.loc || '', linkedin: v('position-apply-input-linkedin'), website: v('position-apply-input-website'),
+    jobs: Array.from(document.querySelectorAll('#expList > .card')).map((c, i) => ({ title: v(`exp${i}-title`), company: v(`exp${i}-company`), start: v(`exp${i}-start`), end: v(`exp${i}-end`), current: document.getElementById(`exp${i}-current`).getAttribute('aria-checked') === 'true', desc: v(`exp${i}-desc`) })),
+    school: v('edu0-school'), degree: v('edu0-degree'), major: v('edu0-major'), eduStart: v('edu0-start'), eduEnd: v('edu0-end'), gpa: v('edu0-gpa'),
+    auth: pill('q1-label'), sponsor: pill('q2-label'), onsite: pill('q3-label'), essay: v('q4'),
+    gender: window.__model['eeo-gender'] || '', race: window.__model['eeo-race'] || '', veteran: window.__model['eeo-veteran'] || '', disability: window.__model['eeo-disability'] || '', adds: window.__adds, clicks: window.__clicks.join('|') };
+};
+</script>
+</body>
+</html>

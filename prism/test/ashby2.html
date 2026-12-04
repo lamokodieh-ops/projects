@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Software Engineering Intern @ Olix</title>
+<!-- like the real Ashby board: page CSS that leaks into a sloppy overlay, and an "Autofill from resume" box above the real Resume field -->
+<style>body{font-family:sans-serif;max-width:700px;margin:20px auto} div{line-height:0} ._fieldEntry{line-height:1.4;margin:14px 0}</style></head>
+<body>
+<h1>Software Engineering Intern</h1>
+<div class="ashby-application-form-container">
+<div class="_autofillPane" style="line-height:1.4"><p>Autofill from resume</p><p>Upload your resume here to autofill key application fields.</p><input type="file" id="af" onchange="window.__af = this.files.length"></div>
+<div class="_fieldEntry ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_name">Name</label><input type="text" id="_systemfield_name"></div>
+<div class="_fieldEntry ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_email">Email</label><input type="email" id="_systemfield_email"></div>
+<div class="_fieldEntry ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_resume">Resume</label><input type="file" id="_systemfield_resume"></div>
+<button type="button">Submit Application</button>
+</div></body></html>

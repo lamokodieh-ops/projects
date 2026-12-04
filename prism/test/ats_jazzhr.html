@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Developer Intern - Copperleaf Studios</title>
+<!-- A JazzHR application (<account>.applytojob.com/apply/<id>/<title>): the "resumator" form — every box is
+     resumator-<field>-value with a <label for>, an Upload / Paste switch in front of the resume, a jQuery UI date
+     picker for "Date Available", custom questions (resumator-questionnaire-<n>-value) for school, degree, major, GPA,
+     graduation, work authorization and sponsorship, a references block (someone else's details), and the EEO block
+     JazzHR adds for US employers. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Software Developer Intern","hiringOrganization":{"@type":"Organization","name":"Copperleaf Studios"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Austin","addressRegion":"TX","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.45 Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+  #resumator-job { max-width: 820px; margin: 0 auto; background: #fff; padding: 18px 26px; }
+  .resumator-section-title { font-size: 17px; border-bottom: 1px solid #ddd; margin-top: 26px; }
+  .form-group { margin: 12px 0; }
+  .control-label { display: block; font-weight: bold; margin-bottom: 3px; }
+  .required { color: #b00; }
+  .form-control { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #bbb; }
+  .resumator-resume-switch label { font-weight: normal; margin-right: 14px; }
+  #ui-datepicker-div { position: absolute; background: #fff; border: 1px solid #999; padding: 6px; display: none; font-size: 12px; }
+  .resumator-help { color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="resumator-job">
+  <h1 id="resumator-job-title">Software Developer Intern</h1>
+  <div id="resumator-job-location">Austin, TX</div>
+  <div id="resumator-job-description"><p>Copperleaf Studios makes tools for independent game developers. As a Software Developer Intern
+  you will work on our build pipeline and our web dashboard (TypeScript, Python, Postgres) for a 12-week summer program.
+  Copperleaf Studios is an equal opportunity employer.</p></div>
+  <form id="resumator-application-form" action="#" method="post" enctype="multipart/form-data" novalidate>
+    <h2 class="resumator-section-title">Apply for this position</h2>
+    <div class="form-group" id="resumator-firstname-field"><label class="control-label" for="resumator-firstname-value">First Name <span class="required">*</span></label><input type="text" class="form-control" name="resumator-firstname-value" id="resumator-firstname-value"></div>
+    <div class="form-group" id="resumator-lastname-field"><label class="control-label" for="resumator-lastname-value">Last Name <span class="required">*</span></label><input type="text" class="form-control" name="resumator-lastname-value" id="resumator-lastname-value"></div>
+    <div class="form-group" id="resumator-email-field"><label class="control-label" for="resumator-email-value">Email Address <span class="required">*</span></label><input type="text" class="form-control" name="resumator-email-value" id="resumator-email-value"></div>
+    <div class="form-group" id="resumator-phone-field"><label class="control-label" for="resumator-phone-value">Phone <span class="required">*</span></label><input type="text" class="form-control" name="resumator-phone-value" id="resumator-phone-value"></div>
+    <div class="form-group" id="resumator-address-field"><label class="control-label" for="resumator-address-value">Address</label><input type="text" class="form-control" name="resumator-address-value" id="resumator-address-value"></div>
+    <div class="form-group" id="resumator-city-field"><label class="control-label" for="resumator-city-value">City</label><input type="text" class="form-control" name="resumator-city-value" id="resumator-city-value"></div>
+    <div class="form-group" id="resumator-state-field"><label class="control-label" for="resumator-state-value">State</label><select class="form-control" name="resumator-state-value" id="resumator-state-value"><option value="">- Select One -</option><option value="CA">California</option><option value="MA">Massachusetts</option><option value="NY">New York</option><option value="TX">Texas</option><option value="WA">Washington</option></select></div>
+    <div class="form-group" id="resumator-postal-field"><label class="control-label" for="resumator-postal-value">Postal Code</label><input type="text" class="form-control" name="resumator-postal-value" id="resumator-postal-value"></div>
+    <div class="form-group" id="resumator-resume-field"><label class="control-label">Resume <span class="required">*</span></label>
+      <div class="resumator-resume-switch"><label><input type="radio" name="resumator-resume-type" value="upload" checked> Upload Resume</label><label><input type="radio" name="resumator-resume-type" value="paste"> Paste Resume</label></div>
+      <div id="resumator-resume-upload"><input type="file" name="resumator-resume-value" id="resumator-resume-value" accept=".pdf,.doc,.docx,.txt,.rtf"><div class="resumator-help">Accepted file types: PDF, DOC, DOCX, TXT, RTF</div></div>
+      <div id="resumator-resume-paste" style="display:none"><textarea class="form-control" rows="8" name="resumator-resumetext-value" id="resumator-resumetext-value" aria-label="Paste your resume"></textarea></div></div>
+    <div class="form-group" id="resumator-datestart-field"><label class="control-label" for="resumator-datestart-value">Date Available</label><input type="text" class="form-control hasDatepicker" name="resumator-datestart-value" id="resumator-datestart-value" placeholder="mm/dd/yyyy"></div>
+    <div class="form-group" id="resumator-salary-field"><label class="control-label" for="resumator-salary-value">Desired Salary</label><input type="text" class="form-control" name="resumator-salary-value" id="resumator-salary-value"></div>
+    <div class="form-group" id="resumator-website-field"><label class="control-label" for="resumator-website-value">Website, Blog or Portfolio</label><input type="text" class="form-control" name="resumator-website-value" id="resumator-website-value"></div>
+    <div class="form-group" id="resumator-linkedin-field"><label class="control-label" for="resumator-linkedin-value">LinkedIn Profile URL</label><input type="text" class="form-control" name="resumator-linkedin-value" id="resumator-linkedin-value"></div>
+
+    <h2 class="resumator-section-title">Questions</h2>
+    <div class="form-group" id="resumator-questionnaire-91001-field"><label class="control-label" for="resumator-questionnaire-91001-value">Are you 18 years of age or older? <span class="required">*</span></label><select class="form-control" name="resumator-questionnaire-91001-value" id="resumator-questionnaire-91001-value"><option value="">- Select One -</option><option value="1">Yes</option><option value="0">No</option></select></div>
+    <div class="form-group" id="resumator-questionnaire-91002-field"><label class="control-label">Are you legally authorized to work in the United States? <span class="required">*</span></label>
+      <label><input type="radio" name="resumator-questionnaire-91002-value" value="1"> Yes</label> <label><input type="radio" name="resumator-questionnaire-91002-value" value="0"> No</label></div>
+    <div class="form-group" id="resumator-questionnaire-91003-field"><label class="control-label">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)? <span class="required">*</span></label>
+      <label><input type="radio" name="resumator-questionnaire-91003-value" value="1"> Yes</label> <label><input type="radio" name="resumator-questionnaire-91003-value" value="0"> No</label></div>
+    <div class="form-group" id="resumator-questionnaire-91004-field"><label class="control-label" for="resumator-questionnaire-91004-value">Name of College or University</label><input type="text" class="form-control" name="resumator-questionnaire-91004-value" id="resumator-questionnaire-91004-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91005-field"><label class="control-label" for="resumator-questionnaire-91005-value">Degree you are pursuing</label><select class="form-control" name="resumator-questionnaire-91005-value" id="resumator-questionnaire-91005-value"><option value="">- Select One -</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option><option>PhD</option></select></div>
+    <div class="form-group" id="resumator-questionnaire-91006-field"><label class="control-label" for="resumator-questionnaire-91006-value">Major</label><input type="text" class="form-control" name="resumator-questionnaire-91006-value" id="resumator-questionnaire-91006-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91007-field"><label class="control-label" for="resumator-questionnaire-91007-value">Expected Graduation Date</label><input type="text" class="form-control" name="resumator-questionnaire-91007-value" id="resumator-questionnaire-91007-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91008-field"><label class="control-label" for="resumator-questionnaire-91008-value">Cumulative GPA</label><input type="text" class="form-control" name="resumator-questionnaire-91008-value" id="resumator-questionnaire-91008-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91009-field"><label class="control-label" for="resumator-questionnaire-91009-value">Current or most recent employer</label><input type="text" class="form-control" name="resumator-questionnaire-91009-value" id="resumator-questionnaire-91009-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91010-field"><label class="control-label" for="resumator-questionnaire-91010-value">Current or most recent job title</label><input type="text" class="form-control" name="resumator-questionnaire-91010-value" id="resumator-questionnaire-91010-value"></div>
+    <div class="form-group" id="resumator-questionnaire-91011-field"><label class="control-label" for="resumator-questionnaire-91011-value">How did you hear about this job?</label><select class="form-control" name="resumator-questionnaire-91011-value" id="resumator-questionnaire-91011-value"><option value="">- Select One -</option><option>Company Website</option><option>Indeed</option><option>LinkedIn</option><option>Referral</option><option>University Career Center</option><option>Other</option></select></div>
+    <div class="form-group" id="resumator-questionnaire-91012-field"><label class="control-label" for="resumator-questionnaire-91012-value">Why do you want to intern at Copperleaf Studios? <span class="required">*</span></label><textarea class="form-control" rows="6" name="resumator-questionnaire-91012-value" id="resumator-questionnaire-91012-value"></textarea></div>
+
+    <h2 class="resumator-section-title">References</h2>
+    <div class="form-group" id="resumator-ref1name-field"><label class="control-label" for="resumator-ref1name-value">Reference Name</label><input type="text" class="form-control" name="resumator-ref1name-value" id="resumator-ref1name-value"></div>
+    <div class="form-group" id="resumator-ref1phone-field"><label class="control-label" for="resumator-ref1phone-value">Reference Phone</label><input type="text" class="form-control" name="resumator-ref1phone-value" id="resumator-ref1phone-value"></div>
+    <div class="form-group" id="resumator-ref1email-field"><label class="control-label" for="resumator-ref1email-value">Reference Email</label><input type="text" class="form-control" name="resumator-ref1email-value" id="resumator-ref1email-value"></div>
+
+    <h2 class="resumator-section-title">Equal Employment Opportunity</h2>
+    <p class="resumator-help">Completion of this section is voluntary and will not affect your opportunity for employment.</p>
+    <div class="form-group" id="resumator-eeo-gender-field"><label class="control-label" for="resumator-eeo-gender-value">Gender</label><select class="form-control" name="resumator-eeo-gender-value" id="resumator-eeo-gender-value"><option value="">- Select One -</option><option value="m">Male</option><option value="f">Female</option><option value="x">I do not wish to self-identify</option></select></div>
+    <div class="form-group" id="resumator-eeo-race-field"><label class="control-label" for="resumator-eeo-race-value">Race/Ethnicity</label><select class="form-control" name="resumator-eeo-race-value" id="resumator-eeo-race-value"><option value="">- Select One -</option><option>Hispanic or Latino</option><option>White (Not Hispanic or Latino)</option><option>Black or African American (Not Hispanic or Latino)</option><option>Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)</option><option>Asian (Not Hispanic or Latino)</option><option>American Indian or Alaska Native (Not Hispanic or Latino)</option><option>Two or More Races (Not Hispanic or Latino)</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group" id="resumator-eeo-veteran-field"><label class="control-label" for="resumator-eeo-veteran-value">Veteran Status</label><select class="form-control" name="resumator-eeo-veteran-value" id="resumator-eeo-veteran-value"><option value="">- Select One -</option><option>I identify as one or more of the classifications of protected veteran</option><option>I am not a protected veteran</option><option>I do not wish to self-identify</option></select></div>
+    <div class="form-group" id="resumator-eeo-disability-field"><label class="control-label" for="resumator-eeo-disability-value">Disability Status</label><select class="form-control" name="resumator-eeo-disability-value" id="resumator-eeo-disability-value"><option value="">- Select One -</option><option>Yes, I have a disability (or previously had a disability)</option><option>No, I do not have a disability</option><option>I do not want to answer</option></select></div>
+    <div class="form-group"><input type="submit" class="btn" id="resumator-submit-resume" value="Submit Application"></div>
+  </form>
+</div>
+<div id="ui-datepicker-div" class="ui-datepicker ui-widget"><table class="ui-datepicker-calendar"><tbody><tr><td><a href="#">1</a></td><td><a href="#">2</a></td><td><a href="#">3</a></td></tr></tbody></table></div>
+<script>
+window.__submits = 0;
+for (const r of document.querySelectorAll('input[name="resumator-resume-type"]')) r.addEventListener('change', () => {
+  const paste = document.querySelector('input[name="resumator-resume-type"]:checked').value === 'paste';
+  document.getElementById('resumator-resume-upload').style.display = paste ? 'none' : '';
+  document.getElementById('resumator-resume-paste').style.display = paste ? '' : 'none';
+});
+// jQuery UI's date picker: a calendar opens under the box; the box keeps what is typed in mm/dd/yyyy and throws
+// anything else away when it loses focus (its parseDate fails)
+(function () {
+  const inp = document.getElementById('resumator-datestart-value'), cal = document.getElementById('ui-datepicker-div');
+  inp.addEventListener('focus', () => { const r = inp.getBoundingClientRect(); cal.style.left = r.left + 'px'; cal.style.top = (r.bottom + scrollY) + 'px'; cal.style.display = 'block'; });
+  inp.addEventListener('blur', () => { setTimeout(() => { cal.style.display = 'none'; }, 100); if (inp.value && !/^\d{2}\/\d{2}\/\d{4}$/.test(inp.value.trim())) inp.value = ''; });
+  document.addEventListener('mousedown', e => { if (!cal.contains(e.target) && e.target !== inp) cal.style.display = 'none'; });
+})();
+document.getElementById('resumator-application-form').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#resumator-application-form input, #resumator-application-form select, #resumator-application-form textarea')) {
+    if (!el.name || el.type === 'submit') continue;
+    const k = el.name.replace(/^resumator-/, '').replace(/-value$/, '');
+    if (el.type === 'radio') { if (el.checked) out[k] = el.parentElement.textContent.trim(); else if (!(k in out)) out[k] = ''; }
+    else if (el.type === 'file') out[k] = Array.from(el.files || []).map(f => f.name).join('|');
+    else if (el.tagName === 'SELECT') out[k] = el.value ? el.options[el.selectedIndex].text : '';
+    else out[k] = el.value;
+  }
+  out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Job Application for Software Engineering Intern at Lumen Robotics</title>
+<link rel="stylesheet" href="richtext.bundle.css">
+<style>body { font-family: system-ui, sans-serif; margin: 0; } main { max-width: 680px; margin: 24px auto; } .field { margin: 0 0 18px; } label { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=text], input[type=email] { width: 100%; padding: 8px; box-sizing: border-box; } #cover .ql-editor { min-height: 120px; } .tiptap { border: 1px solid #bbb; min-height: 90px; padding: 8px; } trix-editor { min-height: 90px; }</style></head>
+<body><main>
+<!-- Rich-text answer boxes (test/widgets-src/libs/richtext.js): the cover letter is a Quill editor, "Why Lumen?" a Tiptap /
+     ProseMirror editor, "Additional information" a Trix editor (contenteditable="" — an empty attribute value). -->
+<h1>Software Engineering Intern</h1><p>Lumen Robotics · Pittsburgh, PA</p>
+<form onsubmit="return false">
+  <div class="field"><label for="first_name">First Name *</label><input type="text" id="first_name" name="first_name"></div>
+  <div class="field"><label for="last_name">Last Name *</label><input type="text" id="last_name" name="last_name"></div>
+  <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email"></div>
+  <div class="field"><label id="cover-label">Cover Letter</label><div id="cover"></div></div>
+  <div class="field"><label id="why-label">Why do you want to work at Lumen Robotics?</label><div id="why"></div></div>
+  <div class="field"><label for="info-input">Additional information</label><input id="info-input" type="hidden" name="info"><trix-editor input="info-input" id="info"></trix-editor></div>
+  <button type="button" id="submitBtn">Submit Application</button>
+</form>
+</main><script src="richtext.bundle.js"></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Software Engineering Intern - Apply | Tickr Labs</title>
+<style>body{font-family:system-ui;max-width:760px;margin:24px auto}.row{margin:12px 0}label{display:block;font-weight:600;margin-bottom:4px}input,select{width:100%;padding:6px}
+#chat{position:fixed;left:12px;bottom:12px;padding:8px 12px;border-radius:10px;background:#eef;font-size:13px}.slide{display:inline-block;padding:4px 8px;background:#ffd}</style></head>
+<body>
+<h1>Software Engineering Intern</h1>
+<p>Tickr Labs · Boston, MA</p>
+<!-- Pages that never stop changing: a live-chat bubble with a running clock and a rotating quote banner. Their DOM
+     changes every 250 ms, forever, so a "wait until the page has been quiet for 900 ms" check never fires. -->
+<div id="quotes"><span class="slide">“Best internship I ever had.”</span></div>
+<div id="chat">Recruiter online · <span id="ago">0.0s</span></div>
+<form id="app" onsubmit="return false">
+  <div id="step1">
+    <h2>Personal information</h2>
+    <div class="row"><label for="first_name">First Name</label><input id="first_name" name="first_name"></div>
+    <div class="row"><label for="last_name">Last Name</label><input id="last_name" name="last_name"></div>
+    <div class="row"><label for="email">Email</label><input id="email" name="email" type="email"></div>
+    <div class="row"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+    <div class="row"><label for="resume">Resume/CV</label><input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx"></div>
+    <div class="row"><label for="linkedin">LinkedIn Profile</label><input id="linkedin" name="linkedin"></div>
+    <button type="button" id="next">Next</button>
+  </div>
+</form>
+<script>
+const t0 = Date.now();
+const QUOTES = ['“Best internship I ever had.”', '“I shipped code in week one.”', '“Mentors who actually care.”'];
+let q = 0;
+setInterval(() => { document.getElementById('ago').textContent = ((Date.now() - t0) / 1000).toFixed(1) + 's'; }, 250);
+setInterval(() => { document.getElementById('quotes').innerHTML = `<span class="slide">${QUOTES[++q % QUOTES.length]}</span>`; }, 400);
+document.getElementById('next').addEventListener('click', () => {
+  window.__step1 = { first: document.getElementById('first_name').value, email: document.getElementById('email').value };
+  document.getElementById('step1').remove();
+  const s2 = document.createElement('div'); s2.id = 'step2';
+  s2.innerHTML = `<h2>Application questions</h2>
+    <div class="row"><label for="auth">Are you legally authorized to work in the United States?</label><select id="auth" name="auth"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+    <div class="row"><label for="school">School</label><input id="school" name="school"></div>
+    <div class="row"><label for="degree">Degree</label><select id="degree" name="degree"><option value="">Select…</option><option>High School</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+    <div class="row"><label for="discipline">Discipline / Major</label><input id="discipline" name="discipline"></div>
+    <button type="button" id="submit">Submit application</button>`;
+  document.getElementById('app').appendChild(s2);
+  history.pushState({}, '', location.pathname + '?step=2');
+});
+</script>
+</body></html>

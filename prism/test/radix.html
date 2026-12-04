@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Software Engineer Intern - Apply | Lumen Labs</title>
+<style>body{font-family:system-ui;max-width:760px;margin:24px auto}.row{margin:14px 0}label{font-weight:500}h3{font-size:15px;margin:18px 0 8px}
+input[type=text],input[type=email],input[type=tel]{display:block;padding:6px;width:60%}
+.item{display:flex;align-items:center;gap:8px;margin:6px 0}
+button[role=radio],button[role=checkbox]{all:unset;width:18px;height:18px;border:1.5px solid #555;background:#fff;cursor:pointer}
+button[role=radio]{border-radius:50%}button[role=checkbox]{border-radius:4px}
+button[data-state=checked]{background:#5b5bd6;border-color:#5b5bd6}</style></head>
+<body>
+<h1>Software Engineer Intern</h1>
+<p>Lumen Labs · San Francisco, CA</p>
+<!-- Radix UI-style controls (shadcn/ui and many custom React application forms): RadioGroup items and Checkboxes are
+     EMPTY <button role="radio"|"checkbox" aria-checked data-state> elements — the visible text is a sibling
+     <label for=…> — and the checkbox keeps its state only in aria-checked/data-state (no native input). -->
+<form id="app" onsubmit="return false">
+<div class="row"><label for="first">First name</label><input type="text" id="first" name="first"></div>
+<div class="row"><label for="last">Last name</label><input type="text" id="last" name="last"></div>
+<div class="row"><label for="mail">Email</label><input type="email" id="mail" name="mail"></div>
+<div class="row"><label for="tel">Phone</label><input type="tel" id="tel" name="tel"></div>
+
+<h3 id="q-auth">Are you legally authorized to work in the United States?</h3>
+<div role="radiogroup" aria-labelledby="q-auth" aria-required="true" data-name="auth" tabindex="0">
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="yes" id="auth-yes" tabindex="-1"></button><label for="auth-yes">Yes</label></div>
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="no" id="auth-no" tabindex="-1"></button><label for="auth-no">No</label></div>
+</div>
+<h3 id="q-sp">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B)?</h3>
+<div role="radiogroup" aria-labelledby="q-sp" aria-required="true" data-name="sponsor" tabindex="0">
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="yes" id="sp-yes" tabindex="-1"></button><label for="sp-yes">Yes</label></div>
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="no" id="sp-no" tabindex="-1"></button><label for="sp-no">No</label></div>
+</div>
+<h3 id="q-onsite">Are you able to work on-site in San Francisco, CA?</h3>
+<div role="radiogroup" aria-labelledby="q-onsite" data-name="onsite" tabindex="0">
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="Yes" id="on-yes" tabindex="-1"></button><label for="on-yes">Yes</label></div>
+  <div class="item"><button type="button" role="radio" aria-checked="false" data-state="unchecked" value="No" id="on-no" tabindex="-1"></button><label for="on-no">No</label></div>
+</div>
+<h3 id="q-langs">Which programming languages have you used? (select all that apply)</h3>
+<div role="group" aria-labelledby="q-langs" data-name="langs">
+  <div class="item"><button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" id="l-py"></button><label for="l-py">Python</label></div>
+  <div class="item"><button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" id="l-java"></button><label for="l-java">Java</label></div>
+  <div class="item"><button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" id="l-rust"></button><label for="l-rust">Rust</label></div>
+  <div class="item"><button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" id="l-go"></button><label for="l-go">Go</label></div>
+</div>
+<div class="row" data-name="sms"><div class="item"><button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" id="sms"></button><label for="sms">I agree to receive text messages from Lumen Labs about my application</label></div></div>
+<button type="button" id="submitBtn">Submit application</button>
+</form>
+<script>
+window.__model = {};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[role=radio], button[role=checkbox]'); if (!b) return;
+  if (b.getAttribute('role') === 'radio') {
+    const g = b.closest('[role=radiogroup]');
+    for (const x of g.querySelectorAll('[role=radio]')) { const on = x === b; x.setAttribute('aria-checked', String(on)); x.dataset.state = on ? 'checked' : 'unchecked'; }
+    window.__model[g.dataset.name] = b.value;
+  } else setTimeout(() => {                 // like React: the checkbox re-renders a tick after the click, not during it
+    const on = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', String(on)); b.dataset.state = on ? 'checked' : 'unchecked';
+    const box = b.closest('[data-name]');
+    window.__model[box.dataset.name] = box.getAttribute('role') === 'group'
+      ? [...box.querySelectorAll('[role=checkbox][aria-checked=true]')].map(x => document.querySelector(`label[for="${x.id}"]`).textContent)
+      : on;
+  }, 0);
+});
+// a click on the <label for> of a button activates the button, like a real browser does for labelable elements
+</script>
+</body></html>

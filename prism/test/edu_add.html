@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Apply — Software Engineering Intern (Summer 2027) | Contoso Robotics</title>
+<style>body { font: 14px system-ui, sans-serif; max-width: 720px; margin: 24px auto; } label { display: block; margin: 10px 0 4px; font-weight: 600; } input, select { width: 70%; padding: 6px; }
+section { border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; margin: 14px 0; } .entry { border-top: 1px dashed #ccc; margin-top: 8px; padding-top: 6px; }
+.add { border: 0; background: none; color: #0b62d6; font-weight: 600; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }</style></head>
+<body>
+<h1>Software Engineering Intern (Summer 2027)</h1>
+<p>Contoso Robotics is hiring Summer 2027 software engineering interns in Boston. You are pursuing a bachelor's degree in computer science or a related field.</p>
+<form id="app" onsubmit="return false">
+  <section><h3>Personal information</h3>
+    <label for="firstname">First name</label><input id="firstname" name="firstname">
+    <label for="lastname">Last name</label><input id="lastname" name="lastname">
+    <label for="email">Email</label><input id="email" name="email" type="email">
+  </section>
+  <!-- Workable / SmartRecruiters style: the Education section is empty until you press "+ Add" (no "Education 1" heading) -->
+  <section id="edu"><h3>Education</h3>
+    <div class="entries"></div>
+    <button type="button" class="add" id="addEdu"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v5h5v2H7v5H5V7H0V5h5z"/></svg><span>Add</span></button>
+  </section>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+let n = 0;
+document.getElementById('addEdu').addEventListener('click', () => {
+  const i = n++;
+  const d = document.createElement('div'); d.className = 'entry';
+  d.innerHTML = `<label for="school_${i}">School</label><input id="school_${i}" name="education[${i}][school]">
+    <label for="fos_${i}">Field of study</label><input id="fos_${i}" name="education[${i}][field_of_study]">
+    <label for="degree_${i}">Degree</label><input id="degree_${i}" name="education[${i}][degree]">
+    <label for="end_${i}">End date</label><input id="end_${i}" name="education[${i}][end_date]" placeholder="MM/YYYY">`;
+  document.querySelector('#edu .entries').appendChild(d);
+});
+window.__read = () => ({ entries: document.querySelectorAll('#edu .entry').length, school: (document.getElementById('school_0') || {}).value || '', degree: (document.getElementById('degree_0') || {}).value || '', fos: (document.getElementById('fos_0') || {}).value || '', first: document.getElementById('firstname').value });
+</script>
+</body>
+</html>

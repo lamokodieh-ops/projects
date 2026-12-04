@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply — Summer Analyst (phone with a country code list)</title>
+<style>body { font: 14px system-ui, sans-serif; max-width: 640px; margin: 24px auto; } label { display: block; margin: 10px 0 4px; font-weight: 600; } input, select { width: 100%; padding: 6px; box-sizing: border-box; }</style>
+</head>
+<body>
+<h1>Summer Analyst — Application</h1>
+<form onsubmit="return false">
+  <label for="first_name">First name</label><input id="first_name" name="first_name">
+  <label for="last_name">Last name</label><input id="last_name" name="last_name">
+  <label for="email">Email address</label><input id="email" type="email">
+  <label for="cc">Country Phone Code</label>
+  <select id="cc"><option value="">Select…</option><option value="US">United States of America (+1)</option><option value="GB">United Kingdom (+44)</option><option value="GH">Ghana (+233)</option><option value="IN">India (+91)</option></select>
+  <label for="phone">Phone Number</label><input id="phone" name="phone">
+  <button type="submit">Submit application</button>
+</form>
+<script>window.__read = () => ({ cc: document.getElementById('cc').value, phone: document.getElementById('phone').value, first: document.getElementById('first_name').value });</script>
+</body>
+</html>

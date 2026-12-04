@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="avature.portal.name" content="Careers">
+<title>Apply - Quantitative Researcher Intern, 2027 Summer | Lattice Sigma Careers</title>
+<!-- An Avature career-portal application (Two Sigma's careers site runs on Avature): field / field__label markup,
+     radio groups labelled with aria-labelledby, a phone type list, a school box that only keeps a suggestion you
+     pick, a graduation date as Month / Day / Year lists, "select all that apply" programming languages, office and
+     availability questions, voluntary self-identification and a certification box. Fictional firm and data. -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 780px; margin: 22px auto; padding: 0 14px; color: #1b1b1b; }
+  .fieldset { border: 1px solid #d7d7d7; border-radius: 6px; padding: 8px 14px; margin: 16px 0; }
+  .fieldset__legend { font-weight: 700; padding: 0 4px; }
+  .field { margin: 12px 0; position: relative; }
+  .field__label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .field__input, .field select { width: 66%; padding: 5px; box-sizing: border-box; font-size: 14px; }
+  .field--date select { width: auto; margin-right: 6px; }
+  .suggestions { list-style: none; margin: 0; padding: 3px 0; border: 1px solid #999; background: #fff; width: 66%; position: absolute; z-index: 10; }
+  .suggestions li { padding: 4px 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Quantitative Researcher Intern, 2027 Summer</h1>
+<p class="job-description">New York, New York, United States. Lattice Sigma applies the scientific method to investment
+management. Quantitative Researcher interns spend the summer on a research project with mentors, working with large
+data sets, statistics and machine learning. Candidates are pursuing a degree in mathematics, statistics, computer
+science, physics, economics or a related field.</p>
+<form id="app" class="form form--apply" onsubmit="return false">
+  <fieldset class="fieldset"><legend class="fieldset__legend">Personal Information</legend>
+    <div class="field field--text field--required"><label class="field__label" for="f101">First Name *</label><input class="field__input" id="f101" name="101" type="text"></div>
+    <div class="field field--text field--required"><label class="field__label" for="f102">Last Name *</label><input class="field__input" id="f102" name="102" type="text"></div>
+    <div class="field field--email field--required"><label class="field__label" for="f103">Email *</label><input class="field__input" id="f103" name="103" type="email"></div>
+    <div class="field field--select"><label class="field__label" for="f104">Phone Type</label><select id="f104" name="104"><option value="">Select</option><option>Home</option><option>Mobile</option><option>Work</option></select></div>
+    <div class="field field--tel field--required"><label class="field__label" for="f105">Phone Number *</label><input class="field__input" id="f105" name="105" type="tel"></div>
+    <div class="field field--text"><label class="field__label" for="f106">City</label><input class="field__input" id="f106" name="106" type="text"></div>
+    <div class="field field--select"><label class="field__label" for="f107">Country *</label><select id="f107" name="107"><option value="">Select</option><option>Canada</option><option>Ghana</option><option>United Kingdom</option><option>United States</option></select></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend class="fieldset__legend">Education</legend>
+    <div class="field field--autocomplete"><label class="field__label" for="f201">School *</label><input class="field__input autocomplete" id="f201" name="201" type="text" autocomplete="off"><ul class="suggestions" hidden></ul></div>
+    <div class="field field--select"><label class="field__label" for="f202">Degree *</label><select id="f202" name="202"><option value="">Select</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Other</option></select></div>
+    <div class="field field--text"><label class="field__label" for="f203">Major *</label><input class="field__input" id="f203" name="203" type="text"></div>
+    <div class="field field--date"><span class="field__label" id="gd-label">Expected Graduation Date *</span>
+      <select id="f204m" name="204_month" aria-label="Month"><option value="">Month</option></select>
+      <select id="f204d" name="204_day" aria-label="Day"><option value="">Day</option></select>
+      <select id="f204y" name="204_year" aria-label="Year"><option value="">Year</option></select></div>
+    <div class="field field--text"><label class="field__label" for="f205">Cumulative GPA</label><input class="field__input" id="f205" name="205" type="text"></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend class="fieldset__legend">Questions</legend>
+    <div class="field field--radio"><span class="field__label" id="q301">Are you currently eligible to work in the country to which you are applying? *</span>
+      <div class="field__options" role="radiogroup" aria-labelledby="q301"><label><input type="radio" name="301" value="1"> Yes</label> <label><input type="radio" name="301" value="0"> No</label></div></div>
+    <div class="field field--radio"><span class="field__label" id="q302">Will you now or in the future require Lattice Sigma to sponsor an immigration case in order to employ you? *</span>
+      <div class="field__options" role="radiogroup" aria-labelledby="q302"><label><input type="radio" name="302" value="1"> Yes</label> <label><input type="radio" name="302" value="0"> No</label></div></div>
+    <div class="field field--radio"><span class="field__label" id="q303">Have you previously worked for Lattice Sigma, including as an intern or contractor? *</span>
+      <div class="field__options" role="radiogroup" aria-labelledby="q303"><label><input type="radio" name="303" value="1"> Yes</label> <label><input type="radio" name="303" value="0"> No</label></div></div>
+    <div class="field field--radio"><span class="field__label" id="q304">Do you have any outstanding offers or deadlines we should be aware of? *</span>
+      <div class="field__options" role="radiogroup" aria-labelledby="q304"><label><input type="radio" name="304" value="1"> Yes</label> <label><input type="radio" name="304" value="0"> No</label></div></div>
+    <div class="field field--multiselect"><span class="field__label" id="q305">Which programming languages are you proficient in? (Select all that apply)</span>
+      <div class="field__options" role="group" aria-labelledby="q305">
+        <label><input type="checkbox" name="305" value="cpp"> C++</label> <label><input type="checkbox" name="305" value="python"> Python</label> <label><input type="checkbox" name="305" value="java"> Java</label>
+        <label><input type="checkbox" name="305" value="r"> R</label> <label><input type="checkbox" name="305" value="matlab"> MATLAB</label> <label><input type="checkbox" name="305" value="ocaml"> OCaml</label> <label><input type="checkbox" name="305" value="rust"> Rust</label></div></div>
+    <div class="field field--select"><label class="field__label" for="f306">Which office would you prefer to work in? *</label><select id="f306" name="306"><option value="">Select</option><option>Houston</option><option>London</option><option>New York</option></select></div>
+    <div class="field field--text"><label class="field__label" for="f307">When are you available to start?</label><input class="field__input" id="f307" name="307" type="text"></div>
+    <div class="field field--select"><label class="field__label" for="f308">How many weeks are you available for the internship?</label><select id="f308" name="308"><option value="">Select</option><option>8</option><option>10</option><option>12</option></select></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend class="fieldset__legend">Voluntary Self-Identification</legend>
+    <div class="field field--radio"><span class="field__label" id="q401">Gender</span>
+      <div class="field__options" role="radiogroup" aria-labelledby="q401"><label><input type="radio" name="401" value="m"> Male</label> <label><input type="radio" name="401" value="f"> Female</label> <label><input type="radio" name="401" value="d"> Decline to self-identify</label></div></div>
+    <div class="field field--select"><label class="field__label" for="f402">Race / Ethnicity</label><select id="f402" name="402"><option value="">Select</option><option>Asian</option><option>Black or African American</option><option>Hispanic or Latino</option><option>White</option><option>Two or More Races</option><option>Decline to self-identify</option></select></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend class="fieldset__legend">Attachments</legend>
+    <div class="field field--file"><label class="field__label" for="f501">Resume / CV *</label><input id="f501" name="501" type="file" accept=".pdf,.doc,.docx"></div>
+    <div class="field field--checkbox"><label><input type="checkbox" id="f502" name="502"> I certify that the information I have provided is true and complete.</label></div>
+  </fieldset>
+  <button type="submit" id="submitApp" onclick="window.__submitted = true">Submit</button>
+</form>
+<script>
+window.__model = {};
+const SCHOOLS = ['Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Harvey Mudd College', 'Howard University', 'Princeton University'];
+(function () {          // the school box keeps only a suggestion you pick (it empties itself otherwise)
+  const inp = document.getElementById('f201'), ul = inp.parentElement.querySelector('.suggestions');
+  let picked = '', t = 0;
+  inp.addEventListener('input', () => { clearTimeout(t); const q = inp.value.trim().toLowerCase(); if (q.length < 2) { ul.hidden = true; return; }
+    t = setTimeout(() => { ul.innerHTML = ''; for (const s of SCHOOLS.filter(s => s.toLowerCase().includes(q))) { const li = document.createElement('li'); li.textContent = s; li.addEventListener('mousedown', e => { e.preventDefault(); inp.value = s; picked = s; window.__model.school = s; ul.hidden = true; }); ul.appendChild(li); } ul.hidden = !ul.children.length; }, 250); });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; if (inp.value !== picked) { inp.value = ''; picked = ''; window.__model.school = ''; } }, 150));
+})();
+{ const m = document.getElementById('f204m'), d = document.getElementById('f204d'), y = document.getElementById('f204y');
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].forEach((n, i) => m.add(new Option(n, String(i + 1))));
+  for (let i = 1; i <= 31; i++) d.add(new Option(String(i).padStart(2, '0'), String(i)));
+  for (let i = 2025; i <= 2031; i++) y.add(new Option(String(i))); }
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#app input, #app select')) {
+    if (!el.id || el.type === 'radio' || el.name === '305') continue;
+    if (el.type === 'checkbox') out[el.id] = el.checked;
+    else if (el.type === 'file') out[el.id] = Array.from(el.files || []).map(f => f.name).join('|');
+    else out[el.id] = el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  }
+  for (const n of ['301', '302', '303', '304', '401']) { const r = document.querySelector(`input[name="${n}"]:checked`); out['q' + n] = r ? r.parentElement.textContent.trim() : ''; }
+  out.langs = Array.from(document.querySelectorAll('input[name="305"]:checked')).map(x => x.value).join('|');
+  out.school = window.__model.school || '';
+  out.submitted = !!window.__submitted;
+  return out;
+};
+</script>
+</body>
+</html>

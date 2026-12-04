@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply — Graduate Analyst (education blocks)</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input, select { width: 100%; padding: 6px; box-sizing: border-box; }
+  .edu-block, section { border: 1px solid #ccc; padding: 12px; margin: 14px 0; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Graduate Analyst — Application</h1>
+<form id="app" onsubmit="return false">
+  <h2>Personal information</h2>
+  <label for="first_name">First name</label><input id="first_name" name="first_name">
+  <label for="last_name">Last name</label><input id="last_name" name="last_name">
+  <label for="email">Email</label><input id="email" name="email" type="email">
+
+  <!-- Workday / Taleo style: numbered "Education N" blocks -->
+  <div class="edu-block">
+    <h3>Education 1</h3>
+    <label for="e1school">School or University</label><input id="e1school">
+    <label for="e1deg">Degree</label>
+    <select id="e1deg"><option value="">Select…</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select>
+    <label for="e1major">Field of Study</label><input id="e1major">
+    <label for="e1from">Start date (year)</label><input id="e1from">
+    <label for="e1to">End date (year)</label><input id="e1to">
+  </div>
+  <div class="edu-block">
+    <h3>Education 2</h3>
+    <label for="e2school">School or University</label><input id="e2school">
+    <label for="e2deg">Degree</label>
+    <select id="e2deg"><option value="">Select…</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select>
+    <label for="e2major">Field of Study</label><input id="e2major">
+    <label for="e2from">Start date (year)</label><input id="e2from">
+    <label for="e2to">End date (year)</label><input id="e2to">
+  </div>
+
+  <!-- Greenhouse style: one "Education" section, entries told apart by id (school--0, school--1 …) -->
+  <section>
+    <h2>Education (all schools)</h2>
+    <label for="school--0">School</label><input id="school--0">
+    <label for="degree--0">Degree</label>
+    <select id="degree--0"><option value="">Select…</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select>
+    <label for="end-year--0">End date year</label><input id="end-year--0">
+    <label for="school--1">School</label><input id="school--1">
+    <label for="degree--1">Degree</label>
+    <select id="degree--1"><option value="">Select…</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select>
+    <label for="end-year--1">End date year</label><input id="end-year--1">
+  </section>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+  window.__read = () => Object.fromEntries([...document.querySelectorAll('input, select')].filter(x => x.id).map(x => [x.id, x.value]));
+</script>
+</body>
+</html>

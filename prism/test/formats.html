@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply — Operations Intern (strict formats)</title>
+<style>body { font: 14px system-ui, sans-serif; max-width: 640px; margin: 24px auto; } label { display: block; margin: 10px 0 4px; font-weight: 600; } input { width: 100%; padding: 6px; box-sizing: border-box; }</style>
+</head>
+<body>
+<h1>Operations Intern — Application</h1>
+<form onsubmit="return false">
+  <label for="first_name">First name</label><input id="first_name" name="first_name">
+  <label for="last_name">Last name</label><input id="last_name" name="last_name">
+  <label for="email">Email</label><input id="email" type="email">
+  <label for="p10">Phone (10 digits, no spaces)</label><input id="p10" name="phone" maxlength="10">
+  <label for="mob">Mobile phone (###-###-####)</label><input id="mob" name="mobile" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}">
+  <label for="zip">ZIP / Postal code</label><input id="zip" name="zip" maxlength="7">
+  <button type="submit">Submit application</button>
+</form>
+<script>window.__read = () => Object.fromEntries(['first_name', 'p10', 'mob', 'zip'].map(id => [id, document.getElementById(id).value]));</script>
+</body>
+</html>

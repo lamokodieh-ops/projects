@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3201 >>
+stream
+BT /F1 11 Tf 50 760 Td 14 TL (Jordan Ellis-Marlowe) Tj T* (jellismarlowe@harvard.example.edu | 617-555-0142 | Cambridge) Tj T* () Tj T* (EDUCATION) Tj T* (Harvard University | Bachelor of Arts, Economics and Computer Science | GPA 3.86 | Expected May 2029) Tj T* () Tj T* (EXPERIENCE) Tj T* (The AI Lab | Go-to-Market Intern) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* (Harvard University, Department of Mathematics | Course Assistant, MATH 1B) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* (Jane Street | FOCUS Program Participant) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* (Harvard University, Derek Bok Center for Teaching and Learning | Learning Lab Undergraduate Fellow) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* (TechHive | Software Engineering Intern) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* (Shepherd's Rod Foundation | Data Entry Intern) Tj T* (- Built and shipped a feature used every week by the team, from the first sketch to the release notes.) Tj T* (- Tested more than 100 assignments last year and logged every failure found.) Tj T* (- Developed C# and ASP.NET Core backend features that improved API performance by 20%.) Tj T* (- Built a RAG pipeline with FAISS retrieval and SSE streaming, measured the result and wrote up what worked.) Tj T* () Tj T* (ACTIVITIES) Tj T* (ColorStack, Robotics Club, Intramural Soccer) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000003494 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3564
+%%EOF

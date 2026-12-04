@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summer 2027 Analyst Internship - Application - Fabrikam Partners</title>
+<meta property="og:site_name" content="Fabrikam Partners">
+<!-- test/card.mjs: required questions Prism can't answer stay empty after a fill. The card counts them, outlines them
+     and walks to each with Next / Alt+Shift+N; each one leaves the list as soon as it has an answer. Fictional company. -->
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 620px; margin: 24px 48px; color: #222; }
+  label.f { display: block; margin: 16px 0 4px; font-weight: 600; }
+  input[type=text], input[type=email], input[type=tel], select, textarea { width: 100%; padding: 6px; box-sizing: border-box; font: inherit; }
+  fieldset { margin-top: 16px; } fieldset label { margin-right: 14px; }
+  .hidden { display: none; }
+  .team__control { display: flex; align-items: center; border: 1px solid #888; border-radius: 4px; padding: 6px; min-height: 22px; }
+  .team__value-container { flex: 1; position: relative; } .team__placeholder { color: #888; } .team__input { border: 0; outline: 0; width: 2px; position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<h1>Summer 2027 Analyst Internship</h1>
+<p>Fabrikam Partners is hiring summer analysts for its advisory team. Apply below.</p>
+<form id="app" onsubmit="event.preventDefault(); window.__submitted = true;">
+  <label class="f" for="first_name">First name *</label><input type="text" id="first_name" name="first_name" required>
+  <label class="f" for="last_name">Last name *</label><input type="text" id="last_name" name="last_name" required>
+  <label class="f" for="email">Email *</label><input type="email" id="email" name="email" required>
+  <label class="f" for="phone">Phone</label><input type="tel" id="phone" name="phone">
+  <label class="f" for="resume">Resume *</label><input type="file" id="resume" name="resume" accept=".pdf">
+  <label class="f" for="office">Which office would you like to join? *</label>
+  <select id="office" name="office" required><option value="">Select...</option><option>Reykjavik lab</option><option>Tromsø lab</option></select>
+  <fieldset id="shiftset"><legend>Which shift do you prefer? *</legend>
+    <label><input type="radio" name="shift" value="early"> Early</label><label><input type="radio" name="shift" value="late"> Late</label>
+  </fieldset>
+  <label class="f" for="badge">Nickname for your badge</label><input type="text" id="badge" name="badge">
+  <label class="f" for="bug">Describe a bug you fixed and how you found it *</label><textarea id="bug" name="bug" rows="4" required></textarea>
+  <div class="hidden"><label class="f" for="visa">Visa reference *</label><input type="text" id="visa" name="visa_ref" required></div>
+  <label class="f" for="team">Preferred team *</label>
+  <div class="team__control" id="teamctl"><div class="team__value-container"><div class="team__placeholder" id="teamph">Select...</div><input class="team__input" id="team" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></div></div>
+  <p><button type="submit">Submit application</button></p>
+</form>
+<script>
+  // the searchable dropdown's choice, the way react-select shows it: a value element beside the (empty) input
+  window.__pickTeam = name => { const ph = document.getElementById('teamph'); const v = document.createElement('div'); v.className = 'team__single-value'; v.textContent = name; ph.replaceWith(v); };
+</script>
+</body>
+</html>

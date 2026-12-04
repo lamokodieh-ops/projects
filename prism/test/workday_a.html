@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>2027 Finance and Accounting Summer Analyst Program - Boston</title></head>
+<body style="font-family:system-ui;max-width:800px;margin:30px auto">
+<a href="#">Back to Job Posting</a><h2>2027 Finance and Accounting Summer Analyst Program - Boston</h2>
+<div data-automation-id="applyFlowAutoFillPage">
+  <h2 data-automation-id="pageHeader">Autofill with Resume</h2>
+  <p>* Indicates a required field</p>
+  <p>Please upload your complete Resume/CV and any other documents you consider relevant (e.g. cover letter).</p>
+  <p>Upload either DOC, DOCX, HTML, PDF, or TXT file types (5MB max)</p>
+  <div data-automation-id="file-upload-drop-zone" id="zone" style="border:2px dashed #ccc;padding:40px;text-align:center">
+    <div>Drop file here</div><div>or <button type="button" data-automation-id="select-files" onclick="document.getElementById('fi').click()">Select file</button></div>
+    <input type="file" id="fi" data-automation-id="file-upload-input-ref" style="display:none">
+  </div>
+  <div id="uploaded" data-automation-id="file-upload-successful"></div>
+  <button type="button">Continue</button>
+</div>
+<script>
+  const mode = 'a';
+  const show = f => { document.getElementById('uploaded').textContent = 'Successfully Uploaded: ' + f.name; window.__uploads = (window.__uploads || 0) + 1; };
+  if (mode === 'a') document.getElementById('fi').addEventListener('change', e => { if (e.target.files[0]) show(e.target.files[0]); });
+  const z = document.getElementById('zone');
+  z.addEventListener('dragover', e => e.preventDefault());
+  z.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) show(e.dataTransfer.files[0]); });
+</script></body></html>

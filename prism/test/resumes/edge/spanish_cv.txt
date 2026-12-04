@@ -1,0 +1,23 @@
+Lucía Ramírez Ortega
+lucia.ramirez@example.com · +34 612 555 019 · Madrid, España
+
+PERFIL PROFESIONAL
+Ingeniera informática con experiencia en desarrollo backend y datos.
+
+EXPERIENCIA LABORAL
+Desarrolladora Backend — Contoso Ibérica, Madrid
+enero 2023 – actualidad
+• Diseño de microservicios en Java y Spring Boot para pagos.
+Becaria de Datos — Fabrikam Datos, Barcelona
+junio 2022 – diciembre 2022
+• Limpieza de datos y cuadros de mando en Power BI.
+
+FORMACIÓN ACADÉMICA
+Universidad de Valmont — Grado en Ingeniería Informática
+septiembre 2018 – junio 2022
+
+HABILIDADES
+Java, Spring Boot, Python, SQL, Docker, Power BI
+
+IDIOMAS
+Español (nativo), Inglés (C1), Francés (B1)

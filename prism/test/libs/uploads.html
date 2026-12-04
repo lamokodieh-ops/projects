@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Job Application for Quant Research Intern at Meridian Labs</title>
+<link rel="stylesheet" href="uploads.bundle.css">
+<style>body { font: 15px system-ui, sans-serif; margin: 0; } main { max-width: 640px; margin: 24px auto; } .f { margin: 0 0 22px; } .f > label, .f > .lab { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=text], input[type=email] { padding: 7px; width: 100%; box-sizing: border-box; } .dropzone { border: 2px dashed #99a; border-radius: 8px; min-height: 90px; } .rdz { border: 2px dashed #99a; border-radius: 8px; padding: 18px; cursor: pointer; }</style></head>
+<body><main>
+<!-- File-upload widgets (test/widgets-src/libs/uploads.js): FilePond, Dropzone.js, Uppy Dashboard, react-dropzone -->
+<h1>Quant Research Intern</h1><p>Meridian Labs · Chicago, IL</p>
+<form onsubmit="return false">
+  <div class="f"><label for="first_name">First Name *</label><input type="text" id="first_name" name="first_name"></div>
+  <div class="f"><label for="email">Email *</label><input type="email" id="email" name="email"></div>
+  <div class="f"><label for="resume">Resume/CV *</label><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"></div>
+  <div class="f"><span class="lab">Cover Letter</span><div id="cover-dz" class="dropzone"></div></div>
+  <div class="f"><span class="lab">Unofficial Transcript</span><div id="transcript-uppy"></div></div>
+  <div class="f"><span class="lab">Writing sample (optional)</span><div id="sample-root"></div></div>
+  <button type="button" id="submitBtn">Submit Application</button>
+</form>
+</main><script src="uploads.bundle.js"></script></body></html>

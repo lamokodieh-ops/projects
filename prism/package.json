@@ -1,0 +1,21 @@
+{
+  "name": "prism-autofill",
+  "version": "2.36.5",
+  "private": true,
+  "description": "Prism: a Chrome extension that fills forms and whole job applications from a profile kept in your browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/all.mjs --only unit",
+    "test:browser": "node test/all.mjs --quick --skip unit",
+    "test:all": "node test/all.mjs --quick",
+    "build": "node tools/build.mjs",
+    "build:targets": "node tools/targets.mjs",
+    "publish:source": "node tools/publish.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

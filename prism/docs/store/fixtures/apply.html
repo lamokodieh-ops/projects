@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- A made-up careers page for the store screenshots (tools/store-shots.mjs). Acme Robotics is fictional. -->
+<html lang="en"><head><meta charset="utf-8"><title>Software Engineering Intern, Summer 2027 at Acme Robotics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1d2433; --muted: #5b6577; --line: #dfe3ea; --brand: #e4572e; --bg: #f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1120px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+  .bar b { font-size: 17px; } .bar nav { margin-left: auto; color: var(--muted); font-size: 14px; display: flex; gap: 22px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 26px 28px 80px; display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; }
+  .job { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: sticky; top: 16px; }
+  .job h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .job h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+  .job ul { margin: 0; padding-left: 18px; font-size: 14px; } .job li { margin: 4px 0; }
+  form { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; }
+  form h2 { font-size: 18px; margin: 0 0 4px; } form .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; } legend { font-weight: 650; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .field { display: flex; flex-direction: column; gap: 5px; } .field.wide { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 550; } label .req { color: var(--brand); }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea { font: inherit; font-size: 14px; color: var(--ink); border: 1px solid #c9cfd9; border-radius: 8px; padding: 8px 10px; background: #fff; width: 100%; }
+  textarea { min-height: 74px; resize: vertical; }
+  .upload { display: flex; align-items: center; gap: 10px; border: 1px dashed #c9cfd9; border-radius: 8px; padding: 8px 10px; font-size: 14px; color: var(--muted); }
+  .upload input { font-size: 13px; }
+  .hint { font-size: 12.5px; color: var(--muted); }
+  button.submit { margin-top: 6px; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 11px 22px; font: inherit; font-weight: 650; }
+</style></head>
+<body>
+<header><div class="bar"><span class="logo">A</span><b>Acme Robotics</b><nav><span>Teams</span><span>Students</span><span>Life at Acme</span></nav></div></header>
+<main>
+  <aside class="job">
+    <h1>Software Engineering Intern, Summer 2027</h1>
+    <div class="meta">Chicago, IL · Hybrid · 12 weeks</div>
+    <h2>About the role</h2>
+    <ul>
+      <li>Build tools that plan routes for our warehouse robots.</li>
+      <li>Ship code to production with a mentor from week two.</li>
+      <li>Present your project to the robotics team in August.</li>
+    </ul>
+    <h2>You have</h2>
+    <ul>
+      <li>Coursework in data structures and algorithms</li>
+      <li>Experience with Python, Java or C++</li>
+      <li>Graduation between December 2027 and June 2029</li>
+    </ul>
+  </aside>
+  <form id="application" onsubmit="return false">
+    <h2>Apply for this job</h2>
+    <p class="sub">Fields marked <span style="color:var(--brand)">*</span> are required.</p>
+    <fieldset><legend>Personal information</legend><div class="grid">
+      <div class="field"><label for="first_name">First name <span class="req">*</span></label><input id="first_name" name="first_name" type="text" autocomplete="given-name"></div>
+      <div class="field"><label for="last_name">Last name <span class="req">*</span></label><input id="last_name" name="last_name" type="text" autocomplete="family-name"></div>
+      <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" type="url"></div>
+      <div class="field"><label for="city">City <span class="req">*</span></label><input id="city" name="city" type="text"></div>
+    </div></fieldset>
+    <fieldset><legend>Education</legend><div class="grid">
+      <div class="field"><label for="school">School <span class="req">*</span></label><input id="school" name="school" type="text"></div>
+      <div class="field"><label for="degree">Degree <span class="req">*</span></label><select id="degree" name="degree"><option value="">Select…</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option><option>PhD</option></select></div>
+      <div class="field"><label for="major">Major <span class="req">*</span></label><input id="major" name="major" type="text"></div>
+      <div class="field"><label for="grad_year">Graduation year <span class="req">*</span></label><select id="grad_year" name="grad_year"><option value="">Select…</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>Documents</legend><div class="grid">
+      <div class="field"><label for="resume">Resume <span class="req">*</span></label><div class="upload"><input id="resume" name="resume" type="file"></div></div>
+      <div class="field"><label for="cover">Cover letter</label><div class="upload"><input id="cover" name="cover" type="file"></div></div>
+    </div></fieldset>
+    <fieldset><legend>Work authorization</legend><div class="grid">
+      <div class="field"><label for="authorized">Are you legally authorized to work in the United States? <span class="req">*</span></label><select id="authorized" name="authorized"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+      <div class="field"><label for="sponsorship">Will you now or in the future require visa sponsorship? <span class="req">*</span></label><select id="sponsorship" name="sponsorship"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>A few questions</legend><div class="grid">
+      <div class="field wide"><label for="why">Why do you want to intern at Acme Robotics? <span class="req">*</span></label><textarea id="why" name="why" maxlength="1200"></textarea><span class="hint">Up to 200 words.</span></div>
+      <div class="field wide"><label for="project">Tell us about a project you are proud of. <span class="req">*</span></label><textarea id="project" name="project" maxlength="1200"></textarea></div>
+      <div class="field"><label for="hear">How did you hear about us?</label><select id="hear" name="hear"><option value="">Select…</option><option>LinkedIn</option><option>Career fair</option><option>Friend or colleague</option><option>Other</option></select></div>
+    </div></fieldset>
+    <button class="submit" type="submit">Submit application</button>
+  </form>
+</main>
+</body></html>

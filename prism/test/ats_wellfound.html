@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply to Gridlock AI - Software Engineer Intern | Wellfound</title>
+<!-- A Wellfound (formerly AngelList Talent) application: the "complete your profile, then apply" page — a React form with
+     Tailwind classes, a Location search (react-select), work experience entries with Month / Year lists for the start
+     and end dates and an "I currently work here" box (no number on the entry, "+ Add work experience" for another),
+     education with a school search that can "Create" an entry, a degree list and a graduation-year list, the US work
+     authorization pair as Yes / No toggle buttons, voluntary demographics, and the note to the founders.
+     Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Software Engineer Intern","hiringOrganization":{"@type":"Organization","name":"Gridlock AI"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"San Francisco","addressRegion":"CA","addressCountry":"US"}}}</script>
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", Arial, sans-serif; margin: 0; color: #0f0f0f; background: #fff; }
+  .mx-auto { max-width: 700px; margin: 0 auto; padding: 20px 24px 50px; } h2 { font-size: 17px; margin: 28px 0 8px; }
+  .field { margin: 12px 0; position: relative; } .field > label, .lbl { display: block; font-weight: 600; margin-bottom: 4px; }
+  .input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d4d4d4; border-radius: 6px; font: inherit; }
+  .grid2 { display: flex; gap: 10px; } .grid2 > * { flex: 1; } .entry { border: 1px solid #e5e5e5; border-radius: 8px; padding: 6px 14px 12px; margin: 10px 0; }
+  .toggle { display: inline-flex; gap: 0; } .toggle button { border: 1px solid #d4d4d4; background: #fff; padding: 6px 18px; cursor: pointer; } .toggle button[aria-pressed=true] { background: #0f0f0f; color: #fff; }
+  .select__control { display: flex; border: 1px solid #d4d4d4; border-radius: 6px; min-height: 36px; padding: 0 8px; align-items: center; position: relative; }
+  .select__value-container { flex: 1; position: relative; display: flex; align-items: center; } .select__placeholder, .select__single-value { position: absolute; } .select__placeholder { color: #8a8a8a; }
+  .select__input { border: 0; outline: 0; width: 100%; font: inherit; background: transparent; }
+  .select__menu { position: absolute; z-index: 30; top: 38px; left: 0; width: 100%; background: #fff; border: 1px solid #d4d4d4; border-radius: 6px; } .select__option { padding: 6px 10px; cursor: pointer; }
+  .link { color: #2563eb; background: none; border: 0; cursor: pointer; padding: 0; }
+</style>
+</head>
+<body>
+<div class="mx-auto">
+  <h1>Software Engineer Intern</h1>
+  <p class="text-neutral-600">Gridlock AI · San Francisco · $45–55/hr · Internship</p>
+  <p>Gridlock AI builds traffic-signal optimization models for cities. Interns work on our Python model pipeline and our
+  TypeScript operator console with the founding team.</p>
+  <form id="wf-apply" novalidate>
+    <h2>Your profile</h2>
+    <div class="grid2"><div class="field"><label for="first-name">First name</label><input class="input" id="first-name" name="firstName"></div><div class="field"><label for="last-name">Last name</label><input class="input" id="last-name" name="lastName"></div></div>
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email"></div>
+    <div class="field"><label id="loc-label" for="loc-input">Where are you based?</label><div class="rs" id="location" data-search="cities"></div></div>
+    <div class="field"><label for="role">Primary role</label><select class="input" id="role" name="primaryRole"><option value="">Select</option><option>Software Engineer</option><option>Data Scientist</option><option>Designer</option><option>Product Manager</option></select></div>
+    <div class="grid2"><div class="field"><label for="linkedin">LinkedIn</label><input class="input" id="linkedin" name="linkedinUrl" placeholder="https://linkedin.com/in/"></div><div class="field"><label for="github">GitHub</label><input class="input" id="github" name="githubUrl" placeholder="https://github.com/"></div></div>
+    <div class="field"><label for="website">Website</label><input class="input" id="website" name="websiteUrl" placeholder="https://"></div>
+    <div class="field"><label for="resume">Resume</label><input id="resume" name="resume" type="file" accept=".pdf"></div>
+
+    <h2>Work experience</h2>
+    <div id="expList"></div>
+    <button type="button" class="link" id="addExp">+ Add work experience</button>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="field"><label id="school-label" for="school-input">School</label><div class="rs" id="school" data-search="schools"></div></div>
+      <div class="grid2"><div class="field"><label for="degree">Degree</label><select class="input" id="degree" name="degreeType"><option value="">Select</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Associate's</option><option>High School</option></select></div>
+      <div class="field"><label for="grad-year">Graduation year</label><select class="input" id="grad-year" name="graduationYear"><option value="">Select</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div></div>
+      <div class="grid2"><div class="field"><label for="major">Major</label><input class="input" id="major" name="major"></div><div class="field"><label for="gpa">GPA</label><input class="input" id="gpa" name="gpa"></div></div>
+    </div>
+
+    <h2>Work authorization</h2>
+    <div class="field"><span class="lbl" id="auth-q">Are you legally authorized to work in the United States?</span><div class="toggle" role="group" aria-labelledby="auth-q"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+    <div class="field"><span class="lbl" id="spons-q">Will you now or in the future require sponsorship for employment visa status (e.g. H-1B visa status)?</span><div class="toggle" role="group" aria-labelledby="spons-q"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+
+    <h2>Voluntary demographics</h2>
+    <div class="field"><label for="pronouns">Pronouns</label><select class="input" id="pronouns" name="pronouns"><option value="">Select</option><option>He/him</option><option>She/her</option><option>They/them</option><option>Prefer not to say</option></select></div>
+    <div class="field"><label for="gender">Gender identity</label><select class="input" id="gender" name="gender"><option value="">Select</option><option>Man</option><option>Woman</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+    <div class="field"><label for="race">Race/ethnicity</label><select class="input" id="race" name="race"><option value="">Select</option><option>Black / African American</option><option>East Asian</option><option>Hispanic or Latino/a/x</option><option>South Asian</option><option>White</option><option>Prefer not to say</option></select></div>
+
+    <h2>Apply to Gridlock AI</h2>
+    <div class="field"><label for="note">What interests you about working for Gridlock AI? <span>(Your note goes straight to the founders.)</span></label><textarea class="input" id="note" name="note" rows="6"></textarea></div>
+    <button type="submit" id="applyBtn">Send application</button>
+  </form>
+</div>
+<script>
+window.__submits = 0; window.__adds = 0; window.__model = {};
+const DATA = { cities: ['Cambridge, MA', 'Cambridge, United Kingdom', 'San Francisco, CA'], schools: ['Harvard Business School', 'Harvard University', 'Harvey Mudd College'] };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function rs(box) {
+  const lab = box.parentElement.querySelector('label'), id = lab.getAttribute('for'), data = DATA[box.dataset.search];
+  box.innerHTML = `<div class="select__control"><div class="select__value-container"><div class="select__placeholder">Start typing…</div><input class="select__input" id="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off"></div></div>`;
+  const ctl = box.querySelector('.select__control'), inp = box.querySelector('input'), vc = box.querySelector('.select__value-container'); let menu = null;
+  const close = () => { if (menu) { menu.remove(); menu = null; inp.setAttribute('aria-expanded', 'false'); } };
+  const pick = t => { window.__model[box.id] = t; vc.querySelector('.select__placeholder, .select__single-value').outerHTML = `<div class="select__single-value">${t}</div>`; inp.value = ''; close(); };
+  inp.addEventListener('input', () => { const q = inp.value.trim(); close(); if (q.length < 2) return;
+    setTimeout(() => { if (inp.value.trim() !== q) return; const hits = data.filter(d => d.toLowerCase().includes(q.toLowerCase()));
+      menu = document.createElement('div'); menu.className = 'select__menu'; menu.setAttribute('role', 'listbox'); menu.id = box.id + '-listbox';
+      menu.innerHTML = (hits.map(h => `<div class="select__option" role="option">${h}</div>`).join('') + (box.id === 'school' && !hits.some(h => h.toLowerCase() === q.toLowerCase()) ? `<div class="select__option" role="option">Create "${q}"</div>` : '')) || '<div class="select__menu-notice select__menu-notice--no-options">No options</div>';
+      for (const o of menu.querySelectorAll('.select__option')) o.addEventListener('click', () => pick(o.textContent.replace(/^Create "(.*)"$/, '$1')));
+      ctl.appendChild(menu); inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-controls', menu.id); }, 180); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  inp.addEventListener('blur', () => setTimeout(() => { close(); inp.value = ''; }, 120));
+}
+document.querySelectorAll('.rs').forEach(rs);
+for (const g of document.querySelectorAll('.toggle')) for (const b of g.querySelectorAll('button')) b.addEventListener('click', () => { for (const x of g.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); });
+const sel = (cls, opts, ph, lab) => `<select class="input ${cls}" aria-label="${lab}"><option value="">${ph}</option>${opts.map(o => `<option>${o}</option>`).join('')}</select>`;
+const YEARS = Array.from({ length: 16 }, (_, i) => String(2030 - i));
+function addExp() {
+  const d = document.createElement('div'); d.className = 'entry';
+  d.innerHTML = `<div class="grid2"><div class="field"><label>Company<input class="input exp-company" name="company" style="margin-top:4px"></label></div><div class="field"><label>Title<input class="input exp-title" name="title" style="margin-top:4px"></label></div></div>
+    <div class="grid2"><div class="field"><span class="lbl">Start date</span><div class="grid2">${sel('exp-sm', MONTHS, 'Month', 'Start month')}${sel('exp-sy', YEARS, 'Year', 'Start year')}</div></div>
+    <div class="field"><span class="lbl">End date</span><div class="grid2">${sel('exp-em', MONTHS, 'Month', 'End month')}${sel('exp-ey', YEARS, 'Year', 'End year')}</div></div></div>
+    <div class="field"><label style="font-weight:400"><input type="checkbox" class="exp-current"> I currently work here</label></div>
+    <div class="field"><label>Description<textarea class="input exp-desc" rows="3" style="margin-top:4px"></textarea></label></div>`;
+  document.getElementById('expList').appendChild(d);
+}
+addExp();
+document.getElementById('addExp').onclick = () => { window.__adds++; addExp(); };
+document.getElementById('wf-apply').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const v = id => { const e = document.getElementById(id); return !e ? null : e.type === 'file' ? Array.from(e.files || []).map(f => f.name).join('|') : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const q = (scope, c) => { const e = scope.querySelector('.' + c); return e.type === 'checkbox' ? e.checked : e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value; };
+  const tog = id => { const b = document.querySelector(`[aria-labelledby="${id}"] [aria-pressed=true]`); return b ? b.textContent : ''; };
+  return { first: v('first-name'), last: v('last-name'), email: v('email'), location: window.__model.location || '', role: v('role'), linkedin: v('linkedin'), github: v('github'), website: v('website'), resume: v('resume'),
+    jobs: Array.from(document.querySelectorAll('#expList > .entry')).map(d => ({ company: q(d, 'exp-company'), title: q(d, 'exp-title'), start: `${q(d, 'exp-sm')} ${q(d, 'exp-sy')}`.trim(), end: `${q(d, 'exp-em')} ${q(d, 'exp-ey')}`.trim(), current: q(d, 'exp-current'), desc: q(d, 'exp-desc') })),
+    school: window.__model.school || '', degree: v('degree'), gradYear: v('grad-year'), major: v('major'), gpa: v('gpa'), auth: tog('auth-q'), sponsor: tog('spons-q'),
+    pronouns: v('pronouns'), gender: v('gender'), race: v('race'), note: v('note'), adds: window.__adds, submits: window.__submits };
+};
+</script>
+</body>
+</html>

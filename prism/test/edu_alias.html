@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Apply — Equity Research Summer Analyst | Fabrikam Partners</title>
+<style>body { font: 14px system-ui, sans-serif; max-width: 700px; margin: 24px auto; } label { display: block; margin: 10px 0 4px; font-weight: 600; } input, select { width: 70%; padding: 6px; }</style></head>
+<body>
+<h1>Equity Research Summer Analyst</h1>
+<p>Fabrikam Partners is hiring 2027 Summer Analysts for its equity research team in New York. Candidates should be pursuing a bachelor's degree and graduate in 2028 or 2029.</p>
+<form id="app" onsubmit="return false">
+  <label for="first_name">First name *</label><input id="first_name">
+  <label for="last_name">Last name *</label><input id="last_name">
+  <label for="email">Email *</label><input id="email" type="email">
+  <!-- a school list that only knows your university by a name you added in Settings -->
+  <label for="uni">University *</label><select id="uni"><option value="">Select...</option><option>Boston College</option><option>Crimson U (Cambridge)</option><option>Tufts University</option></select>
+  <button type="submit">Submit application</button>
+</form>
+<script>window.__read = () => ({ first_name: document.getElementById('first_name').value, uni: document.getElementById('uni').value });</script>
+</body>
+</html>

@@ -1,0 +1,1240 @@
+{
+ "01_us_student": {
+  "files": [
+   "01_us_student.docx",
+   "01_us_student.pdf",
+   "01_us_student.doc",
+   "01_us_student.odt",
+   "01_us_student.rtf",
+   "01_us_student.txt"
+  ],
+  "expect": {
+   "firstName": "Maya",
+   "middleName": "R.",
+   "lastName": "Okafor",
+   "email": "maya.okafor@example.com",
+   "phone": "(617) 555-0142",
+   "linkedin": "https://www.linkedin.com/in/maya-okafor",
+   "address1": "14 Linden Street",
+   "address2": "Apt 3",
+   "city": "Cambridge",
+   "state": "Massachusetts",
+   "zip": "02138",
+   "country": "United States",
+   "school": "Northfield University",
+   "schoolLocation": "Cambridge, MA",
+   "degree": "Bachelor of Arts",
+   "major": "Economics",
+   "minor": "Computer Science",
+   "gpa": "3.82",
+   "gradMonth": "May",
+   "gradYear": "2027",
+   "highSchool": "Westbrook High School",
+   "skills>=": [
+    "Python",
+    "pandas",
+    "NumPy",
+    "R",
+    "Stata",
+    "SQL",
+    "Excel",
+    "Tableau"
+   ],
+   "otherLanguages": "French, Yoruba",
+   "interests~": "chess",
+   "coursework~": "Econometrics",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Contoso Capital",
+    "title": "Summer Analyst, Investment Banking Division",
+    "location": "New York, NY",
+    "start": "Jun 2025",
+    "end": "Aug 2025",
+    "description~": "three-statement model"
+   },
+   "experiences[1]": {
+    "company": "Northfield University Department of Economics",
+    "title": "Research Assistant",
+    "start": "Sep 2024",
+    "end": "Present"
+   },
+   "experiences[2]": {
+    "company": "Fourth Coffee",
+    "title": "Barista",
+    "location": "Boston, MA"
+   },
+   "currentCompany": "Northfield University Department of Economics",
+   "currentTitle": "Research Assistant",
+   "activitiesText~": "Northfield Investment Club",
+   "phoneCountryCode": "United States (+1)",
+   "education.length": 2,
+   "education[1]": {
+    "school": "Westbrook High School",
+    "qualification~": "Baccalaureate"
+   }
+  },
+  "forbid": [],
+  "note": "Harvard-style student resume: right-aligned tab stops, small-caps headings, List Bullet style bullets"
+ },
+ "02_two_column": {
+  "files": [
+   "02_two_column.pdf",
+   "02_two_column_table.docx",
+   "02_two_column_table.pdf"
+  ],
+  "expect": {
+   "firstName": "Daniel",
+   "lastName": "Kim-Ferreira",
+   "email": "daniel.kf@example.com",
+   "phone": "+1 (415) 555-0187",
+   "city": "San Francisco",
+   "state": "California",
+   "country": "United States",
+   "linkedin": "https://www.linkedin.com/in/daniel-kim-ferreira",
+   "github": "https://github.com/dkimferreira",
+   "website": "https://danielkf.example.com",
+   "school": "Lakeshore State University",
+   "degree": "Bachelor of Science",
+   "major": "Computer Science",
+   "gradYear": "2021",
+   "gpa": "3.6",
+   "skills>=": [
+    "TypeScript",
+    "Go",
+    "Python",
+    "Java",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "Terraform"
+   ],
+   "skills!": [
+    "English",
+    "Portuguese",
+    "Korean"
+   ],
+   "otherLanguages": "Portuguese, Korean",
+   "summary~": "distributed systems",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Fabrikam Robotics",
+    "title": "Senior Software Engineer",
+    "location": "San Francisco, CA",
+    "start": "Mar 2023",
+    "end": "Present",
+    "description~": "telemetry pipeline"
+   },
+   "experiences[1]": {
+    "company": "Tailspin Toys",
+    "title": "Software Engineer",
+    "location": "Remote",
+    "start": "Jul 2021",
+    "end": "Feb 2023"
+   },
+   "experiences[2]": {
+    "company": "Litware",
+    "title": "Software Engineering Intern"
+   },
+   "projects[0]": {
+    "name": "Driftwood"
+   },
+   "currentCompany": "Fabrikam Robotics",
+   "currentTitle": "Senior Software Engineer"
+  },
+  "forbid": [],
+  "note": "two columns (sidebar + main): a designed PDF from a web page and a Word layout table; links only in link annotations / hyperlinks; letter-spaced headings"
+ },
+ "03_uk_cv": {
+  "files": [
+   "03_uk_cv.docx",
+   "03_uk_cv.pdf",
+   "03_uk_cv.doc",
+   "03_uk_cv.rtf"
+  ],
+  "expect": {
+   "firstName": "Priya",
+   "lastName": "Natarajan",
+   "email": "priya.natarajan@example.com",
+   "phone": "+44 7700 900123",
+   "linkedin": "https://www.linkedin.com/in/priyanatarajan",
+   "city": "London",
+   "country": "United Kingdom",
+   "state": "",
+   "school": "University of Eastbridge",
+   "degree": "Bachelor of Science",
+   "major": "Computer Science",
+   "gradMonth": "June",
+   "gradYear": "2024",
+   "startYear": "2021",
+   "highSchool": "Westfield Sixth Form College",
+   "skills>=": [
+    "Java",
+    "Kotlin",
+    "Python",
+    "SQL",
+    "Azure",
+    "Docker",
+    "GitHub Actions"
+   ],
+   "otherLanguages": "Tamil, Spanish",
+   "summary~": "payment services",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Woodgrove Bank",
+    "title": "Graduate Software Developer",
+    "location": "London",
+    "start": "Sep 2024",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Trey Research",
+    "title": "Summer Intern",
+    "location": "Cambridge",
+    "start": "Jul 2023",
+    "end": "Sep 2023"
+   },
+   "experiences[2]": {
+    "company": "Fourth Coffee",
+    "title": "Sales Assistant (part-time)"
+   },
+   "currentCompany": "Woodgrove Bank",
+   "currentTitle": "Graduate Software Developer",
+   "phoneCountryCode": "United Kingdom (+44)",
+   "education.length": 2
+  },
+  "forbid": [],
+  "note": "UK CV: \"Curriculum Vitae\" above the name, +44 number, BSc (Hons), \"Title, Company, City\" on one line"
+ },
+ "04_experienced": {
+  "files": [
+   "04_experienced.docx",
+   "04_experienced.pdf",
+   "04_experienced.odt"
+  ],
+  "expect": {
+   "firstName": "Sandra",
+   "lastName": "Lee-Whitfield",
+   "email": "sandra.lw@example.com",
+   "phone": "(312) 555-0119",
+   "linkedin": "https://www.linkedin.com/in/sandraleewhitfield",
+   "city": "Chicago",
+   "state": "Illinois",
+   "zip": "60601",
+   "country": "United States",
+   "school": "Lakeshore State University",
+   "degree": "Master of Business Administration",
+   "gradYear": "2016",
+   "summary~": "ERP and supply-chain",
+   "skills>=": [
+    "Program Management",
+    "Agile & Scrum",
+    "Risk Management",
+    "Tableau",
+    "SQL"
+   ],
+   "certifications~": "Project Management Professional (PMP)",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Adventure Works",
+    "title": "Senior Program Manager",
+    "location": "Chicago, IL",
+    "start": "Mar 2019",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "A. Datum Corporation",
+    "title": "Program Manager",
+    "start": "Jan 2017",
+    "end": "Feb 2019"
+   },
+   "experiences[2]": {
+    "company": "A. Datum Corporation",
+    "title": "Project Coordinator",
+    "start": "Jun 2014",
+    "end": "Dec 2016"
+   },
+   "currentCompany": "Adventure Works",
+   "currentTitle": "Senior Program Manager"
+  },
+  "forbid": [],
+  "note": "contact block in the page header, MM/YYYY dates, two roles at one employer, a 3x3 competencies table"
+ },
+ "05_international": {
+  "files": [
+   "05_international.docx",
+   "05_international.doc",
+   "05_international.pdf"
+  ],
+  "expect": {
+   "firstName": "Kwame",
+   "middleName": "Asante",
+   "lastName": "Boateng",
+   "email": "kwame.boateng@example.com",
+   "phone": "+233 20 555 0123",
+   "address1": "P.O. Box AN 1234",
+   "city": "Accra",
+   "country": "Ghana",
+   "school": "Volta Coast University",
+   "degree": "Bachelor of Science",
+   "major": "Actuarial Science",
+   "gpa": "3.71",
+   "gradYear": "2024",
+   "startYear": "2020",
+   "highSchool": "Accra Grammar Senior High School",
+   "skills>=": [
+    "Microsoft Excel",
+    "R",
+    "Python"
+   ],
+   "skills!~": [
+    "Strong",
+    "Good communication",
+    "Proficient in"
+   ],
+   "otherLanguages": "Twi, Ga",
+   "interests~": "chess",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Humongous Insurance Ghana Ltd.",
+    "title": "Actuarial Analyst (National Service)",
+    "location": "Accra",
+    "start": "Jan 2025",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Woodgrove Bank Ghana",
+    "title": "Intern, Risk Management Department",
+    "location": "Kumasi",
+    "start": "Jun 2023",
+    "end": "Aug 2023"
+   },
+   "currentCompany": "Humongous Insurance Ghana Ltd.",
+   "currentTitle": "Actuarial Analyst (National Service)",
+   "phoneCountryCode": "Ghana (+233)",
+   "education.length": 2,
+   "education[1]": {
+    "school": "Accra Grammar Senior High School",
+    "qualification~": "WASSCE"
+   }
+  },
+  "forbid": [
+   "gender",
+   "dateOfBirth",
+   "dob",
+   "birthDate",
+   "nationality",
+   "citizenship",
+   "citizenshipCountry",
+   "religion",
+   "maritalStatus"
+  ],
+  "note": "Ghanaian CV: personal-information block (date of birth, nationality, gender, religion are never imported), dates in a left column, referees with their own phone and email"
+ },
+ "06_academic_cv": {
+  "files": [
+   "06_academic_cv.docx",
+   "06_academic_cv.pdf",
+   "06_academic_cv.odt"
+  ],
+  "expect": {
+   "firstName": "Elena",
+   "lastName": "Vasquez-Morales",
+   "email": "evasquez@example.edu",
+   "phone": "+1 (858) 555-0163",
+   "city": "San Diego",
+   "state": "California",
+   "country": "United States",
+   "website": "https://evasquez.example.org",
+   "school": "Riverside Institute of Technology",
+   "degree": "Doctor of Philosophy",
+   "major": "Molecular Biology",
+   "gradYear": "2021",
+   "skills>=": [
+    "CRISPR-Cas9 genome editing",
+    "confocal microscopy",
+    "qPCR",
+    "R",
+    "Python",
+    "MATLAB"
+   ],
+   "otherLanguages": "Spanish, Portuguese",
+   "experiences.length>=": 3,
+   "experiences[0]": {
+    "company~": "Riverside Institute of Technology",
+    "title": "Postdoctoral Research Fellow",
+    "start": "2021",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "title": "Graduate Researcher",
+    "start": "2016",
+    "end": "2021"
+   },
+   "experiences!~": [
+    "Journal of Cell Science",
+    "Enhancer switching",
+    "Development 149"
+   ],
+   "currentTitle": "Postdoctoral Research Fellow"
+  },
+  "forbid": [],
+  "note": "academic CV: \"Ph.D.\" after the name, degree-first education lines, publications that must not become jobs"
+ },
+ "07_latex_tech": {
+  "files": [
+   "07_latex_tech.pdf"
+  ],
+  "expect": {
+   "firstName": "Aaliyah",
+   "lastName": "Brooks",
+   "email": "aaliyah.brooks@example.com",
+   "phone": "(404) 555-0136",
+   "linkedin": "https://www.linkedin.com/in/aaliyahbrooks",
+   "github": "https://github.com/aaliyahb",
+   "school": "Pinecrest College",
+   "schoolLocation": "Atlanta, GA",
+   "degree": "Bachelor of Science",
+   "major": "Computer Science",
+   "minor": "Mathematics",
+   "gpa": "3.91",
+   "gradMonth": "May",
+   "gradYear": "2026",
+   "startYear": "2022",
+   "skills>=": [
+    "Java",
+    "Python",
+    "C/C++",
+    "JavaScript",
+    "React",
+    "Flask",
+    "Git",
+    "Docker",
+    "pandas"
+   ],
+   "otherLanguages": "",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Proseware Inc.",
+    "title": "Software Engineering Intern",
+    "location": "Austin, TX",
+    "start": "May 2025",
+    "end": "Aug 2025",
+    "description~": "efficient Kafka-to-Snowflake workflow"
+   },
+   "experiences[1]": {
+    "company": "Pinecrest College, Systems Lab",
+    "title": "Undergraduate Research Assistant",
+    "start": "Jan 2024",
+    "end": "Present"
+   },
+   "projects[0]": {
+    "name": "Gitlytics",
+    "tech~": "Flask",
+    "start": "Jun 2024"
+   },
+   "projects[1]": {
+    "name": "Campus Rideshare"
+   },
+   "currentCompany": "Pinecrest College, Systems Lab",
+   "currentTitle": "Undergraduate Research Assistant"
+  },
+  "forbid": [],
+  "note": "LaTeX (Jake's resume template): title above company, ligatures (fi, ffi, fl), links via \\href, small caps headings"
+ },
+ "08_table_template": {
+  "files": [
+   "08_table_template.docx",
+   "08_table_template.pdf"
+  ],
+  "expect": {
+   "firstName": "Hannah",
+   "lastName": "Becker",
+   "email": "hannah.becker@example.com",
+   "phone": "(720) 555-0158",
+   "city": "Denver",
+   "state": "Colorado",
+   "zip": "80202",
+   "country": "United States",
+   "school": "Hollins Bay University",
+   "degree": "Bachelor of Business Administration",
+   "major": "Marketing",
+   "gradYear": "2023",
+   "gpa": "3.45",
+   "skills>=": [
+    "HubSpot",
+    "Google Analytics",
+    "Canva",
+    "Adobe Illustrator",
+    "SEO",
+    "Copywriting"
+   ],
+   "otherLanguages": "German, Spanish",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Alpine Ski House",
+    "title": "Marketing Coordinator",
+    "location": "Denver, CO",
+    "start": "Jan 2024",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Coho Winery",
+    "title": "Marketing Intern",
+    "location": "Boulder, CO",
+    "start": "May 2023",
+    "end": "Aug 2023"
+   },
+   "currentCompany": "Alpine Ski House",
+   "currentTitle": "Marketing Coordinator"
+  },
+  "forbid": [],
+  "note": "a Word template laid out as a table: section names in the left column, content on the right"
+ },
+ "09_textbox_name": {
+  "files": [
+   "09_textbox_name.docx"
+  ],
+  "expect": {
+   "firstName": "Noah",
+   "lastName": "Fitzgerald",
+   "email": "noah.fitzgerald@example.com",
+   "phone": "(614) 555-0193",
+   "city": "Columbus",
+   "state": "Ohio",
+   "country": "United States",
+   "school": "Lakeshore State University",
+   "major": "Mechanical Engineering",
+   "gpa": "3.47",
+   "gradMonth": "December",
+   "gradYear": "2026",
+   "skills>=": [
+    "SolidWorks",
+    "ANSYS",
+    "MATLAB",
+    "GD&T",
+    "LabVIEW"
+   ],
+   "experiences.length>=": 1,
+   "experiences[0]": {
+    "company": "Coho Vineyard Equipment",
+    "title": "Manufacturing Engineering Co-op",
+    "start": "Jan 2025",
+    "end": "Aug 2025"
+   },
+   "text.count:NOAH FITZGERALD": 1
+  },
+  "forbid": [],
+  "note": "name in a Word text box (mc:AlternateContent with the same text in the VML fallback: read once), contact in the page header separated by tabs"
+ },
+ "10_scanned": {
+  "files": [
+   "10_scanned.pdf"
+  ],
+  "expect": {
+   "scanned": true
+  },
+  "forbid": [],
+  "note": "a scanned resume: pictures of pages, no text layer — the file is kept for uploads and the user is told to paste the text"
+ },
+ "11_markdown": {
+  "files": [
+   "11_markdown.md"
+  ],
+  "expect": {
+   "firstName": "Sofia",
+   "lastName": "Marchetti",
+   "email": "sofia.marchetti@example.com",
+   "phone": "+39 02 555 0101",
+   "city": "Milan",
+   "country": "Italy",
+   "linkedin": "https://www.linkedin.com/in/sofiamarchetti",
+   "github": "https://github.com/smarchetti",
+   "school": "University of Valmont",
+   "degree": "Master of Science",
+   "major": "Data Science",
+   "gradYear": "2020",
+   "skills>=": [
+    "Python",
+    "PyTorch",
+    "scikit-learn",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "Tableau"
+   ],
+   "otherLanguages": "Italian, French",
+   "summary~": "demand forecasting",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Margie's Travel",
+    "title": "Data Scientist",
+    "location": "Milan",
+    "start": "Feb 2022",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Wide World Importers",
+    "title": "Junior Data Analyst",
+    "location": "Turin",
+    "start": "Sep 2020",
+    "end": "Jan 2022"
+   },
+   "currentCompany": "Margie's Travel",
+   "currentTitle": "Data Scientist"
+  },
+  "forbid": [],
+  "note": "a Markdown resume (GitHub-style): links in [text](url), bold job titles, dates in italics"
+ },
+ "12_plain_cp1252": {
+  "files": [
+   "12_plain_cp1252.txt"
+  ],
+  "expect": {
+   "firstName": "James",
+   "lastName": "O'Connor",
+   "email": "james.oconnor@example.com",
+   "phone": "617-555-0177",
+   "city": "Boston",
+   "state": "Massachusetts",
+   "country": "United States",
+   "school": "Lakeshore State University",
+   "degree": "Bachelor of Arts",
+   "major": "Mathematics",
+   "gradMonth": "May",
+   "gradYear": "2028",
+   "gpa": "3.5",
+   "skills>=": [
+    "Excel",
+    "Python",
+    "R",
+    "LaTeX"
+   ],
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Lakeshore State University Math Department",
+    "title": "Teaching Assistant",
+    "start": "Sep 2025",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Fourth Coffee",
+    "title": "Cashier",
+    "location": "Boston, MA",
+    "start": "Jun 2024",
+    "end": "Aug 2025"
+   }
+  },
+  "forbid": [],
+  "note": "plain text saved by Notepad in Windows-1252 (curly apostrophe), CRLF line ends, dashed underlines under headings"
+ },
+ "13_google_docs": {
+  "files": [
+   "13_google_docs.docx",
+   "13_google_docs.pdf",
+   "13_google_docs.odt"
+  ],
+  "expect": {
+   "firstName": "Grace",
+   "lastName": "Liu",
+   "email": "grace.liu@example.com",
+   "phone": "(206) 555-0128",
+   "address1": "88 Harbor View Rd",
+   "city": "Seattle",
+   "state": "Washington",
+   "zip": "98101",
+   "country": "United States",
+   "school": "Graphic Design Institute",
+   "degree": "Bachelor of Fine Arts",
+   "major": "Interaction Design",
+   "gradMonth": "June",
+   "gradYear": "2021",
+   "startYear": "2017",
+   "skills>=": [
+    "Figma",
+    "User research",
+    "Prototyping",
+    "HTML/CSS"
+   ],
+   "otherLanguages": "Mandarin",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Lucerne Publishing",
+    "title": "Product Designer",
+    "location": "Seattle",
+    "start": "Mar 2022",
+    "end": "Present",
+    "description~": "subscriber web app"
+   },
+   "experiences[1]": {
+    "company": "Blue Yonder Airlines",
+    "title": "UX Design Intern",
+    "location": "Remote",
+    "start": "Jun 2021",
+    "end": "Sep 2021"
+   },
+   "currentCompany": "Lucerne Publishing",
+   "currentTitle": "Product Designer"
+  },
+  "forbid": [],
+  "note": "Google Docs \"Serif\"-style template: \"Company, City — Title\" then an all-caps date line, paragraph descriptions, Word list bullets"
+ },
+ "14_linkedin_export": {
+  "files": [
+   "14_linkedin_export.pdf"
+  ],
+  "expect": {
+   "firstName": "Jordan",
+   "lastName": "Ellis",
+   "email": "jordan.ellis@example.com",
+   "linkedin": "https://www.linkedin.com/in/jordanellis",
+   "city": "Austin",
+   "state": "Texas",
+   "country": "United States",
+   "summary~": "reliable pipelines",
+   "school": "Lakeshore State University",
+   "degree": "Bachelor of Science",
+   "major": "Statistics",
+   "gradYear": "2022",
+   "startYear": "2018",
+   "skills>=": [
+    "dbt",
+    "Snowflake",
+    "Data Modeling"
+   ],
+   "otherLanguages": "German",
+   "certifications~": "dbt Fundamentals",
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Wingtip Toys",
+    "title": "Data Engineer",
+    "location~": "Austin",
+    "start": "Jan 2024",
+    "end": "Present",
+    "description~": "dbt project"
+   },
+   "experiences[1]": {
+    "company": "Wingtip Toys",
+    "title": "Analytics Engineer",
+    "start": "Jul 2022",
+    "end": "Dec 2023"
+   },
+   "experiences[2]": {
+    "company": "Fabrikam",
+    "title": "Data Analyst Intern",
+    "location": "Remote",
+    "start": "Jun 2021",
+    "end": "Aug 2021"
+   },
+   "currentCompany": "Wingtip Toys",
+   "currentTitle": "Data Engineer"
+  },
+  "forbid": [],
+  "note": "a LinkedIn \"Save to PDF\" export: sidebar with Contact / Top Skills / Languages / Certifications, several roles under one company, durations after the dates, \"Degree - XX, Field · (2018 - 2022)\""
+ },
+ "15_indian": {
+  "files": [
+   "15_indian.docx",
+   "15_indian.pdf"
+  ],
+  "expect": {
+   "firstName": "Rohan",
+   "lastName": "Mehta",
+   "email": "rohan.mehta@example.com",
+   "phone": "+91 98765 43210",
+   "linkedin": "https://www.linkedin.com/in/rohanmehta",
+   "github": "https://github.com/rohanm",
+   "city": "Pune",
+   "country": "India",
+   "school": "Western Ghats Institute of Technology",
+   "degree": "Bachelor of Technology",
+   "major": "Computer Science and Engineering",
+   "gpa": "8.62",
+   "gpaScale": "10",
+   "gradYear": "2025",
+   "startYear": "2021",
+   "highSchool": "Sunrise Public School",
+   "skills>=": [
+    "C++",
+    "Java",
+    "Python",
+    "HTML",
+    "React",
+    "MySQL",
+    "MongoDB",
+    "Git",
+    "Docker",
+    "Linux"
+   ],
+   "otherLanguages": "Hindi, Marathi",
+   "experiences.length": 1,
+   "experiences[0]": {
+    "company": "Contoso Technologies",
+    "title": "Software Development Intern",
+    "location": "Bengaluru",
+    "start": "May 2024",
+    "end": "Jul 2024"
+   },
+   "projects[0]": {
+    "name": "Smart Attendance System",
+    "tech~": "OpenCV"
+   },
+   "projects[1]": {
+    "name": "Campus Marketplace"
+   }
+  },
+  "forbid": [
+   "gender",
+   "dateOfBirth",
+   "dob",
+   "fatherName",
+   "nationality"
+  ],
+  "note": "Indian fresher resume: a qualification table with a header row (CGPA out of 10, Class XII / X), Personal Details with father's name and date of birth (never imported), a declaration"
+ },
+ "16_europass": {
+  "files": [
+   "16_europass.docx",
+   "16_europass.pdf"
+  ],
+  "expect": {
+   "firstName": "Lucia",
+   "lastName": "Ferrante",
+   "email": "lucia.ferrante@example.com",
+   "phone": "+39 051 555 0142",
+   "address1": "Via Roma 12",
+   "city": "Bologna",
+   "country": "Italy",
+   "school": "University of Valmont",
+   "degree": "Bachelor's degree",
+   "major": "Statistical Sciences",
+   "gradYear": "2023",
+   "startYear": "2020",
+   "skills>=": [
+    "Python",
+    "R",
+    "SQL",
+    "Power BI",
+    "Excel"
+   ],
+   "otherLanguages": "Italian, Spanish",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Coho Logistics S.p.A.",
+    "title": "Data Analyst Trainee",
+    "location~": "Bologna",
+    "start": "Sep 2023",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Lucerne Publishing Italia",
+    "title": "Intern",
+    "location~": "Milan",
+    "start": "Jun 2022",
+    "end": "Aug 2022"
+   },
+   "currentCompany": "Coho Logistics S.p.A.",
+   "currentTitle": "Data Analyst Trainee"
+  },
+  "forbid": [
+   "gender",
+   "dateOfBirth",
+   "dob",
+   "nationality"
+  ],
+  "note": "Europass CV: labels in a left column, DD/MM/YYYY dates, \"Bologna (Italy)\", European street address, mother tongue + CEFR table"
+ },
+ "17_functional": {
+  "files": [
+   "17_functional.docx",
+   "17_functional.pdf"
+  ],
+  "expect": {
+   "firstName": "Alex",
+   "lastName": "Rivera-Nguyen",
+   "email": "alex.rivera.nguyen@example.com",
+   "phone": "(503) 555-0172",
+   "city": "Portland",
+   "state": "Oregon",
+   "zip": "97205",
+   "country": "United States",
+   "pronouns": "they/them",
+   "school": "Lakeshore State University",
+   "degree": "Bachelor of Science",
+   "major": "Public Health",
+   "gradMonth": "June",
+   "gradYear": "2023",
+   "skills>=": [
+    "R",
+    "SPSS",
+    "Qualtrics",
+    "Excel",
+    "Tableau"
+   ],
+   "skills!~": [
+    "Cleaned",
+    "Presented",
+    "county vaccination",
+    "n = 4,000"
+   ],
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Tailspin Community Health",
+    "title": "Program Data Analyst",
+    "location": "Portland, OR",
+    "start": "2023",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Lakeshore State University",
+    "title": "Research Assistant",
+    "start": "2021",
+    "end": "2023"
+   },
+   "experiences[2]": {
+    "company": "Fourth Coffee",
+    "title": "Barista",
+    "start": "2019",
+    "end": "2021"
+   },
+   "currentCompany": "Tailspin Community Health",
+   "currentTitle": "Program Data Analyst"
+  },
+  "forbid": [],
+  "note": "a functional (skills-first) resume: pronouns after the name, skill groups with sentences that are not skills, one-line work history"
+ },
+ "18_pipes": {
+  "files": [
+   "18_pipes.docx",
+   "18_pipes.pdf"
+  ],
+  "expect": {
+   "firstName": "Chloe",
+   "lastName": "Martin",
+   "email": "chloe.martin@example.com",
+   "phone": "512-555-0166",
+   "city": "Austin",
+   "state": "Texas",
+   "country": "United States",
+   "website": "https://chloemartin.example.com",
+   "school": "Pinecrest College",
+   "degree": "Bachelor of Arts",
+   "major": "Economics",
+   "minor": "Data Science",
+   "gradYear": "2023",
+   "startYear": "2019",
+   "gpa": "3.7",
+   "skills>=": [
+    "SQL",
+    "Python",
+    "Looker",
+    "A/B testing",
+    "Excel"
+   ],
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Wingtip Toys",
+    "title": "Product Analyst",
+    "location": "Austin, TX",
+    "start": "Jun 2023",
+    "end": "Present"
+   },
+   "experiences[1]": {
+    "company": "Northwind Traders",
+    "title": "Business Analyst Intern",
+    "location": "Dallas, TX",
+    "start": "Jun 2022",
+    "end": "Aug 2022"
+   },
+   "currentCompany": "Wingtip Toys",
+   "currentTitle": "Product Analyst"
+  },
+  "forbid": [],
+  "note": "\"Title | Company | City | Dates\" on one line, a month range inside one year (\"June–August 2022\"), the whole education entry on one line"
+ },
+ "19_modern_template": {
+  "files": [
+   "19_modern_template.docx",
+   "19_modern_template.pdf"
+  ],
+  "expect": {
+   "firstName": "Samuel",
+   "lastName": "Okonkwo-Hart",
+   "email": "samuel.oh@example.com",
+   "phone": "(973) 555-0115",
+   "address1": "1 Harbour Point Drive",
+   "address2": "Unit 5",
+   "city": "Newark",
+   "state": "New Jersey",
+   "zip": "07102",
+   "country": "United States",
+   "school": "Hollins Bay University",
+   "degree": "Bachelor of Science",
+   "major": "Accounting",
+   "gradMonth": "May",
+   "gradYear": "2018",
+   "skills>=": [
+    "NetSuite",
+    "GAAP reporting",
+    "Excel",
+    "Account reconciliation"
+   ],
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Litware Inc.",
+    "title": "Senior Accountant",
+    "start": "2021",
+    "end": "Present",
+    "description~": "month-end close"
+   },
+   "experiences[1]": {
+    "company": "Contoso Pharmaceuticals",
+    "title": "Staff Accountant",
+    "start": "2018",
+    "end": "2021"
+   },
+   "currentCompany": "Litware Inc.",
+   "currentTitle": "Senior Accountant"
+  },
+  "forbid": [],
+  "note": "Word \"Modern\" template: the date line above an all-caps \"TITLE, COMPANY\" line, paragraph descriptions, contact details in the page footer, skills in a bulleted table"
+ },
+ "20_canva": {
+  "files": [
+   "20_canva.pdf"
+  ],
+  "expect": {
+   "firstName": "Sarah",
+   "lastName": "Johnson",
+   "email": "sarah.johnson@example.com",
+   "phone": "+1 312 555 0181",
+   "city": "Chicago",
+   "state": "Illinois",
+   "country": "United States",
+   "school": "Pinecrest College",
+   "degree": "Bachelor of Business Administration",
+   "major": "Marketing",
+   "gradYear": "2026",
+   "startYear": "2022",
+   "skills>=": [
+    "Canva",
+    "Google Analytics",
+    "Copywriting"
+   ],
+   "otherLanguages": "Spanish",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Alpine Ski House",
+    "title": "Social Media Intern",
+    "start": "2025",
+    "end": "Present",
+    "description~": "TikTok"
+   },
+   "experiences[1]": {
+    "company": "Tailspin Toys",
+    "title": "Retail Associate",
+    "start": "2023",
+    "end": "2025"
+   },
+   "currentCompany": "Alpine Ski House",
+   "currentTitle": "Social Media Intern"
+  },
+  "forbid": [],
+  "note": "a Canva-style design: first and last name on separate lines, a photo, skill bars and rating dots, dates above the degree"
+ },
+ "21_two_page": {
+  "files": [
+   "21_two_page.docx",
+   "21_two_page.pdf"
+  ],
+  "expect": {
+   "firstName": "Olivia",
+   "lastName": "Chen",
+   "email": "olivia_chen@college.example.edu",
+   "phone": "(857) 555-0124",
+   "address1": "12 Mt Auburn St",
+   "city": "Cambridge",
+   "state": "Massachusetts",
+   "zip": "02138",
+   "school": "Hollins Bay University",
+   "degree": "Bachelor of Arts",
+   "major": "Economics",
+   "minor": "Computer Science",
+   "gpa": "3.91",
+   "gradMonth": "May",
+   "gradYear": "2028",
+   "skills>=": [
+    "Python",
+    "R",
+    "Stata",
+    "SQL",
+    "Excel",
+    "LaTeX"
+   ],
+   "otherLanguages": "Mandarin",
+   "experiences.length": 5,
+   "experiences[0]": {
+    "company": "Woodgrove Bank",
+    "title": "Summer Analyst, Global Markets",
+    "location": "New York, NY",
+    "start": "Jun 2026",
+    "end": "Aug 2026"
+   },
+   "experiences[1]": {
+    "company": "Hollins Bay University Economics Department",
+    "title": "Research Assistant to Prof. Grant",
+    "start": "Jan 2026",
+    "end": "Present"
+   },
+   "experiences[4]": {
+    "company": "Fourth Coffee",
+    "title": "Barista",
+    "location": "Brookline, MA"
+   },
+   "experiences!~": [
+    "Page 2",
+    "Olivia Chen"
+   ],
+   "currentCompany": "Hollins Bay University Economics Department",
+   "activitiesText~": "Women in Economics"
+  },
+  "forbid": [],
+  "note": "a two-page resume: \"A.B. Candidate … Secondary in …\" (Harvard wording), a running header \"Name — Page 2\" on page 2 that must not become a job"
+ },
+ "22_entry_tables": {
+  "files": [
+   "22_entry_tables.docx",
+   "22_entry_tables.pdf"
+  ],
+  "expect": {
+   "firstName": "Marcus",
+   "lastName": "Williams",
+   "email": "marcus.w@example.com",
+   "phone": "404-555-0199",
+   "github": "https://github.com/marcusw",
+   "city": "Atlanta",
+   "state": "Georgia",
+   "school": "Pinecrest College",
+   "degree": "Bachelor of Science",
+   "major": "Data Science",
+   "minor": "Statistics",
+   "gradMonth": "December",
+   "gradYear": "2026",
+   "skills>=": [
+    "Python",
+    "SQL",
+    "scikit-learn",
+    "Tableau",
+    "Git"
+   ],
+   "experiences.length": 3,
+   "experiences[0]": {
+    "company": "Litware Analytics",
+    "title": "Data Science Intern",
+    "location": "Atlanta, GA",
+    "start": "Jun 2025",
+    "end": "Aug 2025",
+    "description~": "churn model"
+   },
+   "experiences[1]": {
+    "company": "Pinecrest College Lab",
+    "title": "Research Assistant",
+    "start": "Aug 2023",
+    "end": "Present"
+   },
+   "experiences[2]": {
+    "company": "Fourth Coffee",
+    "title": "Shift Lead",
+    "location": "Decatur, GA",
+    "start": "2021",
+    "end": "Present"
+   },
+   "activitiesText~": "Atlanta Reads",
+   "currentCompany": "Pinecrest College Lab"
+  },
+  "forbid": [],
+  "note": "each job in its own two-cell table (role and employer | dates and place), \"Current\", \"Since 2021\" and an open \"2022 –\", Relevant / Other / Volunteer experience sections"
+ },
+ "23_ats_plain": {
+  "files": [
+   "23_ats_plain.txt"
+  ],
+  "expect": {
+   "firstName": "Fatima",
+   "lastName": "Al-Sayed",
+   "email": "fatima.alsayed@example.com",
+   "phone": "+971 50 555 0147",
+   "city": "Dubai",
+   "country": "United Arab Emirates",
+   "summary~": "corporate banking",
+   "school": "University of Eastbridge",
+   "degree": "Bachelor of Science",
+   "major": "Finance",
+   "gradYear": "2021",
+   "startYear": "2017",
+   "skills>=": [
+    "Excel",
+    "Bloomberg",
+    "SQL",
+    "Python",
+    "IFRS"
+   ],
+   "otherLanguages": "Arabic, French",
+   "experiences.length": 2,
+   "experiences[0]": {
+    "company": "Contoso Capital",
+    "title": "Financial Analyst",
+    "location": "Dubai",
+    "start": "2023",
+    "end": "2025",
+    "description~": "credit-review pack"
+   },
+   "experiences[1]": {
+    "company": "Woodgrove Bank",
+    "title": "Junior Accountant",
+    "location": "Abu Dhabi",
+    "start": "2021",
+    "end": "2023"
+   },
+   "currentCompany": "Contoso Capital"
+  },
+  "forbid": [],
+  "note": "an ATS-plain CV: \"Name:\" / \"Email:\" lines, \"Heading:\" lines, \"Title — Company (City) — 2023-2025\", \"Skills:\" and \"Languages:\" as one-liners at the end"
+ },
+ "24_tracked_changes": {
+  "files": [
+   "24_tracked_changes.docx"
+  ],
+  "expect": {
+   "firstName": "Diego",
+   "lastName": "Fernández",
+   "email": "diego.fernandez@example.com",
+   "phone": "(305) 555-0161",
+   "city": "Miami",
+   "state": "Florida",
+   "linkedin": "https://www.linkedin.com/in/diegofernandez",
+   "school": "Lakeshore State University",
+   "degree": "Bachelor of Science",
+   "major": "Supply Chain Management",
+   "gradMonth": "May",
+   "gradYear": "2024",
+   "skills>=": [
+    "Excel",
+    "Power BI",
+    "SAP",
+    "SQL"
+   ],
+   "experiences.length": 1,
+   "experiences[0]": {
+    "company": "Wide World Importers",
+    "title": "Logistics Analyst",
+    "start": "Jul 2024",
+    "end": "Present"
+   },
+   "text.count:555-0100": 0,
+   "text.count:Coordinator": 0
+  },
+  "forbid": [],
+  "note": "Track Changes left on (deleted text is not read, inserted text is), a LinkedIn link stored as a HYPERLINK field, the education line inside a content control, an accented name"
+ }
+}

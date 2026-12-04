@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Claude</title>
+<style>body{font-family:system-ui,sans-serif;background:#f5f4ef;display:flex;justify-content:center;padding-top:10vh}main{width:360px;display:flex;flex-direction:column;gap:12px}button,input{font:inherit;padding:10px;border-radius:8px;border:1px solid #ccc}</style>
+</head><body>
+<!-- Mock claude.ai sign-in page (owner: web). No composer, no chat. -->
+<main>
+  <h1>Impossible? Possible.</h1>
+  <p>The AI for problem solvers</p>
+  <button type="button" data-testid="login-with-google" id="google">Continue with Google</button>
+  <form id="emailForm" action="/login" method="post" onsubmit="return false">
+    <input type="email" id="email" name="email" placeholder="Enter your personal or work email" autocomplete="email">
+    <button type="button" id="emailBtn">Continue with email</button>
+  </form>
+  <p class="text-xs">By continuing, you agree to Anthropic's Consumer Terms and Usage Policy.</p>
+</main>
+<script>
+  // a test "signs in" by clicking Continue with email: the server marks the session signed in and sends it back
+  document.getElementById('emailBtn').addEventListener('click', () => {
+    const back = new URLSearchParams(location.search).get('returnTo') || '/new';
+    location.href = '/__mock/signin-done?returnTo=' + encodeURIComponent(back);
+  });
+</script>
+</body></html>

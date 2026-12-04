@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Software Engineer Intern - Summer 2027 | Apply | Acme Systems</title>
+<style>body{font-family:system-ui;max-width:760px;margin:24px auto}.row{margin:12px 0}label.ext{display:block;font-weight:600;margin-bottom:4px}</style></head>
+<body>
+<h1>Software Engineer Intern - Summer 2027</h1>
+<p>Acme Systems · Boston, MA</p>
+<h2>Personal information</h2>
+<!-- Like SmartRecruiters' oneclick-ui (spl-*) and SAP SuccessFactors (ui5-*): every control is a web component with its
+     input inside an open shadow root. Three label patterns:
+       A) the label is inside the shadow root (label[for] → inner input id)
+       B) the label text comes from the host's "label" attribute and is rendered as a <span part="label"> in the shadow root
+       C) a <label> in the light DOM sits next to the host; the shadow root holds a bare input
+     The page's "form model" only listens on the HOSTS (as Angular/Stencil bindings do), so a value only counts when the
+     input event crosses the shadow boundary (composed: true), like a real keystroke's does. -->
+<div class="row"><ac-field-a id="fn" data-name="firstName" text="First name"></ac-field-a></div>
+<div class="row"><ac-field-b id="ln" data-name="lastName" label="Last name"></ac-field-b></div>
+<div class="row"><label class="ext" for="em">Email address</label><ac-field-c id="em" data-name="email"></ac-field-c></div>
+<div class="row"><label class="ext" for="ph">Phone number</label><ac-field-c id="ph" data-name="phone" type="tel"></ac-field-c></div>
+<div class="row"><ac-select-b id="au" data-name="workAuth" label="Are you legally authorized to work in the United States?" options="Select…|Yes|No"></ac-select-b></div>
+<div class="row"><ac-field-a id="li" data-name="linkedin" text="LinkedIn profile"></ac-field-a></div>
+<button type="button" id="next">Next</button>
+<script>
+window.__model = {};
+const bind = host => {                        // the framework: listens on the host only
+  host.addEventListener('input', e => { const src = e.composedPath()[0]; window.__model[host.dataset.name] = src.value; });
+  host.addEventListener('change', e => { const src = e.composedPath()[0]; if (src && 'value' in src) window.__model[host.dataset.name] = src.value; });
+};
+customElements.define('ac-field-a', class extends HTMLElement {
+  connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = `<style>input{display:block;width:100%;padding:6px}</style><label for="i">${this.getAttribute('text')}</label><input id="i" type="${this.getAttribute('type') || 'text'}">`; bind(this); }
+});
+customElements.define('ac-field-b', class extends HTMLElement {
+  connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = `<style>input{display:block;width:100%;padding:6px}</style><div part="wrap"><span part="label">${this.getAttribute('label')}</span><input type="text"></div>`; bind(this); }
+});
+customElements.define('ac-field-c', class extends HTMLElement {
+  connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = `<style>input{display:block;width:100%;padding:6px}</style><input type="${this.getAttribute('type') || 'text'}">`; bind(this); }
+});
+customElements.define('ac-select-b', class extends HTMLElement {
+  connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = `<div part="wrap"><span part="label">${this.getAttribute('label')}</span><select>${this.getAttribute('options').split('|').map((o, i) => `<option value="${i ? o : ''}">${o}</option>`).join('')}</select></div>`; bind(this); }
+});
+</script>
+</body></html>

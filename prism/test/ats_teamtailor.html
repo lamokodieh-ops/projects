@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engineering Intern, Summer 2027 - Fjordline Games</title>
+<!-- A Teamtailor application (<company>.teamtailor.com/jobs/<id>-<title>/applications/new): a Rails form with
+     candidate[…] names and <label for>, an intl-tel-input phone box, a CV drop zone over a hidden file input, a cover
+     letter box, custom questions as candidate[answers_attributes][n][…] (text, a choice list, yes / no radios, a date
+     box), a "Which of our locations?" multi-choice, and the consent boxes Teamtailor shows (privacy policy, keep me in
+     the talent pool). Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Engineering Intern, Summer 2027","hiringOrganization":{"@type":"Organization","name":"Fjordline Games"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"}}}</script>
+<style>
+  body { font: 16px/1.5 "Inter", Arial, sans-serif; margin: 0; color: #111; }
+  .application { max-width: 640px; margin: 0 auto; padding: 22px 20px 50px; }
+  .form-group { margin: 16px 0; } .form-group > label, .legend { display: block; font-weight: 600; margin-bottom: 5px; } abbr[title=required] { color: #c00; text-decoration: none; }
+  .form-control { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+  .iti { display: flex; gap: 6px; } .iti__selected-flag { border: 1px solid #ccc; border-radius: 8px; padding: 8px; } .hint { font-size: 13px; color: #666; }
+  .dropzone { border: 2px dashed #bbb; border-radius: 10px; padding: 20px; text-align: center; position: relative; } .dropzone input { position: absolute; inset: 0; opacity: 0; }
+  .choice { display: block; font-weight: 400; } fieldset { border: 0; padding: 0; margin: 16px 0; } fieldset legend { font-weight: 600; padding: 0; }
+</style>
+</head>
+<body>
+<div class="application">
+  <h1>Engineering Intern, Summer 2027</h1>
+  <p class="job-meta">Fjordline Games · Seattle · Internship</p>
+  <div class="job-body"><p>Fjordline Games is a Norwegian-American studio making cozy multiplayer games. Our Seattle interns work
+  on the game client (C#, Unity) or our backend (Go), ship to players during the summer, and join the studio's game jam.</p></div>
+  <form class="new_candidate" id="new_candidate" action="#" accept-charset="UTF-8" method="post" novalidate>
+    <input type="hidden" name="authenticity_token" value="x">
+    <div class="form-group"><label for="candidate_first_name">First name <abbr title="required">*</abbr></label><input class="form-control" type="text" name="candidate[first_name]" id="candidate_first_name"></div>
+    <div class="form-group"><label for="candidate_last_name">Last name <abbr title="required">*</abbr></label><input class="form-control" type="text" name="candidate[last_name]" id="candidate_last_name"></div>
+    <div class="form-group"><label for="candidate_email">Email <abbr title="required">*</abbr></label><input class="form-control" type="email" name="candidate[email]" id="candidate_email"></div>
+    <div class="form-group"><label for="candidate_phone">Phone</label><div class="iti iti--allow-dropdown"><div class="iti__flag-container"><div class="iti__selected-flag" role="combobox" aria-owns="iti-0__country-listbox" aria-expanded="false" title="Norway (Norge): +47"><div class="iti__flag iti__no"></div></div></div><input class="form-control iti__tel-input" type="tel" name="candidate[phone]" id="candidate_phone" placeholder="406 12 345"></div></div>
+    <div class="form-group"><label for="candidate_resume">CV / Resume <abbr title="required">*</abbr></label><div class="dropzone"><span id="cvName">Upload your CV, or drag and drop it here</span><input type="file" name="candidate[resume]" id="candidate_resume" accept=".pdf,.doc,.docx,.odt,.rtf,.txt"></div></div>
+    <div class="form-group"><label for="candidate_cover_letter">Cover letter</label><textarea class="form-control" rows="5" name="candidate[cover_letter]" id="candidate_cover_letter"></textarea><p class="hint">Optional — tell us a little about yourself.</p></div>
+    <div class="form-group"><label for="candidate_answers_attributes_0_text">LinkedIn profile</label><input class="form-control" type="text" name="candidate[answers_attributes][0][text]" id="candidate_answers_attributes_0_text"><input type="hidden" name="candidate[answers_attributes][0][question_id]" value="771"></div>
+    <div class="form-group"><label for="candidate_answers_attributes_1_text">University</label><input class="form-control" type="text" name="candidate[answers_attributes][1][text]" id="candidate_answers_attributes_1_text"></div>
+    <div class="form-group"><label for="candidate_answers_attributes_2_choices">What degree are you working towards?</label><select class="form-control" name="candidate[answers_attributes][2][choices][]" id="candidate_answers_attributes_2_choices"><option value=""></option><option value="91">Bachelor's degree</option><option value="92">Master's degree</option><option value="93">PhD</option></select></div>
+    <div class="form-group"><label for="candidate_answers_attributes_3_text">What is your major or field of study?</label><input class="form-control" type="text" name="candidate[answers_attributes][3][text]" id="candidate_answers_attributes_3_text"></div>
+    <div class="form-group"><label for="candidate_answers_attributes_4_date">When do you expect to graduate?</label><input class="form-control" type="date" name="candidate[answers_attributes][4][date]" id="candidate_answers_attributes_4_date"></div>
+    <div class="form-group"><label for="candidate_answers_attributes_5_text">Grade point average (GPA)</label><input class="form-control" type="text" name="candidate[answers_attributes][5][text]" id="candidate_answers_attributes_5_text"></div>
+    <fieldset><legend>Are you legally authorized to work in the United States? <abbr title="required">*</abbr></legend><label class="choice"><input type="radio" value="true" name="candidate[answers_attributes][6][boolean]"> Yes</label><label class="choice"><input type="radio" value="false" name="candidate[answers_attributes][6][boolean]"> No</label></fieldset>
+    <fieldset><legend>Will you now or in the future require sponsorship for employment visa status? <abbr title="required">*</abbr></legend><label class="choice"><input type="radio" value="true" name="candidate[answers_attributes][7][boolean]"> Yes</label><label class="choice"><input type="radio" value="false" name="candidate[answers_attributes][7][boolean]"> No</label></fieldset>
+    <fieldset><legend>Which game engines have you used?</legend><label class="choice"><input type="checkbox" value="u" name="candidate[answers_attributes][8][choices][]"> Unity</label><label class="choice"><input type="checkbox" value="ue" name="candidate[answers_attributes][8][choices][]"> Unreal Engine</label><label class="choice"><input type="checkbox" value="g" name="candidate[answers_attributes][8][choices][]"> Godot</label><label class="choice"><input type="checkbox" value="n" name="candidate[answers_attributes][8][choices][]"> None of these</label></fieldset>
+    <div class="form-group"><label for="candidate_answers_attributes_9_text">Tell us about a game that changed how you think about design.</label><textarea class="form-control" rows="5" name="candidate[answers_attributes][9][text]" id="candidate_answers_attributes_9_text"></textarea></div>
+    <div class="form-group"><label class="choice"><input type="checkbox" name="candidate[consent_given]" id="candidate_consent_given" value="1"> I have read and accept the <a href="#">privacy policy</a> <abbr title="required">*</abbr></label></div>
+    <div class="form-group"><label class="choice"><input type="checkbox" name="candidate[talent_pool]" id="candidate_talent_pool" value="1"> Keep me in the talent pool and let me know about future opportunities</label></div>
+    <input type="submit" name="commit" value="Send application" class="btn btn-primary" id="sendApplication">
+  </form>
+</div>
+<script>
+window.__submits = 0;
+document.getElementById('candidate_resume').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('cvName').textContent = f ? f.name : ''; });
+document.getElementById('new_candidate').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#new_candidate input:not([type=hidden]):not([type=submit]), #new_candidate select, #new_candidate textarea')) {
+    const k = el.name.replace(/^candidate\[/, '').replace(/\]\[/g, '.').replace(/[\[\]]/g, '');
+    if (el.type === 'radio') { if (el.checked) out[k] = el.parentElement.textContent.trim(); else if (!(k in out)) out[k] = ''; }
+    else if (el.type === 'checkbox') { if (/choices/.test(k)) { out[k] = (out[k] || []); if (el.checked) out[k].push(el.parentElement.textContent.trim()); } else out[k] = el.checked; }
+    else out[k] = el.type === 'file' ? Array.from(el.files || []).map(f => f.name).join('|') : el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  }
+  for (const k of Object.keys(out)) if (Array.isArray(out[k])) out[k] = out[k].join('|');
+  out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

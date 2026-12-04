@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Engineering Intern - Lumen &amp; Lark</title>
+<!-- A Recruitee application (<company>.recruitee.com/o/<offer>/c/new): a React form whose boxes are named
+     candidate.name / candidate.email / candidate.phone / candidate.cv and labelled through ids like
+     input-candidate.name-1, one "Full name" box, a CV and a cover letter drop zone, open questions named
+     candidate.openQuestionAnswers.<n>.* (a single-choice list drawn as radio "pills" with hidden inputs, a yes / no,
+     a multiple choice, a date, a paragraph) and the GDPR consent box. Fictional company and data. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"Product Engineering Intern","hiringOrganization":{"@type":"Organization","name":"Lumen & Lark"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}</script>
+<style>
+  body { font: 15px/1.5 "Source Sans Pro", Arial, sans-serif; margin: 0; color: #20242a; background: #f7f8fa; }
+  .offer { max-width: 680px; margin: 0 auto; background: #fff; padding: 20px 28px 44px; }
+  .sc-field { margin: 16px 0; } .sc-label { display: block; font-weight: 600; margin-bottom: 4px; } .sc-req { color: #d0021b; margin-left: 2px; }
+  .sc-input { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #c8ced6; border-radius: 4px; font: inherit; }
+  .sc-drop { border: 1px dashed #9aa4b0; border-radius: 4px; padding: 14px; position: relative; text-align: center; } .sc-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .sc-pills { display: flex; flex-wrap: wrap; gap: 8px; } .sc-pill { position: relative; border: 1px solid #c8ced6; border-radius: 18px; padding: 5px 14px; cursor: pointer; }
+  .sc-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; } .sc-pill:has(input:checked) { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .sc-check { display: block; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="offer">
+  <h1>Product Engineering Intern</h1>
+  <p class="offer-meta">Chicago, Illinois, United States · Internship · Engineering</p>
+  <div class="offer-description"><p>Lumen &amp; Lark makes scheduling software for independent bookshops and cafes. Product
+  engineering interns work across our Elixir backend and React frontend, talk to customers, and ship features end to end.</p></div>
+  <h2>Apply for this job</h2>
+  <form id="candidate-form" novalidate>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.name-1">Full name<span class="sc-req" aria-label="required">*</span></label><input class="sc-input" id="input-candidate.name-1" name="candidate.name" type="text" autocomplete="name"></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.email-2">Email address<span class="sc-req" aria-label="required">*</span></label><input class="sc-input" id="input-candidate.email-2" name="candidate.email" type="email"></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.phone-3">Phone number<span class="sc-req" aria-label="required">*</span></label><input class="sc-input" id="input-candidate.phone-3" name="candidate.phone" type="tel"></div>
+    <div class="sc-field"><span class="sc-label" id="cv-label">CV or resume<span class="sc-req" aria-label="required">*</span></span><div class="sc-drop" aria-labelledby="cv-label"><span id="cvName">Upload a file or drag and drop here</span><input id="input-candidate.cv-4" name="candidate.cv" type="file" accept=".pdf,.doc,.docx,.odt,.rtf"></div></div>
+    <div class="sc-field"><span class="sc-label" id="cl-label">Cover letter</span><div class="sc-drop" aria-labelledby="cl-label"><span id="clName">Upload a file or drag and drop here</span><input id="input-candidate.coverLetterFile-5" name="candidate.coverLetterFile" type="file" accept=".pdf,.doc,.docx,.odt,.rtf"></div></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.0.content-6">Where are you currently based? (City, State)</label><input class="sc-input" id="input-candidate.openQuestionAnswers.0.content-6" name="candidate.openQuestionAnswers.0.content" type="text"></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.1.content-7">Link to your LinkedIn profile</label><input class="sc-input" id="input-candidate.openQuestionAnswers.1.content-7" name="candidate.openQuestionAnswers.1.content" type="text"></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.2.content-8">Which university do you attend?</label><input class="sc-input" id="input-candidate.openQuestionAnswers.2.content-8" name="candidate.openQuestionAnswers.2.content" type="text"></div>
+    <div class="sc-field" role="radiogroup" aria-labelledby="q3-label"><span class="sc-label" id="q3-label">What is your current year of study?</span><div class="sc-pills"><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.3.singleChoice" value="1"> First year</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.3.singleChoice" value="2"> Second year</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.3.singleChoice" value="3"> Third year</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.3.singleChoice" value="4"> Fourth year</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.3.singleChoice" value="5"> Graduate student</label></div></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.4.content-9">Major(s) and minor(s)</label><input class="sc-input" id="input-candidate.openQuestionAnswers.4.content-9" name="candidate.openQuestionAnswers.4.content" type="text"></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.5.date-10">Expected graduation date</label><input class="sc-input" id="input-candidate.openQuestionAnswers.5.date-10" name="candidate.openQuestionAnswers.5.date" type="date"></div>
+    <div class="sc-field" role="radiogroup" aria-labelledby="q6-label"><span class="sc-label" id="q6-label">Are you legally authorized to work in the United States?<span class="sc-req" aria-label="required">*</span></span><div class="sc-pills"><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.6.flag" value="true"> Yes</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.6.flag" value="false"> No</label></div></div>
+    <div class="sc-field" role="radiogroup" aria-labelledby="q7-label"><span class="sc-label" id="q7-label">Will you now or in the future require visa sponsorship to work for us?<span class="sc-req" aria-label="required">*</span></span><div class="sc-pills"><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.7.flag" value="true"> Yes</label><label class="sc-pill"><input type="radio" name="candidate.openQuestionAnswers.7.flag" value="false"> No</label></div></div>
+    <div class="sc-field" role="group" aria-labelledby="q8-label"><span class="sc-label" id="q8-label">Which of these programming languages have you used?</span><label class="sc-check"><input type="checkbox" name="candidate.openQuestionAnswers.8.multiChoice" value="elixir"> Elixir</label><label class="sc-check"><input type="checkbox" name="candidate.openQuestionAnswers.8.multiChoice" value="js"> JavaScript</label><label class="sc-check"><input type="checkbox" name="candidate.openQuestionAnswers.8.multiChoice" value="python"> Python</label><label class="sc-check"><input type="checkbox" name="candidate.openQuestionAnswers.8.multiChoice" value="sql"> SQL</label></div>
+    <div class="sc-field"><label class="sc-label" for="input-candidate.openQuestionAnswers.9.content-11">What is a product you love, and what would you change about it?<span class="sc-req" aria-label="required">*</span></label><textarea class="sc-input" rows="6" id="input-candidate.openQuestionAnswers.9.content-11" name="candidate.openQuestionAnswers.9.content"></textarea></div>
+    <div class="sc-field"><label class="sc-check"><input type="checkbox" name="candidate.gdprConsent" id="gdpr"> I agree to the processing of my personal data for this recruitment process, as described in the privacy policy.<span class="sc-req" aria-label="required">*</span></label></div>
+    <button type="submit" class="sc-button" id="submitBtn">Send</button>
+  </form>
+</div>
+<script>
+window.__submits = 0;
+for (const [id, out] of [['input-candidate.cv-4', 'cvName'], ['input-candidate.coverLetterFile-5', 'clName']]) document.getElementById(id).addEventListener('change', e => { const f = e.target.files[0]; document.getElementById(out).textContent = f ? f.name : 'Upload a file or drag and drop here'; });
+document.getElementById('candidate-form').addEventListener('submit', e => { e.preventDefault(); window.__submits++; });
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#candidate-form input, #candidate-form textarea')) {
+    const k = el.name.replace(/^candidate\./, '').replace(/^openQuestionAnswers\./, 'q');
+    if (el.type === 'radio') { if (el.checked) out[k] = el.parentElement.textContent.trim(); else if (!(k in out)) out[k] = ''; }
+    else if (el.type === 'checkbox') { if (/multiChoice/.test(k)) { const t = el.parentElement.textContent.trim(); out[k] = (out[k] ? out[k] + (el.checked ? '|' + t : '') : (el.checked ? t : '')); } else out[k] = el.checked; }
+    else out[k] = el.type === 'file' ? Array.from(el.files || []).map(f => f.name).join('|') : el.value;
+  }
+  out.submits = window.__submits;
+  return out;
+};
+</script>
+</body>
+</html>

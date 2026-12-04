@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Finance Intern (Summer 2027) - Northgate Bank Careers - Apply</title>
+<style>body { margin: 0; font-family: '72', system-ui, sans-serif; } form { max-width: 640px; margin: 24px auto; display: grid; gap: 6px; } .row { display: grid; gap: 4px; margin-bottom: 12px; }</style></head>
+<body>
+<!-- SAP UI5 Web Components (test/widgets-src/libs/ui5.js): controls behind shadow roots, labelled by <ui5-label for> -->
+<form onsubmit="return false">
+  <div><h1>Finance Intern (Summer 2027)</h1><p>Northgate Bank · New York, NY</p></div>
+  <div class="row"><ui5-label for="fn" required show-colon>First Name</ui5-label><ui5-input id="fn" name="first"></ui5-input></div>
+  <div class="row"><ui5-label for="ln" required show-colon>Last Name</ui5-label><ui5-input id="ln" name="last"></ui5-input></div>
+  <div class="row"><ui5-label for="em" show-colon>E-Mail</ui5-label><ui5-input id="em" name="email" type="Email"></ui5-input></div>
+  <div class="row"><ui5-label for="ph" show-colon>Mobile Phone</ui5-label><ui5-input id="ph" name="phone" type="Tel"></ui5-input></div>
+  <div class="row"><ui5-label for="ctry" show-colon>Country/Region</ui5-label>
+    <ui5-combobox id="ctry" name="country"><ui5-cb-item text="Canada"></ui5-cb-item><ui5-cb-item text="Germany"></ui5-cb-item><ui5-cb-item text="Ghana"></ui5-cb-item><ui5-cb-item text="United Kingdom"></ui5-cb-item><ui5-cb-item text="United States"></ui5-cb-item></ui5-combobox></div>
+  <div class="row"><ui5-label for="edu" show-colon>Highest Degree Pursued</ui5-label>
+    <ui5-select id="edu" name="degree"><ui5-option>Please select</ui5-option><ui5-option>High School Diploma</ui5-option><ui5-option>Bachelor's Degree</ui5-option><ui5-option>Master's Degree</ui5-option><ui5-option>Doctorate</ui5-option></ui5-select></div>
+  <div class="row"><ui5-label for="gd" show-colon>Expected Graduation Date</ui5-label><ui5-date-picker id="gd" name="grad" format-pattern="MM/dd/yyyy"></ui5-date-picker></div>
+  <div class="row"><ui5-label id="authq" show-colon>Are you legally authorized to work in the United States?</ui5-label>
+    <div role="radiogroup" aria-labelledby="authq"><ui5-radio-button name="auth" text="Yes"></ui5-radio-button><ui5-radio-button name="auth" text="No"></ui5-radio-button></div></div>
+  <div class="row"><ui5-checkbox name="relocate" text="I am willing to relocate"></ui5-checkbox></div>
+  <div class="row"><ui5-label for="why" show-colon>Why are you interested in Northgate Bank?</ui5-label><ui5-textarea id="why" name="why"></ui5-textarea></div>
+  <ui5-button design="Emphasized" id="submitBtn">Submit</ui5-button>
+</form>
+<script src="ui5.bundle.js"></script>
+</body></html>

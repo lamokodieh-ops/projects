@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply - Quantitative Trader Internship, May-August | Tidewater Trading</title>
+<!-- A quant firm's own application form, field for field as Jane Street's (Nov 2026): legal and preferred first name,
+     email confirmation, phone with a country-code list, pronoun checkboxes, current or most recent employer, a source
+     list of categories ("Online job board", "Social media" — no LinkedIn), Yes/No radios (recruiting timelines,
+     interviewed before, currently a student), a searchable school list, school email + "I don't have a school email",
+     degree being pursued, a searchable major list with "I have a secondary major" opening a second one, high-school
+     graduation year, free-text additional information and a PDF-only resume. Fictional firm and data. -->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; color: #1c1c1c; }
+  .field { margin: 14px 0; position: relative; }
+  .field > label, legend { display: block; font-weight: 600; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], input:not([type]), select, textarea { width: 70%; padding: 6px; box-sizing: border-box; font-size: 14px; }
+  .phone { display: flex; gap: 6px; width: 70%; } .phone select { width: 40%; } .phone input { flex: 1; }
+  .help { font-size: 12px; color: #666; }
+  fieldset { border: 0; padding: 0; margin: 14px 0; }
+  .menu { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #aaa; background: #fff; max-height: 200px; overflow: auto; width: 70%; position: absolute; z-index: 20; }
+  .menu li { padding: 4px 10px; cursor: pointer; } .menu li:hover { background: #eef; }
+</style>
+</head>
+<body>
+<h1>Quantitative Trader Internship, May-August</h1>
+<p class="job-description">NYC, Summer Internship. Tidewater Trading is a quantitative trading firm. Interns spend the summer
+trading alongside full-time traders, learning how markets work through classes, mock trading and real projects. We are
+looking for students who enjoy solving problems, think carefully about probability and can explain their reasoning.
+No prior knowledge of finance is required.</p>
+<form id="app" onsubmit="return false">
+  <div class="field"><label for="first_name">Legal first name *</label><input id="first_name" name="first_name" required></div>
+  <div class="field"><label for="preferred_first_name">Preferred first name</label><input id="preferred_first_name" name="preferred_first_name"></div>
+  <div class="field"><label for="last_name">Legal last name *</label><input id="last_name" name="last_name" required></div>
+  <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required></div>
+  <div class="field"><label for="email_confirmation">Email confirmation *</label><input id="email_confirmation" name="email_confirmation" type="email" required></div>
+  <div class="field"><label for="phone">Phone *</label>
+    <div class="phone"><select id="phone_country" name="phone_country" aria-label="Phone country code"><option>Canada (+1)</option><option selected>United States (+1)</option><option>Ghana (+233)</option><option>India (+91)</option><option>United Kingdom (+44)</option></select><input id="phone" name="phone" type="tel" required></div></div>
+  <fieldset id="pronouns"><legend>Pronouns</legend><div class="help">Select one or more</div>
+    <label><input type="checkbox" name="pronouns" value="she"> she/her/hers</label>
+    <label><input type="checkbox" name="pronouns" value="he"> he/him/his</label>
+    <label><input type="checkbox" name="pronouns" value="they"> they/them/theirs</label>
+    <label><input type="checkbox" name="pronouns" value="self" id="pr_self"> self-describe</label>
+    <input id="pronoun_self" name="pronoun_self" aria-label="please specify" style="display:none"></fieldset>
+  <div class="field"><label for="linkedin">LinkedIn profile URL</label><input id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/yourname"></div>
+  <div class="field"><label for="employer">Current or most recent employer *</label><input id="employer" name="employer" required></div>
+  <div class="field"><label for="hear">How did you hear about us? *</label><select id="hear" name="hear" required><option value="">Select an option</option>
+    <option>Academic competition</option><option>Academic, scholarship, or professional organization</option><option>Campus</option><option>Conference</option>
+    <option>Tidewater event</option><option>Tidewater content or item</option><option>Kaggle</option><option>Online job board</option><option>Social media</option>
+    <option>Personal connection</option><option>YouTube or Podcast</option><option>Other</option></select></div>
+  <fieldset><legend>Do you have any recruiting timelines we should be aware of? *</legend>
+    <label><input type="radio" name="timelines" value="Yes"> Yes</label> <label><input type="radio" name="timelines" value="No"> No</label></fieldset>
+  <fieldset><legend>Have you interviewed with Tidewater Trading before? *</legend>
+    <label><input type="radio" name="interviewed" value="Yes"> Yes</label> <label><input type="radio" name="interviewed" value="No"> No</label></fieldset>
+  <fieldset><legend>Are you currently a student? *</legend>
+    <label><input type="radio" name="student" value="Yes"> Yes</label> <label><input type="radio" name="student" value="No"> No</label></fieldset>
+  <div class="field"><label for="school">Select your college/university/school *</label><input id="school" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="school-menu" autocomplete="off" placeholder="Search by full name or acronym">
+    <div class="help">Search by full name or acronym before selecting "Other".</div></div>
+  <div class="field"><label for="school_email">Your primary college/university/school email *</label><input id="school_email" name="school_email" type="email">
+    <div class="help">We may use this email to verify your enrollment.</div>
+    <label><input type="checkbox" id="no_school_email" name="no_school_email"> I don't have a school email.</label></div>
+  <div class="field"><label for="education_level">What degree are you currently pursuing? *</label><select id="education_level" name="education_level"><option value="">Select an option</option><option>High School</option><option>Undergraduate</option><option>Master's</option><option>PhD</option><option>JD</option><option>MD</option><option>Other</option></select></div>
+  <div class="field"><label for="major">What is your major/field of study? *</label><input id="major" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="major-menu" autocomplete="off"></div>
+  <div class="field"><label><input type="checkbox" id="has_secondary" name="has_secondary"> I have a secondary major.</label></div>
+  <div class="field" id="secondary_box" style="display:none"><label for="secondary_major">Secondary major</label><input id="secondary_major" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="secondary_major-menu" autocomplete="off"></div>
+  <div class="field"><label for="hs_grad_year">What year did you graduate from high school? *</label><select id="hs_grad_year" name="hs_grad_year"><option value="">Select an option</option></select></div>
+  <div class="field"><label for="additional">When we receive an application, we consider it for all available positions. If you'd like, tell us why you're interested in Tidewater, how you heard about us, and any other roles or offices you'd like to be considered for. A cover letter is not needed.</label><textarea id="additional" name="additional" rows="5"></textarea></div>
+  <div class="field"><label for="resume">Upload your resume as a PDF file *</label><input id="resume" name="resume" type="file" accept=".pdf"></div>
+  <p class="help">By pressing Submit you agree that your information will be used as described in our Applicant Privacy Notice.</p>
+  <button type="submit" id="submitApp" onclick="window.__submitted = true">Submit</button>
+</form>
+<script>
+window.__model = {};
+const M = window.__model;
+const SCHOOLS = ['Boston University', 'Columbia University', 'Harvard Business School', 'Harvard Extension School', 'Harvard University', 'Harvard-Westlake School', 'Howard University', 'Kwame Nkrumah University of Science and Technology (KNUST)', 'Massachusetts Institute of Technology (MIT)', 'Princeton University', 'University of Ghana', 'Yale University', 'Other'];
+const MAJORS = ['Aerospace Engineering', 'Actuarial Science', 'Applied Mathematics', 'Artificial Intelligence / Machine Learning', 'Business', 'Computer Engineering', 'Computer Science', 'Computer Science and Mathematics', 'Computer Science and Statistics', 'Data Science', 'Economics', 'Electrical Engineering', 'Engineering', 'Finance', 'Mathematics', 'Mathematics and Statistics', 'Operations Research / Financial Engineering', 'Philosophy', 'Physics', 'Quantitative Finance', 'Statistics', 'Other'];
+// a searchable list under its box: typing filters, a click picks; text that isn't a choice is cleared on blur
+function searchable(id, list) {
+  const inp = document.getElementById(id);
+  const ul = document.createElement('ul'); ul.id = id + '-menu'; ul.setAttribute('role', 'listbox'); ul.className = 'menu'; ul.style.display = 'none'; inp.insertAdjacentElement('afterend', ul);
+  let picked = ''; M[id] = '';
+  const close = () => { ul.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); };
+  const show = () => {
+    const q = inp.value.trim().toLowerCase();
+    const hits = list.filter(s => !q || s.toLowerCase().includes(q) || (s.match(/\(([A-Z]+)\)/) || [])[1] === q.toUpperCase());
+    ul.innerHTML = '';
+    for (const h of hits) { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = h; li.addEventListener('mousedown', e => e.preventDefault()); li.addEventListener('click', () => { inp.value = h; picked = h; M[id] = h; close(); }); ul.appendChild(li); }
+    if (!hits.length) { const li = document.createElement('li'); li.textContent = 'No options'; li.className = 'none'; ul.appendChild(li); }
+    ul.style.display = 'block'; inp.setAttribute('aria-expanded', 'true');
+  };
+  inp.addEventListener('focus', show); inp.addEventListener('click', show); inp.addEventListener('input', show);
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowDown') show(); });
+  inp.addEventListener('blur', () => setTimeout(() => { close(); if (inp.value !== picked) inp.value = picked; }, 150));
+}
+searchable('school', SCHOOLS); searchable('major', MAJORS); searchable('secondary_major', MAJORS);
+document.getElementById('has_secondary').addEventListener('change', e => { document.getElementById('secondary_box').style.display = e.target.checked ? '' : 'none'; if (!e.target.checked) { document.getElementById('secondary_major').value = ''; M.secondary_major = ''; } });
+document.getElementById('pr_self').addEventListener('change', e => { document.getElementById('pronoun_self').style.display = e.target.checked ? '' : 'none'; });
+{ const s = document.getElementById('hs_grad_year'); for (let y = 2027; y >= 2006; y--) s.add(new Option(String(y))); }
+window.__read = () => {
+  const out = {};
+  for (const el of document.querySelectorAll('#app input, #app select, #app textarea')) {
+    if (!el.id || el.type === 'radio' || el.getAttribute('role') === 'combobox' || el.name === 'pronouns') continue;
+    if (el.type === 'checkbox') out[el.id] = el.checked;
+    else if (el.type === 'file') out[el.id] = Array.from(el.files || []).map(f => f.name).join('|');
+    else out[el.id] = el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : el.value;
+  }
+  for (const n of ['timelines', 'interviewed', 'student']) { const r = document.querySelector(`input[name=${n}]:checked`); out[n] = r ? r.value : ''; }
+  out.pronouns = Array.from(document.querySelectorAll('input[name=pronouns]:checked')).map(x => x.value).join('|');
+  for (const k of ['school', 'major', 'secondary_major']) out[k] = M[k] || '';
+  out.submitted = !!window.__submitted;
+  return out;
+};
+</script>
+</body>
+</html>

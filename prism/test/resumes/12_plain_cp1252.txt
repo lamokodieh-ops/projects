@@ -1,0 +1,22 @@
+JAMES O’CONNOR
+Boston, MA | 617-555-0177 | james.oconnor@example.com
+
+OBJECTIVE
+---------
+Seeking a summer 2027 internship in data analytics.
+
+EDUCATION
+---------
+Lakeshore State University, Boston, MA
+B.A. Mathematics, expected May 2028  |  GPA 3.5
+
+EXPERIENCE
+----------
+Teaching Assistant, Lakeshore State University Math Department (Sep 2025 - Present)
+  * Hold weekly office hours for 40 students in Calculus II.
+Cashier, Fourth Coffee, Boston, MA (Jun 2024 - Aug 2025)
+  * Handled 200+ transactions per shift and closed the register.
+
+SKILLS
+------
+Excel, Python, R, LaTeX

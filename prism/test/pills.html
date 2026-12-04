@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Investment Banking Summer Analyst - Apply | Northwind Bank Careers</title>
+<style>body{font-family:system-ui;max-width:760px;margin:24px auto}.input-row{margin:14px 0}.input-row__label{display:block;font-weight:600;margin-bottom:6px}
+input{padding:6px;width:60%}ul.pills{list-style:none;display:flex;gap:8px;padding:0;margin:0}.pill button,ul.pills button{border:1px solid #888;border-radius:16px;padding:4px 14px;background:#fff}
+button[aria-pressed="true"]{background:#0b5;color:#fff}.pillrow{display:flex;gap:8px}</style></head>
+<body>
+<h1>Investment Banking Summer Analyst</h1>
+<p>Northwind Bank · New York, NY</p>
+<!-- Single-choice questions as "pills" where every choice is wrapped on its own — ul > li > button (the style of
+     Oracle's candidate experience) and div.pill > button — so the Yes and No buttons are not siblings. -->
+<div class="input-row"><label class="input-row__label" for="fn">First Name</label><input id="fn" name="firstName"></div>
+<div class="input-row"><label class="input-row__label" for="ln">Last Name</label><input id="ln" name="lastName"></div>
+<div class="input-row"><label class="input-row__label" for="em">Email Address</label><input id="em" name="email" type="email"></div>
+<div class="input-row"><label class="input-row__label" for="ph">Phone Number</label><input id="ph" name="phone" type="tel"></div>
+<div class="input-row" data-q="auth"><label class="input-row__label">Are you legally authorized to work in the United States?</label>
+  <ul class="pills"><li><button type="button" aria-pressed="false"><span>Yes</span></button></li><li><button type="button" aria-pressed="false"><span>No</span></button></li></ul></div>
+<div class="input-row" data-q="spons"><label class="input-row__label">Will you now or in the future require sponsorship for employment visa status?</label>
+  <ul class="pills"><li><button type="button" aria-pressed="false"><span>Yes</span></button></li><li><button type="button" aria-pressed="false"><span>No</span></button></li></ul></div>
+<div class="input-row" data-q="prev"><label class="input-row__label">Have you previously been employed by Northwind Bank?</label>
+  <div class="pillrow"><div class="pill"><button type="button" aria-pressed="false">Yes</button></div><div class="pill"><button type="button" aria-pressed="false">No</button></div><div class="pill"><button type="button" aria-pressed="false">Prefer not to say</button></div></div></div>
+<button type="button" id="next">Next</button>
+<script>
+window.__pills = {};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-q] button'); if (!b) return;
+  const q = b.closest('[data-q]');
+  for (const x of q.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+  window.__pills[q.dataset.q] = b.textContent.trim();
+});
+</script>
+</body></html>
