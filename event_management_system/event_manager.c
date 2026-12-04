@@ -499,7 +499,13 @@ int year, month, day;
 //Function for displaying recent and upcoming events
 void display_recent(event* head){
  time_t t = time(NULL);
-    struct tm now = *localtime(&t);
+    //localtime gives back NULL if it cannot work out today's date
+    struct tm* today = localtime(&t);
+    if(today == NULL){
+        printf("\nCould not read today's date.\n");
+        return;
+    }
+    struct tm now = *today;
 
     event* current = head;
     printf("\nRecent and upcoming events:\n\n");
@@ -517,7 +523,7 @@ void display_recent(event* head){
        //When the month is January
         if(now.tm_mon == 0){
             if ((current->year==(now.tm_year + 1900) )&&((now.tm_mon+1)==current->month||(now.tm_mon+2)==current->month)) {
-            printf("\nEvent date: %04d-%02d-%02d\nEvent name: %s\nEvent type: %s\nEvent category: %s\n\n", current->year, current->month, current->day, current->name, current->type, current->category);
+            printf("Event date: %04d-%02d-%02d\nEvent name: %s\nEvent type: %s\nEvent category: %s\n\n", current->year, current->month, current->day, current->name, current->type, current->category);
                     check++;
             }
             else if((current->year == (now.tm_year + 1899))&&(current->month == 12)){
