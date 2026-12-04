@@ -76,7 +76,11 @@ export function OnboardingQuiz() {
   function addHabitChip() {
     const t = habitInput.trim();
     if (!t) return;
-    setQ((prev) => ({ ...prev, initialHabitIdeas: [...prev.initialHabitIdeas, t] }));
+    setQ((prev) => {
+      // Each idea becomes a habit and keys its list item, so skip repeats
+      if (prev.initialHabitIdeas.some((x) => x.toLowerCase() === t.toLowerCase())) return prev;
+      return { ...prev, initialHabitIdeas: [...prev.initialHabitIdeas, t] };
+    });
     setHabitInput('');
   }
 
