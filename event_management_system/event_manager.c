@@ -136,6 +136,14 @@ void load_database(event** head){
         rewind(file);
     }
 
+    //Walk to the end of the list, so each loaded event goes after the last one.
+    //That keeps the order they were saved in (newest first), so after a restart
+    //edit and delete still find the most recently added event with a given name.
+    event** end = head;
+    while(*end){
+        end = &(*end)->next;
+    }
+
     event temp;
     memset(&temp, 0, sizeof(temp));
     while(modern ? read_event_record(file, &temp) : fread(&temp, sizeof(event), 1, file) == 1){
@@ -146,8 +154,9 @@ void load_database(event** head){
             return;
         }
         *new_event=temp;
-        new_event->next = *head;
-        *head = new_event;
+        new_event->next = NULL;
+        *end = new_event;
+        end = &new_event->next;
         memset(&temp, 0, sizeof(temp));
     }
     fclose(file);

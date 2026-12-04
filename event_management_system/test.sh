@@ -146,6 +146,18 @@ exited edit 0
 size edit events.bin 76
 
 # ---------------------------------------------------------------------------
+# Saving and loading
+# ---------------------------------------------------------------------------
+
+# After a restart, edit still changes the newest of two events with the same name
+account order
+run order "${LOGIN}1\n2026 1 1\nbirthday\nold\nParty\n1\n2026 1 2\nbirthday\nnew\nParty\n0\n"
+events order2 order
+run order2 "${LOGIN}2\nParty\n2026 3 3\nbirthday\nedited\nParty\n4\nold\n4\nnew\n0\n"
+near order2 "Events in category 'old':" 'Event date: 2026-01-01'
+near order2 "Events in category 'new':" 'No events found'
+
+# ---------------------------------------------------------------------------
 # Messages
 # ---------------------------------------------------------------------------
 
