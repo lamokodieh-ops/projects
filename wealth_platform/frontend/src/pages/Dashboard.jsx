@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { api, formatPct, formatUsd } from '../api'
-import { netWorthAxis } from '../format'
+import { describeNetWorth, netWorthAxis } from '../format'
 import LiveStatus from '../components/LiveStatus'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
@@ -98,8 +98,13 @@ export default function Dashboard() {
       .map((a) => ({ ...a, share: (100 * a.amount) / total }))
   }, [pieData])
 
-  const chartData = chartMode === 'live' && live.intraday.length > 1 ? live.intraday : history
+  // Until two live points arrive, the chart shows the 90-day history, and says so.
+  const showingLive = chartMode === 'live' && live.intraday.length > 1
+  const chartData = showingLive ? live.intraday : history
+  const chartTitle = showingLive ? 'Live net worth' : '90-day trend'
   const axis = useMemo(() => netWorthAxis(chartData.map((p) => p.total_value)), [chartData])
+  // The chart's text alternative: a visible summary, and the full description on the SVG.
+  const trend = useMemo(() => describeNetWorth(chartData), [chartData])
 
   if (error) return <p className="error">{error}</p>
   if (!summary) return <p style={{ color: 'var(--muted)' }}>Loading portfolio…</p>
@@ -146,7 +151,7 @@ export default function Dashboard() {
       <section className="grid-2">
         <div className="panel">
           <div className="panel-head">
-            <h2>{chartMode === 'live' ? 'Live net worth' : '90-day trend'}</h2>
+            <h2>{chartTitle}</h2>
             <div className="chart-toggle">
               <button
                 type="button"
@@ -164,9 +169,14 @@ export default function Dashboard() {
               </button>
             </div>
           </div>
+          {trend && <p className="panel-note">{trend.summary}</p>}
           <div className="chart-wrap">
             <ResponsiveContainer>
-              <AreaChart data={chartData}>
+              <AreaChart
+                data={chartData}
+                title={showingLive ? 'Live net worth chart' : 'Net worth chart, last 90 days'}
+                desc={trend ? `${trend.summary} ${trend.detail}` : 'Not enough points to draw yet.'}
+              >
                 <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: '#9aaba4', fontSize: 11 }} interval="preserveStartEnd" />
                 <YAxis

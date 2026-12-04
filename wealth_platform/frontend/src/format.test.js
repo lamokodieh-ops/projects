@@ -1,7 +1,7 @@
 // Run with `npm test` (Node's built-in test runner, no extra packages).
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { formatPct, formatUsd, netWorthAxis } from './format.js'
+import { describeNetWorth, formatPct, formatUsd, netWorthAxis } from './format.js'
 
 const labelsFor = (values) => {
   const axis = netWorthAxis(values)
@@ -40,6 +40,37 @@ test('a flat series gets a band around it with distinct labels', () => {
 
 test('no data falls back to automatic ticks', () => {
   assert.equal(netWorthAxis([]).ticks, undefined)
+})
+
+test('describes the change, low and high of a series', () => {
+  const text = describeNetWorth([
+    { total_value: 85120, label: 'Sep 5' },
+    { total_value: 84210, label: 'Sep 12' },
+    { total_value: 92880, label: 'Nov 30' },
+    { total_value: 91274, label: 'Dec 4' },
+  ])
+  assert.equal(text.summary, 'Up $6,154.00 (7.23%) since Sep 5.')
+  assert.equal(
+    text.detail,
+    'From $85,120.00 (Sep 5) to $91,274.00 (Dec 4). Lowest $84,210.00 (Sep 12). Highest $92,880.00 (Nov 30).',
+  )
+})
+
+test('says when a series fell or did not move', () => {
+  const down = describeNetWorth([
+    { total_value: 100, label: '9:00 AM' },
+    { total_value: 90, label: '9:01 AM' },
+  ])
+  assert.equal(down.summary, 'Down $10.00 (10.00%) since 9:00 AM.')
+  const flat = describeNetWorth([
+    { total_value: 100, label: '9:00 AM' },
+    { total_value: 100, label: '9:01 AM' },
+  ])
+  assert.equal(flat.summary, 'No change since 9:00 AM.')
+})
+
+test('needs two points to describe a series', () => {
+  assert.equal(describeNetWorth([{ total_value: 100, label: '9:00 AM' }]), null)
 })
 
 test('currency and percent formats are unchanged', () => {
