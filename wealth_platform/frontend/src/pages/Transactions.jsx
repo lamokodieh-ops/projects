@@ -105,7 +105,11 @@ export default function Transactions() {
             {busy ? 'Saving…' : 'Add'}
           </button>
         </form>
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
 
       <div className="panel">
@@ -133,6 +137,10 @@ export default function Transactions() {
                   <td>
                     <button type="button" className="btn btn-danger" onClick={() => onDelete(t.id)}>
                       Delete
+                      <span className="sr-only">
+                        {' '}
+                        {t.description || t.category}, {new Date(t.occurred_at).toLocaleDateString()}
+                      </span>
                     </button>
                   </td>
                 </tr>

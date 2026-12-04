@@ -106,7 +106,7 @@ export default function Dashboard() {
   // The chart's text alternative: a visible summary, and the full description on the SVG.
   const trend = useMemo(() => describeNetWorth(chartData), [chartData])
 
-  if (error) return <p className="error">{error}</p>
+  if (error) return <p className="error" role="alert">{error}</p>
   if (!summary) return <p style={{ color: 'var(--muted)' }}>Loading portfolio…</p>
 
   // bootstrap may not include holdings array when from summary-only — handle
@@ -152,10 +152,11 @@ export default function Dashboard() {
         <div className="panel">
           <div className="panel-head">
             <h2>{chartTitle}</h2>
-            <div className="chart-toggle">
+            <div className="chart-toggle" role="group" aria-label="Chart range">
               <button
                 type="button"
                 className={chartMode === 'live' ? 'active' : ''}
+                aria-pressed={chartMode === 'live'}
                 onClick={() => setChartMode('live')}
               >
                 Live
@@ -163,6 +164,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 className={chartMode === 'history' ? 'active' : ''}
+                aria-pressed={chartMode === 'history'}
                 onClick={() => setChartMode('history')}
               >
                 90d
