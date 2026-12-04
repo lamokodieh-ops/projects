@@ -54,11 +54,13 @@ app = Flask(__name__)
 # Secret key for session encryption (set SECRET_KEY in production)
 app.secret_key = resolve_secret(os.environ, name="SECRET_KEY", default=DEV_SECRET_DEFAULT)
 
-# Session cookie: not readable by scripts, not sent on cross-site posts, HTTPS only in production
+# Session cookie: not readable by scripts, not sent on cross-site posts, HTTPS only in production.
+# Requests over 1 MB get a 413. FeedMe's forms and JSON are a few KB, and Flask has no limit by default.
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=is_production_env(os.environ),
+    MAX_CONTENT_LENGTH=1024 * 1024,
 )
 
 # SQLite database file path (override with DATABASE for tests)
