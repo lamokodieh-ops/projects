@@ -1,7 +1,9 @@
-import { getServerSession } from "next-auth";
 import Link from "next/link";
-import { authOptions } from "@/lib/auth";
+import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
+import { PERMISSIONS } from "@/lib/rbac";
+import { contactIds, visibilityFilter } from "@/lib/utils";
 import { PageTitle, PageLede, EmptyState } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +14,8 @@ export default async function DirectoryPage({
 }: {
   searchParams: Promise<{ q?: string; year?: string; dept?: string; location?: string }>;
 }) {
-  const session = await getServerSession(authOptions);
+  const viewer = await requirePageRole(PERMISSIONS.viewDirectory);
+  const contacts = await contactIds(viewer.id);
   const params = await searchParams;
   const q = params.q?.trim() ?? "";
   const year = params.year ? parseInt(params.year) : undefined;
@@ -34,13 +37,11 @@ export default async function DirectoryPage({
         year ? { graduationYear: year } : {},
         dept ? { department: dept } : {},
         location ? { location: { contains: location } } : {},
-        session?.user?.role === "STUDENT" || session?.user?.role === "COLLEGE_MATE"
-          ? { visibility: { in: ["PUBLIC", "ALUMNI_ONLY"] } }
-          : {},
+        visibilityFilter(viewer.role as Role, viewer.id, contacts),
       ],
     },
     include: {
-      user: { select: { id: true, fullName: true, profilePhoto: true, email: true } },
+      user: { select: { id: true, fullName: true, profilePhoto: true } },
     },
     orderBy: [{ graduationYear: "desc" }, { user: { fullName: "asc" } }],
     take: 50,

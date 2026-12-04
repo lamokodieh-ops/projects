@@ -1,5 +1,5 @@
 import { prisma } from "./prisma";
-import type { OpportunityType, Role, Visibility } from "@prisma/client";
+import type { OpportunityType, Prisma, Role, Visibility } from "@prisma/client";
 
 export async function createAuditLog(
   actorId: string,
@@ -23,22 +23,38 @@ export async function createNotification(
   });
 }
 
-export function visibilityFilter(viewerRole: Role, viewerId: string, connectionIds: string[]) {
+// Which alumni profiles a viewer may see, as a filter for prisma.alumniProfile queries.
+// Admins see every profile. Everyone else sees public and alumni-only profiles, the
+// connections-only profiles of their contacts (see contactIds), and their own profile.
+export function visibilityFilter(
+  viewerRole: Role,
+  viewerId: string,
+  contacts: string[]
+): Prisma.AlumniProfileWhereInput {
+  if (viewerRole === "SUPER_ADMIN" || viewerRole === "SYSTEM_USER") return {};
+  const open: Visibility[] = ["PUBLIC", "ALUMNI_ONLY"];
   return {
     OR: [
-      { visibility: "PUBLIC" as Visibility },
-      ...(viewerRole === "COLLEGE_MATE" || viewerRole === "SUPER_ADMIN" || viewerRole === "SYSTEM_USER"
-        ? [{ visibility: "ALUMNI_ONLY" as Visibility }]
-        : []),
-      {
-        AND: [
-          { visibility: "CONNECTIONS_ONLY" as Visibility },
-          { userId: { in: connectionIds } },
-        ],
-      },
+      { visibility: { in: open } },
+      { visibility: "CONNECTIONS_ONLY", userId: { in: contacts } },
       { userId: viewerId },
     ],
   };
+}
+
+// The people whose connections-only profile the user may see: everyone they are connected with,
+// and anyone waiting for them to answer a connection request, so they can see who is asking.
+export async function contactIds(userId: string): Promise<string[]> {
+  const connections = await prisma.connection.findMany({
+    where: {
+      OR: [
+        { status: "ACCEPTED", OR: [{ requesterId: userId }, { recipientId: userId }] },
+        { status: "PENDING", recipientId: userId },
+      ],
+    },
+    select: { requesterId: true, recipientId: true },
+  });
+  return connections.map((c) => (c.requesterId === userId ? c.recipientId : c.requesterId));
 }
 
 export const DEPARTMENTS = [
