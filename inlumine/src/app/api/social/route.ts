@@ -19,7 +19,7 @@ export async function GET() {
   return NextResponse.json(posts);
 }
 
-const schema = z.object({ content: z.string().min(1).max(2000) });
+const schema = z.object({ content: z.string().trim().min(1).max(2000) });
 
 export async function POST(req: Request) {
   const { error, user } = await requirePermission("socialFeed");
