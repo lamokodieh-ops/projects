@@ -333,7 +333,8 @@ h3 {
 
 @media (max-width: 960px) {
   .grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, ...) lets the column shrink below the file input's own minimum width */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -714,5 +715,10 @@ h3 {
 @media (max-width: 640px) {
   .desk-lamp__ray {
     display: none;
+  }
+
+  /* Below the lamp its column is empty, so the paper and margin use the full width */
+  .desk > .grid {
+    grid-column: 1 / -1;
   }
 }
