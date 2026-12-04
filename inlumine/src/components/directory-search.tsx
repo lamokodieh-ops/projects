@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { DEPARTMENTS } from "@/lib/utils";
+import { DEPARTMENTS } from "@/lib/departments";
 import { Input, Select } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 

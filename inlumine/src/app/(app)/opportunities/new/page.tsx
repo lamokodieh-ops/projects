@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Textarea, Input, Select } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/card";
-import { DEPARTMENTS } from "@/lib/utils";
+import { DEPARTMENTS } from "@/lib/departments";
 import { responseError } from "@/lib/response-error";
 
 export default function NewOpportunityPage() {
