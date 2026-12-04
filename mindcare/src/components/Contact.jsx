@@ -121,7 +121,10 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div>
-              <h2 className="text-xl font-light text-gray-900 mb-6 tracking-tight">Send Us a Message</h2>
+              <h2 className="text-xl font-light text-gray-900 mb-2 tracking-tight">Send Us a Message</h2>
+              <p className="mb-6 text-sm text-gray-600">
+                This form is a demo. It doesn't send your message anywhere.
+              </p>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-light text-gray-700 mb-2">
@@ -155,7 +158,7 @@ const Contact = () => {
 
                 <div>
                   <label htmlFor="phone" className="block text-sm font-light text-gray-700 mb-2">
-                    Phone Number
+                    Phone Number (Optional)
                   </label>
                   <input
                     type="tel"
@@ -198,17 +201,22 @@ const Contact = () => {
                   ></textarea>
                 </div>
 
-                <button
-                  type="submit"
-                  className="btn-primary w-full text-base font-normal tracking-wide"
-                >
-                  Send message
-                </button>
-                {notice ? (
-                <p role="status" className="rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
-                  {notice}
-                </p>
-              ) : null}
+                <div>
+                  <button
+                    type="submit"
+                    className="btn-primary w-full text-base font-normal tracking-wide"
+                  >
+                    Send message
+                  </button>
+                  {/* In the page from the start, so screen readers read the message when it appears */}
+                  <div role="status">
+                    {notice ? (
+                      <p className="mt-6 rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+                        {notice}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
               </form>
             </div>
           </div>

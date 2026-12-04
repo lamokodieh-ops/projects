@@ -72,7 +72,7 @@ const BookAppointment = () => {
             </h1>
             <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-6"></div>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto font-light">
-              Please fill out the form below and we'll get back to you to confirm your appointment time.
+              MindCare is a made-up practice, so this form is only a demo. It doesn't book a time or send your details anywhere.
             </p>
           </div>
 
@@ -229,13 +229,15 @@ const BookAppointment = () => {
               >
                 Request an appointment
               </button>
+              {/* In the page from the start, so screen readers read the message when it appears */}
+              <div role="status">
+                {notice ? (
+                  <p className="mt-6 rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+                    {notice}
+                  </p>
+                ) : null}
+              </div>
             </div>
-            {notice ? (
-              <p role="status" className="rounded-lg border border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
-                {notice}
-              </p>
-            ) : null}
-
           </form>
 
           {/* Additional Information */}
@@ -245,7 +247,7 @@ const BookAppointment = () => {
               <ul className="space-y-2 text-gray-600 font-light text-sm">
                 <li className="flex items-start">
                   <span className="mr-3 mt-1">•</span>
-                  <span>We'll review your request and contact you within 24-48 hours to confirm your appointment time.</span>
+                  <span>The office confirms each request by phone or email before the time is booked.</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-3 mt-1">•</span>
