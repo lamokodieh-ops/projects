@@ -66,6 +66,36 @@ class LandingTests(FeedMeTestCase):
         self.assertEqual(response.status_code, 302)
 
 
+class SessionTests(FeedMeTestCase):
+    def wipe_users(self):
+        # What a fresh database looks like to an old cookie: no accounts, ids start again at 1
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.execute("DELETE FROM users")
+        conn.execute("DELETE FROM sqlite_sequence WHERE name = 'users'")
+        conn.commit()
+        conn.close()
+
+    def test_a_session_for_a_missing_account_signs_out(self):
+        self.wipe_users()
+        response = self.client.get("/settings")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/login", response.headers["Location"])
+        with self.client.session_transaction() as sess:
+            self.assertNotIn("user_id", sess)
+
+    def test_an_old_session_cannot_see_the_next_account_with_its_id(self):
+        self.wipe_users()
+        other = feedme.app.test_client()
+        other.get("/login")
+        with other.session_transaction() as sess:
+            token = sess["csrf_token"]
+        other.post("/register", data={"username": "newcomer", "email": "newcomer@example.com", "password": "secret1",
+                                      "confirm_password": "secret1", "csrf_token": token})
+        response = self.client.get("/settings")
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("newcomer@example.com", response.get_data(as_text=True))
+
+
 class AddMealTests(FeedMeTestCase):
     def test_adds_a_meal_and_returns_to_its_week(self):
         day = (date.today() + timedelta(days=9)).isoformat()

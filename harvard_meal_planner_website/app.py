@@ -206,6 +206,21 @@ def init_db():
 
 # AUTHENTICATION DECORATOR
 
+@app.before_request
+def forget_stale_session():
+    # A session cookie outlives the database. On a fresh database (Render's free plan wipes it on
+    # every restart) the old user id is missing, or belongs to whoever registered next.
+    # Drop the session unless that id is still the same account.
+    if request.endpoint == 'static' or 'user_id' not in session:
+        return None
+    conn = get_db()
+    user = conn.execute('SELECT username FROM users WHERE id = ?', (session['user_id'],)).fetchone()
+    conn.close()
+    if user is None or user['username'] != session.get('username'):
+        session.clear()
+    return None
+
+
 def login_required(f):
     # Decorator that redirects to login if user is not authenticated
     @wraps(f)
