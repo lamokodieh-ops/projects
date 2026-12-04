@@ -23,6 +23,16 @@ test('a missed day ends the daily streak', () => {
   });
 });
 
+test('daily streak is the same east of UTC', () => {
+  // 19 Nov to 4 Dec 2026, built with UTC math so the test does not lean on the code it checks
+  const sixteenDays = Array.from({ length: 16 }, (_, i) => new Date(Date.UTC(2026, 11, 4 - i)).toISOString().slice(0, 10));
+  for (const tz of ['Europe/Paris', 'Asia/Kolkata']) {
+    inZone(tz, () => {
+      assert.equal(habitStreak(daily(sixteenDays), '2026-12-04'), 16, tz);
+    });
+  }
+});
+
 test('inactive habits have no streak', () => {
   assert.equal(habitStreak({ ...daily(['2026-12-04']), active: false }, '2026-12-04'), 0);
 });
