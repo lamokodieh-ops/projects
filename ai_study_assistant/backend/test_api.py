@@ -213,6 +213,26 @@ class ErrorResponseTests(ApiTestCase):
         self.assertNotIn("/srv/secret", resp.get_data(as_text=True))
 
 
+class RequestSizeTests(ApiTestCase):
+    def test_oversized_body_is_refused_before_it_is_read(self):
+        before = len(db.list_materials())
+        body = json.dumps({"title": "Huge", "text": "x" * (config.MAX_UPLOAD_BYTES + 2 * 1024 * 1024)})
+        resp = self.client.post("/api/materials", headers={**HEADERS, "Content-Type": "application/json"}, data=body)
+        self.assertEqual(resp.status_code, 413)
+        self.assertIn("error", resp.get_json())
+        self.assertEqual(len(db.list_materials()), before)
+
+    def test_file_just_over_the_limit_still_gets_the_upload_message(self):
+        resp = self.client.post(
+            "/api/materials",
+            headers=HEADERS,
+            content_type="multipart/form-data",
+            data={"file": (io.BytesIO(b"x" * (config.MAX_UPLOAD_BYTES + 1)), "big.txt")},
+        )
+        self.assertEqual(resp.status_code, 413)
+        self.assertIn("File too large", resp.get_json()["error"])
+
+
 def tiny_pdf(text: str) -> bytes:
     """A one-page PDF that shows `text`, with a correct cross-reference table."""
     stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()
