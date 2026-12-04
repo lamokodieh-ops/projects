@@ -233,6 +233,26 @@ class RequestSizeTests(ApiTestCase):
         self.assertIn("File too large", resp.get_json()["error"])
 
 
+class StreamErrorTests(ApiTestCase):
+    def test_stream_error_is_logged_and_kept_off_the_page(self):
+        material_id = self.add_material()["id"]
+
+        def failing_stream(messages, task="explain"):
+            yield "Partial "
+            raise RuntimeError("Incorrect API key provided: sk-proj-****abcd")
+
+        with mock.patch.object(llm, "stream_chat", side_effect=failing_stream), self.assertLogs(
+            APP.logger, level="ERROR"
+        ) as logs:
+            resp = self.client.post("/api/generate", headers=HEADERS, json={"material_id": material_id})
+            body = resp.get_data(as_text=True)  # the stream runs while it is read
+        name, data = sse_events(body)[-1]
+        self.assertEqual(name, "error")
+        self.assertTrue(data["error"])
+        self.assertNotIn("sk-proj", body)
+        self.assertIn("Incorrect API key", "\n".join(logs.output))
+
+
 def tiny_pdf(text: str) -> bytes:
     """A one-page PDF that shows `text`, with a correct cross-reference table."""
     stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()
