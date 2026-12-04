@@ -1,18 +1,30 @@
-/** Whether prices are live, or failing and showing the last good update. */
+/**
+ * Whether prices are live, paused or failing, with a button to pause them.
+ * Prices update every few seconds, so people need a way to stop that (WCAG 2.2.2).
+ */
 export default function LiveStatus({ live }) {
-  const { liveAt, failed } = live
+  const { liveAt, failed, paused, setPaused } = live
   const time = liveAt ? liveAt.toLocaleTimeString() : ''
+  const showFailure = failed && !paused
+
+  let state = 'is-live'
+  if (paused) state = 'is-paused'
+  else if (showFailure) state = 'is-failed'
 
   return (
     <div className="live-status">
-      <p className={`live-pill ${failed ? 'is-failed' : 'is-live'}`}>
+      <p className={`live-pill ${state}`}>
         <i aria-hidden="true" />
-        {!failed && `Live${time ? ` · ${time}` : ''}`}
+        {paused && 'Paused'}
+        {!paused && !showFailure && `Live${time ? ` · ${time}` : ''}`}
         {/* Announced once when refreshes start failing, not on every tick. */}
         <span role="status">
-          {failed && (time ? `Prices from ${time}. Retrying.` : 'Prices not loaded. Retrying.')}
+          {showFailure && (time ? `Prices from ${time}. Retrying.` : 'Prices not loaded. Retrying.')}
         </span>
       </p>
+      <button type="button" className="live-toggle" onClick={() => setPaused(!paused)}>
+        {paused ? 'Resume' : 'Pause'}
+      </button>
     </div>
   )
 }
