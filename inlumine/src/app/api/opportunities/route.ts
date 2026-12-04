@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, requirePermission } from "@/lib/api-auth";
 import { errorResponse } from "@/lib/api-errors";
+import { DEPARTMENTS } from "@/lib/utils";
 
 export async function GET() {
   const { error, user } = await requireAuth();
@@ -23,9 +24,10 @@ const postSchema = z.object({
   type: z.enum(["JOB", "INTERNSHIP", "MENTORSHIP", "EVENT"]),
   title: z.string().min(3).max(200),
   description: z.string().min(10).max(5000),
-  company: z.string().optional(),
-  location: z.string().optional(),
-  department: z.string().optional(),
+  company: z.string().max(200).optional(),
+  location: z.string().max(200).optional(),
+  // An empty department means the opportunity is open to every department
+  department: z.union([z.enum(DEPARTMENTS), z.literal("")]).optional(),
 });
 
 export async function POST(req: Request) {

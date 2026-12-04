@@ -6,9 +6,10 @@ import { requireAuth } from "@/lib/api-auth";
 import { errorResponse } from "@/lib/api-errors";
 import { createNotification } from "@/lib/utils";
 
+// Same limits as register. bcrypt only reads the first 72 bytes anyway.
 const schema = z.object({
-  current: z.string().min(1),
-  next: z.string().min(8),
+  current: z.string().min(1).max(100),
+  next: z.string().min(8).max(100),
 });
 
 export async function PATCH(req: Request) {
