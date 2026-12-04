@@ -37,5 +37,49 @@ class OpenAIEmbeddingBatchTests(unittest.TestCase):
         self.assertEqual(vectors, [[float(i)] for i in range(len(texts))])
 
 
+def sentence(i: int) -> str:
+    return f"Sentence {i} says one short thing about how cells turn glucose into energy."
+
+
+class ChunkBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        from rag.ingest import chunk_text
+
+        self.chunk_text = chunk_text
+        self.text = " ".join(sentence(i) for i in range(60))
+
+    def test_chunks_end_at_a_sentence_and_start_on_one(self):
+        chunks = self.chunk_text(self.text)
+        self.assertGreater(len(chunks), 3)
+        for chunk in chunks:
+            self.assertTrue(chunk.startswith("Sentence "), chunk[:40])
+            self.assertTrue(chunk.endswith("energy."), chunk[-40:])
+
+    def test_chunks_stay_within_the_size_and_cover_every_sentence(self):
+        chunks = self.chunk_text(self.text)
+        self.assertTrue(all(len(chunk) <= CHUNK_SIZE for chunk in chunks))
+        for i in range(60):
+            self.assertTrue(any(sentence(i) in chunk for chunk in chunks), i)
+
+    def test_paragraph_breaks_win_over_sentence_ends(self):
+        paragraphs = [" ".join(f"Point {p}.{j} is short." for j in range(15)) for p in range(6)]
+        text = "\n\n".join(paragraphs)
+        chunks = self.chunk_text(text)
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks[:-1]:
+            after = text[text.index(chunk) + len(chunk):]
+            self.assertTrue(after.startswith("\n\n"), chunk[-40:])
+
+    def test_text_with_no_spaces_is_still_cut(self):
+        chunks = self.chunk_text("x" * 2500)
+        self.assertGreaterEqual(len(chunks), 3)
+        self.assertTrue(all(0 < len(chunk) <= CHUNK_SIZE for chunk in chunks))
+
+    def test_empty_and_short_text(self):
+        self.assertEqual(self.chunk_text(""), [])
+        self.assertEqual(self.chunk_text("  \n\n  "), [])
+        self.assertEqual(self.chunk_text("One line of notes."), ["One line of notes."])
+
+
 if __name__ == "__main__":
     unittest.main()
