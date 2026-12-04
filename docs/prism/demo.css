@@ -1,0 +1,120 @@
+/* The made-up careers page (from Prism's own store fixture, docs/store/fixtures/apply.html) and the demo's Prism card. */
+:root {
+  --ink: #1d2433; --muted: #566073; --line: #dfe3ea; --brand: #c8431f; --bg: #f6f7f9; --field: #ffffff; --field-line: #b9c1cd;
+  /* Prism's own colours (ui/glass.css) */
+  --p-ink: #111527; --p-ink-2: rgba(17, 21, 39, .68); --p-glass: rgba(255, 255, 255, .86); --p-stroke: rgba(16, 24, 40, .12);
+  --p-accent: #3451e6; --p-accent-ink: #fff; --p-tint: rgba(52, 81, 230, .10); --p-ok: #168a4a; --p-warn: #a45708;
+  --p-shadow: 0 24px 60px rgba(20, 28, 60, .18), 0 2px 4px rgba(20, 28, 60, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-ink: #edeff7; --p-ink-2: rgba(237, 239, 247, .70); --p-glass: rgba(24, 27, 40, .88); --p-stroke: rgba(255, 255, 255, .14);
+    --p-accent: #8a9bff; --p-accent-ink: #0b0d15; --p-tint: rgba(138, 155, 255, .16); --p-ok: #5fd08f; --p-warn: #f0b35a;
+    --p-shadow: 0 24px 60px rgba(0, 0, 0, .5), 0 2px 4px rgba(0, 0, 0, .4);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #3451e6; outline-offset: 2px; }
+
+.skip { position: absolute; left: -9999px; top: 8px; background: #111527; color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* the line that says this is a demo */
+.demo-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 28px; background: #111527; color: #e9ecf6; font-size: 14px; }
+.demo-note p { margin: 0; flex: 1 1 320px; }
+.demo-note a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+
+/* Acme Robotics (made up) */
+.site { background: #fff; border-bottom: 1px solid var(--line); }
+.site__bar { max-width: 1120px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; gap: 12px; }
+.site__logo { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 800; }
+.site__bar b { font-size: 17px; }
+.site__bar nav { margin-left: auto; color: var(--muted); font-size: 14px; display: flex; gap: 22px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 26px 28px 120px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: sticky; top: 16px; }
+.job h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+.job__meta { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.job h2 { font-size: 14px; color: var(--muted); margin: 16px 0 6px; }
+.job ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.job li { margin: 4px 0; }
+
+.form { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; }
+.form h2 { font-size: 18px; margin: 0 0 4px; }
+.form__sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.req { color: var(--brand); }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+legend { font-weight: 700; font-size: 15px; margin-bottom: 10px; padding: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+label { font-size: 14px; font-weight: 600; }
+input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--field); border: 1px solid var(--field-line); border-radius: 8px; padding: 8px 10px; width: 100%;
+}
+textarea { min-height: 78px; resize: vertical; }
+.upload { border: 1px dashed var(--field-line); border-radius: 8px; padding: 8px 10px; font-size: 14px; color: var(--muted); }
+.upload input { font-size: 13px; max-width: 100%; }
+.hint { font-size: 12.5px; color: var(--muted); }
+.submit { margin-top: 4px; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 11px 22px; font: inherit; font-weight: 650; cursor: pointer; }
+.form__sent { min-height: 1.5em; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+
+/* the Prism card */
+.prism {
+  position: fixed; right: 20px; bottom: 20px; z-index: 5; width: 340px; max-height: calc(100vh - 40px); overflow: auto;
+  background: var(--p-glass); color: var(--p-ink); border: 1px solid var(--p-stroke); border-radius: 18px; box-shadow: var(--p-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); padding: 14px 16px 16px;
+}
+.prism__head { display: flex; align-items: center; gap: 9px; }
+.prism__head img { border-radius: 7px; }
+.prism__head h2 { margin: 0; font-size: 17px; }
+.prism__badge { font-size: 12px; font-weight: 600; color: var(--p-accent); background: var(--p-tint); border-radius: 999px; padding: 2px 9px; }
+.prism__fold { margin-left: auto; font: inherit; font-size: 13px; color: var(--p-ink-2); background: none; border: 0; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.prism__lede { margin: 10px 0 12px; font-size: 14px; color: var(--p-ink-2); }
+.prism__mode { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 13px; color: var(--p-ink-2); }
+.prism__mode span { margin-right: 4px; }
+.prism__mode button { font: inherit; font-size: 13px; font-weight: 600; color: var(--p-ink); background: transparent; border: 1px solid var(--p-stroke); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.prism__mode button[aria-pressed="true"] { background: var(--p-tint); border-color: var(--p-accent); color: var(--p-accent); }
+.prism__actions { display: flex; gap: 8px; }
+.prism__fill, .prism__undo { font: inherit; font-weight: 650; border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+.prism__fill { flex: 1; background: var(--p-accent); color: var(--p-accent-ink); border: 0; }
+.prism__undo { background: transparent; color: var(--p-ink); border: 1px solid var(--p-stroke); }
+.prism__fill:disabled, .prism__undo:disabled { opacity: .55; cursor: default; }
+.prism__status { margin: 12px 0 0; font-size: 14px; font-weight: 600; }
+.prism__left h3 { margin: 12px 0 6px; font-size: 13px; color: var(--p-warn); }
+.prism__left ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.prism__left li { display: grid; gap: 2px; font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--p-tint); }
+.prism__left .q { font-weight: 600; }
+.prism__left .n { color: var(--p-ink-2); }
+.prism__note { margin: 8px 0 0; font-size: 13px; color: var(--p-ink-2); }
+.prism__who { margin: 12px 0 0; font-size: 13px; color: var(--p-ink-2); }
+.prism__links { margin: 8px 0 0; display: flex; gap: 14px; font-size: 13px; font-weight: 600; }
+.prism__links a { color: var(--p-accent); text-underline-offset: 3px; }
+
+/* on a wide screen the card gets its own column, so it never covers the form */
+@media (min-width: 1180px) {
+  .page { margin-left: max(0px, calc((100vw - 1120px - 380px) / 2)); margin-right: 380px; grid-template-columns: 280px minmax(0, 1fr); }
+  .site__bar { margin-left: max(0px, calc((100vw - 1120px - 380px) / 2)); margin-right: 380px; }
+  .prism { top: 126px; bottom: auto; right: 24px; max-height: calc(100vh - 146px); }
+}
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 300px; }
+  .job { position: static; }
+  .site__bar, .demo-note { padding-left: 16px; padding-right: 16px; }
+  .site__bar nav { display: none; }
+  .prism { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 42vh; padding: 12px 14px 14px; }
+  .prism__lede, .prism__who { display: none; }
+  .prism__mode { margin-top: 10px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .form { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prism__fill { transition: filter .15s ease; }
+  .prism__fill:hover:not(:disabled) { filter: brightness(1.08); }
+}
+@media print { .prism, .demo-note { display: none; } }

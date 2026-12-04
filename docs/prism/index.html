@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism demo: Software Engineering Intern at Acme Robotics</title>
+  <meta name="description" content="Watch Prism, a Chrome extension, fill a made-up job application from a made-up applicant's profile. Prism's real code runs on this page.">
+  <meta property="og:title" content="Prism demo">
+  <meta property="og:description" content="Watch Prism fill a made-up job application from a made-up profile.">
+  <meta property="og:image" content="https://lamokodieh-ops.github.io/projects/previews/prism.webp">
+  <link rel="icon" href="prism-icon.png" type="image/png">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#prism">Skip to the Prism card</a>
+
+  <aside class="demo-note" aria-label="About this demo">
+    <p><strong>A demo of Prism</strong>, a Chrome extension I built. Acme Robotics and its job are made up, and nothing on this page is sent anywhere.</p>
+    <a href="/projects/">All my projects</a>
+  </aside>
+
+  <header class="site">
+    <div class="site__bar">
+      <span class="site__logo" aria-hidden="true">A</span>
+      <b>Acme Robotics</b>
+      <nav aria-label="Acme Robotics (made up)"><span>Teams</span><span>Students</span><span>Life at Acme</span></nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <aside class="job" aria-labelledby="job-title">
+      <h1 id="job-title">Software Engineering Intern, Summer 2027</h1>
+      <p class="job__meta">Chicago, IL · Hybrid · 12 weeks</p>
+      <h2>About the role</h2>
+      <ul>
+        <li>Build tools that plan routes for our warehouse robots.</li>
+        <li>Ship code to production with a mentor from week two.</li>
+        <li>Present your project to the robotics team in August.</li>
+      </ul>
+      <h2>You have</h2>
+      <ul>
+        <li>Coursework in data structures and algorithms</li>
+        <li>Experience with Python, Java or C++</li>
+        <li>Graduation between December 2027 and June 2029</li>
+      </ul>
+    </aside>
+
+    <form id="application" class="form" novalidate>
+      <h2>Apply for this job</h2>
+      <p class="form__sub">Fields marked <span class="req">*</span> are required.</p>
+
+      <fieldset>
+        <legend>Personal information</legend>
+        <div class="grid">
+          <div class="field"><label for="first_name">First name <span class="req">*</span></label><input id="first_name" name="first_name" type="text" autocomplete="off"></div>
+          <div class="field"><label for="last_name">Last name <span class="req">*</span></label><input id="last_name" name="last_name" type="text" autocomplete="off"></div>
+          <div class="field"><label for="preferred_name">Preferred name</label><input id="preferred_name" name="preferred_name" type="text" autocomplete="off"></div>
+          <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="off"></div>
+          <div class="field"><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="off"></div>
+          <div class="field"><label for="city">City <span class="req">*</span></label><input id="city" name="city" type="text" autocomplete="off"></div>
+          <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" type="url" autocomplete="off"></div>
+          <div class="field"><label for="github">GitHub</label><input id="github" name="github" type="url" autocomplete="off"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Education</legend>
+        <div class="grid">
+          <div class="field"><label for="school">School <span class="req">*</span></label><input id="school" name="school" type="text" autocomplete="off"></div>
+          <div class="field"><label for="degree">Degree <span class="req">*</span></label>
+            <select id="degree" name="degree"><option value="">Select…</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Other</option></select></div>
+          <div class="field"><label for="major">Major <span class="req">*</span></label><input id="major" name="major" type="text" autocomplete="off"></div>
+          <div class="field"><label for="gpa">GPA</label>
+            <select id="gpa" name="gpa"><option value="">Select…</option><option>3.9 - 4.0</option><option>3.7 - 3.89</option><option>3.5 - 3.69</option><option>Below 3.5</option></select></div>
+          <div class="field"><label for="grad_month">Graduation month <span class="req">*</span></label>
+            <select id="grad_month" name="grad_month"><option value="">Select…</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+          <div class="field"><label for="grad_year">Graduation year <span class="req">*</span></label>
+            <select id="grad_year" name="grad_year"><option value="">Select…</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Documents</legend>
+        <div class="grid">
+          <div class="field"><label for="resume">Resume <span class="req">*</span></label><div class="upload"><input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx"></div></div>
+          <div class="field"><label for="cover">Cover letter</label><div class="upload"><input id="cover" name="cover" type="file" accept=".pdf,.doc,.docx"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Work authorization</legend>
+        <div class="grid">
+          <div class="field wide"><label for="authorized">Are you legally authorized to work in the United States? <span class="req">*</span></label>
+            <select id="authorized" name="authorized"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+          <div class="field wide"><label for="sponsorship">Will you now or in the future require visa sponsorship to work in the United States? <span class="req">*</span></label>
+            <select id="sponsorship" name="sponsorship"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>A few questions</legend>
+        <div class="grid">
+          <div class="field wide"><label for="why">Why do you want to intern at Acme Robotics? <span class="req">*</span></label><textarea id="why" name="why" maxlength="1200"></textarea><span class="hint">Up to 200 words.</span></div>
+          <div class="field wide"><label for="project">Tell us about a project you are proud of. <span class="req">*</span></label><textarea id="project" name="project" maxlength="1200"></textarea></div>
+          <div class="field"><label for="hear">How did you hear about us?</label>
+            <select id="hear" name="hear"><option value="">Select…</option><option>LinkedIn</option><option>Career fair</option><option>Friend or colleague</option><option>Handshake</option><option>Other</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Voluntary self-identification</legend>
+        <p class="form__sub">Answering is up to you, and it won't affect your application.</p>
+        <div class="grid">
+          <div class="field"><label for="gender">Gender</label>
+            <select id="gender" name="gender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Decline to self-identify</option></select></div>
+          <div class="field"><label for="hispanic">Are you Hispanic or Latino?</label>
+            <select id="hispanic" name="hispanic"><option value="">Select…</option><option>Yes</option><option>No</option><option>Decline to self-identify</option></select></div>
+          <div class="field"><label for="veteran">Veteran status</label>
+            <select id="veteran" name="veteran"><option value="">Select…</option><option>I am a protected veteran</option><option>I am not a protected veteran</option><option>I don't wish to answer</option></select></div>
+          <div class="field"><label for="disability">Disability status</label>
+            <select id="disability" name="disability"><option value="">Select…</option><option>Yes, I have a disability</option><option>No, I do not have a disability</option><option>I don't wish to answer</option></select></div>
+        </div>
+      </fieldset>
+
+      <button class="submit" type="submit">Submit application</button>
+      <p class="form__sent" id="sent" role="status"></p>
+    </form>
+  </main>
+
+  <section class="prism" id="prism" aria-labelledby="prism-title">
+    <div class="prism__head">
+      <img src="prism-icon.png" alt="" width="28" height="28">
+      <h2 id="prism-title">Prism</h2>
+      <span class="prism__badge">Demo</span>
+      <button class="prism__fold" id="prismFold" type="button" aria-expanded="true" aria-controls="prismBody">Hide</button>
+    </div>
+    <div class="prism__body" id="prismBody">
+      <p class="prism__lede">Press Fill and Prism fills this application from a made-up applicant's profile.</p>
+      <div class="prism__mode" role="group" aria-labelledby="prism-mode-label">
+        <span id="prism-mode-label">Which resume</span>
+        <button type="button" data-mode="tech" aria-pressed="true">Tech</button>
+        <button type="button" data-mode="finance" aria-pressed="false">Finance</button>
+      </div>
+      <div class="prism__actions">
+        <button class="prism__fill" id="prismFill" type="button">Fill this form</button>
+        <button class="prism__undo" id="prismUndo" type="button" disabled>Undo</button>
+      </div>
+      <p class="prism__status" id="prismStatus" role="status" aria-live="polite">Nothing filled yet.</p>
+      <div class="prism__left" id="prismLeft" hidden>
+        <h3>Left for you</h3>
+        <ul id="prismLeftList"></ul>
+        <p class="prism__note" id="prismEssays" hidden>In Chrome, Prism drafts essay answers with Claude or a model on your own computer. You check them before you send.</p>
+      </div>
+      <p class="prism__who">Jordan Ellis-Marlowe is made up, and so is everything Prism fills here.</p>
+      <p class="prism__links"><a href="https://github.com/lamokodieh-ops/projects/tree/main/prism#readme">How Prism works</a> <a href="https://github.com/lamokodieh-ops/projects/tree/main/prism">Source</a></p>
+    </div>
+  </section>
+
+  <script src="shim.js"></script>
+  <script src="profile.js"></script>
+  <script src="prism/lib/util.js"></script>
+  <script src="prism/lib/mapper.js"></script>
+  <script src="prism/data/standardAnswers.js"></script>
+  <script src="prism/data/coverLetters.js"></script>
+  <script src="prism/lib/docx.js"></script>
+  <script src="prism/lib/keywords.js"></script>
+  <script src="prism/lib/brain.js"></script>
+  <script src="prism/content.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

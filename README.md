@@ -14,6 +14,7 @@ Portfolio of software projects by [lamokodieh-ops](https://github.com/lamokodieh
 | [Quirkly — Personality-aware Habits](./quirkly) | React + Vite + Router | `npm install && npm run dev` | [Live demo](https://lamokodieh-ops.github.io/projects/quirkly/) (seeded demo) |
 | [Kairos — Personal Event Tracker](./event_management_system) | C terminal app | `make && ./event_manager` | [Browser CLI demo](https://lamokodieh-ops.github.io/projects/event_manager/) |
 | [Merit — Course & GPA Tracker](./merit) | C++17 terminal app | `make && ./merit` | [Browser CLI demo](https://lamokodieh-ops.github.io/projects/merit/) |
+| [Prism (Job Application Autofill)](./prism) | Chrome extension, plain JavaScript | Load the `prism` folder in `chrome://extensions` · `npm test` | [Live demo](https://lamokodieh-ops.github.io/projects/prism/) (its real code on a made-up form) |
 
 ## Clone
 
@@ -41,6 +42,7 @@ https://lamokodieh-ops.github.io/projects/
 | Fortis | `cd wealth_platform/frontend && npm run build:gallery` |
 | Cortex | `cd ai_study_assistant/frontend && npm run build:gallery` |
 | Quirkly | `cd quirkly && npm run build:gallery` |
+| Prism | copy the page scripts again (see [`docs/prism/README.md`](./docs/prism/README.md)) |
 
 Then commit the updated `docs/<name>` folder and push.
 
