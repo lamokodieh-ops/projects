@@ -118,6 +118,29 @@ class AddMealTests(FeedMeTestCase):
         self.assertIn("Pick a date.", response.get_data(as_text=True))
 
 
+class HistoryTests(FeedMeTestCase):
+    def test_older_meals_are_one_click_away_and_the_total_is_right(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        user_id = conn.execute("SELECT id FROM users").fetchone()[0]
+        conn.executemany("INSERT INTO meals (user_id, meal_type, meal_name, meal_date) VALUES (?, 'lunch', ?, ?)",
+                         [(user_id, f"Meal {i}", (date.today() - timedelta(days=i)).isoformat()) for i in range(250)])
+        conn.commit()
+        conn.close()
+        first = self.client.get("/history").get_data(as_text=True)
+        self.assertIn("250 meals, newest day first.", first)
+        self.assertNotIn(">Meal 249<", first)
+        self.assertIn('href="/history?page=2"', first)
+        second = self.client.get("/history?page=2").get_data(as_text=True)
+        self.assertIn(">Meal 249<", second)
+        self.assertNotIn(">Meal 0<", second)
+        self.assertIn('href="/history?page=1"', second)
+
+    def test_a_page_past_the_end_shows_the_last_page(self):
+        self.add(meal_name="Only soup")
+        self.assertIn(">Only soup<", self.client.get("/history?page=9").get_data(as_text=True))
+        self.assertIn(">Only soup<", self.client.get("/history?page=nope").get_data(as_text=True))
+
+
 class FavoritesTests(FeedMeTestCase):
     def test_counts_every_time_a_favorite_was_planned(self):
         # Plan it again from Favorites makes a new meal that isn't hearted. It still counts.
