@@ -18,4 +18,4 @@ test: $(TARGET)
 	sh ./test.sh
 
 clean:
-	rm -f $(TARGET) $(TARGET).exe credentials.bin events.bin
+	rm -f $(TARGET) $(TARGET).exe credentials.bin events.bin credentials.bin.tmp events.bin.tmp

@@ -230,6 +230,33 @@ run order2 "${LOGIN}2\nParty\n2026 3 3\nbirthday\nedited\nParty\n4\nold\n4\nnew\
 near order2 "Events in category 'old':" 'Event date: 2026-01-01'
 near order2 "Events in category 'new':" 'No events found'
 
+# A save that cannot be written keeps the last saved events and says so
+events savefail normal
+mkdir "$WORK/savefail/events.bin.tmp"
+run savefail "${LOGIN}1\n2026 12 25\nholiday\nfamily\nDinner\n0\n"
+count savefail 'Could not save database' 2
+same savefail events.bin "$WORK/normal/events.bin"
+exited savefail 1
+
+# A new account that cannot be saved is not reported as made
+mkdir -p "$WORK/credfail/credentials.bin.tmp"
+run credfail "$LOGIN"
+saw credfail 'Could not access credentials'
+not_saw credfail 'Account created.'
+
+# The same on a full disk, where the file opens but nothing can be written to it.
+# A file size limit of 0 stands in for the full disk, where the shell supports one.
+if (ulimit -f 0) 2>/dev/null; then
+    events fulldisk normal
+    printf "${LOGIN}4\nfamily\n0\n" > "$WORK/fulldisk/in.txt"
+    # The output goes through a pipe, which the limit does not cover
+    (cd "$WORK/fulldisk" && trap '' XFSZ && ulimit -f 0 && "$KAIROS" < in.txt 2>&1; echo "exit code $?") \
+        | cat > "$WORK/fulldisk/out.txt"
+    saw fulldisk 'Could not save database'
+    saw fulldisk 'exit code 1'
+    same fulldisk events.bin "$WORK/normal/events.bin"
+fi
+
 # ---------------------------------------------------------------------------
 # Messages
 # ---------------------------------------------------------------------------
