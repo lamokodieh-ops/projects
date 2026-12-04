@@ -4,10 +4,13 @@
  */
 
 #include <iostream>
+#include <sstream>
 #include <string>
-#include <limits>
+#include <optional>
+#include <stdexcept>
 #include <iomanip>
 #include <cctype>
+#include <cmath>
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -29,13 +32,81 @@ const std::string DATA_FILE = "merit_data.txt";
 // ============================================================================
 // UTILITY FUNCTIONS - Input Handling
 // ============================================================================
+//
+// Every prompt reads one whole line. Text typed at one prompt then never spills
+// into the next one, and "4.5" or "2x" is refused instead of being read as a
+// number with the rest left behind for the next question.
 
 /**
- * @brief Clear the input buffer to prevent input issues
+ * @brief Thrown when there is no more input to read
+ *
+ * That happens after Ctrl+D (Ctrl+Z then Enter on Windows), or at the end of a
+ * file piped in. main() catches it and closes Merit, because asking again would
+ * print the same prompt forever.
  */
-void clearInputBuffer() {
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+struct InputEnded : std::runtime_error {
+    InputEnded() : std::runtime_error("input ended") {}
+};
+
+/**
+ * @brief Read one whole line typed by the user
+ * @return The line, without its line ending
+ * @throws InputEnded if there is no more input
+ */
+std::string readLine() {
+    std::string line;
+    if (!std::getline(std::cin, line)) {
+        throw InputEnded();
+    }
+    return line;
+}
+
+/**
+ * @brief Remove spaces, tabs and line-ending characters from both ends
+ * @param text Text to trim
+ * @return Trimmed text, which may be empty
+ */
+std::string trim(const std::string& text) {
+    const size_t start = text.find_first_not_of(" \t\r\n");
+    if (start == std::string::npos) {
+        return "";
+    }
+    const size_t end = text.find_last_not_of(" \t\r\n");
+    return text.substr(start, end - start + 1);
+}
+
+/**
+ * @brief Read a line as one whole number
+ * Spaces around the number are fine. "4.5", "2x" or a number too big for an
+ * int all fail.
+ * @param text The line typed by the user
+ * @return The number, or no value if the line is not exactly one whole number
+ */
+std::optional<int> parseInt(const std::string& text) {
+    std::istringstream stream(text);
+    int value = 0;
+    if (!(stream >> value) || !(stream >> std::ws).eof()) {
+        return std::nullopt;
+    }
+    return value;
+}
+
+/**
+ * @brief Read a line as one number, such as "85" or "92.5"
+ * Spaces around the number are fine. Extra text, "nan" and "inf" all fail.
+ * @param text The line typed by the user
+ * @return The number, or no value if the line is not exactly one number
+ */
+std::optional<double> parseDouble(const std::string& text) {
+    std::istringstream stream(text);
+    double value = 0.0;
+    if (!(stream >> value) || !(stream >> std::ws).eof() || !std::isfinite(value)) {
+        return std::nullopt;
+    }
+    if (value == 0.0) {
+        value = 0.0;  // "-0" becomes plain 0, so it never prints as "-0.00"
+    }
+    return value;
 }
 
 /**
@@ -46,16 +117,14 @@ void clearInputBuffer() {
  * @return Valid integer within the specified range
  */
 int getIntInput(const std::string& prompt, int minVal, int maxVal) {
-    int value;
     while (true) {
         std::cout << prompt;
-        if (std::cin >> value && value >= minVal && value <= maxVal) {
-            clearInputBuffer();
-            return value;
+        const std::optional<int> value = parseInt(readLine());
+        if (value && *value >= minVal && *value <= maxVal) {
+            return *value;
         }
-        std::cout << "  Invalid input. Please enter a number between " 
+        std::cout << "  Invalid input. Please enter a number between "
                   << minVal << " and " << maxVal << ".\n";
-        clearInputBuffer();
     }
 }
 
@@ -67,44 +136,29 @@ int getIntInput(const std::string& prompt, int minVal, int maxVal) {
  * @return Valid double value
  */
 double getDoubleInput(const std::string& prompt, double minVal = 0.0, bool allowZero = true) {
-    double value;
     while (true) {
         std::cout << prompt;
-        if (std::cin >> value) {
-            if (value > minVal || (allowZero && value == 0)) {
-                clearInputBuffer();
-                return value;
-            }
+        const std::optional<double> value = parseDouble(readLine());
+        if (value && (*value > minVal || (allowZero && *value == 0))) {
+            return *value;
         }
         std::cout << "  Invalid input. Please enter a valid number";
         if (!allowZero) {
             std::cout << " greater than " << minVal;
         }
         std::cout << ".\n";
-        clearInputBuffer();
     }
 }
 
 /**
  * @brief Get a non-empty string input from the user
  * @param prompt Message to display
- * @return Non-empty string
+ * @return Non-empty string, without spaces at either end
  */
 std::string getStringInput(const std::string& prompt) {
-    std::string value;
     while (true) {
         std::cout << prompt;
-        std::getline(std::cin, value);
-        
-        // Trim whitespace
-        size_t start = value.find_first_not_of(" \t\n\r");
-        if (start != std::string::npos) {
-            size_t end = value.find_last_not_of(" \t\n\r");
-            value = value.substr(start, end - start + 1);
-        } else {
-            value = "";
-        }
-        
+        const std::string value = trim(readLine());
         if (!value.empty()) {
             return value;
         }
@@ -131,26 +185,29 @@ std::string getNameInput(const std::string& prompt) {
  * @return true for yes, false for no
  */
 bool getConfirmation(const std::string& prompt) {
-    char response;
     while (true) {
         std::cout << prompt << " (y/n): ";
-        std::cin >> response;
-        clearInputBuffer();
-        
-        response = std::tolower(response);
-        if (response == 'y') return true;
-        if (response == 'n') return false;
-        
+        const std::string answer = trim(readLine());
+
+        // Only the first letter counts, so "yes" and "No" work too. The cast to
+        // unsigned char keeps std::tolower defined for letters outside ASCII.
+        if (!answer.empty()) {
+            const int first = std::tolower(static_cast<unsigned char>(answer[0]));
+            if (first == 'y') return true;
+            if (first == 'n') return false;
+        }
+
         std::cout << "  Please enter 'y' for yes or 'n' for no.\n";
     }
 }
 
 /**
  * @brief Pause and wait for user to press Enter
+ * Reads the whole line, so anything typed here cannot reach the next prompt.
  */
 void pauseForUser() {
     std::cout << "\n  Press Enter to continue...";
-    std::cin.get();
+    readLine();
 }
 
 /**
@@ -401,8 +458,7 @@ void editGrade(Course& course) {
     // Assignment name
     std::cout << "  Current name: " << oldGrade.getAssignmentName() << "\n";
     std::cout << "  New name (or Enter to keep): ";
-    std::string newName;
-    std::getline(std::cin, newName);
+    std::string newName = readLine();
     if (newName.empty()) newName = oldGrade.getAssignmentName();
     
     // Score earned
@@ -488,9 +544,8 @@ void editCourseDetails(Course& course, GradeManager& manager) {
     
     // Edit name
     std::cout << "  Enter new name (or Enter to keep current): ";
-    std::string newName;
-    std::getline(std::cin, newName);
-    
+    std::string newName = readLine();
+
     if (!newName.empty() && newName != course.getCourseName()) {
         if (newName.find('|') != std::string::npos) {
             std::cout << "  Error: Names cannot contain '|'.\n";
@@ -696,8 +751,19 @@ int main() {
         std::cout << "\n  Welcome. No saved data yet. Add a course to begin.\n";
     }
 
-    pauseForUser();
-    handleMainMenu(manager);
+    try {
+        pauseForUser();
+        handleMainMenu(manager);
+    } catch (const InputEnded&) {
+        // Nothing more can be typed (Ctrl+D, or the end of a piped file), so close
+        // instead of asking again forever. Merit only saves when the user says so,
+        // so mention any changes that were not saved.
+        std::cout << "\n\n  Input ended, so Merit is closing.\n";
+        if (manager.hasUnsavedChanges()) {
+            std::cout << "  Changes since the last save were not saved.\n";
+        }
+        std::cout << "\n";
+    }
     return 0;
 }
 

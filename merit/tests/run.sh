@@ -3,7 +3,9 @@
 #
 # Each tests/cases/NAME.in is typed into Merit, one line per Enter, in a fresh
 # folder. What Merit prints must match NAME.out exactly, it must print nothing
-# to stderr, and it must exit with status 0. Optional files for a case:
+# to stderr, and it must exit with status 0. The session then runs again with
+# its input cut after each line, and wherever input ends Merit must say so
+# once and exit with status 0. Optional files for a case:
 #   NAME.data   a save file, copied to merit_data.txt before the run
 #   NAME.saved  what merit_data.txt must hold after the run
 #   NAME.csv    what export.csv must hold after the run
@@ -70,6 +72,25 @@ for input in "$HERE"/cases/*.in; do
     if [ -f "$HERE/cases/$name.csv" ]; then
         same "$HERE/cases/$name.csv" "$dir/export.csv" "$name: export.csv" || ok=0
     fi
+
+    # Replay with the input cut after each line, as if the user pressed Ctrl+D there
+    total=$(( $(wc -l < "$input") ))
+    cut=0
+    while [ $cut -lt $total ]; do
+        head -n $cut "$input" > "$WORK/cut.in"
+        rm -rf "$dir/cut"
+        mkdir -p "$dir/cut"
+        [ -f "$HERE/cases/$name.data" ] && cp "$HERE/cases/$name.data" "$dir/cut/merit_data.txt"
+        run_session "$WORK/cut.in" "$dir/cut"
+        ended=$(grep -c "Input ended, so Merit is closing." "$dir/cut/stdout.txt")
+        if [ "$(cat "$dir/cut/status.txt")" != 0 ] || [ -s "$dir/cut/stderr.txt" ] || [ "$ended" != 1 ]; then
+            echo "FAIL $name: input ending after line $cut"
+            tail -n 4 "$dir/cut/stdout.txt"
+            ok=0
+            break
+        fi
+        cut=$((cut + 1))
+    done
 
     if [ $ok = 1 ]; then
         pass=$((pass + 1))
