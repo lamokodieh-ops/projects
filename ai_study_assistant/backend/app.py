@@ -1,7 +1,9 @@
+import json
 import os
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from werkzeug.exceptions import HTTPException
 
 from config import SECRET_KEY, api_key_matches, cors_origins, ensure_dirs, is_public_api_path
 from db import init_db
@@ -28,6 +30,19 @@ def create_app() -> Flask:
     )
     app.register_blueprint(materials_bp)
     app.register_blueprint(generate_bp)
+
+    @app.errorhandler(HTTPException)
+    def json_error(err: HTTPException):
+        # The API speaks JSON, so its errors do too: no HTML error pages, no internals.
+        # Unexpected exceptions reach here as a 500 after Flask has logged them.
+        if err.code == 500:
+            message = "Something went wrong. Try again."
+        else:
+            message = err.name
+        response = err.get_response()  # keeps the status and headers such as Allow
+        response.data = json.dumps({"error": message})
+        response.content_type = "application/json"
+        return response
 
     @app.before_request
     def require_api_key():

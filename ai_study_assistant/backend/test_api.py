@@ -191,6 +191,28 @@ class MalformedInputTests(ApiTestCase):
         self.assertIn("score", graded.get_json())
 
 
+class ErrorResponseTests(ApiTestCase):
+    def test_unknown_route_answers_in_json(self):
+        resp = self.client.get("/api/nope", headers=HEADERS)
+        self.assertEqual(resp.status_code, 404)
+        self.assertEqual(resp.get_json(), {"error": "Not Found"})
+
+    def test_wrong_method_answers_in_json_and_keeps_allow_header(self):
+        resp = self.client.get("/api/generate", headers=HEADERS)
+        self.assertEqual(resp.status_code, 405)
+        self.assertIn("error", resp.get_json())
+        self.assertIn("POST", resp.headers.get("Allow", ""))
+
+    def test_unexpected_error_is_logged_and_answered_in_json(self):
+        with mock.patch("routes.materials.list_materials", side_effect=RuntimeError("disk at /srv/secret")), self.assertLogs(
+            APP.logger, level="ERROR"
+        ):
+            resp = self.client.get("/api/materials", headers=HEADERS)
+        self.assertEqual(resp.status_code, 500)
+        self.assertEqual(resp.get_json(), {"error": "Something went wrong. Try again."})
+        self.assertNotIn("/srv/secret", resp.get_data(as_text=True))
+
+
 def tiny_pdf(text: str) -> bytes:
     """A one-page PDF that shows `text`, with a correct cross-reference table."""
     stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()
