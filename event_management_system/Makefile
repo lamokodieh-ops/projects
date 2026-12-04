@@ -1,4 +1,8 @@
-CC ?= gcc
+# make already sets CC to cc, so "CC ?= gcc" alone never applied. Use gcc unless another
+# compiler is named (make CC=clang). MinGW on Windows may not have a cc command.
+ifeq ($(origin CC),default)
+CC = gcc
+endif
 CFLAGS ?= -Wall -Wextra -std=c11
 TARGET = event_manager
 SRC = event_manager.c
