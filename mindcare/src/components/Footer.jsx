@@ -67,7 +67,7 @@ const Footer = () => {
 
         <div className="border-t border-white/15 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-stone-300 text-sm font-light space-y-4 md:space-y-0">
-            <p>&copy; {new Date().getFullYear()} MindCare. All rights reserved.</p>
+            <p>MindCare is a made-up practice, built as a portfolio project by Leonard Amo-Kodieh.</p>
           </div>
         </div>
       </div>
