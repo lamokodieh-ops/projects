@@ -9,6 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { api, formatPct, formatUsd } from '../api'
+import { netWorthAxis } from '../format'
 import LiveStatus from '../components/LiveStatus'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
@@ -98,6 +99,7 @@ export default function Dashboard() {
   }, [pieData])
 
   const chartData = chartMode === 'live' && live.intraday.length > 1 ? live.intraday : history
+  const axis = useMemo(() => netWorthAxis(chartData.map((p) => p.total_value)), [chartData])
 
   if (error) return <p className="error">{error}</p>
   if (!summary) return <p style={{ color: 'var(--muted)' }}>Loading portfolio…</p>
@@ -169,9 +171,10 @@ export default function Dashboard() {
                 <XAxis dataKey="label" tick={{ fill: '#9aaba4', fontSize: 11 }} interval="preserveStartEnd" />
                 <YAxis
                   tick={{ fill: '#9aaba4', fontSize: 11 }}
-                  tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
-                  width={48}
-                  domain={['auto', 'auto']}
+                  tickFormatter={axis.format}
+                  ticks={axis.ticks}
+                  domain={axis.domain}
+                  width={60}
                 />
                 <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'rgba(232, 238, 233, 0.35)', strokeWidth: 1 }} />
                 <Area
