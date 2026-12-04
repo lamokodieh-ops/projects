@@ -1,0 +1,146 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Welcome. No saved data yet. Add a course to begin.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Statistics, Part "A"' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Art, Design' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Statistics, Part "A" (3 credits, 0 grades)
+2. Art, Design (2 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Statistics, Part "A"
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Essay "Draft", v2: 7.00/10.00 (70.00%)
+
+  Press Enter to continue...
+Course: Statistics, Part "A"
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice:   Enter CSV filename: 
+  ✓ Data exported to export.csv successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  You have unsaved changes.
+  Do you want to save before exiting? (y/n):   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+
