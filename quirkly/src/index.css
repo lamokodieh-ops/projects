@@ -10,7 +10,8 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
   --shadow-soft: 0 20px 48px rgba(0, 0, 0, 0.28);
-  --focus-ring: 0 0 0 3px rgba(255, 107, 74, 0.4);
+  /* A solid accent ring with a small gap, so focus shows on any background, primary buttons included */
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
   --max-w: 1120px;
   --nav-h: 64px;
   --hero-overlay: linear-gradient(135deg, rgba(18, 20, 26, 0.92) 0%, rgba(18, 20, 26, 0.72) 55%, rgba(255, 107, 74, 0.18) 100%);
@@ -46,7 +47,8 @@
   --surface-2: #f7f8fb;
   --text: #1c2430;
   --muted: #5c6678;
-  --accent: #e2553a;
+  /* Dark enough for white button text and for links on the light backgrounds (4.5:1) */
+  --accent: #b83f27;
   --accent-dim: #c44730;
   --accent-glow: rgba(226, 85, 58, 0.14);
   --accent-text: #b23d24;
@@ -56,7 +58,6 @@
   --chart-2: #2f8f9a;
   --chart-3: #c9a227;
   --on-accent: #fff8f5;
-  --focus-ring: 0 0 0 3px rgba(226, 85, 58, 0.35);
   --hero-wash: radial-gradient(ellipse 70% 55% at 75% 15%, rgba(226, 85, 58, 0.16), transparent 55%),
     radial-gradient(ellipse 50% 40% at 5% 90%, rgba(47, 143, 154, 0.12), transparent 50%),
     linear-gradient(180deg, #eef1f5 0%, #e6ebf2 100%);
@@ -80,7 +81,6 @@
   --chart-2: #5ec8c0;
   --chart-3: #ff6b4a;
   --on-accent: #1a1608;
-  --focus-ring: 0 0 0 3px rgba(255, 200, 87, 0.4);
   --hero-wash: radial-gradient(ellipse 75% 55% at 80% 10%, rgba(255, 200, 87, 0.2), transparent 50%),
     radial-gradient(ellipse 55% 45% at 0% 100%, rgba(94, 200, 192, 0.14), transparent 50%),
     linear-gradient(180deg, #0d1c1a 0%, #10211e 100%);
@@ -117,13 +117,21 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links inside a sentence need more than color to stand out from the text around them */
+p a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [role='tab']:focus-visible {
-  outline: none;
+  /* Transparent, not none: Windows high contrast mode drops box-shadow but draws this outline */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
 }
