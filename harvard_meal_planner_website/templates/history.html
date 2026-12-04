@@ -49,7 +49,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
                 </button>
                 <a class="btn btn-quiet plan-again" href="{{ url_for('add_meal', meal_name=meal['meal_name'], meal_type=meal['meal_type']) }}"
-                   title="Add this meal again" aria-label="Plan {{ meal['meal_name'] }} again">
+                   title="Add this meal again" aria-label="Plan again: {{ meal['meal_name'] }}">
                     <svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg><span class="btn-text">Plan again</span>
                 </a>
                 <form method="POST" action="{{ url_for('delete_meal', meal_id=meal['id']) }}" data-confirm="Delete {{ meal['meal_name'] }}? This can't be undone.">

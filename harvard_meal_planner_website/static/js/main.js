@@ -313,7 +313,11 @@ const HudsMenu = {
         this.root.querySelectorAll('.station').forEach(station => {
             const boxes = [...station.querySelectorAll('.meal-checkbox')];
             const btn = station.querySelector('.select-all-btn');
-            if (btn) btn.textContent = boxes.length && boxes.every(b => b.checked) ? 'Clear all' : 'Select all';
+            if (!btn) return;
+            // The spoken name has to change with the visible one
+            const label = boxes.length && boxes.every(b => b.checked) ? 'Clear all' : 'Select all';
+            btn.textContent = label;
+            btn.setAttribute('aria-label', `${label} in ${btn.dataset.station}`);
         });
     },
 

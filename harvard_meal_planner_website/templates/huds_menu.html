@@ -69,7 +69,7 @@
     <section class="station meal-section" aria-labelledby="station-{{ loop.index }}">
         <div class="station__head">
             <h2 id="station-{{ loop.index }}">{{ station.name }}</h2>
-            <button type="button" class="btn btn-quiet select-all-btn" aria-label="Select all in {{ station.name }}">Select all</button>
+            <button type="button" class="btn btn-quiet select-all-btn" data-station="{{ station.name }}" aria-label="Select all in {{ station.name }}">Select all</button>
         </div>
         <ul class="menu-list">
             {% for name in station['items'] %}

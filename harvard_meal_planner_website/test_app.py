@@ -135,6 +135,11 @@ class HistoryTests(FeedMeTestCase):
         self.assertNotIn(">Meal 0<", second)
         self.assertIn('href="/history?page=1"', second)
 
+    def test_plan_again_is_named_with_its_visible_words(self):
+        # Voice control users say what they see ("Plan again"), so the name starts with it
+        self.add(meal_name="Only soup")
+        self.assertIn('aria-label="Plan again: Only soup"', self.client.get("/history").get_data(as_text=True))
+
     def test_a_page_past_the_end_shows_the_last_page(self):
         self.add(meal_name="Only soup")
         self.assertIn(">Only soup<", self.client.get("/history?page=9").get_data(as_text=True))
