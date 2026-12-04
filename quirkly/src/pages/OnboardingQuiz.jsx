@@ -280,10 +280,14 @@ function Phase3({ q, setQ, titleRef }) {
         value={q.scheduleOutline}
         onChange={(e) => setQ({ ...q, scheduleOutline: e.target.value })}
       />
-      <p className="muted">Routine style preference</p>
-      <div className="row">
+      <p className="muted" id="routine-label">
+        Routine style preference
+      </p>
+      <div className="row" role="radiogroup" aria-labelledby="routine-label">
         <button
           type="button"
+          role="radio"
+          aria-checked={q.routineStyle === 'structure'}
           className={`chip ${q.routineStyle === 'structure' ? 'chip--on' : ''}`}
           onClick={() => setQ({ ...q, routineStyle: 'structure' })}
         >
@@ -291,18 +295,24 @@ function Phase3({ q, setQ, titleRef }) {
         </button>
         <button
           type="button"
+          role="radio"
+          aria-checked={q.routineStyle === 'flexibility'}
           className={`chip ${q.routineStyle === 'flexibility' ? 'chip--on' : ''}`}
           onClick={() => setQ({ ...q, routineStyle: 'flexibility' })}
         >
           Flexibility
         </button>
       </div>
-      <p className="muted">When is your energy peak?</p>
-      <div className="row">
+      <p className="muted" id="energy-label">
+        When is your energy peak?
+      </p>
+      <div className="row" role="radiogroup" aria-labelledby="energy-label">
         {['morning', 'afternoon', 'evening'].map((p) => (
           <button
             key={p}
             type="button"
+            role="radio"
+            aria-checked={q.energyPeak === p}
             className={`chip ${q.energyPeak === p ? 'chip--on' : ''}`}
             onClick={() => setQ({ ...q, energyPeak: p })}
           >
@@ -310,10 +320,14 @@ function Phase3({ q, setQ, titleRef }) {
           </button>
         ))}
       </div>
-      <p className="muted">Preferred accountability style</p>
-      <div className="row">
+      <p className="muted" id="accountability-label">
+        Preferred accountability style
+      </p>
+      <div className="row" role="radiogroup" aria-labelledby="accountability-label">
         <button
           type="button"
+          role="radio"
+          aria-checked={q.accountability === 'gentle'}
           className={`chip ${q.accountability === 'gentle' ? 'chip--on' : ''}`}
           onClick={() => setQ({ ...q, accountability: 'gentle' })}
         >
@@ -321,6 +335,8 @@ function Phase3({ q, setQ, titleRef }) {
         </button>
         <button
           type="button"
+          role="radio"
+          aria-checked={q.accountability === 'strict'}
           className={`chip ${q.accountability === 'strict' ? 'chip--on' : ''}`}
           onClick={() => setQ({ ...q, accountability: 'strict' })}
         >
@@ -335,9 +351,12 @@ function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip, titleRef }) 
   return (
     <div className="stack-lg">
       <h1 className="step-title" ref={titleRef} tabIndex={-1}>Your first habits</h1>
-      <p className="muted">Specific habits to track (add one at a time)</p>
+      <p className="muted">
+        <label htmlFor="habit-idea">Specific habits to track (add one at a time)</label>
+      </p>
       <div className="row">
         <input
+          id="habit-idea"
           className="field__input"
           style={{ flex: 1, minWidth: '160px' }}
           placeholder="For example: Read 10 pages"
