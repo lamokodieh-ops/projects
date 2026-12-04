@@ -3,25 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="A command line app in C for birthdays and anniversaries. You make an account, add events, and it tells you what's coming up in the next 30 days." />
+  <meta name="description" content="A command line app in C for birthdays and anniversaries. You make an account, add events, and look them up by category, by date, or from last month to next month." />
   <title>Kairos, in your browser</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/cli.css" />
-  <style>:root { --accent: #6ecf9a; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
+  <style>
+    :root { --accent: #6ecf9a; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .out .hint { color: var(--dim); font-style: italic; }
+    #screen:focus-visible { outline-offset: -3px; }
+  </style>
 </head>
 <body>
   <main class="cli">
     <section class="cli__about" aria-labelledby="title">
       <a class="back" href="../">All projects</a>
       <h1 id="title">Kairos</h1>
-      <p class="lede">A command line app in C for birthdays and anniversaries. You make an account, add events, and it tells you what's coming up in the next 30 days.</p>
-      <p class="note">This copy of the menus runs in your browser, and your events stay in this browser.</p>
+      <p class="lede">A command line app in C for birthdays and anniversaries. You make an account, add events, and look them up by category, by date, or from last month to next month.</p>
+      <p class="note">This copy runs the same menus and messages as the C program, in your browser. Your events stay in this browser.</p>
       <h2>Try it</h2>
       <ol class="steps">
-          <li><span>Make an account. Any username and password work.</span></li>
-          <li><span>Type <kbd>1</kbd> to add an event. It asks for the name, type, category and date.</span></li>
-          <li><span>Type <kbd>2</kbd> to see everything, or <kbd>6</kbd> for the next 30 days.</span></li>
+          <li><span>Make an account with any username and password. Like the real program, Kairos then closes, so press Enter to start it again and log in.</span></li>
+          <li><span>Type <kbd>1</kbd> to add an event. It asks for the date, then the type, category and name.</span></li>
+          <li><span>Type <kbd>4</kbd> to list a category, or <kbd>6</kbd> to see last month to next month.</span></li>
       </ol>
       <h2>Built with</h2>
       <dl class="facts">
@@ -37,7 +42,7 @@
     </section>
     <section class="term" aria-label="Kairos terminal">
       <div class="term__bar" aria-hidden="true"><span class="term__dot"></span><span class="term__dot"></span><span class="term__dot"></span><span class="term__title">kairos</span></div>
-      <div class="term__screen" id="screen">
+      <div class="term__screen" id="screen" tabindex="0" role="region" aria-label="Kairos output">
         <div class="out" id="out" role="log" aria-live="polite"></div>
       </div>
       <form class="term__prompt" id="form">
@@ -49,239 +54,357 @@
     </section>
   </main>
   <script>
+    // A copy of event_manager.c that runs in the browser. Each function below matches the C function
+    // of the same name, with the same questions, checks and messages. localStorage stands in for the
+    // two save files, credentials.bin and events.bin.
     const KEY_USER = 'ems_demo_user'
     const KEY_EVENTS = 'ems_demo_events'
+    const TEXT_MAX = 19 // char name[20] and the other text fields hold 19 characters plus the end marker
+    const TITLE = 'Kairos: Personal Event Tracker'
+    const MENU = '\n\n' + TITLE + '\n1. Add event\n2. Edit event\n3. Delete event\n4. Display events by category\n' +
+      '5. Display events by date\n6. Display recent and upcoming events\n0. Save and Exit\n'
+
     const out = document.getElementById('out')
+    const screen = document.getElementById('screen')
     const form = document.getElementById('form')
     const input = document.getElementById('input')
 
-    let mode = 'boot' // boot | login_user | login_pass | create_user | create_pass | menu | add_* | ...
-    let draft = {}
-    let buffer = []
+    let events = [] // newest first, like the linked list in the C program
+    let running = false // true while the program runs, false once it has exited
+    let waiting = null // hands the next typed line to the question that is waiting for it
+    let secret = false // the question waiting now is a password
 
-    function loadUser() {
-      try { return JSON.parse(localStorage.getItem(KEY_USER) || 'null') } catch { return null }
-    }
-    function saveUser(u) { localStorage.setItem(KEY_USER, JSON.stringify(u)) }
-    function loadEvents() {
-      try { return JSON.parse(localStorage.getItem(KEY_EVENTS) || '[]') } catch { return [] }
-    }
-    function saveEvents(e) { localStorage.setItem(KEY_EVENTS, JSON.stringify(e)) }
+    // ----- The terminal window -----
 
     // Each line becomes its own row, coloured by what it is: menu items, questions, results
-    const screen = document.getElementById('screen')
     function kind(t) {
-      if (t.startsWith('> ')) return 'echo'
-      if (/^[=\-]{3,}/.test(t) && /[A-Za-z]/.test(t)) return 'head'
-      if (/^[=\-]{3,}$/.test(t.trim())) return 'rule'
-      if (/^\d+\.\s/.test(t)) return 'item'
-      if (/(saved|successful|created|deleted|added|removed|updated)/i.test(t)) return 'ok'
-      if (/(invalid|not found|no account|cannot|unsaved|empty|\(no |\(none|\[!\])/i.test(t)) return 'warn'
-      if (/(:|\?|\(y\/n\)|\.\.\.)\s*$/.test(t)) return 'ask'
+      if (t.startsWith('> ') || t.startsWith('$ ')) return 'echo'
+      if (t === TITLE) return 'head'
+      if (/^\d\. /.test(t)) return 'item'
+      if (/^(Event added|Event updated|Event deleted|Account created)/.test(t)) return 'ok'
+      if (/^(Invalid command|Event not found|No events found|Too long|Please type|That is not a real date|Incorrect username|Error|Could not|Kairos has not changed)/.test(t)) return 'warn'
+      if (/:\s*$/.test(t)) return 'ask'
       return ''
     }
-    function line(t) {
+    function line(t, k) {
       const row = document.createElement('div')
-      const k = kind(t)
       row.className = 'l' + (k ? ' ' + k : '')
       if (k === 'item') {
         const m = t.match(/^(\d+\.)(.*)$/)
         const n = document.createElement('span'); n.className = 'n'; n.textContent = m[1]
         row.append(n, document.createTextNode(m[2]))
       } else if (k === 'echo') {
-        const c = document.createElement('span'); c.className = 'caret'; c.textContent = '> '
+        const c = document.createElement('span'); c.className = 'caret'; c.textContent = t.slice(0, 2)
         row.append(c, document.createTextNode(t.slice(2)))
       } else {
         row.textContent = t
       }
       return row
     }
-    function print(text = '') {
-      buffer.push(text)
-      out.appendChild(line(text))
+    function print(text, k = kind(text)) {
+      out.appendChild(line(text, k))
       screen.scrollTop = screen.scrollHeight
     }
-    function clear() { buffer = []; out.replaceChildren() }
 
-    function showMenu() {
-      mode = 'menu'
+    // say() works like printf: text after the last \n stays on the current line until more arrives
+    let partial = ''
+    function say(text) {
+      const lines = (partial + text).split('\n')
+      partial = lines.pop()
+      lines.forEach((l) => print(l))
+    }
+    function flush() {
+      if (partial) print(partial)
+      partial = ''
+    }
+
+    // Waits for the next line typed into the box, like reading from stdin
+    function nextLine(isSecret = false) {
+      flush()
+      secret = isSecret
+      input.type = isSecret ? 'password' : 'text'
+      return new Promise((resolve) => { waiting = resolve })
+    }
+
+    // ----- Reading answers, as read_line, ask_text and ask_date do -----
+
+    const encoder = new TextEncoder()
+    const bytes = (s) => encoder.encode(s).length
+    // read_line drops spaces at both ends of each answer
+    const trim = (s) => s.replace(/^[ \t\n\v\f\r]+|[ \t\n\v\f\r]+$/g, '')
+    // Text read from a save file is cut to fit its field
+    function clip(s) {
+      let kept = ''
+      for (const ch of s) {
+        if (bytes(kept + ch) > TEXT_MAX) break
+        kept += ch
+      }
+      return kept
+    }
+
+    async function ask_text(question, isSecret = false) {
+      for (;;) {
+        say(question)
+        const text = trim(await nextLine(isSecret))
+        if (bytes(text) > TEXT_MAX) say('Too long. Use up to ' + TEXT_MAX + ' characters.\n')
+        else if (text === '') say('Please type something.\n')
+        else return text
+      }
+    }
+
+    function is_real_date(year, month, day) {
+      const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+      if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1) return false
+      const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
+      return day <= (month === 2 && leap ? 29 : days[month - 1])
+    }
+
+    // Three whole numbers, as YYYY MM DD or YYYY-MM-DD (one dash or slash may sit between them)
+    function parse_date(text) {
+      if (bytes(text) > 63) return null // char line[64] in ask_date
+      const parts = []
+      let rest = text
+      for (let i = 0; i < 3; i++) {
+        if (i > 0 && (rest[0] === '-' || rest[0] === '/')) rest = rest.slice(1)
+        const m = /^[ \t\n\v\f\r]*([+-]?\d+)/.exec(rest) // what strtol accepts
+        if (!m) return null
+        parts.push(Number(m[1]))
+        rest = rest.slice(m[0].length)
+      }
+      const [year, month, day] = parts
+      return rest === '' && is_real_date(year, month, day) ? { year, month, day } : null
+    }
+
+    async function ask_date(question) {
+      for (;;) {
+        say(question)
+        const date = parse_date(trim(await nextLine()))
+        if (date) return date
+        say('That is not a real date. Use YYYY MM DD, for example 2001 03 14.\n')
+      }
+    }
+
+    // The menu takes one whole number from 0 to 6, and anything else is an invalid command
+    function parse_choice(raw) {
+      const text = trim(raw)
+      if (bytes(text) > 31 || !/^[+-]?\d+$/.test(text)) return -1 // char line[32] in main
+      const n = Number(text)
+      return n >= 0 && n <= 6 ? n : -1
+    }
+
+    // ----- The save files -----
+
+    // Like load_credentials: none saved, a damaged save, or the account
+    function load_credentials() {
+      let raw = null
+      try { raw = localStorage.getItem(KEY_USER) } catch {}
+      if (raw === null) return { found: false }
+      try {
+        const saved = JSON.parse(raw)
+        const user = { username: clip(String(saved.username ?? '')), password: clip(String(saved.password ?? '')) }
+        if (user.username && user.password) return { found: true, user }
+      } catch {}
+      say('\nCould not read credentials.bin. It may be damaged.\n')
+      return { found: false }
+    }
+
+    function save_credentials(user) {
+      try {
+        localStorage.setItem(KEY_USER, JSON.stringify(user))
+        return true
+      } catch {
+        say('\nError....\nCould not access credentials\n')
+        return false
+      }
+    }
+
+    // Like load_database: no saved events yet, a damaged save, or the events, newest first
+    function load_database() {
+      let raw = null
+      try { raw = localStorage.getItem(KEY_EVENTS) } catch {}
+      if (raw === null) {
+        say('No events yet...')
+        return true
+      }
+      try {
+        const saved = JSON.parse(raw)
+        if (Array.isArray(saved)) {
+          const whole = (n) => (Number.isInteger(n) ? n : 0)
+          events = saved.filter((e) => e && typeof e === 'object').map((e) => ({
+            year: whole(e.year), month: whole(e.month), day: whole(e.day),
+            type: clip(String(e.type ?? '')), category: clip(String(e.category ?? '')), name: clip(String(e.name ?? ''))
+          }))
+          return true
+        }
+      } catch {}
+      say('\nCould not read events.bin. It may be damaged.\n')
+      say('Kairos has not changed it. Move it to another folder to start again with no events.\n')
+      return false
+    }
+
+    // A failed save keeps what was saved before, as the temp file in the C program does
+    function save_database() {
+      try {
+        localStorage.setItem(KEY_EVENTS, JSON.stringify(events))
+        return true
+      } catch {
+        say('\nError....\nCould not save database\n')
+        return false
+      }
+    }
+
+    // ----- The program -----
+
+    async function authenticate() {
+      const saved = load_credentials()
+      if (!saved.found) {
+        say('\nSet up a new account\n')
+        const username = await ask_text('Enter a username: \n')
+        const password = await ask_text('Enter a password: \n', true)
+        if (!save_credentials({ username, password })) return false
+        say('Account created.\nRestart program to log in.\n')
+        return false
+      }
+      const username = await ask_text('Username: ')
+      const password = await ask_text('Password: ', true)
+      if (username === saved.user.username && password === saved.user.password) return true
+      say('Incorrect username or password.\n')
+      return false
+    }
+
+    const pad = (n, width) => String(n).padStart(width, '0')
+    const date_of = (e) => pad(e.year, 4) + '-' + pad(e.month, 2) + '-' + pad(e.day, 2)
+
+    async function add_event() {
+      const date = await ask_date('\nEnter year, month and day: ')
+      const type = await ask_text('\nEnter type of event(eg. birthday,anniversary etc.): ')
+      const category = await ask_text('\nEnter category of event(eg. family,friend etc.): ')
+      const name = await ask_text('\nEnter name of event: ')
+      events.unshift({ ...date, type, category, name })
+      say('\nEvent added.\n')
+    }
+
+    async function edit_event() {
+      const name = await ask_text('\nEnter the name of the event to edit: ')
+      const index = events.findIndex((e) => e.name === name)
+      if (index < 0) {
+        say('\nEvent not found.\n')
+        return
+      }
+      say("\nEditing event: '" + name + "'.\n")
+      const date = await ask_date('\nEnter new year, month, and day: ')
+      const type = await ask_text('\nEnter new type: ')
+      const category = await ask_text('\nEnter new category: ')
+      const newName = await ask_text('\nEnter new name: ')
+      events[index] = { ...date, type, category, name: newName }
+      say('\nEvent updated.\n')
+    }
+
+    async function delete_event() {
+      const name = await ask_text('\nEnter the name of the event to delete: ')
+      const index = events.findIndex((e) => e.name === name)
+      if (index < 0) {
+        say('Event not found.\n')
+        return
+      }
+      events.splice(index, 1)
+      say('Event deleted.\n')
+    }
+
+    async function display_by_category() {
+      const category = await ask_text('\nEnter category to display by:\n')
+      say("\nEvents in category '" + category + "':\n\n")
+      const found = events.filter((e) => e.category === category)
+      found.forEach((e) => say('Event date: ' + date_of(e) + '\nEvent name: ' + e.name + '\nEvent type: ' + e.type + '\n\n'))
+      if (!found.length) say('No events found\n')
+    }
+
+    async function display_by_date() {
+      const d = await ask_date('\nEnter date (YYYY MM DD): ')
+      say('\nEvents on ' + date_of(d) + ':\n\n')
+      const found = events.filter((e) => e.year === d.year && e.month === d.month && e.day === d.day)
+      found.forEach((e) => say('Event name: ' + e.name + '\nEvent type: ' + e.type + '\nEvent category: ' + e.category + '\n\n'))
+      if (!found.length) say('\nNo events found\n')
+    }
+
+    // Events in last month, this month or next month. Counting months from year 0 gives the same
+    // answer as the C program's three cases (January, December, and the months between)
+    function display_recent() {
+      const now = new Date()
+      const today = now.getFullYear() * 12 + now.getMonth()
+      say('\nRecent and upcoming events:\n\n')
+      const found = events.filter((e) => Math.abs(e.year * 12 + (e.month - 1) - today) <= 1)
+      found.forEach((e) => say('Event date: ' + date_of(e) + '\nEvent name: ' + e.name + '\nEvent type: ' + e.type + '\nEvent category: ' + e.category + '\n\n'))
+      if (!found.length) say('\nNo events found\n')
+    }
+
+    async function main() {
+      events = []
+      if (!(await authenticate())) {
+        say('\nExiting.....\n')
+        return
+      }
+      if (!load_database()) {
+        say('\nExiting.....\n')
+        return
+      }
+      let choice
+      do {
+        say(MENU)
+        say('Enter command: ')
+        choice = parse_choice(await nextLine())
+        switch (choice) {
+          case 1: await add_event(); save_database(); break
+          case 2: await edit_event(); save_database(); break
+          case 3: await delete_event(); save_database(); break
+          case 4: await display_by_category(); break
+          case 5: await display_by_date(); break
+          case 6: display_recent(); break
+          case 0: say('\nThanks for using Kairos.\nExiting...\n'); save_database(); break
+          default: say('\nInvalid command.\n')
+        }
+      } while (choice !== 0)
+    }
+
+    // Starts the program the way typing ./event_manager in a terminal does
+    async function run() {
+      running = true
+      input.placeholder = 'Type here and press Enter'
+      print('$ ./event_manager')
+      await main()
+      flush()
+      running = false
+      input.type = 'text'
+      input.placeholder = 'Press Enter to run Kairos again'
       print('')
-      print('===== KAIROS =====')
-      print('0. Exit')
-      print('1. Add event')
-      print('2. View all events')
-      print('3. Filter by category')
-      print('4. Filter by date')
-      print('5. Delete event')
-      print('6. Upcoming (next 30 days)')
-      print('')
-      print('Select option:')
-    }
-
-    function boot() {
-      clear()
-      print('Kairos — Personal Event Tracker (browser demo)')
-      print('--------------------------------------------')
-      const user = loadUser()
-      if (!user) {
-        print('No account found. Create one.')
-        print('Enter a username:')
-        mode = 'create_user'
-      } else {
-        print('Login required.')
-        print('Username:')
-        mode = 'login_user'
-      }
-    }
-
-    function addEventFlow(step, value) {
-      if (step === 'name') {
-        draft = { name: value }
-        print('Type (birthday/anniversary/other):')
-        mode = 'add_type'
-      } else if (step === 'type') {
-        draft.type = value || 'other'
-        print('Category (friend/family/work/other):')
-        mode = 'add_cat'
-      } else if (step === 'cat') {
-        draft.category = value || 'other'
-        print('Year (YYYY):')
-        mode = 'add_year'
-      } else if (step === 'year') {
-        draft.year = Number(value)
-        print('Month (1-12):')
-        mode = 'add_month'
-      } else if (step === 'month') {
-        draft.month = Number(value)
-        print('Day (1-31):')
-        mode = 'add_day'
-      } else if (step === 'day') {
-        draft.day = Number(value)
-        const events = loadEvents()
-        events.push({ ...draft, id: Date.now() })
-        saveEvents(events)
-        print(`Saved event: ${draft.name}`)
-        showMenu()
-      }
-    }
-
-    function handle(value) {
-      const v = value.trim()
-      print('> ' + (/pass/.test(mode) ? '•'.repeat(v.length) : v))
-
-      if (mode === 'create_user') {
-        draft = { username: v }
-        print('Enter a password:')
-        mode = 'create_pass'
-        return
-      }
-      if (mode === 'create_pass') {
-        saveUser({ username: draft.username, password: v })
-        print('Account created. Log in.')
-        print('Username:')
-        mode = 'login_user'
-        return
-      }
-      if (mode === 'login_user') {
-        draft = { username: v }
-        print('Password:')
-        mode = 'login_pass'
-        return
-      }
-      if (mode === 'login_pass') {
-        const user = loadUser()
-        if (user && user.username === draft.username && user.password === v) {
-          print('Login successful.')
-          showMenu()
-        } else {
-          print('Invalid credentials. Username:')
-          mode = 'login_user'
-        }
-        return
-      }
-
-      if (mode === 'menu') {
-        if (v === '0') { print('Goodbye.'); mode = 'done'; return }
-        if (v === '1') { print('Event name:'); mode = 'add_name'; return }
-        if (v === '2') {
-          const events = loadEvents()
-          if (!events.length) print('(no events)')
-          events.forEach((e, i) => print(`${i + 1}. ${e.year}-${e.month}-${e.day} | ${e.type} | ${e.category} | ${e.name}`))
-          showMenu(); return
-        }
-        if (v === '3') { print('Category to filter:'); mode = 'filter_cat'; return }
-        if (v === '4') { print('Date YYYY-M-D:'); mode = 'filter_date'; return }
-        if (v === '5') {
-          const events = loadEvents()
-          events.forEach((e, i) => print(`${i + 1}. ${e.name}`))
-          print('Number to delete:')
-          mode = 'delete'
-          return
-        }
-        if (v === '6') {
-          const now = new Date()
-          const soon = new Date(now); soon.setDate(soon.getDate() + 30)
-          const events = loadEvents().filter((e) => {
-            const d = new Date(e.year, e.month - 1, e.day)
-            return d >= now && d <= soon
-          })
-          if (!events.length) print('(none in next 30 days)')
-          events.forEach((e) => print(`${e.year}-${e.month}-${e.day} | ${e.name}`))
-          showMenu(); return
-        }
-        print('Invalid option.')
-        showMenu()
-        return
-      }
-
-      if (mode === 'add_name') return addEventFlow('name', v)
-      if (mode === 'add_type') return addEventFlow('type', v)
-      if (mode === 'add_cat') return addEventFlow('cat', v)
-      if (mode === 'add_year') return addEventFlow('year', v)
-      if (mode === 'add_month') return addEventFlow('month', v)
-      if (mode === 'add_day') return addEventFlow('day', v)
-
-      if (mode === 'filter_cat') {
-        loadEvents().filter((e) => e.category.toLowerCase() === v.toLowerCase())
-          .forEach((e) => print(`${e.year}-${e.month}-${e.day} | ${e.name}`))
-        showMenu(); return
-      }
-      if (mode === 'filter_date') {
-        const [y, m, d] = v.split(/[-/]/).map(Number)
-        loadEvents().filter((e) => e.year === y && e.month === m && e.day === d)
-          .forEach((e) => print(`${e.name} (${e.type})`))
-        showMenu(); return
-      }
-      if (mode === 'delete') {
-        const events = loadEvents()
-        const idx = Number(v) - 1
-        if (idx >= 0 && idx < events.length) {
-          print(`Deleted ${events[idx].name}`)
-          events.splice(idx, 1)
-          saveEvents(events)
-        } else print('Invalid number.')
-        showMenu()
-      }
+      print('Kairos has stopped. Press Enter to run it again.', 'hint')
     }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault()
-      if (mode === 'done') return
-      const v = input.value
+      const raw = input.value
       input.value = ''
-      handle(v)
-      input.type = /pass/.test(mode) ? 'password' : 'text'
+      if (waiting) {
+        // Show what was typed, like a terminal does, with passwords hidden
+        print('> ' + (secret ? '•'.repeat(raw.length) : raw), 'echo')
+        const resolve = waiting
+        waiting = null
+        resolve(raw)
+      } else if (!running) {
+        print('')
+        run()
+      }
       input.focus()
     })
 
-    // Click anywhere on the screen to type; Start over clears this demo's saved data
+    // Click anywhere on the screen to type. Start over clears this copy's saved account and events.
     screen.addEventListener('click', () => { if (!window.getSelection().toString()) input.focus() })
     document.getElementById('reset').addEventListener('click', () => {
-      try { ['ems_demo_user', 'ems_demo_events'].forEach((k) => localStorage.removeItem(k)) } catch (e) {}
+      try { [KEY_USER, KEY_EVENTS].forEach((k) => localStorage.removeItem(k)) } catch (e) {}
       location.reload()
     })
 
-    boot()
+    run()
     input.focus()
   </script>
 </body>
