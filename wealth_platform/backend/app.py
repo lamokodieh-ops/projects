@@ -211,7 +211,7 @@ def register_routes(app: Flask):
     @app.get("/api/auth/me")
     @jwt_required()
     def me():
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
         return jsonify({"user": user.to_dict()})
@@ -219,7 +219,7 @@ def register_routes(app: Flask):
     @app.get("/api/dashboard")
     @jwt_required()
     def dashboard():
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
 
@@ -243,7 +243,7 @@ def register_routes(app: Flask):
     @app.get("/api/trends")
     @jwt_required()
     def trends():
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
 
@@ -287,7 +287,7 @@ def register_routes(app: Flask):
     @jwt_required()
     def refresh_prices():
         """Live tick: refresh stale quotes (Yahoo mark-to-market, Polygon backup)."""
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
 
@@ -352,7 +352,7 @@ def register_routes(app: Flask):
     @app.post("/api/investments")
     @jwt_required()
     def create_investment():
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
         data = json_object(request.get_json(silent=True))
@@ -422,7 +422,7 @@ def register_routes(app: Flask):
     @app.delete("/api/investments/<int:inv_id>")
     @jwt_required()
     def delete_investment(inv_id):
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
         inv = Investment.query.filter_by(id=inv_id, user_id=user.id).first()
@@ -461,7 +461,7 @@ def register_routes(app: Flask):
     @app.post("/api/transactions")
     @jwt_required()
     def create_transaction():
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
         data = json_object(request.get_json(silent=True))
@@ -501,7 +501,7 @@ def register_routes(app: Flask):
     @app.delete("/api/transactions/<int:tx_id>")
     @jwt_required()
     def delete_transaction(tx_id):
-        user = User.query.get(int(get_jwt_identity()))
+        user = db.session.get(User, int(get_jwt_identity()))
         if not user:
             return jsonify({"error": "User not found."}), 404
         tx = Transaction.query.filter_by(id=tx_id, user_id=user.id).first()
