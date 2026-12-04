@@ -142,12 +142,18 @@ enum class NumberRule {
  * @brief Get a valid double input from the user
  * @param prompt Message to display
  * @param rule Whether 0 is allowed (negative numbers never are)
+ * @param current When given, a blank line keeps this value (used by Edit Grade)
  * @return Valid double value
  */
-double getDoubleInput(const std::string& prompt, NumberRule rule) {
+double getDoubleInput(const std::string& prompt, NumberRule rule,
+                      std::optional<double> current = std::nullopt) {
     while (true) {
         std::cout << prompt;
-        const std::optional<double> value = parseDouble(readLine());
+        const std::string line = trim(readLine());
+        if (line.empty() && current) {
+            return *current;
+        }
+        const std::optional<double> value = parseDouble(line);
         if (value && (*value > 0 || (rule == NumberRule::zeroOrMore && *value == 0))) {
             return *value;
         }
@@ -472,15 +478,18 @@ void editGrade(Course& course) {
     
     // Score earned
     std::cout << "  Current score earned: " << oldGrade.getScoreEarned() << "\n";
-    double newEarned = getDoubleInput("  New score earned: ", NumberRule::zeroOrMore);
+    double newEarned = getDoubleInput("  New score earned: ", NumberRule::zeroOrMore,
+                                      oldGrade.getScoreEarned());
     
     // Score possible
     std::cout << "  Current score possible: " << oldGrade.getScorePossible() << "\n";
-    double newPossible = getDoubleInput("  New score possible: ", NumberRule::aboveZero);
+    double newPossible = getDoubleInput("  New score possible: ", NumberRule::aboveZero,
+                                        oldGrade.getScorePossible());
     
     // Weight
     std::cout << "  Current weight: " << oldGrade.getWeight() << "\n";
-    double newWeight = getDoubleInput("  New weight: ", NumberRule::zeroOrMore);
+    double newWeight = getDoubleInput("  New weight: ", NumberRule::zeroOrMore,
+                                      oldGrade.getWeight());
     
     // Create and apply new grade
     Grade newGrade(newName, newEarned, newPossible, newWeight);
