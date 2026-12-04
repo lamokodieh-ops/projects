@@ -2,8 +2,9 @@
 
 {% block title %}Stats{% endblock %}
 
+{# n is an average such as 4.5: the label says it exactly, the icons round it #}
 {% macro stars(n) -%}
-<span class="stars" role="img" aria-label="{{ n }} of 5 stars">{% for i in range(1, 6) %}<svg class="{{ 'on' if i <= n }}" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}</span>
+<span class="stars" role="img" aria-label="{{ n }} of 5 stars">{% for i in range(1, 6) %}<svg class="{{ 'on' if i <= n|round }}" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}</span>
 {%- endmacro %}
 
 {% block content %}
@@ -100,7 +101,7 @@
             {% if top_rated %}
             <ol class="ranked">
                 {% for meal in top_rated %}
-                <li><span class="name">{{ meal['meal_name'] }}</span><span class="value">{{ stars(meal['rating']) }}<span class="num">{{ meal['times_eaten'] }}&times;</span></span></li>
+                <li><span class="name">{{ meal['meal_name'] }}</span><span class="value">{{ stars(meal['avg_rating']) }}<span class="num">{{ meal['times_rated'] }}&times;</span></span></li>
                 {% endfor %}
             </ol>
             {% else %}

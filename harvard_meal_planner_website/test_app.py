@@ -269,6 +269,24 @@ class StatsTests(FeedMeTestCase):
         for day in ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"):
             self.assertIn(f"<td>{day}</td>", page)
 
+    def test_ratings_are_averaged_and_unrated_meals_are_left_out(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        user_id = conn.execute("SELECT id FROM users").fetchone()[0]
+        eaten = [("Butter Chicken", r) for r in (5, 1, 1, 1)] + [("Soup", r) for r in (4, 0, 0, 0)]
+        conn.executemany("INSERT INTO meals (user_id, meal_type, meal_name, meal_date, rating, is_eaten) VALUES (?, 'dinner', ?, ?, ?, 1)",
+                         [(user_id, name, (date.today() - timedelta(days=i)).isoformat(), rating)
+                          for i, (name, rating) in enumerate(eaten)])
+        conn.commit()
+        conn.close()
+        page = self.client.get("/statistics").get_data(as_text=True)
+        rated, frequent = page.split('id="c-top"')[1].split('id="c-freq"')
+        # Soup averages 4 stars, Butter Chicken 2, so Soup is rated higher
+        self.assertLess(rated.index("Soup"), rated.index("Butter Chicken"))
+        self.assertIn('aria-label="2.0 of 5 stars"', rated)
+        # Three unrated bowls of soup don't drag its average down to 1
+        self.assertIn("4 times, 4.0 stars", frequent)
+        self.assertIn("4 times, 2.0 stars", frequent)
+
     def test_missing_pages_get_the_friendly_404(self):
         response = self.client.get("/no-such-page")
         self.assertEqual(response.status_code, 404)

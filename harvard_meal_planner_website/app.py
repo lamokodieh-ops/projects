@@ -773,24 +773,24 @@ def statistics():
     ''', (user_id,))
     meals_by_type = cursor.fetchall()
     
-    # Top rated meals (only eaten)
+    # Top rated meals (only eaten): the average of every rating, not whichever row SQLite picks
     cursor.execute('''
-        SELECT meal_name, rating, COUNT(*) as times_eaten
+        SELECT meal_name, ROUND(AVG(rating), 1) as avg_rating, COUNT(*) as times_rated
         FROM meals
         WHERE user_id = ? AND is_eaten = 1 AND rating > 0
         GROUP BY meal_name
-        ORDER BY rating DESC, times_eaten DESC
+        ORDER BY avg_rating DESC, times_rated DESC, meal_name
         LIMIT 10
     ''', (user_id,))
     top_rated = cursor.fetchall()
-    
-    # Most frequent meals (only eaten)
+
+    # Most frequent meals (only eaten). A rating of 0 means "not rated", so NULLIF leaves it out of the average.
     cursor.execute('''
-        SELECT meal_name, COUNT(*) as count, AVG(rating) as avg_rating
+        SELECT meal_name, COUNT(*) as count, AVG(NULLIF(rating, 0)) as avg_rating
         FROM meals
         WHERE user_id = ? AND is_eaten = 1
         GROUP BY meal_name
-        ORDER BY count DESC
+        ORDER BY count DESC, meal_name
         LIMIT 10
     ''', (user_id,))
     most_frequent = cursor.fetchall()
