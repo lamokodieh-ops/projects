@@ -129,24 +129,33 @@ int getIntInput(const std::string& prompt, int minVal, int maxVal) {
 }
 
 /**
+ * @brief Which numbers a prompt accepts
+ * Scores earned may be 0. Scores possible must be above 0, since they divide.
+ * Negative numbers are never valid.
+ */
+enum class NumberRule {
+    zeroOrMore,  ///< 0, 0.5, 85 ...
+    aboveZero    ///< 0.5, 85 ... but not 0
+};
+
+/**
  * @brief Get a valid double input from the user
  * @param prompt Message to display
- * @param minVal Minimum acceptable value
- * @param allowZero Whether zero is acceptable
+ * @param rule Whether 0 is allowed (negative numbers never are)
  * @return Valid double value
  */
-double getDoubleInput(const std::string& prompt, double minVal = 0.0, bool allowZero = true) {
+double getDoubleInput(const std::string& prompt, NumberRule rule) {
     while (true) {
         std::cout << prompt;
         const std::optional<double> value = parseDouble(readLine());
-        if (value && (*value > minVal || (allowZero && *value == 0))) {
+        if (value && (*value > 0 || (rule == NumberRule::zeroOrMore && *value == 0))) {
             return *value;
         }
-        std::cout << "  Invalid input. Please enter a valid number";
-        if (!allowZero) {
-            std::cout << " greater than " << minVal;
+        if (rule == NumberRule::zeroOrMore) {
+            std::cout << "  Invalid input. Please enter a number that is 0 or more.\n";
+        } else {
+            std::cout << "  Invalid input. Please enter a number greater than 0.\n";
         }
-        std::cout << ".\n";
     }
 }
 
@@ -395,15 +404,15 @@ void addGrade(Course& course) {
     std::string assignmentName = getNameInput("  Enter assignment name: ");
     
     // Get score earned
-    double scoreEarned = getDoubleInput("  Enter score earned: ", -1, true);
+    double scoreEarned = getDoubleInput("  Enter score earned: ", NumberRule::zeroOrMore);
     
     // Get score possible
-    double scorePossible = getDoubleInput("  Enter score possible: ", 0, false);
+    double scorePossible = getDoubleInput("  Enter score possible: ", NumberRule::aboveZero);
     
     // Ask about weight
     double weight = 1.0;
     if (getConfirmation("  Do you want to set a custom weight?")) {
-        weight = getDoubleInput("  Enter weight (e.g., 0.1 for 10%): ", 0, false);
+        weight = getDoubleInput("  Enter weight (e.g., 0.1 for 10%): ", NumberRule::aboveZero);
     }
     
     // Add the grade
@@ -463,15 +472,15 @@ void editGrade(Course& course) {
     
     // Score earned
     std::cout << "  Current score earned: " << oldGrade.getScoreEarned() << "\n";
-    double newEarned = getDoubleInput("  New score earned: ", -1, true);
+    double newEarned = getDoubleInput("  New score earned: ", NumberRule::zeroOrMore);
     
     // Score possible
     std::cout << "  Current score possible: " << oldGrade.getScorePossible() << "\n";
-    double newPossible = getDoubleInput("  New score possible: ", 0, false);
+    double newPossible = getDoubleInput("  New score possible: ", NumberRule::aboveZero);
     
     // Weight
     std::cout << "  Current weight: " << oldGrade.getWeight() << "\n";
-    double newWeight = getDoubleInput("  New weight: ", -0.001, true);
+    double newWeight = getDoubleInput("  New weight: ", NumberRule::zeroOrMore);
     
     // Create and apply new grade
     Grade newGrade(newName, newEarned, newPossible, newWeight);

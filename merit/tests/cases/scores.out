@@ -1,0 +1,162 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Welcome. No saved data yet. Add a course to begin.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Chemistry Lab' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Chemistry Lab (2 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Chemistry Lab
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Invalid input. Please enter a number that is 0 or more.
+  Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n):   Enter weight (e.g., 0.1 for 10%):   Invalid input. Please enter a number greater than 0.
+  Enter weight (e.g., 0.1 for 10%):   Invalid input. Please enter a number greater than 0.
+  Enter weight (e.g., 0.1 for 10%): 
+  ✓ Grade added successfully.
+    Lab 1: 0.00/10.00 (0.00%)
+
+  Press Enter to continue...
+Course: Chemistry Lab
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Edit Grade
+----------
+
+Grades:
+1. Lab 1: 0.00/10.00 (0.00%) [Weight: 0.50]
+
+  Enter grade number to edit (0 to cancel): 
+  Current grade: Lab 1 - 0.00/10.00 (Weight: 0.50)
+
+  Leave blank and press Enter to keep current value.
+
+  Current name: Lab 1
+  New name (or Enter to keep):   Current score earned: 0.00
+  New score earned:   Invalid input. Please enter a number that is 0 or more.
+  New score earned:   Current score possible: 10.00
+  New score possible:   Invalid input. Please enter a number greater than 0.
+  New score possible:   Current weight: 0.50
+  New weight:   Invalid input. Please enter a number that is 0 or more.
+  New weight: 
+  ✓ Grade updated successfully.
+
+  Press Enter to continue...
+Course: Chemistry Lab
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Course: Chemistry Lab
+Credit Hours: 2
+-------------------------
+
+Grades:
+1. Lab 1: 7.00/10.00 (70.00%) [Weight: 2.00]
+
+Course Summary
+--------------
+Course Average: 70.00%
+Letter Grade: C-
+GPA Points: 1.70
+(Using weighted calculation)
+
+  Press Enter to continue...
+Course: Chemistry Lab
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  You have unsaved changes.
+  Do you want to save before exiting? (y/n):   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+
