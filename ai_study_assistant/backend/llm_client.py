@@ -150,8 +150,8 @@ def _mock_placeholder(task: str) -> str:
     return (
         f"[Mock mode - {label} placeholder]\n\n"
         "Generated study content is disabled without an API key.\n\n"
-        "The Sources panel still shows the passages this app would ground on "
-        "(retrieval works in mock mode). Add OPENAI_API_KEY to backend/.env "
+        "The margin notes still show the passages an answer would use, "
+        "because retrieval works in mock mode. Add OPENAI_API_KEY to backend/.env "
         "and restart the server for live explanations, quizzes, and summaries."
     )
 
