@@ -112,6 +112,16 @@ class AddMealTests(FeedMeTestCase):
         self.assertIn('value="Late pizza"', page)
         self.assertEqual(self.meals(), [])
 
+    def test_focus_starts_on_the_first_field_with_an_error(self):
+        page = self.add(meal_type="", meal_name="").get_data(as_text=True)
+        first_radio = re.search(r'<input type="radio"[^>]*id="type-breakfast"[^>]*>', page).group(0)
+        self.assertIn('aria-describedby="meal_type-error"', first_radio)
+        self.assertIn("autofocus", first_radio)
+        self.assertEqual(page.count("autofocus"), 1)
+        page = self.add(meal_name="").get_data(as_text=True)
+        name_input = re.search(r'<input class="input" type="text" id="meal_name"[^>]*>', page).group(0)
+        self.assertIn("autofocus", name_input)
+
     def test_rejects_a_malformed_date(self):
         response = self.add(meal_date="next tuesday")
         self.assertEqual(response.status_code, 400)
