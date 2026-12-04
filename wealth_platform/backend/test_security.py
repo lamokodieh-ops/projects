@@ -35,6 +35,25 @@ class ResolveSecretTests(unittest.TestCase):
         env = {"FLASK_ENV": "production", "SECRET_KEY": "prod-secret-not-default"}
         self.assertEqual(resolve_secret(env, name="SECRET_KEY", default=DEV_SECRET_DEFAULT), "prod-secret-not-default")
 
+    def test_rejects_env_example_placeholders_in_production(self):
+        # Values copied straight from .env.example are public, so production must refuse them.
+        cases = {
+            "SECRET_KEY": ("change-me-to-a-long-random-string-32chars+", DEV_SECRET_DEFAULT),
+            "JWT_SECRET_KEY": ("change-me-jwt-secret-key-32chars-min", DEV_JWT_DEFAULT),
+        }
+        for name, (placeholder, default) in cases.items():
+            with self.subTest(name=name):
+                env = {"RENDER": "true", name: placeholder}
+                with self.assertRaises(RuntimeError):
+                    resolve_secret(env, name=name, default=default)
+
+    def test_placeholders_still_work_locally(self):
+        env = {"JWT_SECRET_KEY": "change-me-jwt-secret-key-32chars-min"}
+        self.assertEqual(
+            resolve_secret(env, name="JWT_SECRET_KEY", default=DEV_JWT_DEFAULT),
+            "change-me-jwt-secret-key-32chars-min",
+        )
+
 
 class CorsOriginTests(unittest.TestCase):
     def test_default_local_frontend_origins(self):
