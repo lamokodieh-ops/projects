@@ -696,19 +696,25 @@ def toggle_eaten(meal_id):
     conn.close()
     return redirect(request.referrer or url_for('dashboard'))
 
+HISTORY_PAGE_SIZE = 200
+
+
 @app.route('/history')
 @login_required
 def history():
-    # Every meal, newest day first (the template groups them by day)
+    # Every meal, newest day first, 200 to a page (?page=2 for older ones). The template groups them by day.
     user_id = session['user_id']
     conn = get_db()
+    total = conn.execute('SELECT COUNT(*) AS count FROM meals WHERE user_id = ?', (user_id,)).fetchone()['count']
+    pages = max(1, -(-total // HISTORY_PAGE_SIZE))   # ceiling division
+    page = min(max(request.args.get('page', 1, type=int), 1), pages)
     meals = conn.execute('''
         SELECT id, meal_type, meal_name, meal_date, description, is_favorite, is_eaten, rating, feedback
         FROM meals
         WHERE user_id = ?
         ORDER BY meal_date DESC, created_at DESC, id DESC
-        LIMIT 200
-    ''', (user_id,)).fetchall()
+        LIMIT ? OFFSET ?
+    ''', (user_id, HISTORY_PAGE_SIZE, (page - 1) * HISTORY_PAGE_SIZE)).fetchall()
     has_feedback = conn.execute(
         "SELECT 1 FROM meals WHERE user_id = ? AND feedback IS NOT NULL AND feedback != '' LIMIT 1",
         (user_id,)
@@ -722,7 +728,7 @@ def history():
             days.append({'date': meal['meal_date'], 'day': parse_meal_date(meal['meal_date']), 'meals': []})
         days[-1]['meals'].append(meal)
 
-    return render_template('history.html', days=days, total=len(meals), has_feedback=has_feedback)
+    return render_template('history.html', days=days, total=total, page=page, pages=pages, has_feedback=has_feedback)
 
 @app.route('/favorites')
 @login_required
