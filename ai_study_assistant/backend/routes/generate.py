@@ -17,7 +17,7 @@ from quiz import build_quiz_questions, grade_answer
 from rag.prompts import build_messages
 from rag.retrieve import retrieve_chunks
 from rag.store import store_exists
-from routes import json_object, text_field
+from routes.inputs import json_object, text_field
 
 generate_bp = Blueprint("generate", __name__)
 

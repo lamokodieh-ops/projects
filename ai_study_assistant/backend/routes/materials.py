@@ -10,7 +10,7 @@ from db import create_material, get_material, list_generations, list_materials
 from llm_client import llm
 from rag.ingest import chunk_text, extract_text_from_pdf, normalize_text
 from rag.store import MaterialStore
-from routes import json_object, text_field
+from routes.inputs import json_object, text_field
 
 materials_bp = Blueprint("materials", __name__)
 
