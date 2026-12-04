@@ -11,7 +11,10 @@ made-up applicant's profile, the same way the extension does in Chrome.
 - `profile.js` is Prism's made-up test profile (`prism/test/fixtures/seed.json` in the repo).
 - `demo.js` is the card on the right. It hands Prism the profile the way the extension's popup does
   (`window.__applyPilot.scanAndFill`), then lists what was filled and what was left.
-- The careers page is made up. It comes from Prism's own store fixture (`prism/docs/store/fixtures/apply.html`).
+- Kestrelwick Robotics is a made-up company, and its job is made up too. The page says so in three places: the note at the
+  top, a tag beside the company name, and a line under the job. Keep any company on this page made up, so the demo can't
+  be mistaken for a real company's application. The layout started from Prism's store fixture
+  (`prism/docs/store/fixtures/apply.html`).
 
 Essay questions are left empty here. In Chrome, Prism drafts them with Claude or a model on your own computer.
 

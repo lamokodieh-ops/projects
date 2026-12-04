@@ -1,4 +1,4 @@
-/* The made-up careers page (from Prism's own store fixture, docs/store/fixtures/apply.html) and the demo's Prism card. */
+/* The careers page of a made-up company (Kestrelwick Robotics) and the demo's Prism card. */
 :root {
   --ink: #1d2433; --muted: #566073; --line: #dfe3ea; --brand: #c8431f; --bg: #f6f7f9; --field: #ffffff; --field-line: #b9c1cd;
   /* Prism's own colours (ui/glass.css) */
@@ -27,12 +27,14 @@ a { color: inherit; }
 .demo-note p { margin: 0; flex: 1 1 320px; }
 .demo-note a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
 
-/* Acme Robotics (made up) */
+/* Kestrelwick Robotics: a made-up company */
 .site { background: #fff; border-bottom: 1px solid var(--line); }
 .site__bar { max-width: 1120px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; gap: 12px; }
 .site__logo { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 800; }
 .site__bar b { font-size: 17px; }
 .site__bar nav { margin-left: auto; color: var(--muted); font-size: 14px; display: flex; gap: 22px; }
+.site__fake { font-size: 12px; font-weight: 700; color: #7a2a12; background: #fde8df; border: 1px solid #f3c2ae; border-radius: 999px; padding: 2px 9px; }
+.job__fake { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 .page { max-width: 1120px; margin: 0 auto; padding: 26px 28px 120px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
 .job { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: sticky; top: 16px; }
