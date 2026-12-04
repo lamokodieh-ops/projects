@@ -159,7 +159,11 @@ export default function Investments() {
             {busy ? 'Saving…' : 'Buy / add'}
           </button>
         </form>
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
 
       <div className="panel">
@@ -200,7 +204,7 @@ export default function Investments() {
                   </td>
                   <td>
                     <button type="button" className="btn btn-danger" onClick={() => onSell(h.id)}>
-                      Sell
+                      Sell<span className="sr-only"> {h.symbol}</span>
                     </button>
                   </td>
                 </tr>

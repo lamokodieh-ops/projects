@@ -46,10 +46,11 @@ export default function Login() {
           </p>
           {notice && <p className="notice">{notice}</p>}
 
-          <div className="tabs">
+          <div className="tabs" role="group" aria-label="Sign in or register">
             <button
               type="button"
               className={mode === 'login' ? 'active' : ''}
+              aria-pressed={mode === 'login'}
               onClick={() => setMode('login')}
             >
               Sign in
@@ -57,6 +58,7 @@ export default function Login() {
             <button
               type="button"
               className={mode === 'register' ? 'active' : ''}
+              aria-pressed={mode === 'register'}
               onClick={() => setMode('register')}
             >
               Register
@@ -99,7 +101,11 @@ export default function Login() {
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               />
             </div>
-            {error && <p className="error">{error}</p>}
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
             <button className="btn btn-primary" type="submit" disabled={busy}>
               {busy ? 'Working…' : mode === 'login' ? 'Enter Fortis' : 'Start tracking'}
             </button>
