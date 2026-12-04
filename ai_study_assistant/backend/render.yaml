@@ -8,6 +8,10 @@ services:
     envVars:
       - key: FLASK_SECRET_KEY
         generateValue: true
+      - key: CORTEX_API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
       - key: LLM_MODE
