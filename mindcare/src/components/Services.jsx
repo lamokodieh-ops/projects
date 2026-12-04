@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 const Services = () => {
   const [selectedService, setSelectedService] = useState(null)
+  const dialogRef = useRef(null)
+  const closeButtonRef = useRef(null)
 
   const services = useMemo(() => [
     {
@@ -163,7 +165,27 @@ const Services = () => {
     }
   }, [services])
 
+  // Open the details as a modal dialog. The browser then keeps keyboard focus
+  // inside it, closes it on Escape and hands focus back to the button that
+  // opened it.
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (selectedService && dialog && !dialog.open) {
+      dialog.showModal()
+      // Start on the close button. Left to itself, Chrome focuses the
+      // scrolling area instead, and its focus ring is hidden at the edge.
+      closeButtonRef.current?.focus()
+    }
+  }, [selectedService])
+
+  // The close button, the links and a click on the backdrop all close the
+  // dialog the way Escape does, so focus goes back where it was
   const closeModal = () => {
+    dialogRef.current?.close()
+  }
+
+  // Runs however the dialog was closed
+  const handleDialogClose = () => {
     setSelectedService(null)
     // Clear hash when closing
     if (window.location.hash.startsWith('#services-')) {
@@ -225,24 +247,29 @@ const Services = () => {
 
       {/* Service Detail Modal */}
       {selectedService && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
-          onClick={closeModal}
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="service-dialog-title"
+          onClose={handleDialogClose}
+          onClick={(e) => {
+            // A click on the dimmed backdrop lands on the dialog element itself
+            if (e.target === e.currentTarget) closeModal()
+          }}
+          className="w-[calc(100%-2rem)] max-w-4xl bg-white backdrop:bg-black/50"
         >
-          <div 
-            className="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex justify-between items-start">
-              <h2 className="text-3xl font-light text-gray-900 tracking-tight">
+              <h2 id="service-dialog-title" className="text-3xl font-light text-gray-900 tracking-tight">
                 {selectedService.title}
               </h2>
               <button
+                ref={closeButtonRef}
+                type="button"
                 onClick={closeModal}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
-                aria-label="Close modal"
+                className="-m-2 p-2 text-stone-500 hover:text-stone-900 transition-colors"
+                aria-label="Close"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
@@ -326,7 +353,7 @@ const Services = () => {
               </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   )
