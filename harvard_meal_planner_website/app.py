@@ -1327,6 +1327,15 @@ def not_found(_error):
     return render_template('404.html'), 404
 
 
+@app.errorhandler(500)
+def server_error(_error):
+    # Flask has already logged the error with its traceback. Visitors get a plain page,
+    # the page's own scripts get JSON, and neither sees any detail of what broke.
+    if wants_json_response(request.headers):
+        return jsonify({'success': False, 'error': 'Something went wrong. Try again.'}), 500
+    return render_template('500.html'), 500
+
+
 # APPLICATION ENTRY POINT
 
 # Ensure DB exists when started via gunicorn / production servers
