@@ -25,6 +25,9 @@ from config import (
 )
 
 EMBED_DIM = 384
+# OpenAI takes at most 2048 inputs and 300,000 tokens per embeddings request. 256 chunks of
+# up to CHUNK_SIZE (900) characters stay under both, even at one token per character.
+OPENAI_EMBED_BATCH = 256
 
 
 class LLMClient:
@@ -82,9 +85,14 @@ class LLMClient:
         return [self._embed_mock(t) for t in texts]
 
     def _embed_openai(self, texts: list[str]) -> list[list[float]]:
+        # One request per batch: a long reading has thousands of chunks, more than one request allows
         client = self._openai_client()
-        response = client.embeddings.create(model=OPENAI_EMBED_MODEL, input=texts)
-        return [row.embedding for row in response.data]
+        vectors: list[list[float]] = []
+        for start in range(0, len(texts), OPENAI_EMBED_BATCH):
+            batch = texts[start : start + OPENAI_EMBED_BATCH]
+            response = client.embeddings.create(model=OPENAI_EMBED_MODEL, input=batch)
+            vectors.extend(row.embedding for row in response.data)
+        return vectors
 
     def _embed_local(self, texts: list[str]) -> list[list[float]]:
         if self._local_model is None:
