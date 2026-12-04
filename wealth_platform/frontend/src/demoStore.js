@@ -127,7 +127,8 @@ function delay(ms = 80) {
   return new Promise((r) => setTimeout(r, ms))
 }
 
-export const isDemo = import.meta.env.VITE_DEMO === 'true'
+// import.meta.env only exists under Vite. The ?. lets `npm test` load this file in plain Node.
+export const isDemo = import.meta.env?.VITE_DEMO === 'true'
 
 export const demoApi = {
   async register({ name, email }) {
@@ -212,30 +213,52 @@ export const demoApi = {
 
   async addInvestment(body) {
     await delay()
+    const symbol = String(body.symbol || '').trim().toUpperCase()
     const shares = Number(body.shares)
     const avg_cost = Number(body.avg_cost)
-    const price = Number(body.current_price || avg_cost)
+    // Same rule and message as the API.
+    if (!symbol || !(shares > 0) || !(avg_cost > 0)) {
+      throw new Error('Symbol, shares, and avg_cost are required.')
+    }
     const cost = shares * avg_cost
     if (cost > state.user.cash_balance) {
       throw new Error('Insufficient cash balance.')
     }
+    // No price given: the API looks up the market price. Here that is the price we already show.
+    const existing = state.holdings.find((h) => h.symbol === symbol)
+    const price = Number(body.current_price) > 0 ? Number(body.current_price) : existing?.current_price ?? avg_cost
+
     state.user.cash_balance = Math.round((state.user.cash_balance - cost) * 100) / 100
-    const inv = enrichHolding({
-      id: state.nextInvId++,
-      symbol: (body.symbol || 'NEW').toUpperCase(),
-      name: body.name || body.symbol || 'Holding',
-      shares,
-      avg_cost,
-      current_price: price,
-      asset_class: body.asset_class || 'Equity',
-    })
-    state.holdings.push(inv)
+    let inv
+    if (existing) {
+      // Like the API: more of a symbol you hold joins that position at a blended cost.
+      const totalShares = existing.shares + shares
+      inv = enrichHolding({
+        ...existing,
+        avg_cost: (existing.shares * existing.avg_cost + shares * avg_cost) / totalShares,
+        shares: totalShares,
+        current_price: price,
+        asset_class: body.asset_class || existing.asset_class,
+      })
+      state.holdings = state.holdings.map((h) => (h.id === existing.id ? inv : h))
+    } else {
+      inv = enrichHolding({
+        id: state.nextInvId++,
+        symbol,
+        name: body.name || symbol,
+        shares,
+        avg_cost,
+        current_price: price,
+        asset_class: body.asset_class || 'Equity',
+      })
+      state.holdings.push(inv)
+    }
     state.transactions.unshift({
       id: state.nextTxId++,
       kind: 'buy',
       amount: Math.round(cost * 100) / 100,
       category: 'Investing',
-      description: `Bought ${inv.symbol}`,
+      description: `Bought ${shares} ${symbol}`,
       occurred_at: new Date().toISOString(),
     })
     return { investment: inv, cash_balance: state.user.cash_balance }
@@ -294,7 +317,13 @@ export const demoApi = {
 
   async deleteTransaction(id) {
     await delay()
-    state.transactions = state.transactions.filter((t) => t.id !== Number(id))
-    return { ok: true }
+    const tx = state.transactions.find((t) => t.id === Number(id))
+    if (!tx) throw new Error('Transaction not found.')
+    // Like the API: removing income or an expense undoes what it did to cash.
+    if (tx.kind === 'income') state.user.cash_balance -= tx.amount
+    if (tx.kind === 'expense') state.user.cash_balance += tx.amount
+    state.user.cash_balance = Math.round(state.user.cash_balance * 100) / 100
+    state.transactions = state.transactions.filter((t) => t !== tx)
+    return { ok: true, cash_balance: state.user.cash_balance }
   },
 }
