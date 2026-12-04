@@ -1,19 +1,38 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { exportStateJson, loadState, parseImportedState } from '../src/utils/storage.js';
+import {
+  canSaveData,
+  clearState,
+  exportStateJson,
+  loadState,
+  parseImportedState,
+  saveState,
+} from '../src/utils/storage.js';
 
 // A small in-memory localStorage, since Node has none by default
 const store = new Map();
-Object.defineProperty(globalThis, 'localStorage', {
-  configurable: true,
-  writable: true,
-  value: {
-    getItem: (k) => (store.has(k) ? store.get(k) : null),
-    setItem: (k, v) => store.set(k, String(v)),
-    removeItem: (k) => store.delete(k),
+const memoryStorage = {
+  getItem: (k) => (store.has(k) ? store.get(k) : null),
+  setItem: (k, v) => store.set(k, String(v)),
+  removeItem: (k) => store.delete(k),
+};
+// What a browser does when site data is blocked: every call throws
+const blockedStorage = {
+  getItem: () => {
+    throw new Error('SecurityError: access is denied');
   },
+  setItem: () => {
+    throw new Error('QuotaExceededError');
+  },
+  removeItem: () => {
+    throw new Error('SecurityError: access is denied');
+  },
+};
+const useStorage = (s) => Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: s });
+beforeEach(() => {
+  store.clear();
+  useStorage(memoryStorage);
 });
-beforeEach(() => store.clear());
 
 const KEY = 'quirkly_state_v1';
 const profile = { name: 'Sam Rivera', email: 'sam@example.test', onboardingCompleted: true };
@@ -79,4 +98,16 @@ test('import rejects files that are not Quirkly exports', () => {
   for (const text of ['{}', '[]', 'null', '{"profile":null,"habits":[]}', JSON.stringify({ profile }), 'not json']) {
     assert.throws(() => parseImportedState(text), undefined, text);
   }
+});
+
+test('blocked or full storage does not throw', (t) => {
+  t.mock.method(console, 'warn', () => {});
+  useStorage(blockedStorage);
+  assert.equal(saveState({ profile, habits: [] }), false);
+  assert.doesNotThrow(() => clearState());
+  assert.equal(loadState(), null);
+  assert.equal(canSaveData(), false);
+  useStorage(memoryStorage);
+  assert.equal(saveState({ profile, habits: [] }), true);
+  assert.equal(canSaveData(), true);
 });
