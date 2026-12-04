@@ -57,14 +57,7 @@ export async function contactIds(userId: string): Promise<string[]> {
   return connections.map((c) => (c.requesterId === userId ? c.recipientId : c.requesterId));
 }
 
-export const DEPARTMENTS = [
-  "General Science",
-  "General Arts",
-  "Business",
-  "Visual Arts",
-  "Home Economics",
-  "General Agriculture",
-] as const;
+export { DEPARTMENTS } from "./departments";
 
 export function getInitials(name: string): string {
   return name

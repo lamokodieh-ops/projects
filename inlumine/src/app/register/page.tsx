@@ -7,7 +7,7 @@ import { PublicNav, PublicFooter } from "@/components/public-nav";
 import { Input, Select } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/card";
-import { DEPARTMENTS } from "@/lib/utils";
+import { DEPARTMENTS } from "@/lib/departments";
 
 export default function RegisterPage() {
   const router = useRouter();

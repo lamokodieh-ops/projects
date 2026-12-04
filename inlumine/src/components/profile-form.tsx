@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { DEPARTMENTS } from "@/lib/utils";
+import { DEPARTMENTS } from "@/lib/departments";
 import { responseError } from "@/lib/response-error";
 
 type AlumniForm = {
