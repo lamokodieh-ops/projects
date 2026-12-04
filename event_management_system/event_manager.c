@@ -7,11 +7,20 @@
 #include <ctype.h>//isspace(), for trimming spaces off typed answers
 #include <errno.h>//errno and ERANGE, for spotting numbers too big to store
 
+#ifdef _WIN32
+//Windows needs its own function to replace a file in one step (see replace_file)
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
 //Binary file for storing credentials
 #define credentials_file "credentials.bin"
 //Binary file for storing event data
 #define event_file "events.bin"
 #define EVENT_FILE_MAGIC "KRS1"
+//Saves are written to these temp files first, then moved over the real files in one step
+#define credentials_temp_file "credentials.bin.tmp"
+#define event_temp_file "events.bin.tmp"
 
 // Structure for various events
 typedef struct event{
@@ -42,15 +51,48 @@ typedef enum{
 
 //FUNCTIONS
 
-//Function for saving credentials if none exists
-void save_credentials(credentials* cred){
-FILE* file = fopen(credentials_file,"wb");
-if(file == NULL){
-    printf("\nError....\nCould not access credentials\n");
-    return;
+//Function for moving a finished temp file over the real file in one step,
+//so the real file is always the old version or the new one, never half written
+static int replace_file(const char* temp_path, const char* path){
+#ifdef _WIN32
+    //rename() on Windows refuses to overwrite a file, so ask Windows to replace it
+    return MoveFileExA(temp_path, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+#else
+    //rename() on Linux and macOS replaces the old file in one step
+    return rename(temp_path, path) == 0;
+#endif
 }
-fwrite(cred,sizeof(credentials),1,file);
-fclose(file);
+
+//Function for finishing a save: close the temp file, then move it over the real file
+//ok says whether every write so far worked. Returns 1 if the save worked, 0 if not.
+//On failure the temp file is deleted and the real file is left exactly as it was.
+static int finish_save(FILE* file, int ok, const char* temp_path, const char* path){
+    //fclose writes out anything still buffered, so a full disk can show up here too
+    if(fclose(file) != 0){
+        ok = 0;
+    }
+    if(ok && !replace_file(temp_path, path)){
+        ok = 0;
+    }
+    if(!ok){
+        remove(temp_path);//the real file was never touched, so nothing is lost if this fails too
+    }
+    return ok;
+}
+
+//Function for saving credentials if none exists
+//Returns 1 if they were saved, 0 if not
+int save_credentials(const credentials* cred){
+    int ok = 0;
+    FILE* file = fopen(credentials_temp_file,"wb");
+    if(file != NULL){
+        ok = fwrite(cred,sizeof(credentials),1,file) == 1;
+        ok = finish_save(file, ok, credentials_temp_file, credentials_file);
+    }
+    if(!ok){
+        printf("\nError....\nCould not access credentials\n");
+    }
+    return ok;
 }
 
 //Function for checking if credentials already exist
@@ -199,7 +241,9 @@ int authenticate(){
            !ask_text("Enter a password: \n", cred.password, sizeof(cred.password))){
             return 0;
         }
-        save_credentials(&cred);
+        if(!save_credentials(&cred)){
+            return 0;
+        }
         printf("Account created.\nRestart program to log in.\n");
         return 0;
     }
@@ -263,27 +307,25 @@ void load_database(event** head){
 }
 
 //Function for saving database
-void save_database(event* head){
-    FILE* file = fopen(event_file,"wb");
-    if(file == NULL){
-        printf("\nError....\nCould not save database\n");
-        return;
-    }
-    if(fwrite(EVENT_FILE_MAGIC, 1, 4, file) != 4){
-        printf("\nError....\nCould not save database\n");
-        fclose(file);
-        return;
-    }
-    event* current = head;
-    while(current){
-        if(!write_event_record(file, current)){
-            printf("\nError....\nCould not save database\n");
-            fclose(file);
-            return;
+//Events go to a temp file that then replaces events.bin in one step, so a full disk
+//or a crash part way through can never wipe the events that were already saved
+//Returns 1 if the events were saved, 0 if not (events.bin is then left as it was)
+int save_database(event* head){
+    int ok = 0;
+    FILE* file = fopen(event_temp_file,"wb");
+    if(file != NULL){
+        ok = fwrite(EVENT_FILE_MAGIC, 1, 4, file) == 4;
+        event* current = head;
+        while(ok && current){
+            ok = write_event_record(file, current);
+            current = current->next;
         }
-        current = current->next;
+        ok = finish_save(file, ok, event_temp_file, event_file);
     }
-    fclose(file);
+    if(!ok){
+        printf("\nError....\nCould not save database\n");
+    }
+    return ok;
 }
 
 //Function for adding an event
@@ -493,6 +535,7 @@ int main(){
 
     load_database(&events);
 
+    int exit_code = 0;
     int choice;
     do{
         printf("\n\nKairos: Personal Event Tracker\n1. Add event\n2. Edit event\n3. Delete event\n4. Display events by category\n5. Display events by date\n6. Display recent and upcoming events\n0. Save and Exit\n");
@@ -538,7 +581,9 @@ int main(){
             break;
         case 0:
             printf("\nThanks for using Kairos.\nExiting...\n");
-            save_database(events);
+            if(!save_database(events)){
+                exit_code = 1;//tell the shell that the last save failed
+            }
             free_events(events);
             break;
         default:
@@ -546,5 +591,5 @@ int main(){
             }
     }while (choice != 0);
 
-return 0;
+return exit_code;
 }

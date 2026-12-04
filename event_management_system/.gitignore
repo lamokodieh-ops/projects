@@ -7,6 +7,9 @@ event_manager.exe
 # Runtime data
 credentials.bin
 events.bin
+# Saves are written here first, and one is only left behind if a save failed part way
+credentials.bin.tmp
+events.bin.tmp
 
 # Editor / OS
 .DS_Store
