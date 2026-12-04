@@ -252,7 +252,7 @@ export default function DeskLamp({ streaming = false }: { streaming?: boolean })
           type="button"
           className="desk-lamp__switch"
           aria-pressed={on}
-          aria-label={on ? "Dim the desk lamp" : "Turn on the desk lamp"}
+          aria-label="Desk lamp"
           onClick={() => setOn((v) => !v)}
         >
           <svg className="desk-lamp__fixture" viewBox="0 0 180 230" fill="none">
