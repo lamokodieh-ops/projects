@@ -163,7 +163,8 @@ export function FocusMode() {
               </div>
               <SubtaskChecklist key={selectedId} subtasks={subtasks} />
               <p className="muted" style={{ margin: 0 }}>
-                Streak: {streak} day{streak === 1 ? '' : 's'}
+                Streak: {streak} {current.frequency === 'weekly' ? 'week' : 'day'}
+                {streak === 1 ? '' : 's'}
               </p>
               <blockquote className="quote-block" style={{ margin: 0 }}>
                 &ldquo;Small focus beats scattered ambition.&rdquo;
