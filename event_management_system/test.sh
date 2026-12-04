@@ -149,6 +149,18 @@ size edit events.bin 76
 # Saving and loading
 # ---------------------------------------------------------------------------
 
+# The account file holds the username, the password and zeros, never leftover memory
+{ printf 'tester'; zeros 14; printf 'secret1'; zeros 13; } > "$WORK/expected_credentials.bin"
+same setup credentials.bin "$WORK/expected_credentials.bin"
+
+# The events file holds KRS1, then for each event the year, month and day as 4 byte numbers
+# (low byte first, as on x86 and ARM) and the three texts, each padded with zeros to 20 bytes
+account bytes
+run bytes "${LOGIN}1\n2026 12 20\nbirthday\nfamily\nMom\n0\n"
+{ printf 'KRS1\352\007\000\000\014\000\000\000\024\000\000\000birthday'; zeros 12
+  printf 'family'; zeros 14; printf 'Mom'; zeros 17; } > "$WORK/expected_events.bin"
+same bytes events.bin "$WORK/expected_events.bin"
+
 # After a restart, edit still changes the newest of two events with the same name
 account order
 run order "${LOGIN}1\n2026 1 1\nbirthday\nold\nParty\n1\n2026 1 2\nbirthday\nnew\nParty\n0\n"

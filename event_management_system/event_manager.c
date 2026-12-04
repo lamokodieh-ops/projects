@@ -76,6 +76,8 @@ void clear_input_buffer(void){
 //Function for checking if credentials are correct and creating if there is none
 int authenticate(){
     credentials cred;
+    //start from all zeros, so the unused bytes saved to credentials.bin are zeros and not leftover memory
+    memset(&cred, 0, sizeof(cred));
     //attempting to load credentials, creating credentials if none found
     if(load_credentials(&cred)== 0){
         printf("\nSet up a new account\n");
@@ -188,7 +190,8 @@ void save_database(event* head){
 
 //Function for adding an event
 void add_event(event** head){
-    event* new_event = (event*)malloc(sizeof(event));
+    //calloc sets every byte to zero, so no leftover memory ends up in events.bin
+    event* new_event = (event*)calloc(1, sizeof(event));
     if(new_event == NULL){
         printf("Memory allocation error");
         return;
