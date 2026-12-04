@@ -736,6 +736,13 @@ def favorites():
         WHERE user_id = ? AND is_favorite = 1
         ORDER BY meal_date DESC, id DESC
     ''', (user_id,)).fetchall()
+    # Every meal counts toward "Planned N times", hearted or not ("Plan it again" adds an unhearted copy)
+    planned = conn.execute('''
+        SELECT meal_name, COUNT(*) AS times, MAX(rating) AS best
+        FROM meals
+        WHERE user_id = ?
+        GROUP BY meal_name
+    ''', (user_id,)).fetchall()
     conn.close()
 
     meals, by_name = [], {}
@@ -744,8 +751,12 @@ def favorites():
         if key not in by_name:
             by_name[key] = {'latest': row, 'times': 0, 'best': 0}
             meals.append(by_name[key])
-        by_name[key]['times'] += 1
-        by_name[key]['best'] = max(by_name[key]['best'], row['rating'] or 0)
+    # Names are matched without case here, as above ("Pasta bar" and "pasta bar" are one card)
+    for row in planned:
+        card = by_name.get(row['meal_name'].lower())
+        if card:
+            card['times'] += row['times']
+            card['best'] = max(card['best'], row['best'] or 0)
 
     return render_template('favorites.html', meals=meals)
 

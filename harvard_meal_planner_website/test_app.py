@@ -118,6 +118,18 @@ class AddMealTests(FeedMeTestCase):
         self.assertIn("Pick a date.", response.get_data(as_text=True))
 
 
+class FavoritesTests(FeedMeTestCase):
+    def test_counts_every_time_a_favorite_was_planned(self):
+        # Plan it again from Favorites makes a new meal that isn't hearted. It still counts.
+        self.add(meal_name="Pasta bar", is_favorite="1")
+        for days in (1, 2, 3):
+            self.add(meal_name="pasta bar", meal_date=(date.today() + timedelta(days=days)).isoformat(),
+                     rating="5" if days == 3 else "0")
+        page = self.client.get("/favorites").get_data(as_text=True)
+        self.assertIn("Planned 4 times", page)
+        self.assertIn('aria-label="Best rating 5 of 5"', page)
+
+
 class WeekTests(FeedMeTestCase):
     def test_week_parameter_shows_that_week(self):
         later = date.today() + timedelta(days=14)
