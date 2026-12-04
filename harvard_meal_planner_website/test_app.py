@@ -273,6 +273,17 @@ class NotificationTests(FeedMeTestCase):
         self.assertEqual(self.messages(), [f"Annenberg is serving Rice at lunch and dinner on "
                                            f"{today.strftime('%A, %B')} {today.day}."])
 
+    def test_each_notification_control_names_its_notification(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.execute("INSERT INTO notifications (user_id, message) SELECT id, 'Soup is on' FROM users")
+        note_id = conn.execute("SELECT id FROM notifications").fetchone()[0]
+        conn.commit()
+        conn.close()
+        page = self.client.get("/notifications").get_data(as_text=True)
+        self.assertIn(f'<p class="note__text" id="note-{note_id}">Soup is on</p>', page)
+        self.assertIn(f'aria-labelledby="note-{note_id}"', page)
+        self.assertIn(f'aria-describedby="note-{note_id}"', page)
+
     def xhr(self):
         return {"X-Requested-With": "XMLHttpRequest", "X-CSRF-Token": self.token()}
 
