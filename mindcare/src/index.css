@@ -39,6 +39,12 @@
     border-radius: 4px;
   }
 
+  /* Tailwind's default placeholder gray is 2.5:1 on white. This one is 4.8:1. */
+  input::placeholder,
+  textarea::placeholder {
+    color: theme('colors.gray.500');
+  }
+
   /* The green ring disappears on the dark green footer, so there it turns sand */
   .on-dark :focus-visible {
     outline-color: #f6f2ec;
