@@ -45,7 +45,7 @@ def _mock_questions(sources: list[dict], title: str) -> list[dict]:
             {
                 "prompt": f"In your own words, what is the main idea of this passage?\n\n\"{sentence}\"",
                 "answer": sentence,
-                "hint": "Use the Sources panel if you need a reminder.",
+                "hint": "The margin notes have the passage if you need a reminder.",
             }
         )
 
@@ -55,12 +55,12 @@ def _mock_questions(sources: list[dict], title: str) -> list[dict]:
                 {
                     "prompt": f"Name one key concept from “{title}”.",
                     "answer": title.replace("Demo - ", "").replace(" (placeholder)", ""),
-                    "hint": "Look at the material title and sources.",
+                    "hint": "Look at the title and the margin notes.",
                 },
                 {
                     "prompt": "What is one fact from the retrieved sources that you should remember for an exam?",
                     "answer": _first_sentence(chunks[0]) if chunks else "See sources",
-                    "hint": "Pull a concrete detail from Sources.",
+                    "hint": "Pick a concrete detail from the margin notes.",
                 },
             ]
         )
@@ -84,7 +84,7 @@ def _mock_grade(question: str, expected: str, user: str) -> dict:
     score = int(round(min(1.0, overlap) * 100))
 
     if correct:
-        feedback = "Solid — your answer matches the key ideas in the source material."
+        feedback = "Correct. Your answer matches the key ideas in your notes."
     elif overlap > 0:
         feedback = "Partially on track. Compare your answer with the expected points below."
     else:
