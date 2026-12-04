@@ -115,18 +115,20 @@ def _live_questions(sources: list[dict], title: str) -> list[dict]:
         },
     ]
     raw = llm.chat(messages, task="quiz")
-    parsed = _extract_json(raw)
-    items = (parsed or {}).get("questions") or []
+    parsed = _extract_json(raw) or {}
+    items = parsed.get("questions")
     out = []
-    for item in items:
-        prompt = (item.get("prompt") or "").strip()
-        answer = (item.get("answer") or "").strip()
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        prompt = _text(item.get("prompt"))
+        answer = _text(item.get("answer"))
         if prompt and answer:
             out.append(
                 {
                     "prompt": prompt,
                     "answer": answer,
-                    "hint": (item.get("hint") or "").strip() or None,
+                    "hint": _text(item.get("hint")) or None,
                 }
             )
     return out[:3] or _mock_questions(sources, title)
@@ -157,12 +159,12 @@ def _live_grade(question: str, expected: str, user: str, sources: list[dict]) ->
     ]
     raw = llm.chat(messages, task="quiz")
     parsed = _extract_json(raw) or {}
-    correct = bool(parsed.get("correct"))
+    correct = _flag(parsed.get("correct"))
     try:
         score = int(parsed.get("score", 100 if correct else 40))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         score = 100 if correct else 40
-    feedback = (parsed.get("feedback") or "").strip() or (
+    feedback = _text(parsed.get("feedback")) or (
         "Good work." if correct else "Review the expected answer."
     )
     return {
@@ -207,16 +209,29 @@ def _tokens(text: str) -> set[str]:
     return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in stop and len(t) > 2}
 
 
+def _text(value) -> str:
+    """A string field from the model's JSON, or "" when it sent something else."""
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _flag(value) -> bool:
+    """A yes/no field from the model's JSON. bool("false") is True, so strings are read by meaning."""
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "yes"}
+    return value is True
+
+
 def _extract_json(raw: str) -> dict | None:
+    """The JSON object in the model's reply, or None. Any other JSON value counts as no answer."""
     raw = raw.strip()
     try:
-        return json.loads(raw)
+        parsed = json.loads(raw)
     except json.JSONDecodeError:
-        pass
-    match = re.search(r"\{[\s\S]*\}", raw)
-    if not match:
-        return None
-    try:
-        return json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return None
+        match = re.search(r"\{[\s\S]*\}", raw)
+        if not match:
+            return None
+        try:
+            parsed = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            return None
+    return parsed if isinstance(parsed, dict) else None
