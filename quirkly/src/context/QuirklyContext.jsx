@@ -3,7 +3,7 @@ import { BRAND } from '../brand.js';
 import { buildDemoState, isDemo } from '../demoData.js';
 import { derivePersonalization } from '../engine/personalization.js';
 import { addDays, toISODate } from '../utils/dates.js';
-import { clearState, loadState, saveState } from '../utils/storage.js';
+import { clearState, loadState, parseImportedState, saveState } from '../utils/storage.js';
 
 const Ctx = createContext(null);
 
@@ -196,9 +196,10 @@ export function QuirklyProvider({ children }) {
   }, []);
 
   const importJson = useCallback((text) => {
-    const parsed = JSON.parse(text);
-    setState(parsed);
-    saveState(parsed);
+    // Throws on a file that is not an export, so the current data stays as it was
+    const next = parseImportedState(text);
+    setState(next);
+    saveState(next);
   }, []);
 
   const value = useMemo(
