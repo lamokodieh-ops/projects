@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta, timezone
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
@@ -13,6 +13,7 @@ from flask_jwt_extended import (
 
 from models import Investment, PortfolioSnapshot, Transaction, User, db, utcnow
 from quotes import CRYPTO_SYMBOLS, lookup, lookup_live
+from validation import is_email, json_object, number, password_text, text, ticker, timestamp
 from security import (
     DEFAULT_CORS_ORIGINS,
     DEV_JWT_DEFAULT,
@@ -115,13 +116,18 @@ def register_routes(app: Flask):
 
     @app.post("/api/auth/register")
     def register():
-        data = request.get_json(silent=True) or {}
-        email = (data.get("email") or "").strip().lower()
-        name = (data.get("name") or "").strip()
-        password = data.get("password") or ""
+        data = json_object(request.get_json(silent=True))
+        try:
+            email = text(data.get("email"), "Email", 255).lower()
+            name = text(data.get("name"), "Name", 120)
+            password = password_text(data.get("password"))
+        except ValueError as err:
+            return jsonify({"error": str(err)}), 400
 
         if not email or not name or len(password) < 6:
             return jsonify({"error": "Name, email, and password (6+ chars) are required."}), 400
+        if not is_email(email):
+            return jsonify({"error": "Enter a valid email address."}), 400
         if User.query.filter_by(email=email).first():
             return jsonify({"error": "Email already registered."}), 409
 
@@ -136,9 +142,12 @@ def register_routes(app: Flask):
 
     @app.post("/api/auth/login")
     def login():
-        data = request.get_json(silent=True) or {}
-        email = (data.get("email") or "").strip().lower()
-        password = data.get("password") or ""
+        data = json_object(request.get_json(silent=True))
+        try:
+            email = text(data.get("email"), "Email", 255).lower()
+            password = password_text(data.get("password"))
+        except ValueError as err:
+            return jsonify({"error": str(err)}), 400
 
         wait = login_throttle.retry_after(email)
         if wait:
@@ -299,17 +308,16 @@ def register_routes(app: Flask):
     @jwt_required()
     def create_investment():
         user = User.query.get(int(get_jwt_identity()))
-        data = request.get_json(silent=True) or {}
+        data = json_object(request.get_json(silent=True))
         try:
-            symbol = (data.get("symbol") or "").strip().upper()
-            name = (data.get("name") or symbol).strip()
-            shares = float(data.get("shares", 0))
-            avg_cost = float(data.get("avg_cost", 0))
-            price_raw = data.get("current_price")
-            current_price = float(price_raw) if price_raw not in (None, "") else 0.0
-            asset_class = (data.get("asset_class") or "Equity").strip()
-        except (TypeError, ValueError):
-            return jsonify({"error": "Invalid investment payload."}), 400
+            symbol = ticker(data.get("symbol"))
+            name = text(data.get("name"), "Name", 120) or symbol
+            shares = number(data.get("shares"), "Shares")
+            avg_cost = number(data.get("avg_cost"), "Avg cost")
+            current_price = number(data.get("current_price"), "Price")
+            asset_class = text(data.get("asset_class"), "Class", 40) or "Equity"
+        except ValueError as err:
+            return jsonify({"error": str(err)}), 400
 
         if not symbol or shares <= 0 or avg_cost <= 0:
             return jsonify({"error": "Symbol, shares, and avg_cost are required."}), 400
@@ -405,26 +413,18 @@ def register_routes(app: Flask):
     @jwt_required()
     def create_transaction():
         user = User.query.get(int(get_jwt_identity()))
-        data = request.get_json(silent=True) or {}
-        kind = (data.get("kind") or "").strip().lower()
-        category = (data.get("category") or "General").strip()
-        description = (data.get("description") or "").strip()
+        data = json_object(request.get_json(silent=True))
         try:
-            amount = abs(float(data.get("amount", 0)))
-        except (TypeError, ValueError):
-            return jsonify({"error": "Invalid amount."}), 400
+            kind = text(data.get("kind"), "Kind", 20).lower()
+            category = text(data.get("category"), "Category", 60) or "General"
+            description = text(data.get("description"), "Description", 255)
+            amount = abs(number(data.get("amount"), "Amount"))
+            occurred_at = timestamp(data["occurred_at"]) if data.get("occurred_at") else utcnow()
+        except ValueError as err:
+            return jsonify({"error": str(err)}), 400
 
         if kind not in {"income", "expense", "transfer"} or amount <= 0:
             return jsonify({"error": "Kind must be income, expense, or transfer with amount > 0."}), 400
-
-        occurred_raw = data.get("occurred_at")
-        if occurred_raw:
-            try:
-                occurred_at = datetime.fromisoformat(occurred_raw.replace("Z", "+00:00"))
-            except ValueError:
-                return jsonify({"error": "Invalid date format."}), 400
-        else:
-            occurred_at = utcnow()
 
         if kind == "income":
             user.cash_balance += amount
