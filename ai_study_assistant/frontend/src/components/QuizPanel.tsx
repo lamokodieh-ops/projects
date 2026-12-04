@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { animate } from "animejs";
 import { canAnimate } from "@/lib/anime-desk";
 import { gradeQuizAnswer, startQuiz } from "@/lib/api";
@@ -25,6 +25,13 @@ export default function QuizPanel({
   disabled?: boolean;
 }) {
   const stepRef = useRef<HTMLDivElement>(null);
+  // Each step's control takes focus when it appears (autoFocus) and reads out the text
+  // it depends on (aria-describedby), so keyboard and screen reader users keep their place.
+  const ids = useId();
+  const promptId = `${ids}-prompt`;
+  const hintId = `${ids}-hint`;
+  const resultId = `${ids}-result`;
+  const scoreId = `${ids}-score`;
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [questions, setQuestions] = useState<PublicQuestion[]>([]);
   const [index, setIndex] = useState(0);
@@ -50,6 +57,7 @@ export default function QuizPanel({
 
   async function begin() {
     setBusy(true);
+    setSessionId(null); // so a retry mounts a fresh form, whose answer box can take focus
     setError("");
     setResult(null);
     setAnswer("");
@@ -112,19 +120,23 @@ export default function QuizPanel({
         </button>
       )}
 
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="quiz-step" ref={stepRef}>
         {sessionId && current && !finished && (
-          <form onSubmit={onSubmit}>
+          <form key={index} onSubmit={onSubmit}>
             <p className="muted" style={{ fontSize: "0.82rem", marginBottom: "0.5rem" }}>
               Question {index + 1} of {questions.length}
             </p>
-            <p style={{ lineHeight: 1.55, whiteSpace: "pre-wrap", margin: "0 0 1rem" }}>
+            <p id={promptId} style={{ lineHeight: 1.55, whiteSpace: "pre-wrap", margin: "0 0 1rem" }}>
               {current.prompt}
             </p>
             {current.hint && !result && (
-              <p className="muted" style={{ fontSize: "0.85rem", marginTop: "-0.5rem" }}>
+              <p id={hintId} className="muted" style={{ fontSize: "0.85rem", marginTop: "-0.5rem" }}>
                 Hint: {current.hint}
               </p>
             )}
@@ -137,6 +149,8 @@ export default function QuizPanel({
                 disabled={!!result || busy}
                 placeholder="Type your answer…"
                 maxLength={2000}
+                autoFocus
+                aria-describedby={current.hint && !result ? `${promptId} ${hintId}` : promptId}
               />
             </div>
 
@@ -146,20 +160,24 @@ export default function QuizPanel({
               </button>
             ) : (
               <div>
-                <p style={{ color: result.correct ? "#3d6b3a" : "var(--oxide)", fontWeight: 700 }}>
-                  {result.correct ? "Correct" : "Not quite"} · {result.score}/100
-                </p>
-                <p style={{ lineHeight: 1.5 }}>{result.feedback}</p>
-                {!result.correct && (
-                  <p className="muted" style={{ marginTop: "0.5rem" }}>
-                    Expected: {result.expected}
+                <div id={resultId}>
+                  <p style={{ color: result.correct ? "#3d6b3a" : "var(--oxide)", fontWeight: 700 }}>
+                    {result.correct ? "Correct" : "Not quite"} · {result.score}/100
                   </p>
-                )}
+                  <p style={{ lineHeight: 1.5 }}>{result.feedback}</p>
+                  {!result.correct && (
+                    <p className="muted" style={{ marginTop: "0.5rem" }}>
+                      Expected: {result.expected}
+                    </p>
+                  )}
+                </div>
                 <button
                   className="btn btn-primary"
                   type="button"
                   style={{ marginTop: "0.85rem" }}
                   onClick={next}
+                  autoFocus
+                  aria-describedby={resultId}
                 >
                   {index + 1 < questions.length ? "Next question" : "See results"}
                 </button>
@@ -170,11 +188,20 @@ export default function QuizPanel({
 
         {finished && (
           <div>
-            <p style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", margin: "0 0 0.5rem" }}>
-              Score: {scoreboard.correct}/{scoreboard.total}
-            </p>
-            <p className="muted">Quiz complete.</p>
-            <button className="btn btn-ghost" type="button" style={{ marginTop: "0.85rem" }} onClick={begin}>
+            <div id={scoreId}>
+              <p style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", margin: "0 0 0.5rem" }}>
+                Score: {scoreboard.correct}/{scoreboard.total}
+              </p>
+              <p className="muted">Quiz complete.</p>
+            </div>
+            <button
+              className="btn btn-ghost"
+              type="button"
+              style={{ marginTop: "0.85rem" }}
+              onClick={begin}
+              autoFocus
+              aria-describedby={scoreId}
+            >
               Try again
             </button>
           </div>
