@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
 from config import MAX_UPLOAD_BYTES, UPLOAD_DIR, ensure_dirs, upload_too_large
 from db import create_material, get_material, list_generations, list_materials
@@ -40,6 +40,7 @@ def api_create_material():
     text = None
     source_type = "text"
     filename = None
+    raw = None
 
     if request.content_type and "multipart/form-data" in request.content_type:
         file = request.files.get("file")
@@ -56,17 +57,8 @@ def api_create_material():
             else:
                 source_type = "text"
                 text = raw.decode("utf-8", errors="ignore")
-            dest = UPLOAD_DIR / filename
-            # avoid overwrite collisions
-            stem, ext = dest.stem, dest.suffix
-            i = 1
-            while dest.exists():
-                dest = UPLOAD_DIR / f"{stem}_{i}{ext}"
-                i += 1
-            dest.write_bytes(raw)
-            filename = dest.name
             if not title:
-                title = stem.replace("_", " ").strip() or "Uploaded material"
+                title = Path(filename).stem.replace("_", " ").strip() or "Uploaded material"
         else:
             pasted = (request.form.get("text") or "").strip()
             if pasted:
@@ -88,6 +80,17 @@ def api_create_material():
     if not chunks:
         return jsonify({"error": "Could not chunk material."}), 400
 
+    # Embed before saving the row, so a failed call to the embedding provider
+    # doesn't leave a material in the library that has no index behind it.
+    try:
+        vectors = llm.embed(chunks)
+    except Exception:  # noqa: BLE001 - providers fail in many ways (network, auth, rate limits)
+        current_app.logger.exception("Embedding failed for a new material (%d chunks)", len(chunks))
+        return jsonify({"error": "Could not index this material. Try again."}), 502
+
+    if raw is not None:
+        filename = _keep_upload(raw, filename)
+
     material = create_material(
         title=title,
         source_type=source_type,
@@ -95,9 +98,19 @@ def api_create_material():
         char_count=len(text),
         chunk_count=len(chunks),
     )
-
-    vectors = llm.embed(chunks)
     MaterialStore(material["id"]).save(chunks, vectors)
 
     # update chunk_count already set; return with llm status
     return jsonify({"material": material, **llm.status()}), 201
+
+
+def _keep_upload(raw: bytes, filename: str) -> str:
+    """Save a copy of the uploaded file without overwriting an earlier one. Returns the stored name."""
+    dest = UPLOAD_DIR / filename
+    stem, ext = dest.stem, dest.suffix
+    i = 1
+    while dest.exists():
+        dest = UPLOAD_DIR / f"{stem}_{i}{ext}"
+        i += 1
+    dest.write_bytes(raw)
+    return dest.name
