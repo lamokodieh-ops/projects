@@ -1,8 +1,8 @@
-# MindCare — Mental Health Services Website
+# MindCare
 
-A modern, responsive marketing and intake site for a mental health practice. Built with **React**, **Vite**, **React Router**, and **Tailwind CSS**.
+A website for a made-up therapy practice: services, answers to common questions and a booking form. Built with React, Vite, React Router and Tailwind CSS.
 
-MindCare presents services, practice information, FAQs, and contact options, and includes an appointment request form for prospective clients.
+MindCare, its team, its address and its phone number are all made up. A note at the top of every page says so. The forms send nothing, and after you submit one the page tells you that.
 
 ---
 
@@ -10,33 +10,32 @@ MindCare presents services, practice information, FAQs, and contact options, and
 
 | | |
 |---|---|
-| **Stack** | React 18 · Vite · React Router · Tailwind CSS |
-| **Pages** | Home, About, FAQ, Contact, Book Appointment |
-| **Run** | `npm install && npm run dev` → http://localhost:5173 |
-| **Live demo** | [Open on GitHub Pages](https://lamokodieh-ops.github.io/projects/mindcare/) — no install required |
-| **Deploy** | Static host (Vercel, Netlify, GitHub Pages, etc.) |
+| **Stack** | React 18, Vite, React Router, Tailwind CSS |
+| **Pages** | Home, About, FAQ, Contact, Book an appointment |
+| **Run** | `npm install && npm run dev`, then open http://localhost:5173 |
+| **Live demo** | [Open on GitHub Pages](https://lamokodieh-ops.github.io/projects/mindcare/), nothing to install |
+| **Deploy** | Any static host (GitHub Pages, Vercel, Netlify) |
 
 ---
 
 ## Features
 
-- **Home** — Full-bleed hero, practice stats, and an interactive services gallery (Individual, Couples, Family, Anxiety & Stress, Trauma-Informed, Life Transitions)
-- **Service detail panels** — Expandable cards with overview, focus areas, approach, duration, format, and pricing
-- **About** — Practice story and values
-- **FAQ** — Common client questions
-- **Contact** — Reach-out form and practice contact details
-- **Book Appointment** — Intake form (name, contact, service type, preferred date/time, message)
-- **Responsive navigation** — Desktop dropdown for services; mobile accordion menu
-- **Scroll-to-top** on route changes; deep links to individual service sections via hash
+- **Home:** a hero with the booking button, a three-step "How it works" strip, and cards for six services (individual, couples, family, anxiety and stress, trauma-informed, life transitions)
+- **Service details:** each card opens a dialog with an overview, focus areas, approach, session length, format and price
+- **About:** mission, values, approach and two made-up therapists
+- **FAQ:** common questions that open one at a time
+- **Contact:** contact details, office hours and a message form
+- **Book an appointment:** name, contact details, service, preferred date and time, and notes
+- **Navigation:** a services dropdown on desktop and a menu on phones. A link such as `/#services-couples` opens that service.
 
-> **Note:** Form submissions currently log to the console and show a confirmation alert. Wire them to an API, email service, or form backend before using in production.
+The forms are demos. To use this for a real practice, connect them to an API, an email service or a form backend first.
 
 ---
 
 ## Prerequisites
 
-- **Node.js** 16+ (18+ recommended)
-- **npm** (bundled with Node)
+- **Node.js** 18 or newer, which Vite 5 needs
+- **npm**, which comes with Node
 
 ---
 
@@ -79,13 +78,16 @@ npm run preview
 
 ```
 mindcare/
-├── public/                 # Static images (hero + service photos)
+├── public/                 # Hero and service photos, favicon
+├── scripts/
+│   └── publish-gallery.mjs # Copies the build into ../docs/mindcare
 ├── src/
-│   ├── components/         # Header, Hero, Services, Footer, ScrollToTop, …
+│   ├── components/         # DemoNote, Header, Hero, Services, Footer, ScrollToTop and the rest
+│   ├── lib/                # dates.js (with its tests) and usePageTitle.js
 │   ├── pages/              # Home, About, FAQ, Contact, BookAppointment
-│   ├── App.jsx             # Router + layout shell
+│   ├── App.jsx             # Router and layout
 │   ├── main.jsx            # React entry
-│   └── index.css           # Tailwind + shared styles
+│   └── index.css           # Tailwind and shared styles
 ├── index.html
 ├── package.json
 ├── vite.config.js
@@ -111,13 +113,15 @@ Service deep links use hashes on the home page (e.g. `/#services-individual`).
 
 | What | Where |
 |------|--------|
-| Brand / colors | `tailwind.config.js` (`primary` palette) and `src/index.css` |
-| Nav & CTAs | `src/components/Header.jsx` |
+| Colors | `tailwind.config.js` (`brand` and `sand`) and `src/index.css` |
+| Menu and header buttons | `src/components/Header.jsx` |
+| Demo note at the top | `src/components/DemoNote.jsx` |
 | Hero copy | `src/components/Hero.jsx` |
-| Services list & pricing | `src/components/Services.jsx` |
+| Services and prices | `src/components/Services.jsx` |
+| Team | `src/components/About.jsx` |
 | Appointment fields | `src/pages/BookAppointment.jsx` |
-| Images | `public/` (`hero-image.png`, `individual.png`, …) |
-| Page title | `index.html` |
+| Images | `public/` (`hero-image.webp` and one `.webp` per service) |
+| Page titles | `usePageTitle` in each file in `src/pages/`, and `index.html` for the first load |
 
 ---
 
@@ -127,7 +131,7 @@ A no-setup demo is published with the portfolio gallery:
 
 **https://lamokodieh-ops.github.io/projects/mindcare/**
 
-From the [gallery](https://lamokodieh-ops.github.io/projects/), use **Open demo**.
+From the [gallery](https://lamokodieh-ops.github.io/projects/), use **Open MindCare**.
 
 ### Republish after UI changes
 
