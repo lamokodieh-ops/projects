@@ -1,4 +1,4 @@
-# Cortex — AI Study Assistant
+# Cortex: AI Study Assistant
 
 Next.js + Flask study tool that generates **explanations**, **quizzes**, and **summaries** from your course materials using **retrieval-augmented generation (RAG)** and **streaming** responses.
 
@@ -15,7 +15,7 @@ Static Next export with in-browser mock RAG/streaming (no Flask, no API key). Re
 - **RAG:** chunk → embed → local NumPy/FAISS index → retrieve → prompt
 - **DB:** SQLite material + generation history
 
-## Quick start (mock mode — no API key)
+## Quick start (mock mode, no API key)
 
 ### 1. Backend (port 5002)
 
@@ -42,7 +42,7 @@ npm run dev
 
 Open **http://127.0.0.1:3002**
 
-You’ll see a **Mock mode** badge. Uploads, retrieval, and streamed outputs work without OpenAI.
+You’ll see a **Mock** badge. Uploads, retrieval, and streamed outputs work without OpenAI.
 
 ## Live mode (with OpenAI key)
 
@@ -54,7 +54,7 @@ LLM_MODE=auto
 EMBEDDING_PROVIDER=auto
 ```
 
-Restart Flask. Health/`ModeBadge` should show **Live · OpenAI**.
+Restart Flask. The badge should show **Live**. Readings you added in mock mode are indexed again with the new embedding model the first time you use them.
 
 Optional local embeddings (no OpenAI embeds):
 
@@ -73,8 +73,8 @@ pip install faiss-cpu
 
 ## Features
 
-- Upload PDF / TXT or paste notes
-- Generate: explanation, MCQ quiz (+ answers), summary
+- Upload a PDF, .txt or .md file (up to 10 MB), or paste notes
+- Generate an explanation or a summary, or take a short-answer quiz that grades each answer
 - Streamed tokens (SSE)
 - Retrieved source chunks shown beside the answer
 - Material + generation history (SQLite)
@@ -86,7 +86,21 @@ pip install faiss-cpu
 | GET | `/api/health` | `{ mode, embedding_provider }` |
 | GET/POST | `/api/materials` | list / ingest |
 | GET | `/api/materials/:id` | material + history |
-| POST | `/api/generate` | SSE: `meta`, `sources`, `token`, `done` |
+| GET | `/api/materials/:id/generations` | history only |
+| POST | `/api/generate` | SSE: `meta`, `sources`, `token`, then `done` or `error` |
+| POST | `/api/quiz/start` | short-answer questions and their sources |
+| POST | `/api/quiz/grade` | grade one answer |
+
+Every route except `/api/health` needs the `X-API-Key` header. Errors come back as JSON, `{ "error": "..." }`, with a matching status code.
+
+## Tests
+
+```bash
+cd backend
+python -m unittest discover -s . -p "test_*.py" -v
+```
+
+The config, database, chunking and prompt tests need only Python. The API and model tests need the packages in `requirements.txt` and are skipped without them. They run the real app against a temporary folder with the mock models, so they never touch `backend/data` or call OpenAI.
 
 ## Project layout
 
@@ -139,5 +153,5 @@ Without `OPENAI_API_KEY`, production still runs in **mock mode** (fully demoable
 ## Notes
 
 - Mock embeddings are deterministic hash vectors (good for demos, not semantic quality).
-- Live quality depends on chunking + your materials; always inspect **Sources used**.
+- Live quality depends on chunking and on your materials. Always check the **margin notes** next to an answer.
 - Do not commit `.env` or `backend/data/`.
