@@ -58,7 +58,6 @@ export default function DeskLamp({ streaming = false }: { streaming?: boolean })
     const rays = [...beam.querySelectorAll<SVGPathElement>(".desk-lamp__ray")];
     const motes = [...beam.querySelectorAll<HTMLElement>(".desk-lamp__mote")];
     const fixture = lamp.querySelector<SVGSVGElement>(".desk-lamp__fixture");
-    const bulb = lamp.querySelector(".desk-lamp__bulb");
     const arms = lamp.querySelectorAll(".desk-lamp__arm");
     if (!field || !fixture) return;
 
@@ -167,23 +166,28 @@ export default function DeskLamp({ streaming = false }: { streaming?: boolean })
         });
         cleanups.push(() => ride.pause());
       });
-
-      if (bulb) {
-        const pulse = animate(bulb, {
-          opacity: [0.72, 1],
-          duration: streaming ? 380 : 1600,
-          ease: "inOutQuad",
-          alternate: true,
-          loop: true,
-        });
-        cleanups.push(() => pulse.pause());
-      }
-    } else {
-      beam.style.opacity = on ? "1" : "0";
     }
+    // Without motion, the effect below sets the beam's opacity from the switch.
 
     return () => {
       cleanups.forEach((fn) => fn());
+    };
+  }, [mounted]);
+
+  // The bulb pulses faster while an answer streams. Only the pulse restarts: replaying the
+  // intro above made the beam blink at every answer and come back on with the lamp switched off.
+  useEffect(() => {
+    const bulb = rootRef.current?.querySelector(".desk-lamp__bulb");
+    if (!mounted || !bulb || !canAnimate()) return;
+    const pulse = animate(bulb, {
+      opacity: [0.72, 1],
+      duration: streaming ? 380 : 1600,
+      ease: "inOutQuad",
+      alternate: true,
+      loop: true,
+    });
+    return () => {
+      pulse.pause();
     };
   }, [mounted, streaming]);
 
