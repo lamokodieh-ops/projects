@@ -9,19 +9,21 @@ const About = () => {
     "Confidentiality and trust"
   ]
 
+  // Made-up people. Jane Smith and John Doe are real people's names too, so
+  // these use names no therapist goes by, and the page says they are made up.
   const teamMembers = [
     {
-      name: "Dr. Jane Smith, PhD, LPC",
+      name: "Dr. Mira Wrenmoor, PhD, LPC",
       credentials: "Licensed Professional Counselor (LPC)",
       specializations: "Anxiety, depression, trauma recovery",
-      bio: "Dr. Smith has over 10 years of experience helping individuals navigate emotional challenges using evidence-based therapeutic approaches.",
+      bio: "Dr. Wrenmoor has over 10 years of experience helping individuals navigate emotional challenges using evidence-based therapeutic approaches.",
       certifications: "Certified Trauma Therapist (CTT)"
     },
     {
-      name: "John Doe, LMFT",
+      name: "Theo Larkhaven, LMFT",
       credentials: "Licensed Marriage and Family Therapist",
       specializations: "Couples therapy, family dynamics, communication",
-      bio: "John specializes in helping couples and families strengthen relationships and improve communication.",
+      bio: "Theo specializes in helping couples and families strengthen relationships and improve communication.",
       certifications: "Gottman Method Level 2"
     }
   ]
@@ -62,7 +64,10 @@ const About = () => {
 
         {/* Team Members */}
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-light text-gray-900 mb-12 text-center tracking-tight">Our Team</h2>
+          <h2 className="text-2xl font-light text-gray-900 mb-3 text-center tracking-tight">Our Team</h2>
+          <p className="mb-12 text-center text-sm text-gray-600">
+            Both therapists are made up, like the rest of MindCare.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {teamMembers.map((member, index) => (
               <div key={index} className="bg-white p-8 border border-gray-100">
