@@ -71,7 +71,7 @@ export function Login() {
             </p>
           ) : null}
           <p className="muted" style={{ fontSize: '0.75rem', margin: 0 }}>
-            Data stays in this browser only; password is not verified.
+            Data stays in this browser only. The password is not checked.
           </p>
           <Button type="submit" className="btn--block">
             Sign In
