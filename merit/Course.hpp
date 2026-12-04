@@ -199,6 +199,14 @@ public:
      * @return true if any grade has weight != 1.0
      */
     bool hasWeightedGrades() const;
+
+    /**
+     * @brief Check if any grade counts toward the course average
+     * A grade with weight 0 does not count. A course with no grades, or with
+     * only weight-0 grades, has no average and is left out of the GPA.
+     * @return true if at least one grade has a weight above 0
+     */
+    bool hasCountedGrades() const;
     
     /**
      * @brief Convert percentage to letter grade

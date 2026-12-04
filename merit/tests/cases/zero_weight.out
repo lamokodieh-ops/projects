@@ -1,0 +1,416 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Welcome. No saved data yet. Add a course to begin.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Study Skills' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Algebra' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Art History' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Study Skills (2 credits, 0 grades)
+2. Algebra (3 credits, 0 grades)
+3. Art History (4 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Study Skills
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Practice Quiz: 9.00/10.00 (90.00%)
+
+  Press Enter to continue...
+Course: Study Skills
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Edit Grade
+----------
+
+Grades:
+1. Practice Quiz: 9.00/10.00 (90.00%) [Weight: 1.00]
+
+  Enter grade number to edit (0 to cancel): 
+  Current grade: Practice Quiz - 9.00/10.00 (Weight: 1.00)
+
+  Leave blank and press Enter to keep current value.
+
+  Current name: Practice Quiz
+  New name (or Enter to keep):   Current score earned: 9.00
+  New score earned:   Current score possible: 10.00
+  New score possible:   Current weight: 1.00
+  New weight: 
+  ✓ Grade updated successfully.
+
+  Press Enter to continue...
+Course: Study Skills
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Course Summary
+--------------
+Every grade has weight 0, so there is no average.
+
+  Press Enter to continue...
+Course: Study Skills
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Study Skills (2 credits, 1 grades)
+2. Algebra (3 credits, 0 grades)
+3. Art History (4 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Algebra
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Exam: 10.00/10.00 (100.00%)
+
+  Press Enter to continue...
+Course: Algebra
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Practice: 0.00/10.00 (0.00%)
+
+  Press Enter to continue...
+Course: Algebra
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Edit Grade
+----------
+
+Grades:
+1. Exam: 10.00/10.00 (100.00%) [Weight: 1.00]
+2. Practice: 0.00/10.00 (0.00%) [Weight: 1.00]
+
+  Enter grade number to edit (0 to cancel): 
+  Current grade: Practice - 0.00/10.00 (Weight: 1.00)
+
+  Leave blank and press Enter to keep current value.
+
+  Current name: Practice
+  New name (or Enter to keep):   Current score earned: 0.00
+  New score earned:   Current score possible: 10.00
+  New score possible:   Current weight: 1.00
+  New weight: 
+  ✓ Grade updated successfully.
+
+  Press Enter to continue...
+Course: Algebra
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Course Summary
+--------------
+Course Average: 100.00%
+Letter Grade: A+
+GPA Points: 4.00
+(Using weighted calculation)
+
+  Press Enter to continue...
+Course: Algebra
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Study Skills (2 credits, 1 grades)
+2. Algebra (3 credits, 2 grades) - Average: 100.00%, GPA: 4.00
+3. Art History (4 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Art History
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Course Summary
+--------------
+No grades yet, so there is no average.
+
+  Press Enter to continue...
+Course: Art History
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Study Skills (2 credits, 1 grades)
+2. Algebra (3 credits, 2 grades) - Average: 100.00%, GPA: 4.00
+3. Art History (4 credits, 0 grades)
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+GPA Calculation Breakdown
+-------------------------
+
+Study Skills (2 credits) - Not counted, every grade has weight 0
+Algebra (3 credits): 100.00% (A+) - GPA: 4.00, Quality Points: 12.00
+Art History (4 credits) - No grades recorded
+
+Total Credits: 3, Total Quality Points: 12.00
+Overall GPA: 4.00 / 4.00
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  You have unsaved changes.
+  Do you want to save before exiting? (y/n):   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+
