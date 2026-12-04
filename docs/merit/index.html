@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/cli.css" />
-  <style>:root { --accent: #8fb4dc; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .term__prompt button:disabled { opacity: 0.45; cursor: default; }</style>
+  <style>:root { --accent: #8fb4dc; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .term__prompt button:disabled { opacity: 0.45; cursor: default; } #screen:focus-visible { outline-offset: -3px; }</style>
 </head>
 <body>
   <main class="cli">
@@ -37,7 +37,7 @@
     </section>
     <section class="term" aria-label="Merit terminal">
       <div class="term__bar" aria-hidden="true"><span class="term__dot"></span><span class="term__dot"></span><span class="term__dot"></span><span class="term__title">merit</span></div>
-      <div class="term__screen" id="screen">
+      <div class="term__screen" id="screen" tabindex="0" role="region" aria-label="Terminal output">
         <div class="out" id="out" role="log" aria-live="polite"></div>
       </div>
       <form class="term__prompt" id="form">
