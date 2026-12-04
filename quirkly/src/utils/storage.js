@@ -86,14 +86,41 @@ export function loadState() {
   }
 }
 
-/** @param {import('../types.js').AppState} state */
+/**
+ * Save without throwing: a browser can block storage or run out of room, and the
+ * app should keep working in memory instead of going blank.
+ * @param {import('../types.js').AppState} state
+ * @returns {boolean} whether the save worked
+ */
 export function saveState(state) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch (err) {
+    console.warn('Quirkly could not save. Changes last until this tab is closed.', err);
+    return false;
+  }
 }
 
 export function clearState() {
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(LEGACY_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_KEY);
+  } catch (err) {
+    console.warn('Quirkly could not clear saved data.', err);
+  }
+}
+
+/** True when this browser lets Quirkly save. Site settings can block storage. */
+export function canSaveData() {
+  try {
+    const probe = `${STORAGE_KEY}_probe`;
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function exportStateJson(state) {

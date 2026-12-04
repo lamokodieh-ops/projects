@@ -5,7 +5,7 @@ import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { ProgressBar } from '../components/ui/ProgressBar.jsx';
 import { useQuirkly } from '../context/QuirklyContext.jsx';
-import { exportStateJson } from '../utils/storage.js';
+import { canSaveData, exportStateJson } from '../utils/storage.js';
 import { habitStreak } from '../utils/streaks.js';
 import { toISODate } from '../utils/dates.js';
 
@@ -25,6 +25,7 @@ export function SettingsPage() {
     importJson,
   } = useQuirkly();
   const [msg, setMsg] = useState('');
+  const [canSave] = useState(canSaveData);
 
   if (!profile) return <Navigate to="/" replace />;
   if (!profile.onboardingCompleted) return <Navigate to="/onboarding" replace />;
@@ -146,7 +147,9 @@ export function SettingsPage() {
         <div>
           <p className="field__label">Data management</p>
           <p className="muted" style={{ fontSize: '0.85rem' }}>
-            Your metrics stay in this browser unless you export them.
+            {canSave
+              ? 'Your metrics stay in this browser unless you export them.'
+              : 'This browser is not letting Quirkly save. Export your data before you close this tab.'}
           </p>
           <div className="row" style={{ marginTop: '0.5rem' }}>
             <Button type="button" variant="secondary" onClick={onExport}>
