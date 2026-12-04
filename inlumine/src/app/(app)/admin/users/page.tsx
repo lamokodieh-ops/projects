@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
 import { Eyebrow, PageTitle, Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ROLE_LABELS } from "@/lib/rbac";
@@ -6,6 +7,8 @@ import type { Role } from "@prisma/client";
 import { UserActions } from "@/components/user-actions";
 
 export default async function AdminUsersPage() {
+  await requirePageRole(["SUPER_ADMIN"], "/admin");
+
   const users = await prisma.user.findMany({
     orderBy: { createdAt: "desc" },
     include: { alumniProfile: true, studentProfile: true },

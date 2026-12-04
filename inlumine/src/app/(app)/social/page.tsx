@@ -1,6 +1,6 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
+import { PERMISSIONS } from "@/lib/rbac";
 import { PageTitle, PageLede, EmptyState } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { formatRelativeDate } from "@/lib/utils";
@@ -8,8 +8,7 @@ import { SocialComposer } from "@/components/social-composer";
 import { LikeButton } from "@/components/like-button";
 
 export default async function SocialPage() {
-  const session = await getServerSession(authOptions);
-  if (!session?.user) return null;
+  const user = await requirePageRole(PERMISSIONS.socialFeed);
 
   const posts = await prisma.socialPost.findMany({
     include: {
@@ -38,7 +37,7 @@ export default async function SocialPage() {
       ) : (
         <ul className="divide-y divide-navy/[0.08]">
           {posts.map((post) => {
-            const liked = post.likes.some((l) => l.userId === session.user.id);
+            const liked = post.likes.some((l) => l.userId === user.id);
             return (
               <li key={post.id} className="py-8">
                 <div className="flex gap-4 mb-4">

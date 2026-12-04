@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
 import { PageTitle, PageLede, SectionTitle } from "@/components/ui/card";
 
 export default async function AdminPage() {
-  const session = await getServerSession(authOptions);
-  const isSuperAdmin = session?.user?.role === "SUPER_ADMIN";
+  const user = await requirePageRole(["SUPER_ADMIN", "SYSTEM_USER"]);
+  const isSuperAdmin = user.role === "SUPER_ADMIN";
 
   const [userCount, alumniCount, pendingOpps, recentAudit] = await Promise.all([
     prisma.user.count(),

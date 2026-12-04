@@ -1,8 +1,11 @@
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
 import { Eyebrow, PageTitle, Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default async function AdminAlumniPage() {
+  await requirePageRole(["SUPER_ADMIN"], "/admin");
+
   const alumni = await prisma.alumniProfile.findMany({
     include: { user: { select: { fullName: true, email: true, status: true } } },
     orderBy: { graduationYear: "desc" },
