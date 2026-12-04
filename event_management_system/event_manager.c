@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stddef.h>
 #include <time.h>
+#include <ctype.h>//isspace(), for trimming spaces off typed answers
+#include <errno.h>//errno and ERANGE, for spotting numbers too big to store
 
 //Binary file for storing credentials
 #define credentials_file "credentials.bin"
@@ -29,6 +31,13 @@ typedef struct credentials{
     char username[20];
     char password[20];
 }credentials;
+
+//What happened when reading one line of input
+typedef enum{
+    LINE_OK,//a whole line was read
+    LINE_END,//the input ended (Ctrl-D, or the end of a piped file)
+    LINE_TOO_LONG//the line did not fit, and the rest of it was thrown away
+}line_status;
 
 
 //FUNCTIONS
@@ -67,9 +76,113 @@ static int read_event_record(FILE* file, event* item) {
     return 1;
 }
 
-void clear_input_buffer(void){
+//Function for reading one line of input into text, which holds size-1 characters plus the '\0'
+//Spaces at the start and end are dropped. Reading the whole line means nothing is left
+//behind to spill into the next question, even when someone types letters or a very long line.
+static line_status read_line(char* text, size_t size){
+    size_t length = 0;
+    int too_long = 0;
     int c;
-    while((c = getchar()) != '\n' && c != EOF){
+    while((c = getchar()) != EOF && c != '\n'){
+        if(length == 0 && isspace(c)){
+            continue;//skip spaces before the answer
+        }
+        if(length + 1 < size){
+            text[length++] = (char)c;
+        }
+        else if(!isspace(c)){
+            too_long = 1;//this character did not fit, so keep reading to throw the rest of the line away
+        }
+    }
+    //drop spaces after the answer
+    while(length > 0 && isspace((unsigned char)text[length - 1])){
+        length--;
+    }
+    //fill the rest with '\0', so nothing left over from an earlier answer is ever saved
+    memset(text + length, 0, size - length);
+
+    if(c == EOF && length == 0 && !too_long){
+        return LINE_END;
+    }
+    return too_long ? LINE_TOO_LONG : LINE_OK;
+}
+
+//Function for asking a question until the answer is something that fits in text
+//Returns 1 with the answer in text, or 0 if the input ended first
+static int ask_text(const char* question, char* text, size_t size){
+    while(1){
+        printf("%s", question);
+        line_status status = read_line(text, size);
+        if(status == LINE_END){
+            return 0;
+        }
+        if(status == LINE_TOO_LONG){
+            printf("Too long. Use up to %d characters.\n", (int)(size - 1));
+        }
+        else if(text[0] == '\0'){
+            printf("Please type something.\n");
+        }
+        else{
+            return 1;
+        }
+    }
+}
+
+//Function for reading a whole number from the start of *text, then moving *text past it
+//Returns 1 if a number was there, 0 if not or if it is too big to store
+static int take_number(const char** text, long* number){
+    char* end;
+    errno = 0;
+    *number = strtol(*text, &end, 10);
+    if(end == *text || errno == ERANGE){
+        return 0;
+    }
+    *text = end;
+    return 1;
+}
+
+//Function for checking that a date is on the calendar: no month 13, no 30 February
+static int is_real_date(long year, long month, long day){
+    static const int days_in_month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    //years stay at 4 digits, so dates always print as YYYY-MM-DD
+    if(year < 1 || year > 9999 || month < 1 || month > 12 || day < 1){
+        return 0;
+    }
+    int last_day = days_in_month[month - 1];
+    //February has 29 days in leap years: every 4th year, except century years not divisible by 400
+    if(month == 2 && ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)){
+        last_day = 29;
+    }
+    return day <= last_day;
+}
+
+//Function for asking for a date until the answer is a real one
+//Dates can be typed as YYYY MM DD, or as YYYY-MM-DD the way Kairos prints them
+//Returns 1 with the date filled in, or 0 if the input ended first
+static int ask_date(const char* question, int* year, int* month, int* day){
+    char line[64];
+    while(1){
+        printf("%s", question);
+        line_status status = read_line(line, sizeof(line));
+        if(status == LINE_END){
+            return 0;
+        }
+        long parts[3] = {0, 0, 0};
+        const char* rest = line;
+        int ok = (status == LINE_OK);
+        for(int i = 0; ok && i < 3; i++){
+            if(i > 0 && (*rest == '-' || *rest == '/')){
+                rest++;//one dash or slash may sit between the numbers
+            }
+            ok = take_number(&rest, &parts[i]);
+        }
+        if(ok && *rest == '\0' && is_real_date(parts[0], parts[1], parts[2])){
+            *year = (int)parts[0];
+            *month = (int)parts[1];
+            *day = (int)parts[2];
+            return 1;
+        }
+        printf("That is not a real date. Use YYYY MM DD, for example 2001 03 14.\n");
     }
 }
 
@@ -81,18 +194,11 @@ int authenticate(){
     //attempting to load credentials, creating credentials if none found
     if(load_credentials(&cred)== 0){
         printf("\nSet up a new account\n");
-        printf("Enter a username: \n");
-        if(scanf("%19s",cred.username) != 1){
-            printf("Invalid username.\n");
+        //ask_text returns 0 if the input ends before an answer is typed
+        if(!ask_text("Enter a username: \n", cred.username, sizeof(cred.username)) ||
+           !ask_text("Enter a password: \n", cred.password, sizeof(cred.password))){
             return 0;
         }
-        clear_input_buffer();
-        printf("Enter a password: \n");
-        if(scanf("%19s",cred.password) != 1){
-            printf("Invalid password.\n");
-            return 0;
-        }
-        clear_input_buffer();
         save_credentials(&cred);
         printf("Account created.\nRestart program to log in.\n");
         return 0;
@@ -100,18 +206,10 @@ int authenticate(){
 
     char username[20];
     char password[20];
-    printf("Username: ");
-    if(scanf("%19s",username) != 1){
-        printf("Invalid username.\n");
+    if(!ask_text("Username: ", username, sizeof(username)) ||
+       !ask_text("Password: ", password, sizeof(password))){
         return 0;
     }
-    clear_input_buffer();
-    printf("Password: ");
-    if(scanf("%19s", password) != 1){
-        printf("Invalid password.\n");
-        return 0;
-    }
-    clear_input_buffer();
 
     //comparing username and password for authentication
     if(strcmp(username,cred.username) == 0 && strcmp(password,cred.password) == 0){
@@ -193,25 +291,18 @@ void add_event(event** head){
     //calloc sets every byte to zero, so no leftover memory ends up in events.bin
     event* new_event = (event*)calloc(1, sizeof(event));
     if(new_event == NULL){
-        printf("Memory allocation error");
+        printf("Memory allocation error\n");
         return;
     }
 
-    printf("\nEnter year, month and day: ");
-    scanf("%d %d %d",&new_event->year,&new_event->month,&new_event->day);
-    getchar();//getchar() is used after scanf to clear the new line character in the buffer to prevent errors when fgets is used
-
-    printf("\nEnter type of event(eg. birthday,anniversary etc.): ");
-    fgets(new_event->type,20,stdin);
-    new_event->type[strcspn(new_event->type,"\n")]= '\0';//Making the last character '\0' to end the string
-
-    printf("\nEnter category of event(eg. family,friend etc.): ");
-    fgets(new_event->category,20,stdin);
-    new_event->category[strcspn(new_event->category,"\n")]= '\0';
-
-    printf("\nEnter name of event: ");
-    fgets(new_event->name,20,stdin);
-    new_event->name[strcspn(new_event->name,"\n")]= '\0';
+    //Each question returns 0 if the input ends, and then the half typed event is dropped
+    if(!ask_date("\nEnter year, month and day: ", &new_event->year, &new_event->month, &new_event->day) ||
+       !ask_text("\nEnter type of event(eg. birthday,anniversary etc.): ", new_event->type, sizeof(new_event->type)) ||
+       !ask_text("\nEnter category of event(eg. family,friend etc.): ", new_event->category, sizeof(new_event->category)) ||
+       !ask_text("\nEnter name of event: ", new_event->name, sizeof(new_event->name))){
+        free(new_event);
+        return;
+    }
 
     new_event->next = *head;
     *head = new_event;
@@ -223,30 +314,26 @@ void add_event(event** head){
 void edit_event(event* head){
     char name[20];
 
-    printf("\nEnter the name of the event to edit: ");
-    fgets(name, sizeof(name) , stdin);//since it is a string of characters, sizeof gives the number of characters
-    name[strcspn(name, "\n")] = '\0';
+    if(!ask_text("\nEnter the name of the event to edit: ", name, sizeof(name))){
+        return;
+    }
 
     event* current = head;
     while (current) {
         if (strcmp(current->name, name) == 0) {
             printf("\nEditing event: '%s'.\n", name);
 
-            printf("\nEnter new year, month, and day: ");
-            scanf("%d %d %d", &current->year, &current->month, &current->day);
-            getchar();//getchar() is used after scanf to clear the new line character in the buffer to prevent errors when fgets is used
-
-            printf("\nEnter new type: ");
-            fgets(current->type, sizeof(current->type), stdin);
-            current->type[strcspn(current->type, "\n")] = '\0';
-
-            printf("\nEnter new category: ");
-            fgets(current->category, sizeof(current->category), stdin);
-            current->category[strcspn(current->category, "\n")] = '\0';
-
-            printf("\nEnter new name: ");
-            fgets(current->name,sizeof(current->name), stdin);
-            current->name[strcspn(current->name, "\n")] = '\0';
+            //The new details go into a blank copy first, so the event only changes once every answer is in
+            event updated;
+            memset(&updated, 0, sizeof(updated));
+            if(!ask_date("\nEnter new year, month, and day: ", &updated.year, &updated.month, &updated.day) ||
+               !ask_text("\nEnter new type: ", updated.type, sizeof(updated.type)) ||
+               !ask_text("\nEnter new category: ", updated.category, sizeof(updated.category)) ||
+               !ask_text("\nEnter new name: ", updated.name, sizeof(updated.name))){
+                return;//the input ended, so the event stays as it was
+            }
+            updated.next = current->next;
+            *current = updated;
 
             printf("\nEvent updated.\n");
             return;
@@ -260,9 +347,9 @@ void edit_event(event* head){
 void delete_event(event** head){
     char name[20];
 
-    printf("\nEnter the name of the event to delete: ");
-    fgets(name, sizeof(name), stdin);
-    name[strcspn(name, "\n")] = '\0';
+    if(!ask_text("\nEnter the name of the event to delete: ", name, sizeof(name))){
+        return;
+    }
 
     event* current = *head;
     event* prev = NULL;
@@ -288,9 +375,9 @@ void delete_event(event** head){
 void display_by_category(event* head){
     char category[20];
 
-    printf("\nEnter category to display by:\n");
-    fgets(category, sizeof(category), stdin);
-    category[strcspn(category, "\n")] = '\0';
+    if(!ask_text("\nEnter category to display by:\n", category, sizeof(category))){
+        return;
+    }
 
     event* current = head;
     printf("\nEvents in category '%s':\n\n", category);
@@ -313,8 +400,9 @@ void display_by_category(event* head){
 void display_by_date(event* head){
 int year, month, day;
 
-    printf("\nEnter date (YYYY MM DD): ");
-    scanf("%d %d %d", &year, &month, &day);
+    if(!ask_date("\nEnter date (YYYY MM DD): ", &year, &month, &day)){
+        return;
+    }
 
     event* current = head;
     printf("\nEvents on %04d-%02d-%02d:\n\n", year, month, day);
@@ -409,11 +497,21 @@ int main(){
     do{
         printf("\n\nKairos: Personal Event Tracker\n1. Add event\n2. Edit event\n3. Delete event\n4. Display events by category\n5. Display events by date\n6. Display recent and upcoming events\n0. Save and Exit\n");
         printf("Enter command: ");
-        if(scanf("%d", &choice) != 1){
-            clear_input_buffer();
-            choice = -1;
-        } else {
-            clear_input_buffer();
+
+        //Read the whole line, so letters or extra words cannot spill into the next question
+        char line[32];
+        line_status status = read_line(line, sizeof(line));
+        const char* rest = line;
+        long number;
+        if(status == LINE_END){
+            printf("\n");
+            choice = 0;//the input ended (Ctrl-D), so save and exit the same way as option 0
+        }
+        else if(status == LINE_OK && take_number(&rest, &number) && *rest == '\0' && number >= 0 && number <= 6){
+            choice = (int)number;
+        }
+        else{
+            choice = -1;//not one of the menu numbers, so the default case below says so
         }
 
         switch(choice){
