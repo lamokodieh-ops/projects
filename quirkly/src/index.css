@@ -565,6 +565,13 @@ h2 {
   }
 }
 
+/* On phones the links wrap to two rows. Give the bar room for both, and the page follows. */
+@media (max-width: 480px) {
+  .shell {
+    --nav-h: 80px;
+  }
+}
+
 /* Landing — full-bleed hero */
 .landing {
   min-height: 100vh;
