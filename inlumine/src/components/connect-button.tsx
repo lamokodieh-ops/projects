@@ -33,7 +33,7 @@ export function ConnectButton({
     return <span className="text-[0.9375rem] text-muted">Connected</span>;
   }
   if (status === "PENDING") {
-    return <span className="text-[0.9375rem] text-navy/60">Request pending</span>;
+    return <span className="text-[0.9375rem] text-muted">Request pending</span>;
   }
 
   return (

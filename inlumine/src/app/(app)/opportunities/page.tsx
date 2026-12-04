@@ -50,7 +50,7 @@ export default async function OpportunitiesPage() {
                 </div>
                 <h3 className="font-display text-navy text-base mb-1">{o.title}</h3>
                 {o.company && <p className="text-[0.9375rem] text-muted">{o.company}{o.location ? ` · ${o.location}` : ""}</p>}
-                <p className="text-[0.9375rem] text-muted/80 mt-2 line-clamp-2 leading-relaxed">{o.description}</p>
+                <p className="text-[0.9375rem] text-muted mt-2 line-clamp-2 leading-relaxed">{o.description}</p>
                 <p className="text-[0.75rem] text-muted mt-3 tabular-nums">
                   {formatRelativeDate(o.createdAt)}
                   {o.deadline && <span className="text-navy/70"> · {formatDeadline(o.deadline, o.type)}</span>}

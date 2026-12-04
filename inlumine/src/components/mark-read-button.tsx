@@ -14,7 +14,7 @@ export function MarkReadButton({ id }: { id: string }) {
     <button
       type="button"
       onClick={markRead}
-      className="text-xs font-mono text-gold-dark hover:text-gold shrink-0"
+      className="text-xs font-mono text-gold-dark hover:text-navy shrink-0"
     >
       Mark read
     </button>
