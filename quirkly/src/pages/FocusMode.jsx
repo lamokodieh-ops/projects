@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
@@ -58,22 +58,25 @@ export function FocusMode() {
 
   const [seconds, setSeconds] = useState(DEFAULT_SEC);
   const [running, setRunning] = useState(false);
-  const [everStarted, setEverStarted] = useState(false);
-  const tick = useRef(null);
+  const finished = seconds === 0;
+  const ticking = running && !finished;
 
+  // Count down once a second. Reaching 0 ends the session and clears the interval.
   useEffect(() => {
-    if (!running) return;
-    tick.current = window.setInterval(() => {
-      setSeconds((s) => {
-        if (s <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => clearInterval(tick.current);
-  }, [running]);
+    if (!ticking) return;
+    const id = window.setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [ticking]);
+
+  function onTimerButton() {
+    if (finished) {
+      // The session is over: start a fresh one
+      setSeconds(DEFAULT_SEC);
+      setRunning(true);
+    } else {
+      setRunning(!running);
+    }
+  }
 
   if (!profile?.onboardingCompleted) return <Navigate to="/onboarding" replace />;
 
@@ -85,7 +88,7 @@ export function FocusMode() {
     ? current.subtasks
     : ['Open your materials', 'First tiny action', 'Close with a one-line note'];
 
-  const timerLabel = running ? 'Pause' : everStarted ? 'Resume' : 'Start';
+  const timerLabel = finished ? 'Start again' : running ? 'Pause' : seconds < DEFAULT_SEC ? 'Resume' : 'Start';
 
   return (
     <div className="page page--narrow">
@@ -136,17 +139,7 @@ export function FocusMode() {
                 {formatTime(seconds)}
               </p>
               <div className="row">
-                <Button
-                  type="button"
-                  variant={running ? 'secondary' : 'primary'}
-                  onClick={() => {
-                    setRunning((r) => {
-                      const next = !r;
-                      if (next) setEverStarted(true);
-                      return next;
-                    });
-                  }}
-                >
+                <Button type="button" variant={ticking ? 'secondary' : 'primary'} onClick={onTimerButton}>
                   {timerLabel}
                 </Button>
                 <Button
@@ -155,7 +148,6 @@ export function FocusMode() {
                   onClick={() => {
                     setRunning(false);
                     setSeconds(DEFAULT_SEC);
-                    setEverStarted(false);
                   }}
                 >
                   Reset
