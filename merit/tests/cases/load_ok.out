@@ -1,0 +1,52 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Loaded 2 course(s) from save file.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+GPA Calculation Breakdown
+-------------------------
+
+Intro to Programming (4 credits): 83.33% (B) - GPA: 3.00, Quality Points: 12.00
+Calculus II (3 credits): 90.00% (A-) - GPA: 3.70, Quality Points: 11.10
+
+Total Credits: 7, Total Quality Points: 23.10
+Overall GPA: 3.30 / 4.00
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice:   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+

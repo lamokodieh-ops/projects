@@ -11,6 +11,7 @@
 #   NAME.err    what Merit must print to stderr (instead of nothing)
 #   NAME.saved  what merit_data.txt must hold after the run
 #   NAME.csv    what export.csv must hold after the run
+#   NAME.backup what the merit_data.txt.backup.* copy must hold after the run
 #
 # Backup file names hold the time, so digits after "backup." read as TIME.
 # MERIT_BIN picks another build to test, such as one made with
@@ -84,6 +85,10 @@ for input in "$HERE"/cases/*.in; do
     fi
     if [ -f "$HERE/cases/$name.csv" ]; then
         same "$HERE/cases/$name.csv" "$dir/export.csv" "$name: export.csv" || ok=0
+    fi
+    if [ -f "$HERE/cases/$name.backup" ]; then
+        backup=$(ls "$dir"/merit_data.txt.backup.* 2>/dev/null | head -n 1)
+        same "$HERE/cases/$name.backup" "${backup:-$dir/no-backup-made}" "$name: backup" || ok=0
     fi
 
     # Replay with the input cut after each line, as if the user pressed Ctrl+D there

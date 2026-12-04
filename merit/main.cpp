@@ -787,7 +787,11 @@ int main() {
     clearScreen();
     displayHeader();
 
-    if (manager.getCourseCount() > 0) {
+    if (!manager.getLoadWarning().empty()) {
+        // The save file could not be read. Say so here, after the screen is
+        // cleared, instead of greeting the user as if there were no data.
+        std::cout << "\n  " << manager.getLoadWarning();
+    } else if (manager.getCourseCount() > 0) {
         std::cout << "\n  Loaded " << manager.getCourseCount() << " course(s) from save file.\n";
     } else {
         std::cout << "\n  Welcome. No saved data yet. Add a course to begin.\n";
