@@ -34,7 +34,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env   # Windows
 # cp .env.example .env   # macOS / Linux
-# Edit .env and set ALPHA_VANTAGE_API_KEY
+# Optional: set POLYGON_API_KEY in .env for a backup price source
 python app.py
 ```
 
