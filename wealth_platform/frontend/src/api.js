@@ -64,16 +64,4 @@ const liveApi = {
 
 export const api = isDemo ? demoApi : liveApi
 export { isDemo }
-
-export function formatUsd(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 2,
-  }).format(n ?? 0)
-}
-
-export function formatPct(n) {
-  const sign = n > 0 ? '+' : ''
-  return `${sign}${(n ?? 0).toFixed(2)}%`
-}
+export { formatPct, formatUsd } from './format'
