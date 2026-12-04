@@ -66,6 +66,64 @@ class LandingTests(FeedMeTestCase):
         self.assertEqual(response.status_code, 302)
 
 
+class AccessTests(FeedMeTestCase):
+    def other_client(self):
+        # A second account, signed in on its own client
+        other = feedme.app.test_client()
+        other.get("/login")
+        with other.session_transaction() as sess:
+            token = sess["csrf_token"]
+        other.post("/register", data={"username": "intruder", "email": "intruder@example.com", "password": "secret1",
+                                      "confirm_password": "secret1", "csrf_token": token})
+        other.get("/login")
+        with other.session_transaction() as sess:
+            other.token = sess["csrf_token"]
+        return other
+
+    def test_signed_out_visitors_are_sent_to_log_in(self):
+        self.client.post("/logout", data={"csrf_token": self.token()})
+        for path in ("/dashboard", "/history", "/settings", "/check_huds_favorites"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 302, path)
+            self.assertIn("/login", response.headers["Location"])
+
+    def test_login_checks_the_password(self):
+        self.client.post("/logout", data={"csrf_token": self.token()})
+        wrong = self.client.post("/login", data={"username": "tester", "password": "nope123", "csrf_token": self.token()})
+        self.assertIn("Incorrect username or password", wrong.get_data(as_text=True))
+        self.assertEqual(self.client.get("/dashboard").status_code, 302)
+        right = self.client.post("/login", data={"username": "tester", "password": "secret1", "csrf_token": self.token()})
+        self.assertIn("/dashboard", right.headers["Location"])
+
+    def test_posts_without_the_csrf_token_are_refused(self):
+        response = self.client.post("/add_meal", data={"meal_type": "lunch", "meal_name": "Forged",
+                                                      "meal_date": date.today().isoformat()})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.meals(), [])
+        response = self.client.post("/add_multiple_meals", json={"items": ["Forged"], "meal_type": "lunch"},
+                                    headers={"X-Requested-With": "XMLHttpRequest"})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(self.meals(), [])
+
+    def test_nobody_else_can_change_your_meals(self):
+        self.add(meal_name="Mine")
+        conn = sqlite3.connect(feedme.DATABASE)
+        meal_id = conn.execute("SELECT id FROM meals").fetchone()[0]
+        conn.close()
+        other = self.other_client()
+        xhr = {"X-Requested-With": "XMLHttpRequest", "X-CSRF-Token": other.token}
+        self.assertNotIn("Mine", other.get(f"/edit_meal/{meal_id}", follow_redirects=True).get_data(as_text=True))
+        other.post(f"/edit_meal/{meal_id}", data={"meal_type": "dinner", "meal_name": "Taken",
+                                                  "meal_date": date.today().isoformat(), "csrf_token": other.token})
+        other.post(f"/delete_meal/{meal_id}", data={"csrf_token": other.token})
+        for path in (f"/toggle_eaten/{meal_id}", f"/toggle_favorite/{meal_id}", f"/rate_meal/{meal_id}"):
+            self.assertEqual(other.post(path, headers=xhr).status_code, 404, path)
+        conn = sqlite3.connect(feedme.DATABASE)
+        row = conn.execute("SELECT meal_name, is_eaten, is_favorite, rating FROM meals WHERE id = ?", (meal_id,)).fetchone()
+        conn.close()
+        self.assertEqual(row, ("Mine", 0, 0, 0))
+
+
 class SessionTests(FeedMeTestCase):
     def wipe_users(self):
         # What a fresh database looks like to an old cookie: no accounts, ids start again at 1
