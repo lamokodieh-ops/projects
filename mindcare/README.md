@@ -137,7 +137,7 @@ From this folder:
 npm run build:gallery
 ```
 
-That builds with the correct `/projects/mindcare/` base path and copies the output into `../docs/mindcare/` (including a `404.html` SPA fallback). Commit and push the `docs/mindcare` update so Pages picks it up.
+That builds with the `/projects/mindcare/` base path and copies the output into `../docs/mindcare/`. Each page also gets its own folder there (`about/`, `faq/`, `contact/`, `book-appointment/`) with a copy of the app shell, so a refresh or a shared link on any page still loads the app. GitHub Pages only uses the `404.html` at the root of the site, so a fallback page inside `docs/mindcare/` would never run. If you add a route to `src/App.jsx`, add it to the list in `scripts/publish-gallery.mjs` too. Commit and push the `docs/mindcare` update so Pages picks it up.
 
 ---
 
