@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from validation import isoformat_utc
+
 db = SQLAlchemy()
 
 
@@ -86,7 +88,7 @@ class Investment(db.Model):
             "cost_basis": round(self.cost_basis, 2),
             "unrealized_pl": round(self.unrealized_pl, 2),
             "unrealized_pl_pct": round(self.unrealized_pl_pct, 2),
-            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+            "updated_at": isoformat_utc(self.updated_at),
         }
 
 
@@ -111,7 +113,7 @@ class Transaction(db.Model):
             "amount": round(self.amount, 2),
             "category": self.category,
             "description": self.description,
-            "occurred_at": self.occurred_at.isoformat() if self.occurred_at else None,
+            "occurred_at": isoformat_utc(self.occurred_at),
         }
 
 
@@ -132,7 +134,7 @@ class PortfolioSnapshot(db.Model):
             "total_value": round(self.total_value, 2),
             "invested_value": round(self.invested_value, 2),
             "cash_balance": round(self.cash_balance, 2),
-            "recorded_at": self.recorded_at.isoformat(),
+            "recorded_at": isoformat_utc(self.recorded_at),
         }
 
 
