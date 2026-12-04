@@ -79,6 +79,7 @@ export function FocusMode() {
 
   const today = toISODate();
   const streak = current ? habitStreak(current, today) : 0;
+  const doneToday = Boolean(current?.completedDates?.includes(today));
 
   const subtasks = current?.subtasks?.length
     ? current.subtasks
@@ -159,8 +160,9 @@ export function FocusMode() {
                 >
                   Reset
                 </Button>
+                {/* This toggles, so the label says what a click will do */}
                 <Button type="button" variant="secondary" onClick={() => toggleCompleteToday(current.id)}>
-                  Mark today done
+                  {doneToday ? 'Mark not done' : 'Mark today done'}
                 </Button>
               </div>
               <SubtaskChecklist key={selectedId} subtasks={subtasks} />
