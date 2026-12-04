@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, requirePermission } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 import { createNotification } from "@/lib/utils";
 import { z } from "zod";
 
@@ -34,6 +35,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Cannot connect with yourself." }, { status: 400 });
     }
 
+    const recipient = await prisma.user.findFirst({
+      where: { id: recipientId, role: "COLLEGE_MATE" },
+      select: { id: true },
+    });
+    if (!recipient) {
+      return NextResponse.json({ error: "Alumni not found." }, { status: 404 });
+    }
+
     const existing = await prisma.connection.findFirst({
       where: {
         OR: [
@@ -58,7 +67,7 @@ export async function POST(req: Request) {
     );
 
     return NextResponse.json(connection, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not send the request.");
   }
 }

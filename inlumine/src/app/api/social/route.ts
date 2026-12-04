@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 
 export async function GET() {
   const { error, user } = await requirePermission("socialFeed");
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
       data: { authorId: user.id, content },
     });
     return NextResponse.json(post, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Invalid input." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not share the post.");
   }
 }

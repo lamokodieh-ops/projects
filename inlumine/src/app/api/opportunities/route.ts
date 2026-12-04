@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, requirePermission } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 
 export async function GET() {
   const { error, user } = await requireAuth();
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(opportunity, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Invalid input." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not post the opportunity.");
   }
 }

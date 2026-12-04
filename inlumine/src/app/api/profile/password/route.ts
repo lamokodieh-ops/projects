@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 import { createNotification } from "@/lib/utils";
 
 const schema = z.object({
@@ -33,7 +34,7 @@ export async function PATCH(req: Request) {
     await createNotification(user.id, "PASSWORD_CHANGED", "Your password was changed.", "/profile");
 
     return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Invalid input." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not change the password.");
   }
 }
