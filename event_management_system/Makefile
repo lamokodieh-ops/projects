@@ -3,7 +3,7 @@ CFLAGS ?= -Wall -Wextra -std=c11
 TARGET = event_manager
 SRC = event_manager.c
 
-.PHONY: all run clean
+.PHONY: all run test clean
 
 all: $(TARGET)
 
@@ -12,6 +12,10 @@ $(TARGET): $(SRC)
 
 run: $(TARGET)
 	./$(TARGET)
+
+# Scripted checks: types answers into the program, then checks what it printed and saved
+test: $(TARGET)
+	sh ./test.sh
 
 clean:
 	rm -f $(TARGET) $(TARGET).exe credentials.bin events.bin

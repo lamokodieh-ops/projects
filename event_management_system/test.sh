@@ -1,0 +1,149 @@
+#!/bin/sh
+# Scripted checks for Kairos. Run them with: make test
+#
+# Each check starts the real program in its own empty folder, types answers into it,
+# then looks at what it printed and what it saved. Nothing outside a temp folder is touched.
+#
+# To run the same checks against a build with sanitizers (needs gcc or clang):
+#   gcc -Wall -Wextra -std=c11 -fsanitize=address,undefined -g -o /tmp/kairos_asan event_manager.c
+#   KAIROS=/tmp/kairos_asan sh test.sh
+#
+# Needs a POSIX shell: Linux, macOS, or Git Bash on Windows.
+
+KAIROS=${KAIROS:-./event_manager}
+case "$KAIROS" in
+    /*) ;;
+    *) KAIROS="$(pwd)/$KAIROS" ;;   # each check runs in its own folder, so use the full path
+esac
+if [ ! -x "$KAIROS" ]; then
+    echo "Build Kairos first (make), or set KAIROS to the program to test."
+    exit 1
+fi
+
+WORK=$(mktemp -d) || exit 1
+trap 'rm -rf "$WORK"' EXIT
+
+# Stop a stuck check after 10 seconds where the timeout command exists
+if command -v timeout >/dev/null 2>&1; then LIMIT="timeout 10"; else LIMIT=""; fi
+
+passed=0
+failed=0
+pass() { passed=$((passed + 1)); }
+fail() { failed=$((failed + 1)); echo "FAIL $1"; }
+
+# run NAME INPUT
+# Runs Kairos in $WORK/NAME and types INPUT, a printf format where \n means pressing Enter.
+# Files already in that folder (an account, saved events) are used as they are.
+# Output may not grow past about 500 KB, so a program that loops forever fails the check
+# instead of filling the disk.
+run() {
+    mkdir -p "$WORK/$1"
+    printf "$2" > "$WORK/$1/in.txt"
+    (cd "$WORK/$1" && ulimit -f 1000 && $LIMIT "$KAIROS" < in.txt > out.txt 2>&1)
+    echo $? > "$WORK/$1/status"
+    # Builds made with -fsanitize report memory errors and undefined behavior in the output
+    if grep -qE 'Sanitizer|runtime error' "$WORK/$1/out.txt"; then
+        fail "$1: sanitizer report"
+        grep -A12 -E 'Sanitizer|runtime error' "$WORK/$1/out.txt" | sed -n '1,30p'
+    fi
+}
+
+# account NAME: give check NAME the account made by the first check (tester / secret1)
+account() {
+    mkdir -p "$WORK/$1"
+    cp "$WORK/setup/credentials.bin" "$WORK/$1/"
+}
+
+# events NAME FROM: give check NAME the account and saved events from check FROM
+events() {
+    mkdir -p "$WORK/$1"
+    cp "$WORK/$2/credentials.bin" "$WORK/$2/events.bin" "$WORK/$1/"
+}
+
+# saw NAME TEXT: check NAME printed TEXT
+saw() {
+    if grep -qF -- "$2" "$WORK/$1/out.txt"; then pass; else fail "$1: expected to see: $2"; fi
+}
+
+# not_saw NAME TEXT: check NAME never printed TEXT
+not_saw() {
+    if grep -qF -- "$2" "$WORK/$1/out.txt"; then fail "$1: did not expect: $2"; else pass; fi
+}
+
+# near NAME HEADING TEXT: TEXT appears within the 3 lines after HEADING
+near() {
+    if awk -v h="$2" -v t="$3" 'left > 0 { if (index($0, t)) found = 1; left-- }
+        index($0, h) { left = 3 } END { exit !found }' "$WORK/$1/out.txt"; then
+        pass
+    else
+        fail "$1: expected '$3' under '$2'"
+    fi
+}
+
+# count NAME TEXT COUNT: check NAME printed TEXT on exactly COUNT lines
+count() {
+    count=$(grep -cF -- "$2" "$WORK/$1/out.txt")
+    if [ "$count" -eq "$3" ]; then pass; else fail "$1: saw '$2' $count times, expected $3"; fi
+}
+
+# exited NAME CODE: check NAME ended with this exit code
+exited() {
+    code=$(cat "$WORK/$1/status")
+    if [ "$code" = "$2" ]; then pass; else fail "$1: exit code $code, expected $2"; fi
+}
+
+# size NAME FILE BYTES: a file left by check NAME has this many bytes
+size() {
+    if [ -f "$WORK/$1/$2" ] && [ "$(wc -c < "$WORK/$1/$2")" -eq "$3" ]; then
+        pass
+    else
+        fail "$1: expected $2 to be $3 bytes"
+    fi
+}
+
+# same NAME FILE COPY: a file left by check NAME is byte for byte the same as COPY
+same() {
+    if cmp -s "$WORK/$1/$2" "$3"; then pass; else fail "$1: $2 changed"; fi
+}
+
+# zeros COUNT: print COUNT zero bytes
+zeros() {
+    dd if=/dev/zero bs=1 count="$1" 2>/dev/null
+}
+
+LOGIN='tester\nsecret1\n'
+
+# ---------------------------------------------------------------------------
+# Normal use
+# ---------------------------------------------------------------------------
+
+run setup "$LOGIN"
+saw setup 'Account created.'
+exited setup 0
+size setup credentials.bin 40
+
+account wrong
+run wrong 'tester\nnot-it\n'
+saw wrong 'Incorrect username or password.'
+exited wrong 0
+
+account normal
+run normal "${LOGIN}1\n2026 12 20\nbirthday\nfamily\nMom\n1\n2026 11 2\nanniversary\nfriend\nSam and Lee\n4\nfamily\n5\n2026 11 2\n0\n"
+count normal 'Event added.' 2
+near normal "Events in category 'family':" 'Event name: Mom'
+near normal 'Events on 2026-11-02:' 'Event name: Sam and Lee'
+saw normal 'Thanks for using Kairos.'
+exited normal 0
+size normal events.bin 148
+
+events edit normal
+run edit "${LOGIN}2\nMom\n2026 12 21\nbirthday\nfamily\nMum\n3\nSam and Lee\n3\nSam and Lee\n4\nfamily\n0\n"
+saw edit 'Event updated.'
+saw edit 'Event deleted.'
+saw edit 'Event not found.'
+near edit "Events in category 'family':" 'Event date: 2026-12-21'
+exited edit 0
+size edit events.bin 76
+
+echo "$passed passed, $failed failed"
+[ "$failed" -eq 0 ]
