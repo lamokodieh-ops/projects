@@ -18,6 +18,7 @@
 #include <chrono>
 #include <ctime>
 #include <cstdio>
+#include <stdexcept>
 
 // File format version for compatibility checking
 const std::string GradeManager::FILE_VERSION = "MERIT_V1.0";
@@ -356,13 +357,15 @@ bool GradeManager::loadData() {
  * Handles missing or corrupted files gracefully
  */
 bool GradeManager::loadDataFrom(const std::string& filePath) {
+    loadWarning.clear();
     std::ifstream inFile(filePath);
-    
+
     if (!inFile.is_open()) {
         // File doesn't exist - not an error, just start fresh
         return true;
     }
-    
+
+    std::string problem;  // why the file could not be read
     try {
         std::vector<std::string> lines;
         std::string line;
@@ -407,13 +410,33 @@ bool GradeManager::loadDataFrom(const std::string& filePath) {
         
         dataModified = false;
         return true;
-        
+
+    } catch (const std::invalid_argument&) {
+        problem = "a number in it is not valid";   // from std::stoi, stoul or stod
+    } catch (const std::out_of_range&) {
+        problem = "a number in it is too large";
     } catch (const std::exception& e) {
-        std::cerr << "Error loading data: " << e.what() << std::endl;
-        std::cerr << "Starting with empty data.\n";
-        courses.clear();
-        return false;
+        problem = e.what();
     }
+
+    // The file is there but cannot be read, so start with no courses. The next
+    // save would replace the file, so copy it first and keep a warning that
+    // main() shows after the banner, where clearing the screen cannot hide it.
+    courses.clear();
+    const std::string backupPath = backupFile(filePath);
+    loadWarning = "Merit could not read " + filePath + ", so it started with no courses.\n"
+                  "  Reason: " + problem + ".\n";
+    if (!backupPath.empty()) {
+        loadWarning += "  A copy of the file was saved as " + backupPath + ".\n";
+    } else {
+        loadWarning += "  Merit could not copy it either. Move it somewhere safe before you save,\n"
+                       "  or the next save will replace it.\n";
+    }
+    return false;
+}
+
+const std::string& GradeManager::getLoadWarning() const {
+    return loadWarning;
 }
 
 bool GradeManager::hasUnsavedChanges() const {
@@ -449,24 +472,38 @@ bool GradeManager::createBackup() const {
     if (!dataFileExists()) {
         return false;  // Nothing to backup
     }
-    
+    return !backupFile(dataFilePath).empty();
+}
+
+/**
+ * Copy a file to "<path>.backup.<timestamp>"
+ * Streams do not throw by default, so each step is checked instead
+ */
+std::string GradeManager::backupFile(const std::string& path) {
     // Generate backup filename with timestamp
     auto now = std::chrono::system_clock::now();
     auto time = std::chrono::system_clock::to_time_t(now);
-    
+
     std::ostringstream oss;
-    oss << dataFilePath << ".backup." << time;
+    oss << path << ".backup." << time;
     std::string backupPath = oss.str();
-    
-    // Copy file
-    try {
-        std::ifstream src(dataFilePath, std::ios::binary);
-        std::ofstream dst(backupPath, std::ios::binary);
-        dst << src.rdbuf();
-        return true;
-    } catch (...) {
-        return false;
+
+    std::ifstream src(path, std::ios::binary);
+    std::ofstream dst(backupPath, std::ios::binary);
+    if (!src.is_open() || !dst.is_open()) {
+        return "";
     }
+
+    // Copying an empty file inserts nothing, which marks dst as failed, so only
+    // copy when there is something to copy
+    if (src.peek() != std::ifstream::traits_type::eof()) {
+        dst << src.rdbuf();
+    }
+    dst.close();
+    if (dst.fail() || src.bad()) {
+        return "";
+    }
+    return backupPath;
 }
 
 // ============================================================================

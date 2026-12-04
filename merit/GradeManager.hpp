@@ -33,11 +33,19 @@ private:
     std::vector<Course> courses;    ///< Collection of all courses
     std::string dataFilePath;       ///< Path to the data file for persistence
     bool dataModified;              ///< Flag to track unsaved changes
-    
+    std::string loadWarning;        ///< Why the save file could not be read (empty if it was fine)
+
     /**
      * @brief File format version for backwards compatibility
      */
     static const std::string FILE_VERSION;
+
+    /**
+     * @brief Copy a file to "<path>.backup.<timestamp>"
+     * @param path File to copy
+     * @return Path of the copy, or an empty string if the copy failed
+     */
+    static std::string backupFile(const std::string& path);
 
 public:
     // ========================
@@ -194,6 +202,14 @@ public:
      */
     bool loadDataFrom(const std::string& filePath);
     
+    /**
+     * @brief Explain a save file that could not be read
+     * When loading fails, Merit starts with no courses and copies the file
+     * aside, so the next save cannot destroy it. This says what happened.
+     * @return Lines to show the user, or an empty string if loading worked
+     */
+    const std::string& getLoadWarning() const;
+
     /**
      * @brief Check if there are unsaved changes
      * @return true if data has been modified since last save
