@@ -1,5 +1,5 @@
 /**
- * Number formatting for the dashboard. No Vite or React imports, so `npm test` can run
+ * Number formatting and chart text. No Vite or React imports, so `npm test` can run
  * these with Node's built-in test runner.
  */
 
@@ -63,4 +63,33 @@ export function netWorthAxis(values, maxTicks = 6) {
       : (v) => `$${(v / 1000).toFixed(Math.max(0, decimals))}k`
 
   return { domain: [ticks[0], ticks[ticks.length - 1]], ticks, format }
+}
+
+/**
+ * Words for what a net worth chart shows: the change from the first point to the last,
+ * and the low and high. This is the chart's text alternative. Points need total_value
+ * and a label (a date or a time).
+ */
+export function describeNetWorth(points) {
+  const series = points.filter((p) => Number.isFinite(p.total_value))
+  if (series.length < 2) return null
+
+  const start = series[0]
+  const end = series[series.length - 1]
+  const low = series.reduce((a, b) => (b.total_value < a.total_value ? b : a))
+  const high = series.reduce((a, b) => (b.total_value > a.total_value ? b : a))
+  const diff = end.total_value - start.total_value
+  const pct = start.total_value ? Math.abs(diff / start.total_value) * 100 : 0
+
+  let change = 'No change'
+  if (Math.abs(diff) >= 0.005) {
+    change = `${diff > 0 ? 'Up' : 'Down'} ${formatUsd(Math.abs(diff))} (${pct.toFixed(2)}%)`
+  }
+
+  return {
+    summary: `${change} since ${start.label}.`,
+    detail:
+      `From ${formatUsd(start.total_value)} (${start.label}) to ${formatUsd(end.total_value)} (${end.label}). ` +
+      `Lowest ${formatUsd(low.total_value)} (${low.label}). Highest ${formatUsd(high.total_value)} (${high.label}).`,
+  }
 }
