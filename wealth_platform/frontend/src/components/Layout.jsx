@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { isDemo } from '../api'
-import { useAuth } from '../AuthContext'
+import { useAuth } from '../useAuth'
 
 export default function Layout() {
   const { user, logout } = useAuth()
