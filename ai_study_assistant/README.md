@@ -121,16 +121,18 @@ https://lamokodieh-ops.github.io/projects/
 2. Root directory: `ai_study_assistant/backend`
 3. Build: `pip install -r requirements.txt`
 4. Start: `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120`
-5. Env: `FLASK_SECRET_KEY`, optional `OPENAI_API_KEY`, `LLM_MODE=auto`
+5. Env: `FLASK_SECRET_KEY` and `CORTEX_API_KEY` (two long random strings), `CORS_ORIGINS` (your Vercel address, such as `https://cortex.vercel.app`), optional `OPENAI_API_KEY`, `LLM_MODE=auto`
 
-Or use the included [`backend/render.yaml`](./backend/render.yaml) Blueprint.
+The server will not start on Render without its own `FLASK_SECRET_KEY` and `CORTEX_API_KEY`. The included [`backend/render.yaml`](./backend/render.yaml) Blueprint generates both and asks for `CORS_ORIGINS`.
 
 ### Frontend (Vercel)
 
 1. Import the same repo on [Vercel](https://vercel.com)
 2. Root directory: `ai_study_assistant/frontend`
-3. Env: `NEXT_PUBLIC_API_BASE=https://<your-render-service>.onrender.com`
+3. Env: `NEXT_PUBLIC_API_BASE=https://<your-render-service>.onrender.com` and `NEXT_PUBLIC_API_KEY` set to the `CORTEX_API_KEY` value from Render
 4. Deploy
+
+The browser sends `NEXT_PUBLIC_API_KEY` with every request, so anyone can read it in the page. It keeps stray scripts off the API, but it is not a password. `CORS_ORIGINS` decides which sites may call the API from a browser.
 
 Without `OPENAI_API_KEY`, production still runs in **mock mode** (fully demoable).
 

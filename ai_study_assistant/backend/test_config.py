@@ -1,5 +1,6 @@
 import contextlib
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,7 @@ from config import (
     DEV_SECRET_DEFAULT,
     MAX_UPLOAD_BYTES,
     api_key_matches,
+    api_key_provided,
     cors_origins,
     is_production_env,
     is_public_api_path,
@@ -18,6 +20,28 @@ from config import (
     resolve_secret,
     upload_too_large,
 )
+
+
+class RenderBlueprintTests(unittest.TestCase):
+    def render_env(self) -> dict:
+        """The environment a deploy from render.yaml starts with: Render sets RENDER and
+        fills each generateValue key with a random string. sync: false keys are typed in by hand."""
+        blueprint = (BASE_DIR / "render.yaml").read_text(encoding="utf-8")
+        env = {"RENDER": "true"}
+        for key in re.findall(r"-\s*key:\s*(\w+)\s*\n\s*generateValue:\s*true", blueprint):
+            env[key] = f"random-{key.lower()}"
+        return env
+
+    def test_a_deploy_from_the_blueprint_has_every_secret_production_requires(self):
+        env = self.render_env()
+        self.assertTrue(is_production_env(env))
+        # config.py raises on import if either is missing or left at its default
+        resolve_secret(env, name="FLASK_SECRET_KEY", default=DEV_SECRET_DEFAULT)
+        api_key_provided(env)
+
+    def test_blueprint_asks_for_the_frontend_origin(self):
+        blueprint = (BASE_DIR / "render.yaml").read_text(encoding="utf-8")
+        self.assertRegex(blueprint, r"-\s*key:\s*CORS_ORIGINS\s*\n\s*sync:\s*false")
 
 
 class DataDirTests(unittest.TestCase):
