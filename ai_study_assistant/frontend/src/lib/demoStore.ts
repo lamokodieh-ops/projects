@@ -284,7 +284,7 @@ export const demoApi = {
     return {
       index: body.index,
       correct,
-      score: correct ? 1 : 0,
+      score: correct ? 100 : 0, // out of 100, like the Flask grader
       feedback: correct
         ? "Correct. It matches your notes."
         : `Not quite. Look for “${q.expected}” in the source passages.`,
