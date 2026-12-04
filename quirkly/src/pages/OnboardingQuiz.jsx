@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { BRAND } from '../brand.js';
 import { Button } from '../components/ui/Button.jsx';
@@ -40,6 +40,16 @@ export function OnboardingQuiz() {
   const [q, setQ] = useState(initialQuiz);
 
   const pct = useMemo(() => Math.round(((step + 1) / 4) * 100), [step]);
+
+  // After Continue or Previous, move focus to the new step's title. Otherwise a
+  // screen reader hears nothing, and Previous on step 2 drops focus when it disables.
+  const titleRef = useRef(null);
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    titleRef.current?.focus();
+  }, [step]);
 
   if (!profile) return <Navigate to="/signup" replace />;
 
@@ -105,11 +115,11 @@ export function OnboardingQuiz() {
 
       <Card style={{ marginTop: '1.25rem' }}>
         {step === 0 ? (
-          <Phase1 q={q} setQ={setQ} toggleArea={toggleArea} />
+          <Phase1 q={q} setQ={setQ} toggleArea={toggleArea} titleRef={titleRef} />
         ) : step === 1 ? (
-          <Phase2 q={q} setQ={setQ} toggleBarrier={toggleBarrier} />
+          <Phase2 q={q} setQ={setQ} toggleBarrier={toggleBarrier} titleRef={titleRef} />
         ) : step === 2 ? (
-          <Phase3 q={q} setQ={setQ} />
+          <Phase3 q={q} setQ={setQ} titleRef={titleRef} />
         ) : (
           <Phase4
             q={q}
@@ -117,6 +127,7 @@ export function OnboardingQuiz() {
             habitInput={habitInput}
             setHabitInput={setHabitInput}
             addHabitChip={addHabitChip}
+            titleRef={titleRef}
           />
         )}
 
@@ -142,10 +153,10 @@ export function OnboardingQuiz() {
   );
 }
 
-function Phase1({ q, setQ, toggleArea }) {
+function Phase1({ q, setQ, toggleArea, titleRef }) {
   return (
     <div className="stack-lg">
-      <h1 className="step-title">Goals and motivation</h1>
+      <h1 className="step-title" ref={titleRef} tabIndex={-1}>Goals and motivation</h1>
       <p className="muted" id="areas-label">
         What are the main areas you want to improve?
       </p>
@@ -199,10 +210,10 @@ function Phase1({ q, setQ, toggleArea }) {
   );
 }
 
-function Phase2({ q, setQ, toggleBarrier }) {
+function Phase2({ q, setQ, toggleBarrier, titleRef }) {
   return (
     <div className="stack-lg">
-      <h1 className="step-title">What gets in the way</h1>
+      <h1 className="step-title" ref={titleRef} tabIndex={-1}>What gets in the way</h1>
       <p className="muted" id="overwhelm-label">
         What tends to overwhelm you most?
       </p>
@@ -258,10 +269,10 @@ function Phase2({ q, setQ, toggleBarrier }) {
   );
 }
 
-function Phase3({ q, setQ }) {
+function Phase3({ q, setQ, titleRef }) {
   return (
     <div className="stack-lg">
-      <h1 className="step-title">Your routine</h1>
+      <h1 className="step-title" ref={titleRef} tabIndex={-1}>Your routine</h1>
       <Textarea
         id="sched"
         label="What does your typical daily schedule look like?"
@@ -320,10 +331,10 @@ function Phase3({ q, setQ }) {
   );
 }
 
-function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip }) {
+function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip, titleRef }) {
   return (
     <div className="stack-lg">
-      <h1 className="step-title">Your first habits</h1>
+      <h1 className="step-title" ref={titleRef} tabIndex={-1}>Your first habits</h1>
       <p className="muted">Specific habits to track (add one at a time)</p>
       <div className="row">
         <input

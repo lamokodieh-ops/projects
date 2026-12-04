@@ -795,6 +795,11 @@ h2 {
   margin-top: 0;
 }
 
+/* The title takes focus when the step changes. It is not a control, so it needs no ring. */
+.step-title:focus {
+  outline: none;
+}
+
 .slider-row {
   display: flex;
   justify-content: space-between;
