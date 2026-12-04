@@ -8,9 +8,30 @@ export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
   if (!session?.user) return null;
 
+  // ProfileForm is a client component, so everything passed to it is sent to the browser.
+  // Select only what the form shows, never the password hash.
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    include: { alumniProfile: true, studentProfile: true },
+    select: {
+      id: true,
+      fullName: true,
+      email: true,
+      phone: true,
+      role: true,
+      alumniProfile: {
+        select: {
+          graduationYear: true,
+          department: true,
+          currentCompany: true,
+          jobTitle: true,
+          location: true,
+          bio: true,
+          linkedinUrl: true,
+          visibility: true,
+        },
+      },
+      studentProfile: { select: { department: true, enrollmentYear: true, bio: true } },
+    },
   });
 
   if (!user) return null;
