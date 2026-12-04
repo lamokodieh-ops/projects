@@ -19,10 +19,20 @@ export default async function ConnectionsPage() {
     },
     include: {
       requester: {
-        select: { id: true, fullName: true, profilePhoto: true, alumniProfile: true },
+        select: {
+          id: true,
+          fullName: true,
+          profilePhoto: true,
+          alumniProfile: { select: { graduationYear: true, department: true } },
+        },
       },
       recipient: {
-        select: { id: true, fullName: true, profilePhoto: true, alumniProfile: true },
+        select: {
+          id: true,
+          fullName: true,
+          profilePhoto: true,
+          alumniProfile: { select: { graduationYear: true, department: true } },
+        },
       },
     },
     orderBy: { createdAt: "desc" },

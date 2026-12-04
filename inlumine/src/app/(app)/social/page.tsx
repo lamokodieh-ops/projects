@@ -18,7 +18,8 @@ export default async function SocialPage() {
         orderBy: { createdAt: "asc" },
         take: 5,
       },
-      likes: { select: { userId: true } },
+      // Only the viewer's own like is needed to show Liked. The total comes from _count.
+      likes: { where: { userId: user.id }, select: { id: true } },
       _count: { select: { likes: true, comments: true } },
     },
     orderBy: { createdAt: "desc" },
@@ -37,7 +38,7 @@ export default async function SocialPage() {
       ) : (
         <ul className="divide-y divide-navy/[0.08]">
           {posts.map((post) => {
-            const liked = post.likes.some((l) => l.userId === user.id);
+            const liked = post.likes.length > 0;
             return (
               <li key={post.id} className="py-8">
                 <div className="flex gap-4 mb-4">
