@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import json
 
-from flask import Blueprint, Response, jsonify, request, stream_with_context
+from flask import Blueprint, Response, jsonify, stream_with_context
 
+from config import MAX_ANSWER_CHARS, MAX_QUESTION_CHARS
 from db import (
     create_quiz_session,
     get_material,
@@ -16,6 +17,7 @@ from quiz import build_quiz_questions, grade_answer
 from rag.prompts import build_messages
 from rag.retrieve import retrieve_chunks
 from rag.store import store_exists
+from routes import json_object, text_field
 
 generate_bp = Blueprint("generate", __name__)
 
@@ -34,10 +36,10 @@ def api_generations(material_id: int):
 
 @generate_bp.post("/api/quiz/start")
 def api_quiz_start():
-    data = request.get_json(silent=True) or {}
+    data = json_object()
     try:
         material_id = int(data.get("material_id"))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return jsonify({"error": "material_id is required"}), 400
 
     material = get_material(material_id)
@@ -69,14 +71,16 @@ def api_quiz_start():
 
 @generate_bp.post("/api/quiz/grade")
 def api_quiz_grade():
-    data = request.get_json(silent=True) or {}
+    data = json_object()
     try:
         session_id = int(data.get("session_id"))
         index = int(data.get("index"))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return jsonify({"error": "session_id and index are required"}), 400
 
-    user_answer = (data.get("answer") or "").strip()
+    user_answer = text_field(data, "answer", MAX_ANSWER_CHARS)
+    if user_answer is None:
+        return jsonify({"error": f"answer must be text, up to {MAX_ANSWER_CHARS} characters."}), 400
     session = get_quiz_session(session_id)
     if not session:
         return jsonify({"error": "Quiz session not found"}), 404
@@ -114,10 +118,15 @@ def api_quiz_grade():
 
 @generate_bp.post("/api/generate")
 def api_generate():
-    data = request.get_json(silent=True) or {}
+    data = json_object()
     material_id = data.get("material_id")
-    task = (data.get("task") or "explain").strip().lower()
-    question = (data.get("question") or "").strip() or None
+    task = text_field(data, "task")
+    question = text_field(data, "question", MAX_QUESTION_CHARS)
+    if question is None:
+        return jsonify({"error": f"question must be text, up to {MAX_QUESTION_CHARS} characters."}), 400
+    if task is not None:  # None means it was not text, and fails the check below
+        task = task.lower() or "explain"
+    question = question or None
 
     if task not in {"explain", "summary"}:
         return jsonify(
@@ -125,7 +134,7 @@ def api_generate():
         ), 400
     try:
         material_id = int(material_id)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return jsonify({"error": "material_id is required"}), 400
 
     material = get_material(material_id)

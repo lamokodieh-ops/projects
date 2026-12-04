@@ -10,6 +10,7 @@ from db import create_material, get_material, list_generations, list_materials
 from llm_client import llm
 from rag.ingest import chunk_text, extract_text_from_pdf, normalize_text
 from rag.store import MaterialStore
+from routes import json_object, text_field
 
 materials_bp = Blueprint("materials", __name__)
 
@@ -74,9 +75,12 @@ def api_create_material():
                 text = pasted
                 title = title or (request.form.get("title") or "Pasted notes").strip()
     else:
-        data = request.get_json(silent=True) or {}
-        text = (data.get("text") or "").strip()
-        title = (data.get("title") or "Pasted notes").strip()
+        data = json_object()
+        text = text_field(data, "text")
+        title = text_field(data, "title")
+        if text is None or title is None:
+            return jsonify({"error": "title and text must be text."}), 400
+        title = title or "Pasted notes"
         source_type = "text"
 
     text = normalize_text(text or "")

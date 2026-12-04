@@ -141,6 +141,7 @@ export default function MaterialWorkspacePage() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Optional focus"
+                maxLength={1000}
               />
             </div>
           )}

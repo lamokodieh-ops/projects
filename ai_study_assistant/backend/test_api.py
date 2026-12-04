@@ -140,6 +140,57 @@ class UploadIndexingTests(ApiTestCase):
         self.assertEqual(names[-1], "done")
 
 
+class MalformedInputTests(ApiTestCase):
+    def post(self, path, body):
+        return self.client.post(path, headers=HEADERS, json=body)
+
+    def assert_400(self, resp):
+        self.assertEqual(resp.status_code, 400, resp.get_data(as_text=True))
+        self.assertIsInstance(resp.get_json().get("error"), str)
+
+    def test_material_fields_must_be_text(self):
+        self.assert_400(self.post("/api/materials", {"title": "Notes", "text": 123}))
+        self.assert_400(self.post("/api/materials", {"title": ["Notes"], "text": "Real notes."}))
+        self.assert_400(self.post("/api/materials", ["not", "an", "object"]))
+
+    def test_generate_fields_must_be_text(self):
+        material_id = self.add_material()["id"]
+        self.assert_400(self.post("/api/generate", {"material_id": material_id, "task": 5}))
+        self.assert_400(self.post("/api/generate", {"material_id": material_id, "question": ["why"]}))
+        self.assert_400(self.post("/api/generate", [material_id]))
+
+    def test_quiz_fields_must_be_well_formed(self):
+        material_id = self.add_material()["id"]
+        quiz = self.post("/api/quiz/start", {"material_id": material_id}).get_json()
+        self.assert_400(self.post("/api/quiz/grade", {"session_id": quiz["session_id"], "index": 0, "answer": 7}))
+        self.assert_400(self.post("/api/quiz/start", ["oops"]))
+        infinite_id = self.client.post(
+            "/api/quiz/start",
+            headers={**HEADERS, "Content-Type": "application/json"},
+            data='{"material_id": Infinity}',
+        )
+        self.assert_400(infinite_id)
+
+    def test_question_and_answer_have_a_length_cap(self):
+        material_id = self.add_material()["id"]
+        long_question = "x" * (config.MAX_QUESTION_CHARS + 1)
+        self.assert_400(self.post("/api/generate", {"material_id": material_id, "question": long_question}))
+        quiz = self.post("/api/quiz/start", {"material_id": material_id}).get_json()
+        long_answer = "x" * (config.MAX_ANSWER_CHARS + 1)
+        self.assert_400(
+            self.post("/api/quiz/grade", {"session_id": quiz["session_id"], "index": 0, "answer": long_answer})
+        )
+
+    def test_well_formed_requests_still_work(self):
+        material_id = self.add_material()["id"]
+        resp = self.post("/api/generate", {"material_id": material_id, "task": " Summary ", "question": "What makes ATP?"})
+        self.assertEqual(resp.status_code, 200)
+        quiz = self.post("/api/quiz/start", {"material_id": material_id}).get_json()
+        graded = self.post("/api/quiz/grade", {"session_id": quiz["session_id"], "index": 0, "answer": "ATP"})
+        self.assertEqual(graded.status_code, 200)
+        self.assertIn("score", graded.get_json())
+
+
 def tiny_pdf(text: str) -> bytes:
     """A one-page PDF that shows `text`, with a correct cross-reference table."""
     stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()
