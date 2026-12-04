@@ -7,13 +7,8 @@
     <meta name="description" content="{% block description %}FeedMe is a meal planner for Harvard students. Plan your week from the HUDS dining hall menu, mark what you ate and see your habits.{% endblock %}">
     <meta name="theme-color" content="#a51c30">
     <title>{% block title %}FeedMe{% endblock %} – FeedMe</title>
-    <script>
-        // Apply a saved theme before the page paints. With no choice saved, the system setting decides.
-        try {
-            var savedTheme = localStorage.getItem('feedme-theme');
-            if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
-        } catch (e) {}
-    </script>
+    {# Not deferred on purpose: it sets the saved theme before the page paints #}
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
     <link rel="preload" href="{{ url_for('static', filename='fonts/barlow-400.woff2') }}" as="font" type="font/woff2" crossorigin>

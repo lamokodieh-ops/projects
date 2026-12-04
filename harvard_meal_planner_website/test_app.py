@@ -96,6 +96,21 @@ class SessionTests(FeedMeTestCase):
         self.assertNotIn("newcomer@example.com", response.get_data(as_text=True))
 
 
+class SecurityHeaderTests(FeedMeTestCase):
+    def test_pages_send_security_headers(self):
+        response = self.client.get("/login")
+        policy = response.headers.get("Content-Security-Policy", "")
+        self.assertIn("script-src 'self'", policy)
+        self.assertIn("frame-ancestors 'none'", policy)
+        self.assertEqual(response.headers.get("X-Frame-Options"), "DENY")
+        self.assertEqual(response.headers.get("X-Content-Type-Options"), "nosniff")
+
+    def test_pages_have_no_inline_scripts_for_the_policy_to_block(self):
+        for path in ("/", "/dashboard", "/huds_menu", "/statistics"):
+            page = self.client.get(path).get_data(as_text=True)
+            self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)", page), path)
+
+
 class AddMealTests(FeedMeTestCase):
     def test_adds_a_meal_and_returns_to_its_week(self):
         day = (date.today() + timedelta(days=9)).isoformat()

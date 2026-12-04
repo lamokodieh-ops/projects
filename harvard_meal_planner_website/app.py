@@ -94,6 +94,24 @@ def enforce_csrf():
     return redirect(url_for("index"))
 
 
+# Scripts, styles, fonts and images come from FeedMe itself, and no other site may put its pages in a frame.
+# Styles allow inline style="" because the week grid and charts size themselves with it.
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; "
+    "font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; "
+    "frame-ancestors 'none'"
+)
+
+
+@app.after_request
+def add_security_headers(response):
+    response.headers.setdefault('Content-Security-Policy', CONTENT_SECURITY_POLICY)
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('Referrer-Policy', 'same-origin')
+    return response
+
+
 
 # DATABASE HELPER FUNCTIONS
 
