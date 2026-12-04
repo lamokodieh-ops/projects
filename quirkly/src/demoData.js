@@ -3,11 +3,8 @@ import { addDays, toISODate } from './utils/dates.js';
 /** Gallery / “View Demo” seed — dates are relative to “today”. */
 export function buildDemoState() {
   const today = toISODate();
-  const y = (d) => {
-    const x = new Date();
-    x.setDate(x.getDate() - d);
-    return x.toISOString().slice(0, 10);
-  };
+  // d days before today, on the same local calendar the app uses
+  const y = (d) => addDays(today, -d);
   const range = (from, to) => {
     const out = [];
     for (let d = from; d <= to; d++) out.push(y(d));

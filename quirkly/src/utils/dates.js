@@ -1,5 +1,13 @@
+/**
+ * YYYY-MM-DD for the user's own calendar day.
+ * toISOString() would give the UTC day, which is tomorrow on a US evening and
+ * makes addDays() skip a day east of UTC.
+ */
 export function toISODate(d = new Date()) {
-  return d.toISOString().slice(0, 10);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
 export function parseISODate(s) {
@@ -20,7 +28,8 @@ export function weekKey(iso) {
   d.setDate(d.getDate() - day);
   const y = d.getFullYear();
   const start = new Date(y, 0, 1);
-  const diff = Math.floor((d - start) / 86400000);
+  // Round, because a day with a clock change is 23 or 25 hours long
+  const diff = Math.round((d - start) / 86400000);
   const w = Math.floor(diff / 7) + 1;
   return `${y}-W${String(w).padStart(2, '0')}`;
 }
