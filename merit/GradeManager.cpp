@@ -21,6 +21,25 @@
 // File format version for compatibility checking
 const std::string GradeManager::FILE_VERSION = "MERIT_V1.0";
 
+namespace {
+/**
+ * Quote a text value for a CSV cell (RFC 4180): wrap it in double quotes and
+ * double every quote inside, so commas and quotes in a name stay in one cell.
+ * Example: Essay "Draft", v2  ->  "Essay ""Draft"", v2"
+ */
+std::string csvField(const std::string& text) {
+    std::string quoted = "\"";
+    for (const char c : text) {
+        if (c == '"') {
+            quoted += '"';
+        }
+        quoted += c;
+    }
+    quoted += '"';
+    return quoted;
+}
+}  // namespace
+
 // ============================================================================
 // CONSTRUCTORS & DESTRUCTOR
 // ============================================================================
@@ -531,11 +550,11 @@ bool GradeManager::exportToCSV(const std::string& filePath) const {
         
         if (grades.empty()) {
             // Write course with no grades
-            outFile << "\"" << course.getCourseName() << "\",,,,,\n";
+            outFile << csvField(course.getCourseName()) << ",,,,,\n";
         } else {
             for (const auto& grade : grades) {
-                outFile << "\"" << course.getCourseName() << "\","
-                        << "\"" << grade.getAssignmentName() << "\","
+                outFile << csvField(course.getCourseName()) << ","
+                        << csvField(grade.getAssignmentName()) << ","
                         << grade.getScoreEarned() << ","
                         << grade.getScorePossible() << ","
                         << grade.getWeight() << ","
