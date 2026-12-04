@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { todayForDateInput } from '../lib/dates'
 
 const BookAppointment = () => {
   const [formData, setFormData] = useState({
@@ -160,7 +161,7 @@ const BookAppointment = () => {
                   value={formData.preferredDate}
                   onChange={handleChange}
                   required
-                  min={new Date().toISOString().split('T')[0]}
+                  min={todayForDateInput()}
                   className="w-full px-4 py-3 border border-gray-300 focus:border-gray-900 focus:outline-none transition-colors font-light"
                 />
               </div>
