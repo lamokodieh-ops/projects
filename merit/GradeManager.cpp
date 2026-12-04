@@ -14,6 +14,7 @@
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <chrono>
 #include <ctime>
@@ -160,9 +161,12 @@ int GradeManager::findCourseIndex(const std::string& courseName) const {
         std::string name1 = courses[i].getCourseName();
         std::string name2 = courseName;
         
-        // Convert to lowercase for comparison
-        std::transform(name1.begin(), name1.end(), name1.begin(), ::tolower);
-        std::transform(name2.begin(), name2.end(), name2.begin(), ::tolower);
+        // Convert to lowercase for comparison. std::tolower is only defined for
+        // values that fit in an unsigned char, and a plain char holding a byte
+        // of a name like "Économie" is negative, so each byte is cast first.
+        const auto toLower = [](unsigned char c) { return static_cast<char>(std::tolower(c)); };
+        std::transform(name1.begin(), name1.end(), name1.begin(), toLower);
+        std::transform(name2.begin(), name2.end(), name2.begin(), toLower);
         
         if (name1 == name2) {
             return static_cast<int>(i);
