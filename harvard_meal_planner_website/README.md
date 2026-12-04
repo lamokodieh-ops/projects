@@ -87,6 +87,10 @@ This is a Flask app, so it needs a Python host, not GitHub Pages.
 
 Or use the included [`render.yaml`](./render.yaml) Blueprint.
 
+Render's free plan has no persistent disk. The database is wiped whenever the service restarts or
+redeploys, and a free service restarts after it sleeps, so accounts and meals don't last. To keep them, use a
+paid plan with a disk and set `DATABASE` to a path on it.
+
 **Video demo:** https://youtu.be/gQS6CYNJGTA
 
 ### Step 4: Access the Application
@@ -105,7 +109,9 @@ The database (`meal_planner.db`) is created on first run. It stays on your machi
 python -m unittest
 ```
 
-The tests cover the HUDS menu parser, form validation, the week plan, the menu fetch (with HUDS mocked) and CSRF and secret handling.
+The tests cover the HUDS menu parser, form validation, the week plan, history, favorites, stats,
+notifications, the menu fetch (with HUDS mocked), logging in, CSRF, who can change a meal, security
+headers and secret handling.
 
 ---
 
@@ -113,13 +119,13 @@ The tests cover the HUDS menu parser, form validation, the week plan, the menu f
 
 ### Creating Your Account
 
-1. When you first open the app, you'll see the login page
-2. Click **"Register"** to create a new account
+1. When you first open the app, you'll see what FeedMe does
+2. Click **"Create an account"**
 3. Enter your desired username, email, and password
    - Username must be 3-20 characters, start with a letter, and use only letters, numbers, or underscores
    - Password must be at least 6 characters
-4. Click **"Create Account"**
-5. You'll be automatically logged in and taken to your Dashboard
+4. Click **"Create account"**
+5. You'll be logged in and taken to your week
 
 ### Your First Login
 
@@ -146,7 +152,7 @@ The crimson bar at the top has everything:
 - **Week**: your meal plan (home page)
 - **HUDS menu**: the saved dining hall menu
 - **Add a meal**: a new meal for any day
-- **History**: every meal, grouped by day
+- **History**: every meal, grouped by day, 200 to a page
 - **Favorites**: meals you hearted, ready to plan again
 - **Stats**: what you eat, when, and what you rate highest
 - The bell is **Notifications**, the gear is **Settings**, the sun or moon switches the theme, and the last icon logs you out.
@@ -189,7 +195,8 @@ On a phone the same links scroll sideways under the logo.
 
 ### Notifications and settings
 
-- The bell shows how many are unread. Delete one, several, or clear them all.
+- The bell shows how many are unread. Each hearted dish gets one notification on a day it's served.
+- Delete one, several, or clear them all. Cleared notifications don't come back that day.
 - Settings turns notifications on or off, lists your hearted HUDS dishes, and sets the theme
   (match your device, light or dark).
 - **Export feedback** (History or Settings) downloads all your meal feedback as a text file.
@@ -232,7 +239,7 @@ This can happen if another process is accessing the database.
 ### Login Issues
 
 - Make sure you're entering your **username** (not your email)
-- Passwords are case-sensitive —check your caps lock
+- Passwords are case-sensitive, so check your caps lock
 - If you forgot your password, you'll need to create a new account (no password reset currently available)
 
 ### Meals Not Appearing on Dashboard
@@ -253,7 +260,7 @@ This can happen if another process is accessing the database.
 ## Current Limitations
 
 - **Annenberg Only**: Only Annenberg dining hall menus are currently supported (no upperclass houses yet)
-- **Scraping Dependency**: HUDS menus are fetched from the public website; if Harvard changes their page layout, the scraping may temporarily break
+- **Scraping Dependency**: HUDS menus are fetched from the public website. If Harvard changes their page layout, the scraping may break until it's updated
 - **No Password Reset**: If you forget your password, you'll need to create a new account
 - **No Email Verification**: Accounts are created without email confirmation
 - **Single User Sessions**: Logging in from another browser will not log you out of the first

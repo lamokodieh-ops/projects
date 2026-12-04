@@ -1,4 +1,4 @@
-# DESIGN.md — Technical Design Document
+# DESIGN.md: Technical Design Document
 
 ## Overview
 
@@ -28,11 +28,11 @@ Harvard Meal Planner is a full-stack web application built using Flask (Python) 
 
 | Layer | Technology | Rationale |
 |-------|------------|-----------|
-| Backend | Flask 3.0.0 | Lightweight Python framework — easy to learn and well-documented. |
+| Backend | Flask 3.1 | Lightweight Python framework, easy to learn and well documented. |
 | Database | SQLite | File-based, no server required, portable, built into Python. |
 | Frontend | HTML5/CSS3/JS | Universal browser support, no build tools needed. |
 | Templating | Jinja2 | Comes with Flask, powerful template inheritance. |
-| Password Security | Werkzeug | Industry-standard password hashing (PBKDF2). |
+| Password Security | Werkzeug | Industry-standard password hashing (scrypt). |
 | Web Scraping | BeautifulSoup4 | Reliable HTML parsing for HUDS menu extraction. |
 | HTTP Client | Requests | Simple, human-friendly HTTP library. |
 
@@ -49,15 +49,23 @@ The application uses a single `app.py` file containing all routes, database oper
 
 ```
 harvard_meal_planner_website/
-├── app.py                 # Main Flask application (all routes and logic)
+├── app.py                 # Flask app: every route, the database and the HUDS fetch
+├── huds.py                # Reads HUDS menu page text into (meal, station, dish)
+├── validation.py          # Checks for account and meal fields
+├── csrf.py                # CSRF token helpers
+├── security.py            # Refuses default secrets in production
+├── seed_gallery.py        # Demo account and a real HUDS week for screenshots
+├── demo_menu.json         # That HUDS week
+├── test_*.py              # unittest suites (python -m unittest)
 ├── requirements.txt       # Python package dependencies
-├── meal_planner.db        # SQLite database (created on first run)
+├── meal_planner.db        # SQLite database (created on first run, not committed)
 ├── README.md              # User documentation
 ├── DESIGN.md              # This technical design document
 ├── templates/             # HTML templates (Jinja2)
 │   ├── base.html          # Base layout: header, icon set, flashes, footer
-│   ├── landing.html       # Signed-out home page
+│   ├── _flashes.html      # Flash messages
 │   ├── _meal_form.html    # Fields shared by add and edit
+│   ├── landing.html       # Signed-out home page
 │   ├── login.html         # Login page
 │   ├── register.html      # Registration page
 │   ├── dashboard.html     # Weekly meal plan view
@@ -68,16 +76,15 @@ harvard_meal_planner_website/
 │   ├── statistics.html    # Analytics and charts
 │   ├── huds_menu.html     # HUDS dining menu browser
 │   ├── notifications.html # Notification center
-│   └── settings.html      # User settings page
-└── static/                # Static assets
-    ├── css/
-    │   └── style.css      # Main stylesheet (all CSS)
-    ├── js/
-    │   └── main.js        # JavaScript (theme, menu, AJAX)
-    └── images/
-        ├── Harvard_logo.png    # App logo
-        ├── Harvard_logo_2.png  # Alternative logo
-        └── Harvard_logo_3.png  # Favicon
+│   ├── settings.html      # User settings page
+│   ├── 404.html           # Page not found
+│   └── 500.html           # Server error
+└── static/
+    ├── css/style.css      # All styles, light and dark from one set of tokens
+    ├── js/theme.js        # Applies the saved theme before the page paints
+    ├── js/main.js         # Theme switch, menu selection, AJAX actions
+    ├── fonts/             # Barlow and Zilla Slab (SIL Open Font License)
+    └── images/            # FeedMe mark, favicon and the landing page preview
 ```
 
 ---
@@ -193,6 +200,7 @@ Stores users' favorite dining hall items for notifications.
 | user_id | INTEGER | Foreign key to users |
 | item_name | TEXT | Name of the favorite item |
 | created_at | TIMESTAMP | When favorited |
+| notified_on | DATE | Last day a notification was sent for it |
 
 ### Notifications Table
 
@@ -245,14 +253,14 @@ This approach was chosen because:
 | `/edit_meal/<id>` | GET, POST | Edit existing meal |
 | `/delete_meal/<id>` | POST | Delete a meal |
 | `/toggle_favorite/<id>` | POST | Toggle meal favorite status (AJAX) |
-| `/rate_meal/<id>` | POST | Rate a meal 1-5 stars (AJAX) |
+| `/rate_meal/<id>` | POST | Rate a meal 1-5 stars, 0 clears it (AJAX) |
 | `/toggle_eaten/<id>` | POST | Toggle eaten status (AJAX) |
 
 ### View Routes
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/history` | GET | View meal history |
+| `/history` | GET | View meal history, 200 to a page (`?page=2`) |
 | `/favorites` | GET | View favorite meals |
 | `/statistics` | GET | View analytics |
 
@@ -263,6 +271,7 @@ This approach was chosen because:
 | `/huds_menu` | GET | Browse HUDS menu |
 | `/scrape_huds` | POST | Refresh HUDS menu data |
 | `/toggle_huds_favorite/<name>` | POST | Toggle HUDS item favorite |
+| `/add_multiple_meals` | POST | Add several HUDS dishes to one meal (JSON) |
 
 ### Notification Routes
 
@@ -271,6 +280,8 @@ This approach was chosen because:
 | `/notifications` | GET | View notifications |
 | `/check_huds_favorites` | GET | Check for favorite item alerts (AJAX) |
 | `/clear_notifications` | POST | Delete all notifications |
+| `/delete_notification/<id>` | POST | Delete one notification |
+| `/delete_multiple_notifications` | POST | Delete the selected notifications (JSON) |
 
 ### Settings and Export Routes
 
@@ -299,23 +310,28 @@ if check_password_hash(user['password_hash'], password):
 ```
 
 **Why Werkzeug?**
-- Uses PBKDF2 by default with automatic salt generation
+- Uses scrypt by default (Werkzeug 3) with automatic salt generation
 - Industry-standard security
 - Comes bundled with Flask
 
 ### Session Management
 
-Flask's built-in session system with a random secret key:
+Flask's built-in session cookie, signed with `SECRET_KEY` from the environment:
 
 ```python
-app.secret_key = os.urandom(24)
+app.secret_key = resolve_secret(os.environ, name="SECRET_KEY", default=DEV_SECRET_DEFAULT)
 ```
+
+Locally it falls back to a development key. In production (`FLASK_ENV=production`, or on Render or Railway)
+`security.py` refuses to start without a real key.
 
 **Session Data Stored:**
 - `user_id`: Database ID of the logged-in user
 - `username`: Display name for the UI
 
-**Note:** The secret key is generated randomly on each app restart, which logs out all users. In production, this would be an environment variable.
+**Note:** A session cookie outlives the database. Render's free plan wipes the database on every restart, and a
+new database hands out the same ids again. So before each request, `forget_stale_session` checks that the
+session's id still belongs to the same username, and signs out otherwise.
 
 ### Login Required Decorator
 
@@ -361,17 +377,21 @@ The stylesheet uses CSS Custom Properties for theming:
 
 ```css
 :root {
-    --primary-color: #A51C30;  /* Harvard Crimson */
-    --card-bg: #FFFFFF;
-    --text-color: #1A1A1A;
+    --crimson: #a51c30;        /* Harvard crimson */
+    --surface: #ffffff;
+    --ink: #1f1b1c;
+    --control-line: #8f8986;   /* edges of fields, checkboxes and empty stars, 3:1 or more */
 }
 
-[data-theme="dark"] {
-    --primary-color: #A51C30;
-    --card-bg: #2D2D2D;
-    --text-color: #F5F5F5;
+:root[data-theme="dark"] {
+    --crimson: #c22f47;
+    --surface: #1c191a;
+    --ink: #f2edeb;
+    --control-line: #7a716e;
 }
 ```
+
+With no theme saved, `prefers-color-scheme` picks light or dark.
 
 **Why CSS Variables?**
 - Theme switching without JavaScript DOM manipulation
@@ -389,18 +409,8 @@ There is no width-measuring JavaScript to keep in sync.
 Star ratings, favorites, and eaten status use AJAX for instant feedback:
 
 ```javascript
-function toggleFavorite(mealId, button) {
-    fetch('/toggle_favorite/' + mealId, {
-        method: 'POST',
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Update button appearance
-        }
-    });
-}
+// Flip the button right away, then confirm with the server or flip back
+const data = await MealPlanner.post(`/toggle_favorite/${mealId}`);   // sends the CSRF token header
 ```
 
 The server detects AJAX requests and returns JSON:
@@ -463,17 +473,16 @@ ORDER BY count DESC
 **Day of Week Analysis:**
 
 ```sql
-SELECT 
-    CASE CAST(strftime('%w', meal_date) AS INTEGER)
-        WHEN 0 THEN 'Sunday'
-        WHEN 1 THEN 'Monday'
-        -- ... etc
-    END as day_name,
-    COUNT(*) as count
+SELECT CAST(strftime('%w', meal_date) AS INTEGER) as day_num, COUNT(*) as count
 FROM meals
 WHERE user_id = ? AND is_eaten = 1
-GROUP BY strftime('%w', meal_date)
+GROUP BY day_num
 ```
+
+Python then lists Sunday to Saturday, with 0 for days that have no meals.
+
+**Ratings:** a rating of 0 means "not rated". Rated highest averages the real ratings (`AVG(rating)` where
+`rating > 0`), and Eaten most often uses `AVG(NULLIF(rating, 0))`, so unrated meals don't count as 0 stars.
 
 **Why `strftime`?** SQLite doesn't have native day-of-week functions, so `strftime('%w', date)` extracts the day number (0=Sunday through 6=Saturday).
 
@@ -510,15 +519,20 @@ def check_huds_favorites():
 
 ### Deduplication
 
+Each hearted dish remembers the last day it was notified (`favorite_huds_items.notified_on`). The route marks
+the dish first and only writes a notification if that changed a row, so two tabs can't both send one:
+
 ```python
 cursor.execute('''
-    SELECT id FROM notifications
-    WHERE user_id = ? AND message LIKE ? AND DATE(created_at) = DATE('now')
-''', (user_id, f'%{item["item_name"]}%'))
-
-if not cursor.fetchone():
-    # Create new notification
+    UPDATE favorite_huds_items SET notified_on = ?
+    WHERE user_id = ? AND item_name = ? AND (notified_on IS NULL OR notified_on != ?)
+''', (today, user_id, item_name, today))
+if cursor.rowcount:
+    # Write "Annenberg is serving Rice at lunch and dinner on Friday, December 4."
 ```
+
+An earlier version matched the message text with `LIKE`. Clearing notifications brought them back on the
+next page load, and a dish was skipped when its name sat inside another one's message (Rice in Fried Rice).
 
 ---
 
@@ -539,12 +553,14 @@ The application prioritizes specific, actionable error messages:
 ### Flash Messages
 
 ```python
-flash('Meal added successfully!', 'success')  # Green
-flash('Please fill in all required fields.', 'error')  # Red
-flash('You have been logged out.', 'info')  # Crimson
+flash(f'Added "{meal_name}" to {meal_type}.', 'success')
+flash('Please enter a username.', 'error')
+flash('You are logged out.', 'info')
 ```
 
-Messages auto-dismiss after 5 seconds using JavaScript.
+Success and info messages fade after 6 seconds. Errors and warnings stay until you leave the page.
+
+An unexpected error shows `500.html`, or `{"error": ...}` with a 500 for the page's own scripts. Flask logs the details.
 
 ### Graceful Degradation
 
@@ -587,17 +603,21 @@ cursor.execute('SELECT * FROM users WHERE username = ?', (username,))
 
 ### CSRF Considerations
 
-The application currently relies on:
-- Session-based authentication
-- Same-origin policy
-- AJAX requests with custom headers
+Every POST, PUT, PATCH and DELETE needs the session's CSRF token, from a hidden `csrf_token` form field or
+the `X-CSRF-Token` header that `main.js` sends (`enforce_csrf` in `app.py`, helpers in `csrf.py`).
+Logout is POST only. The session cookie is HttpOnly, SameSite=Lax, and Secure in production.
 
-For production, Flask-WTF CSRF tokens should be added.
+### Security Headers
+
+Every response sends a Content-Security-Policy that allows FeedMe's own scripts, styles, fonts and images
+and forbids framing, plus `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and a same-origin
+referrer policy. There are no inline scripts, which is why the theme script is a file. Requests over 1 MB
+are refused.
 
 ### Password Storage
 
 - Never stored in plaintext
-- Werkzeug uses PBKDF2 with salt
+- Werkzeug uses scrypt with a salt
 - Hashes are unique even for identical passwords
 
 ---
