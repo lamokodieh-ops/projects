@@ -10,11 +10,13 @@ import ModeBadge from "@/components/ModeBadge";
 import { StaggerItem, StaggerList } from "@/components/Motion";
 import QuizPanel from "@/components/QuizPanel";
 import { getMaterial, streamGenerate } from "@/lib/api";
+import { isDemo } from "@/lib/demoStore";
 import type { Generation, LlmStatus, Material, SourceChunk, Task } from "@/lib/types";
 
 export default function MaterialWorkspacePage() {
   const params = useParams<{ id: string }>();
   const materialId = Number(params.id);
+  const badId = !Number.isInteger(materialId) || materialId < 1;
   const [material, setMaterial] = useState<Material | null>(null);
   const [status, setStatus] = useState<LlmStatus | null>(null);
   const [history, setHistory] = useState<Generation[]>([]);
@@ -27,7 +29,7 @@ export default function MaterialWorkspacePage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (!materialId) return;
+    if (badId) return;
     getMaterial(materialId)
       .then((data) => {
         setMaterial(data.material);
@@ -35,7 +37,7 @@ export default function MaterialWorkspacePage() {
         setStatus(data);
       })
       .catch((err: Error) => setError(err.message));
-  }, [materialId]);
+  }, [materialId, badId]);
 
   // Leaving the page stops a running answer, so it doesn't keep streaming (and costing tokens) unseen
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -85,7 +87,8 @@ export default function MaterialWorkspacePage() {
     }
   }
 
-  if (!material && !error) {
+  if (!material) {
+    const loadError = badId ? "Material not found" : error;
     return (
       <DeskScene>
         <DeskLamp />
@@ -95,7 +98,20 @@ export default function MaterialWorkspacePage() {
             <span className="mark-kicker">Study desk</span>
           </Link>
         </header>
-        <p className="opening muted">Opening the desk…</p>
+        {loadError ? (
+          <section className="paper missing">
+            <h1>Could not open this reading</h1>
+            <p className="error" role="alert">
+              {loadError}
+            </p>
+            {isDemo && <p className="muted">The demo keeps readings you add only until the page reloads.</p>}
+            <Link href="/" className="btn btn-primary">
+              Back to the library
+            </Link>
+          </section>
+        ) : (
+          <p className="opening muted">Opening the desk…</p>
+        )}
       </DeskScene>
     );
   }
@@ -113,9 +129,9 @@ export default function MaterialWorkspacePage() {
 
       <div className="workspace-head">
         <div>
-          <h1>{material?.title || "Material"}</h1>
+          <h1>{material.title}</h1>
           <p className="muted" style={{ margin: "0.35rem 0 0", fontFamily: "var(--font-mono)", fontSize: "0.78rem" }}>
-            {material?.chunk_count} chunks · {material?.source_type}
+            {material.chunk_count} chunks · {material.source_type}
           </p>
         </div>
         <Link href="/" className="btn btn-ghost">
@@ -169,7 +185,7 @@ export default function MaterialWorkspacePage() {
             </p>
           )}
 
-          {task === "quiz" && material ? (
+          {task === "quiz" ? (
             <QuizPanel
               materialId={material.id}
               disabled={busy}
