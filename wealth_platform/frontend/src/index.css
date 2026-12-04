@@ -477,10 +477,32 @@ h3 {
   color: var(--loss);
 }
 
-.live-pill.is-failed i {
+.live-pill.is-paused {
+  color: var(--muted);
+}
+
+.live-pill.is-failed i,
+.live-pill.is-paused i {
   background: currentColor;
   box-shadow: none;
   animation: none;
+}
+
+.live-toggle {
+  min-height: 28px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+
+.live-toggle:hover {
+  border-color: var(--brass);
+  color: var(--brass-bright);
 }
 
 .panel-head {
