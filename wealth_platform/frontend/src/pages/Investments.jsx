@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, formatPct, formatUsd } from '../api'
 import { useAuth } from '../AuthContext'
+import LiveStatus from '../components/LiveStatus'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
 
@@ -79,9 +80,8 @@ export default function Investments() {
           <p>Track holdings with cost basis and live mark-to-market value.</p>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div className="live-pill" style={{ justifyContent: 'flex-end', marginBottom: '0.35rem' }}>
-            <i />
-            Live{live.liveAt ? ` · ${live.liveAt.toLocaleTimeString()}` : ''}
+          <div style={{ marginBottom: '0.35rem' }}>
+            <LiveStatus live={live} />
           </div>
           <div style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
             Cash available: <strong className="mono">{formatUsd(user?.cash_balance)}</strong>
