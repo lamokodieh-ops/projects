@@ -17,6 +17,7 @@ from security import (
     DEFAULT_CORS_ORIGINS,
     DEV_JWT_DEFAULT,
     DEV_SECRET_DEFAULT,
+    LoginThrottle,
     cors_origins,
     is_production_env,
     resolve_secret,
@@ -105,6 +106,9 @@ def record_snapshot(user: User, *, force: bool = False):
 
 
 def register_routes(app: Flask):
+    # Failed sign-ins per email: 5 tries, then wait until 15 minutes after the first.
+    login_throttle = LoginThrottle()
+
     @app.get("/api/health")
     def health():
         return jsonify({"ok": True, "service": "fortis-api"})
@@ -135,9 +139,18 @@ def register_routes(app: Flask):
         data = request.get_json(silent=True) or {}
         email = (data.get("email") or "").strip().lower()
         password = data.get("password") or ""
+
+        wait = login_throttle.retry_after(email)
+        if wait:
+            response = jsonify({"error": "Too many sign-in attempts. Wait a few minutes and try again."})
+            response.headers["Retry-After"] = str(wait)
+            return response, 429
+
         user = User.query.filter_by(email=email).first()
         if not user or not user.check_password(password):
+            login_throttle.record_failure(email)
             return jsonify({"error": "Invalid email or password."}), 401
+        login_throttle.reset(email)
         token = create_access_token(identity=str(user.id))
         return jsonify({"access_token": token, "user": user.to_dict()})
 

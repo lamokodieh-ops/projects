@@ -4,10 +4,19 @@ from security import (
     DEFAULT_CORS_ORIGINS,
     DEV_JWT_DEFAULT,
     DEV_SECRET_DEFAULT,
+    LoginThrottle,
     cors_origins,
     is_production_env,
     resolve_secret,
 )
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def __call__(self):
+        return self.now
 
 
 class ProductionEnvTests(unittest.TestCase):
@@ -65,6 +74,50 @@ class CorsOriginTests(unittest.TestCase):
     def test_parses_comma_separated_override(self):
         env = {"CORS_ORIGINS": "https://fortis.example.com"}
         self.assertEqual(cors_origins(env, DEFAULT_CORS_ORIGINS), ["https://fortis.example.com"])
+
+
+class LoginThrottleTests(unittest.TestCase):
+    def setUp(self):
+        self.clock = FakeClock()
+        self.throttle = LoginThrottle(max_failures=3, window_seconds=60, clock=self.clock)
+
+    def fail(self, key, times):
+        for _ in range(times):
+            self.throttle.record_failure(key)
+
+    def test_allows_tries_below_the_limit(self):
+        self.fail("casey@example.com", 2)
+        self.assertEqual(self.throttle.retry_after("casey@example.com"), 0)
+
+    def test_blocks_after_too_many_failures(self):
+        self.fail("casey@example.com", 3)
+        self.assertEqual(self.throttle.retry_after("casey@example.com"), 60)
+        self.clock.now += 45
+        self.assertEqual(self.throttle.retry_after("casey@example.com"), 15)
+
+    def test_unblocks_once_the_oldest_failure_leaves_the_window(self):
+        self.fail("casey@example.com", 3)
+        self.clock.now += 61
+        self.assertEqual(self.throttle.retry_after("casey@example.com"), 0)
+
+    def test_counts_each_email_separately(self):
+        self.fail("casey@example.com", 3)
+        self.assertEqual(self.throttle.retry_after("riley@example.com"), 0)
+
+    def test_success_clears_the_count(self):
+        self.fail("casey@example.com", 3)
+        self.throttle.reset("casey@example.com")
+        self.assertEqual(self.throttle.retry_after("casey@example.com"), 0)
+
+    def test_memory_stays_bounded_for_many_emails(self):
+        throttle = LoginThrottle(max_failures=3, window_seconds=60, max_keys=50, clock=self.clock)
+        for n in range(500):
+            throttle.record_failure(f"user{n}@example.com")
+        self.assertLessEqual(len(throttle._failures), 50)
+        # The most recent emails are the ones kept.
+        throttle.record_failure("user499@example.com")
+        throttle.record_failure("user499@example.com")
+        self.assertGreater(throttle.retry_after("user499@example.com"), 0)
 
 
 if __name__ == "__main__":
