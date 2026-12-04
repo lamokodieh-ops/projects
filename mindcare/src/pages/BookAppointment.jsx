@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
 import { todayForDateInput } from '../lib/dates'
+import usePageTitle from '../lib/usePageTitle'
 
 const BookAppointment = () => {
+  usePageTitle('Book an appointment · MindCare demo')
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
