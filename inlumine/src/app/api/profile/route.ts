@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 import { DEPARTMENTS } from "@/lib/utils";
 
 const schema = z.object({
@@ -9,7 +11,8 @@ const schema = z.object({
   phone: z.string().max(40).optional().nullable(),
   graduationYear: z.number().int().optional(),
   enrollmentYear: z.number().int().optional(),
-  department: z.string(),
+  // Admin accounts have no alumni or student profile, so they send no department
+  department: z.string().optional(),
   currentCompany: z.string().max(200).optional().nullable(),
   jobTitle: z.string().max(200).optional().nullable(),
   location: z.string().max(200).optional().nullable(),
@@ -18,6 +21,16 @@ const schema = z.object({
   visibility: z.enum(["PUBLIC", "ALUMNI_ONLY", "CONNECTIONS_ONLY", "PRIVATE"]).optional(),
 });
 
+// The LinkedIn link is shown on the public profile, so only http and https addresses are allowed
+function isWebAddress(value: string) {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "https:" || protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export async function PATCH(req: Request) {
   const { error, user } = await requireAuth();
   if (error || !user) return error!;
@@ -25,51 +38,65 @@ export async function PATCH(req: Request) {
   try {
     const body = schema.parse(await req.json());
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        fullName: body.fullName,
-        phone: body.phone || null,
-      },
-    });
-
     const dbUser = await prisma.user.findUnique({
       where: { id: user.id },
-      include: { alumniProfile: true, studentProfile: true },
+      select: { alumniProfile: { select: { id: true } }, studentProfile: { select: { id: true } } },
     });
 
-    if (dbUser?.alumniProfile) {
-      if (!DEPARTMENTS.includes(body.department as (typeof DEPARTMENTS)[number])) {
-        return NextResponse.json({ error: "Invalid department." }, { status: 400 });
-      }
-      await prisma.alumniProfile.update({
-        where: { userId: user.id },
-        data: {
-          graduationYear: body.graduationYear,
-          department: body.department,
-          currentCompany: body.currentCompany || null,
-          jobTitle: body.jobTitle || null,
-          location: body.location || null,
-          bio: body.bio || null,
-          linkedinUrl: body.linkedinUrl || null,
-          visibility: body.visibility,
-        },
-      });
+    // Check every field before writing anything, so a bad value can't leave half a save behind
+    const hasProfile = Boolean(dbUser?.alumniProfile || dbUser?.studentProfile);
+    if (hasProfile && !DEPARTMENTS.includes(body.department as (typeof DEPARTMENTS)[number])) {
+      return NextResponse.json({ error: "Invalid department." }, { status: 400 });
+    }
+    if (body.linkedinUrl && !isWebAddress(body.linkedinUrl)) {
+      return NextResponse.json({ error: "Enter a LinkedIn URL that starts with https://" }, { status: 400 });
     }
 
-    if (dbUser?.studentProfile && DEPARTMENTS.includes(body.department as (typeof DEPARTMENTS)[number])) {
-      await prisma.studentProfile.update({
-        where: { userId: user.id },
+    const writes: Prisma.PrismaPromise<unknown>[] = [
+      prisma.user.update({
+        where: { id: user.id },
         data: {
-          department: body.department,
-          enrollmentYear: body.enrollmentYear,
-          bio: body.bio || null,
+          fullName: body.fullName,
+          phone: body.phone || null,
         },
-      });
+      }),
+    ];
+
+    if (dbUser?.alumniProfile) {
+      writes.push(
+        prisma.alumniProfile.update({
+          where: { userId: user.id },
+          data: {
+            graduationYear: body.graduationYear,
+            department: body.department,
+            currentCompany: body.currentCompany || null,
+            jobTitle: body.jobTitle || null,
+            location: body.location || null,
+            bio: body.bio || null,
+            linkedinUrl: body.linkedinUrl || null,
+            visibility: body.visibility,
+          },
+        })
+      );
     }
+
+    if (dbUser?.studentProfile) {
+      writes.push(
+        prisma.studentProfile.update({
+          where: { userId: user.id },
+          data: {
+            department: body.department,
+            enrollmentYear: body.enrollmentYear,
+            bio: body.bio || null,
+          },
+        })
+      );
+    }
+
+    await prisma.$transaction(writes);
 
     return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Update failed." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not save your profile.");
   }
 }
