@@ -145,6 +145,11 @@ near edit "Events in category 'family':" 'Event date: 2026-12-21'
 exited edit 0
 size edit events.bin 76
 
+# An event dated today shows under recent and upcoming events
+account recent
+run recent "${LOGIN}1\n$(date '+%Y %m %d')\nbirthday\nfamily\nToday\n6\n0\n"
+near recent 'Recent and upcoming events:' 'Event name: Today'
+
 # ---------------------------------------------------------------------------
 # End of input (Ctrl-D, or the end of a piped file) at every question
 # ---------------------------------------------------------------------------
