@@ -155,6 +155,7 @@ export default function MaterialWorkspacePage() {
                 key={t}
                 type="button"
                 className={`btn btn-ghost ${task === t ? "active" : ""}`}
+                aria-pressed={task === t}
                 onClick={() => {
                   stopAnswer();
                   setTask(t);
