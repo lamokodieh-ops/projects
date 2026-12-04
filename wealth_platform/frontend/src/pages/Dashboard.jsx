@@ -9,6 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { api, formatPct, formatUsd } from '../api'
+import LiveStatus from '../components/LiveStatus'
 import LiveValue from '../components/LiveValue'
 import { useLivePrices } from '../hooks/useLivePrices'
 
@@ -109,10 +110,7 @@ export default function Dashboard() {
           <h1>Overview</h1>
           <p>Values update every few seconds while markets are open. After hours you see the last price.</p>
         </div>
-        <div className="live-pill">
-          <i />
-          Live{live.liveAt ? ` · ${live.liveAt.toLocaleTimeString()}` : ''}
-        </div>
+        <LiveStatus live={live} />
       </header>
 
       <section className="stats">
