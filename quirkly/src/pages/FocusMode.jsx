@@ -109,7 +109,7 @@ export function FocusMode() {
           </Link>
         </Card>
       ) : (
-        <Card className="stack-lg anim-fade-up">
+        <Card className="stack-lg">
           <div>
             <label className="field__label" htmlFor="habit-pick">
               Habit
