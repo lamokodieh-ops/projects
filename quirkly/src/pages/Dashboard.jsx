@@ -251,7 +251,9 @@ function HabitRow({ habit, today, onToggle }) {
         <div className="row">
           <span className="badge badge--neutral">{habit.frequency}</span>
           <span className="muted" style={{ fontSize: '0.8rem' }}>
-            Streak {streak}d
+            {/* Weekly habits count weeks, not days */}
+            Streak {streak}
+            {habit.frequency === 'weekly' ? 'w' : 'd'}
           </span>
         </div>
       </div>
