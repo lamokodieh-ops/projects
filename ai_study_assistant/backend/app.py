@@ -5,7 +5,14 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
-from config import SECRET_KEY, api_key_matches, cors_origins, ensure_dirs, is_public_api_path
+from config import (
+    MAX_UPLOAD_BYTES,
+    SECRET_KEY,
+    api_key_matches,
+    cors_origins,
+    ensure_dirs,
+    is_public_api_path,
+)
 from db import init_db
 from routes.generate import generate_bp
 from routes.materials import materials_bp
@@ -18,6 +25,9 @@ def create_app() -> Flask:
     seed_mock_materials_if_empty()
     app = Flask(__name__)
     app.config["SECRET_KEY"] = SECRET_KEY
+    # Refuse bodies over the upload limit before reading them (pasted JSON had no limit).
+    # The extra 1 MB leaves room for multipart overhead around a file at the limit.
+    app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES + 1024 * 1024
     CORS(
         app,
         resources={
@@ -37,6 +47,8 @@ def create_app() -> Flask:
         # Unexpected exceptions reach here as a 500 after Flask has logged them.
         if err.code == 500:
             message = "Something went wrong. Try again."
+        elif err.code == 413:
+            message = f"Too large. The limit is {MAX_UPLOAD_BYTES // (1024 * 1024)} MB."
         else:
             message = err.name
         response = err.get_response()  # keeps the status and headers such as Allow
