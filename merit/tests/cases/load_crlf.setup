@@ -1,0 +1,2 @@
+# The load_ok save file with Windows line endings (\r\n), as Merit writes it on Windows
+awk '{ printf "%s\r\n", $0 }' "$CASES/load_ok.data" > merit_data.txt

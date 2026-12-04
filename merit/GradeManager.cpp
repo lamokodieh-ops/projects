@@ -372,6 +372,11 @@ bool GradeManager::loadDataFrom(const std::string& filePath) {
         
         // Read all lines into vector
         while (std::getline(inFile, line)) {
+            // A file saved on Windows ends its lines with "\r\n". Read on macOS
+            // or Linux, each line keeps the '\r', and "[COURSE]" no longer matches.
+            if (!line.empty() && line.back() == '\r') {
+                line.pop_back();
+            }
             lines.push_back(line);
         }
         inFile.close();

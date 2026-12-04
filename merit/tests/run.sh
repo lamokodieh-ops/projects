@@ -8,6 +8,7 @@
 # once and exit with status 0. Optional files for a case:
 #   NAME.data   a save file, copied to merit_data.txt before the run
 #   NAME.setup  shell commands run in the case's folder before the run
+#               ($CASES is the folder that holds the cases)
 #   NAME.err    what Merit must print to stderr (instead of nothing)
 #   NAME.saved  what merit_data.txt must hold after the run
 #   NAME.csv    what export.csv must hold after the run
@@ -44,7 +45,7 @@ prepare() {
     rm -rf "$2"
     mkdir -p "$2"
     [ -f "$HERE/cases/$1.data" ] && cp "$HERE/cases/$1.data" "$2/merit_data.txt"
-    [ -f "$HERE/cases/$1.setup" ] && (cd "$2" && sh "$HERE/cases/$1.setup")
+    [ -f "$HERE/cases/$1.setup" ] && (cd "$2" && CASES="$HERE/cases" sh "$HERE/cases/$1.setup")
     return 0
 }
 
