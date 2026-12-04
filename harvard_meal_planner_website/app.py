@@ -200,7 +200,13 @@ def init_db():
         cursor.execute('ALTER TABLE meals ADD COLUMN is_eaten INTEGER DEFAULT 0')
     except sqlite3.OperationalError:
         pass
-    
+
+    # The last day we sent a notification for this hearted dish (YYYY-MM-DD)
+    try:
+        cursor.execute('ALTER TABLE favorite_huds_items ADD COLUMN notified_on DATE')
+    except sqlite3.OperationalError:
+        pass
+
     conn.commit()
     conn.close()
 
@@ -1058,49 +1064,57 @@ def notifications():
 @login_required
 def check_huds_favorites():
 
+    # One notification per hearted dish per day. favorite_huds_items.notified_on remembers the day,
+    # so deleting or clearing notifications doesn't bring them back on the next page load.
     user_id = session['user_id']
-    today = datetime.now().date().isoformat()
-    
+    today = datetime.now().date()
+
     conn = get_db()
     cursor = conn.cursor()
-    
+
     # Check if user has notifications enabled
     cursor.execute('SELECT notifications_enabled FROM users WHERE id = ?', (user_id,))
     user = cursor.fetchone()
-    
+
     if not user or not user['notifications_enabled']:
         conn.close()
         return jsonify({'notifications': 0})
-    
-    # Find favorite items available today
+
+    # Hearted dishes on today's menu that haven't had a notification today, in meal order
     cursor.execute('''
         SELECT DISTINCT h.item_name, h.location, h.meal_type
         FROM huds_menu h
         INNER JOIN favorite_huds_items f ON h.item_name = f.item_name
-        WHERE f.user_id = ? AND h.menu_date = ?
-    ''', (user_id, today))
-    
-    available_favorites = cursor.fetchall()
+        WHERE f.user_id = ? AND h.menu_date = ? AND (f.notified_on IS NULL OR f.notified_on != ?)
+        ORDER BY h.item_name, CASE h.meal_type WHEN 'breakfast' THEN 0 WHEN 'lunch' THEN 1 ELSE 2 END
+    ''', (user_id, today.isoformat(), today.isoformat()))
+
+    # dish -> (dining hall, [meals]), so a dish served at lunch and dinner is one notification
+    served = {}
+    for row in cursor.fetchall():
+        served.setdefault(row['item_name'], (row['location'], []))[1].append(row['meal_type'])
+
     new_notifications = 0
-    
-    for item in available_favorites:
-        # Check if notification already exists for this item today
+    for item_name, (location, meals) in served.items():
+        # Mark the dish as notified first. If another tab got there first, nothing changes and we skip it.
         cursor.execute('''
-            SELECT id FROM notifications
-            WHERE user_id = ? AND message LIKE ? AND DATE(created_at) = DATE('now')
-        ''', (user_id, f'%{item["item_name"]}%'))
-        
-        if not cursor.fetchone():
-            message = f"{item['item_name']} is on the {item['location']} {item['meal_type']} menu today."
-            cursor.execute('''
-                INSERT INTO notifications (user_id, message, notification_type)
-                VALUES (?, ?, 'huds_favorite')
-            ''', (user_id, message))
-            new_notifications += 1
-    
+            UPDATE favorite_huds_items SET notified_on = ?
+            WHERE user_id = ? AND item_name = ? AND (notified_on IS NULL OR notified_on != ?)
+        ''', (today.isoformat(), user_id, item_name, today.isoformat()))
+        if cursor.rowcount == 0:
+            continue
+        # Name the day, not "today", since people read notifications later
+        meal_list = ', '.join(meals[:-1]) + ' and ' + meals[-1] if len(meals) > 1 else meals[0]
+        message = f"{location} is serving {item_name} at {meal_list} on {today.strftime('%A, %B')} {today.day}."
+        cursor.execute('''
+            INSERT INTO notifications (user_id, message, notification_type)
+            VALUES (?, ?, 'huds_favorite')
+        ''', (user_id, message))
+        new_notifications += 1
+
     conn.commit()
     conn.close()
-    
+
     return jsonify({'notifications': new_notifications})
 
 # Settings (enable/disable notifications)
