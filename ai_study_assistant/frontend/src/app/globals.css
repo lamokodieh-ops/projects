@@ -8,6 +8,9 @@
   --brass: #e0b45c;
   --brass-dim: #a07834;
   --oxide: #b54a3a;
+  /* Text on the paper. Darker than --oxide and --muted so it passes 4.5:1, even on the ruled lines */
+  --oxide-ink: #9a3a2c;
+  --muted-ink: #6b5d4a;
   --line: rgba(212, 160, 86, 0.22);
   --shadow-paper: 0 18px 50px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 244, 220, 0.35) inset;
   --radius: 4px;
@@ -567,7 +570,7 @@ h3 {
 }
 
 .paper .card-link .meta {
-  color: #7a6b56;
+  color: var(--muted-ink);
 }
 
 .stream {
@@ -618,7 +621,7 @@ h3 {
 }
 
 .error {
-  color: var(--oxide);
+  color: var(--oxide-ink);
   font-size: 0.9rem;
 }
 
@@ -640,7 +643,7 @@ h3 {
 }
 
 .paper .muted {
-  color: #7a6b56;
+  color: var(--muted-ink);
 }
 
 .quiz-step {
