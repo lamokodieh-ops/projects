@@ -48,3 +48,14 @@ jobs:
         run: |
           npm ci
           npm test
+
+  prism:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests
+        working-directory: prism
+        run: npm test
