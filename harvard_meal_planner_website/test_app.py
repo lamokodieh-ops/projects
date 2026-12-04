@@ -401,5 +401,32 @@ class StatsTests(FeedMeTestCase):
         self.assertIn("isn't on the menu", response.get_data(as_text=True))
 
 
+class ErrorPageTests(FeedMeTestCase):
+    def crash(self, path, **kwargs):
+        # Testing mode re-raises errors, so turn that off to see what a visitor would get
+        feedme.app.config["PROPAGATE_EXCEPTIONS"] = False
+        try:
+            with mock.patch.object(feedme, "recent_favorites", side_effect=RuntimeError("secret detail")), \
+                    mock.patch.object(feedme, "clean_menu_items", side_effect=RuntimeError("secret detail")), \
+                    self.assertLogs(feedme.app.logger, level="ERROR"):
+                return self.client.open(path, **kwargs)
+        finally:
+            feedme.app.config["PROPAGATE_EXCEPTIONS"] = None
+
+    def test_a_server_error_gets_a_page_not_a_bare_500(self):
+        response = self.crash("/add_meal")
+        self.assertEqual(response.status_code, 500)
+        page = response.get_data(as_text=True)
+        self.assertIn("Something went wrong", page)
+        self.assertNotIn("secret detail", page)
+
+    def test_a_server_error_answers_page_scripts_with_json(self):
+        response = self.crash("/add_multiple_meals", method="POST", json={"items": ["Rice"], "meal_type": "lunch"},
+                              headers={"X-Requested-With": "XMLHttpRequest", "X-CSRF-Token": self.token()})
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(set(response.get_json()), {"success", "error"})
+        self.assertNotIn("secret detail", response.get_data(as_text=True))
+
+
 if __name__ == "__main__":
     unittest.main()
