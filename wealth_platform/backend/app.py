@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import timedelta, timezone
 
@@ -10,6 +11,7 @@ from flask_jwt_extended import (
     get_jwt_identity,
     jwt_required,
 )
+from werkzeug.exceptions import HTTPException
 
 from models import Investment, PortfolioSnapshot, Transaction, User, db, utcnow
 from quotes import CRYPTO_SYMBOLS, lookup, lookup_live
@@ -34,6 +36,8 @@ def create_app():
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///wealth.db")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(days=7)
+    # The largest real request is a transaction, well under 1 KB.
+    app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
     db.init_app(app)
     JWTManager(app)
@@ -52,8 +56,26 @@ def create_app():
         db.create_all()
         _ensure_demo_user()
 
+    register_error_handlers(app)
     register_routes(app)
     return app
+
+
+def register_error_handlers(app: Flask):
+    """Answer every error in JSON, like the routes do, instead of Flask's HTML pages."""
+
+    @app.errorhandler(HTTPException)
+    def http_error(err):
+        # 404, 405 and 413, for example. Keep the status and headers such as Allow.
+        response = err.get_response()
+        response.data = json.dumps({"error": err.name})
+        response.content_type = "application/json"
+        return response
+
+    @app.errorhandler(500)
+    def server_error(_err):
+        # Flask has already logged the exception and its traceback.
+        return jsonify({"error": "Something went wrong. Try again."}), 500
 
 
 def _ensure_demo_user():
@@ -308,6 +330,8 @@ def register_routes(app: Flask):
     @jwt_required()
     def create_investment():
         user = User.query.get(int(get_jwt_identity()))
+        if not user:
+            return jsonify({"error": "User not found."}), 404
         data = json_object(request.get_json(silent=True))
         try:
             symbol = ticker(data.get("symbol"))
@@ -376,6 +400,8 @@ def register_routes(app: Flask):
     @jwt_required()
     def delete_investment(inv_id):
         user = User.query.get(int(get_jwt_identity()))
+        if not user:
+            return jsonify({"error": "User not found."}), 404
         inv = Investment.query.filter_by(id=inv_id, user_id=user.id).first()
         if not inv:
             return jsonify({"error": "Investment not found."}), 404
@@ -413,6 +439,8 @@ def register_routes(app: Flask):
     @jwt_required()
     def create_transaction():
         user = User.query.get(int(get_jwt_identity()))
+        if not user:
+            return jsonify({"error": "User not found."}), 404
         data = json_object(request.get_json(silent=True))
         try:
             kind = text(data.get("kind"), "Kind", 20).lower()
@@ -451,6 +479,8 @@ def register_routes(app: Flask):
     @jwt_required()
     def delete_transaction(tx_id):
         user = User.query.get(int(get_jwt_identity()))
+        if not user:
+            return jsonify({"error": "User not found."}), 404
         tx = Transaction.query.filter_by(id=tx_id, user_id=user.id).first()
         if not tx:
             return jsonify({"error": "Transaction not found."}), 404
