@@ -11,7 +11,17 @@ except ImportError:
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data")).resolve()
+
+
+def resolve_data_dir(environ=None) -> Path:
+    """DATA_DIR from the environment. A relative path counts from this backend folder,
+    not from wherever the server was started, so notes stay in the git-ignored backend/data."""
+    env = os.environ if environ is None else environ
+    raw = str(env.get("DATA_DIR") or "").strip()
+    return (BASE_DIR / (raw or "data")).resolve()
+
+
+DATA_DIR = resolve_data_dir()
 UPLOAD_DIR = DATA_DIR / "uploads"
 INDEX_DIR = DATA_DIR / "indexes"
 DB_PATH = DATA_DIR / "study.db"
