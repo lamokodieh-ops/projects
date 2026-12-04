@@ -519,7 +519,9 @@ def add_meal():
 def add_multiple_meals():
     # Add several HUDS items to one meal at once (JSON from the menu page)
     user_id = session['user_id']
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        data = {}   # not JSON, or a list or string: the checks below answer with a 400
 
     items = clean_menu_items(data.get('items'))
     meal_type = str(data.get('meal_type', '')).lower()
@@ -1194,9 +1196,11 @@ def delete_notification(notification_id):
     
     success = cursor.rowcount > 0
     conn.close()
-    
+
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-        return jsonify({'success': success})
+        if not success:
+            return jsonify({'success': False, 'error': 'Notification not found'}), 404
+        return jsonify({'success': True})
     
     if success:
         flash('Notification deleted.', 'info')
@@ -1209,18 +1213,19 @@ def delete_notification(notification_id):
 def delete_multiple_notifications():
 
     user_id = session['user_id']
-    
-    # Get JSON data from request
-    data = request.get_json()
-    
-    if not data or 'notification_ids' not in data:
-        return jsonify({'success': False, 'error': 'No notifications specified'})
-    
-    notification_ids = data.get('notification_ids', [])
-    
+
+    # Expect {"notification_ids": [...]} with whole-number ids (the page sends them as strings)
+    data = request.get_json(silent=True)
+    raw_ids = data.get('notification_ids') if isinstance(data, dict) else None
+    if not isinstance(raw_ids, list):
+        return jsonify({'success': False, 'error': 'No notifications specified'}), 400
+
+    notification_ids = [int(i) for i in raw_ids
+                        if (isinstance(i, int) and not isinstance(i, bool)) or (isinstance(i, str) and i.isdecimal())]
+
     if not notification_ids:
-        return jsonify({'success': False, 'error': 'No notifications selected'})
-    
+        return jsonify({'success': False, 'error': 'No notifications selected'}), 400
+
     conn = get_db()
     cursor = conn.cursor()
     
