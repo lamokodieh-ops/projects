@@ -13,6 +13,9 @@ from rag.store import MaterialStore
 
 materials_bp = Blueprint("materials", __name__)
 
+# Plain-text notes. Anything else that is not a PDF would be read as junk text.
+TEXT_SUFFIXES = {".txt", ".md"}
+
 
 @materials_bp.get("/api/materials")
 def api_list_materials():
@@ -47,13 +50,19 @@ def api_create_material():
         title = (request.form.get("title") or "").strip() or None
         if file and file.filename:
             filename = Path(file.filename).name
+            suffix = Path(filename).suffix.lower()
+            if suffix != ".pdf" and suffix not in TEXT_SUFFIXES:
+                return jsonify({"error": "Upload a PDF, .txt or .md file, or paste the text."}), 400
             raw = file.read()
             if upload_too_large(len(raw)):
                 return jsonify({"error": f"File too large (max {MAX_UPLOAD_BYTES // (1024 * 1024)}MB)."}), 413
-            suffix = Path(filename).suffix.lower()
             if suffix == ".pdf":
                 source_type = "pdf"
-                text = extract_text_from_pdf(raw)
+                try:
+                    text = extract_text_from_pdf(raw)
+                except Exception:  # noqa: BLE001 - pypdf raises many error types for broken or locked files
+                    current_app.logger.warning("Could not read an uploaded PDF", exc_info=True)
+                    return jsonify({"error": "Could not read this PDF. Try another file or paste the text."}), 400
             else:
                 source_type = "text"
                 text = raw.decode("utf-8", errors="ignore")

@@ -140,5 +140,64 @@ class UploadIndexingTests(ApiTestCase):
         self.assertEqual(names[-1], "done")
 
 
+def tiny_pdf(text: str) -> bytes:
+    """A one-page PDF that shows `text`, with a correct cross-reference table."""
+    stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R"
+        b" /Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length %d >>\nstream\n%s\nendstream" % (len(stream), stream),
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n%s\nendobj\n" % (number, body)
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
+    out += b"".join(b"%010d 00000 n \n" % offset for offset in offsets)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+    return bytes(out)
+
+
+class UnreadableFileTests(ApiTestCase):
+    def upload(self, data: bytes, name: str):
+        return self.client.post(
+            "/api/materials",
+            headers=HEADERS,
+            content_type="multipart/form-data",
+            data={"file": (io.BytesIO(data), name)},
+        )
+
+    def test_broken_pdf_gets_a_clear_400(self):
+        with self.assertLogs(APP.logger, level="WARNING"):
+            resp = self.upload(b"this is not a pdf", "notes.pdf")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("PDF", resp.get_json()["error"])
+
+    def test_readable_pdf_still_works(self):
+        resp = self.upload(tiny_pdf("Photosynthesis makes sugar from light."), "biology.pdf")
+        self.assertEqual(resp.status_code, 201, resp.get_data(as_text=True))
+        material = resp.get_json()["material"]
+        self.assertEqual(material["source_type"], "pdf")
+        self.assertGreater(material["char_count"], 10)
+
+    def test_unsupported_file_type_is_refused(self):
+        before = len(db.list_materials())
+        resp = self.upload(b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 4, "diagram.png")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("error", resp.get_json())
+        self.assertEqual(len(db.list_materials()), before)
+
+    def test_text_and_markdown_files_are_read(self):
+        for name in ("notes.txt", "notes.md", "NOTES.TXT"):
+            with self.subTest(name=name):
+                resp = self.upload(b"Osmosis moves water across a membrane.", name)
+                self.assertEqual(resp.status_code, 201, resp.get_data(as_text=True))
+
+
 if __name__ == "__main__":
     unittest.main()
