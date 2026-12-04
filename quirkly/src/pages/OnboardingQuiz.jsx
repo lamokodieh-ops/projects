@@ -32,6 +32,13 @@ const initialQuiz = () => ({
   initialHabitCount: 3,
 });
 
+/** A typed value as a whole number between min and max, or the fallback when it is empty */
+function wholeNumber(value, min, max, fallback) {
+  const n = Math.round(Number(value));
+  if (value === '' || !Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function OnboardingQuiz() {
   const navigate = useNavigate();
   const { profile, completeOnboarding, seedHabitsFromQuiz } = useQuirkly();
@@ -91,8 +98,15 @@ export function OnboardingQuiz() {
         : habitInput.trim()
           ? [habitInput.trim()]
           : ['Morning hydration', '10 min walk', 'Evening reflection'];
-    completeOnboarding({ ...q, initialHabitIdeas: ideas });
-    seedHabitsFromQuiz(ideas, q.initialHabitCount);
+    const answers = {
+      ...q,
+      initialHabitIdeas: ideas,
+      // The number fields keep what was typed, so turn it into a number in range here
+      dailyTimeCommitmentMinutes: wholeNumber(q.dailyTimeCommitmentMinutes, 5, 240, 30),
+      initialHabitCount: wholeNumber(q.initialHabitCount, 1, 8, 3),
+    };
+    completeOnboarding(answers);
+    seedHabitsFromQuiz(ideas, answers.initialHabitCount);
     navigate('/onboarding/results', { replace: true });
   }
 
@@ -390,7 +404,7 @@ function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip, titleRef }) 
           max={240}
           className="field__input"
           value={q.dailyTimeCommitmentMinutes}
-          onChange={(e) => setQ({ ...q, dailyTimeCommitmentMinutes: Number(e.target.value) || 30 })}
+          onChange={(e) => setQ({ ...q, dailyTimeCommitmentMinutes: e.target.value })}
         />
       </div>
       <div>
@@ -404,7 +418,7 @@ function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip, titleRef }) 
           max={8}
           className="field__input"
           value={q.initialHabitCount}
-          onChange={(e) => setQ({ ...q, initialHabitCount: Number(e.target.value) || 3 })}
+          onChange={(e) => setQ({ ...q, initialHabitCount: e.target.value })}
         />
         <p className="field__hint muted">Recommended: 3–5 habits</p>
       </div>
