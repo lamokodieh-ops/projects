@@ -1,4 +1,4 @@
-# InLumine — local development
+# InLumine: local development
 
 ## Start the app
 
