@@ -67,7 +67,7 @@ export default async function AlumniProfilePage({ params }: { params: Promise<{ 
               {profile.currentCompany ? ` · ${profile.currentCompany}` : ""}
             </p>
           )}
-          {profile.location && <p className="text-xs text-muted/70 mt-2">{profile.location}</p>}
+          {profile.location && <p className="text-xs text-muted mt-2">{profile.location}</p>}
         </div>
         {canConnect && <ConnectButton recipientId={id} initialStatus={connectionStatus} />}
       </div>

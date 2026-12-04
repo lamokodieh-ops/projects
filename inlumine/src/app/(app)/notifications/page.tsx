@@ -26,9 +26,10 @@ export default async function NotificationsPage() {
       ) : (
         <ul className="divide-y divide-navy/[0.08]">
           {notifications.map((n) => (
-            <li key={n.id} className={`py-5 flex justify-between gap-4 ${n.isRead ? "opacity-50" : ""}`}>
+            <li key={n.id} className="py-5 flex justify-between gap-4">
               <div>
-                <p className="text-[0.9375rem] text-navy/85 leading-relaxed">{n.message}</p>
+                {/* Read items are quieter, but still readable. Fading the whole row failed contrast. */}
+                <p className={`text-[0.9375rem] leading-relaxed ${n.isRead ? "text-muted" : "text-navy/85"}`}>{n.message}</p>
                 <p className="text-[0.75rem] text-muted mt-2 tabular-nums">{formatRelativeDate(n.createdAt)}</p>
                 {n.link && (
                   <Link href={n.link} className="inline-block mt-3 text-[0.8125rem] text-navy border-b border-gold/60 hover:border-navy transition-colors">

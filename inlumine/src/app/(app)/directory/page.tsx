@@ -78,7 +78,7 @@ export default async function DirectoryPage({
                     {p.jobTitle && ` · ${p.jobTitle}`}
                     {p.currentCompany && `, ${p.currentCompany}`}
                   </p>
-                  {p.location && <p className="text-xs text-muted/70 mt-0.5">{p.location}</p>}
+                  {p.location && <p className="text-xs text-muted mt-0.5">{p.location}</p>}
                 </div>
               </Link>
             </li>
