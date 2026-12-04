@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
 import { Eyebrow, PageTitle, Card } from "@/components/ui/card";
 
 export default async function AdminAnalyticsPage() {
+  await requirePageRole(["SUPER_ADMIN"], "/admin");
+
   const [
     totalUsers,
     alumniCount,
