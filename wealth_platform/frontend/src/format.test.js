@@ -69,6 +69,14 @@ test('says when a series fell or did not move', () => {
   assert.equal(flat.summary, 'No change since 9:00 AM.')
 })
 
+test('leaves out a percent that rounds to zero', () => {
+  const text = describeNetWorth([
+    { total_value: 91250.2, label: '06:32:44 AM' },
+    { total_value: 91253.66, label: '06:32:47 AM' },
+  ])
+  assert.equal(text.summary, 'Up $3.46 since 06:32:44 AM.')
+})
+
 test('needs two points to describe a series', () => {
   assert.equal(describeNetWorth([{ total_value: 100, label: '9:00 AM' }]), null)
 })

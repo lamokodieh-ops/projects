@@ -83,7 +83,9 @@ export function describeNetWorth(points) {
 
   let change = 'No change'
   if (Math.abs(diff) >= 0.005) {
-    change = `${diff > 0 ? 'Up' : 'Down'} ${formatUsd(Math.abs(diff))} (${pct.toFixed(2)}%)`
+    // A few dollars on a large balance rounds to 0.00%, which reads as no change. Leave it out then.
+    const share = pct >= 0.005 ? ` (${pct.toFixed(2)}%)` : ''
+    change = `${diff > 0 ? 'Up' : 'Down'} ${formatUsd(Math.abs(diff))}${share}`
   }
 
   return {
