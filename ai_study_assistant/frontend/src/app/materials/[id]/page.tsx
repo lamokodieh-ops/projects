@@ -10,8 +10,11 @@ import ModeBadge from "@/components/ModeBadge";
 import { StaggerItem, StaggerList } from "@/components/Motion";
 import QuizPanel from "@/components/QuizPanel";
 import { getMaterial, streamGenerate } from "@/lib/api";
-import { isDemo } from "@/lib/demoStore";
 import type { Generation, LlmStatus, Material, SourceChunk, Task } from "@/lib/types";
+
+// Read here, not imported from demoStore: importing that module into the page as well stops the
+// gallery build from dropping the Flask client (and its dev key and URL) from the static demo.
+const isDemo = process.env.NEXT_PUBLIC_DEMO === "true";
 
 export default function MaterialWorkspacePage() {
   const params = useParams<{ id: string }>();
