@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/cli.css" />
-  <style>:root { --accent: #8fb4dc; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
+  <style>:root { --accent: #8fb4dc; } .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .term__prompt button:disabled { opacity: 0.45; cursor: default; }</style>
 </head>
 <body>
   <main class="cli">
@@ -49,22 +49,19 @@
     </section>
   </main>
   <script>
+    // A browser copy of Merit. Each function below mirrors the function of the
+    // same name in merit/main.cpp, Course.cpp or GradeManager.cpp and prints
+    // the same words, so the menus, prompts and results match the real program.
+    // Courses are saved in this browser (localStorage) instead of merit_data.txt.
     const KEY = 'merit_demo_v1'
     const out = document.getElementById('out')
     const form = document.getElementById('form')
     const input = document.getElementById('input')
+    const screen = document.getElementById('screen')
 
-    let mode = 'menu'
-    let draft = {}
-    let courseIdx = -1
-    let buffer = []
-    let dirty = false
+    // ------------------------------------------------------------------ data
 
-    function load() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || 'null')
-        if (raw && Array.isArray(raw.courses)) return raw
-      } catch {}
+    function sampleData() {
       return {
         courses: [
           {
@@ -88,21 +85,52 @@
       }
     }
 
-    function save(state) {
-      localStorage.setItem(KEY, JSON.stringify(state))
+    // Read saved courses, keeping values in the ranges the program allows
+    // (as Grade's constructor does). Anything unreadable falls back to the sample.
+    function load() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null')
+        if (raw && Array.isArray(raw.courses)) {
+          return {
+            courses: raw.courses.filter((c) => c && typeof c.name === 'string' && Array.isArray(c.grades)).map((c) => ({
+              name: c.name,
+              credits: Number.isInteger(c.credits) && c.credits >= 1 ? c.credits : 3,
+              grades: c.grades.filter((g) => g && typeof g.name === 'string').map((g) => ({
+                name: g.name,
+                earned: Math.max(0, Number(g.earned) || 0),
+                possible: Number(g.possible) > 0 ? Number(g.possible) : 1,
+                weight: typeof g.weight === 'number' ? Math.max(0, g.weight) : 1
+              }))
+            }))
+          }
+        }
+      } catch {}
+      return sampleData()
+    }
+
+    // Storage can be full or blocked, so a failed save is reported, not thrown
+    function saveData() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state))
+        return true
+      } catch {
+        return false
+      }
     }
 
     let state = load()
+    let dirty = false  // GradeManager's "unsaved changes" flag
+
+    // ---------------------------------------------------------------- screen
 
     // Each line becomes its own row, coloured by what it is: menu items, questions, results
-    const screen = document.getElementById('screen')
     function kind(t) {
       if (t.startsWith('> ')) return 'echo'
       if (/^[=\-]{3,}/.test(t) && /[A-Za-z]/.test(t)) return 'head'
       if (/^[=\-]{3,}$/.test(t.trim())) return 'rule'
       if (/^\d+\.\s/.test(t)) return 'item'
-      if (/(saved|successful|created|deleted|added|removed|updated)/i.test(t)) return 'ok'
-      if (/(invalid|not found|no account|cannot|unsaved|empty|\(no |\(none|\[!\])/i.test(t)) return 'warn'
+      if (/^(error|invalid|please enter)|cannot|unsaved/i.test(t)) return 'warn'
+      if (t.startsWith('✓')) return 'ok'
       if (/(:|\?|\(y\/n\)|\.\.\.)\s*$/.test(t)) return 'ask'
       return ''
     }
@@ -123,28 +151,132 @@
       return row
     }
     function print(text = '') {
-      buffer.push(text)
       out.appendChild(line(text))
       screen.scrollTop = screen.scrollHeight
     }
-    function clear() { buffer = []; out.replaceChildren() }
+    // clearScreen() in main.cpp
+    function clear() { out.replaceChildren() }
 
-    function pct(g) {
-      if (!g.possible) return 0
-      return (g.earned / g.possible) * 100
+    // ----------------------------------------------------------------- input
+    // Like readLine() in main.cpp, each prompt waits for one whole line
+
+    let waiting = null
+    function ask(prompt) {
+      print(prompt)
+      return new Promise((resolve) => { waiting = resolve })
     }
 
-    function courseAvg(c) {
-      if (!c.grades.length) return 0
-      const weighted = c.grades.some((g) => Math.abs((g.weight || 1) - 1) > 0.0001)
-      if (!weighted) {
-        return c.grades.reduce((s, g) => s + pct(g), 0) / c.grades.length
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (!waiting) return
+      const value = input.value
+      input.value = ''
+      print('> ' + value.trim())
+      const resolve = waiting
+      waiting = null
+      resolve(value)
+      input.focus()
+    })
+
+    // parseInt(): one whole number, nothing else on the line
+    function parseIntLine(text) {
+      return /^\s*[+-]?\d+\s*$/.test(text) ? Number(text) : null
+    }
+
+    // parseDouble(): one number such as 85 or 92.5. No "nan", "inf" or extra text.
+    function parseNumberLine(text) {
+      if (!/^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/.test(text)) return null
+      const value = Number(text)
+      if (!Number.isFinite(value)) return null
+      return value === 0 ? 0 : value  // "-0" becomes plain 0
+    }
+
+    async function getIntInput(prompt, min, max) {
+      while (true) {
+        const value = parseIntLine(await ask(prompt))
+        if (value !== null && value >= min && value <= max) return value
+        print(`Invalid input. Please enter a number between ${min} and ${max}.`)
       }
+    }
+
+    // NumberRule in main.cpp: scores earned and edited weights may be 0, the rest must be above 0
+    const ZERO_OR_MORE = 'zeroOrMore'
+    const ABOVE_ZERO = 'aboveZero'
+
+    async function getDoubleInput(prompt, rule, current) {
+      while (true) {
+        const text = (await ask(prompt)).trim()
+        if (text === '' && current !== undefined) return current  // blank keeps the value (Edit Grade)
+        const value = parseNumberLine(text)
+        if (value !== null && (value > 0 || (rule === ZERO_OR_MORE && value === 0))) return value
+        print(rule === ZERO_OR_MORE
+          ? 'Invalid input. Please enter a number that is 0 or more.'
+          : 'Invalid input. Please enter a number greater than 0.')
+      }
+    }
+
+    async function getStringInput(prompt) {
+      while (true) {
+        const value = (await ask(prompt)).trim()
+        if (value) return value
+        print('Input cannot be empty. Please try again.')
+      }
+    }
+
+    // The program saves with '|' between fields, so names cannot contain it
+    async function getNameInput(prompt) {
+      while (true) {
+        const value = await getStringInput(prompt)
+        if (!value.includes('|')) return value
+        print("Names cannot contain '|'. Please try again.")
+      }
+    }
+
+    async function getNameOrKeep(prompt, current) {
+      while (true) {
+        const value = (await ask(prompt)).trim()
+        if (!value) return current
+        if (!value.includes('|')) return value
+        print("Names cannot contain '|'. Please try again.")
+      }
+    }
+
+    async function getConfirmation(prompt) {
+      while (true) {
+        const first = (await ask(`${prompt} (y/n):`)).trim().charAt(0).toLowerCase()
+        if (first === 'y') return true
+        if (first === 'n') return false
+        print("Please enter 'y' for yes or 'n' for no.")
+      }
+    }
+
+    async function pauseForUser() {
+      print('')
+      await ask('Press Enter to continue...')
+    }
+
+    // ----------------------------------------------------- grades and the GPA
+    // Course.cpp and GradeManager.cpp
+
+    const f2 = (n) => n.toFixed(2)
+    // Plain numbers in the CSV, like C++ streams: up to 6 significant digits
+    const plain = (n) => String(Number(n.toPrecision(6)))
+
+    function pct(g) { return (g.earned / g.possible) * 100 }
+
+    function hasWeightedGrades(c) { return c.grades.some((g) => Math.abs(g.weight - 1) > 0.0001) }
+
+    // A grade with weight 0 does not count. With no grade that counts, a course
+    // has no average and stays out of the GPA.
+    function hasCountedGrades(c) { return c.grades.some((g) => g.weight > 0) }
+
+    function computeCourseAverage(c) {
+      if (!c.grades.length) return 0
+      if (!hasWeightedGrades(c)) return c.grades.reduce((s, g) => s + pct(g), 0) / c.grades.length
       let num = 0, den = 0
       for (const g of c.grades) {
-        const w = g.weight || 1
-        num += pct(g) * w
-        den += w
+        num += pct(g) * g.weight
+        den += g.weight
       }
       return den ? num / den : 0
     }
@@ -180,42 +312,132 @@
       return 0.0
     }
 
-    function overallGPA() {
-      let qp = 0, credits = 0
-      for (const c of state.courses) {
-        if (!c.grades.length) continue
-        const avg = courseAvg(c)
-        qp += gpaPts(avg) * c.credits
-        credits += c.credits
-      }
-      return credits ? qp / credits : 0
+    // Names match without regard to capitals
+    function findCourseIndex(name) {
+      return state.courses.findIndex((c) => c.name.toLowerCase() === name.toLowerCase())
     }
 
-    function listCourses() {
-      if (!state.courses.length) {
-        print('No courses added yet. Add a course to get started!')
+    function displayGrades(c) {
+      if (!c.grades.length) { print('No grades to display.'); return }
+      print('')
+      print('Grades:')
+      c.grades.forEach((g, i) => print(`${i + 1}. ${g.name}: ${f2(g.earned)}/${f2(g.possible)} (${f2(pct(g))}%) [Weight: ${f2(g.weight)}]`))
+    }
+
+    function displaySummary(c) {
+      print('')
+      print('Course Summary')
+      print('--------------')
+      if (!hasCountedGrades(c)) {
+        print(c.grades.length ? 'Every grade has weight 0, so there is no average.' : 'No grades yet, so there is no average.')
         return
       }
+      const avg = computeCourseAverage(c)
+      print(`Course Average: ${f2(avg)}%`)
+      print(`Letter Grade: ${letter(avg)}`)
+      print(`GPA Points: ${f2(gpaPts(avg))}`)
+      print(hasWeightedGrades(c) ? '(Using weighted calculation)' : '(Using unweighted calculation)')
+    }
+
+    function displayCourse(c) {
+      print('')
+      print(`Course: ${c.name}`)
+      print(`Credit Hours: ${c.credits}`)
+      print('-------------------------')
+      if (!c.grades.length) print('No grades recorded yet.')
+      else displayGrades(c)
+      displaySummary(c)
+    }
+
+    function displayAllCourses() {
+      print('')
       print('Your Courses')
       print('------------')
+      print('')
+      if (!state.courses.length) { print('No courses added yet. Add a course to get started.'); return }
       state.courses.forEach((c, i) => {
-        let line = `${i + 1}. ${c.name} (${c.credits} credits, ${c.grades.length} grades)`
-        if (c.grades.length) {
-          const avg = courseAvg(c)
-          line += ` - Average: ${avg.toFixed(2)}%, GPA: ${gpaPts(avg).toFixed(2)}`
+        let row = `${i + 1}. ${c.name} (${c.credits} credits, ${c.grades.length} grades)`
+        if (hasCountedGrades(c)) {
+          const avg = computeCourseAverage(c)
+          row += ` - Average: ${f2(avg)}%, GPA: ${f2(gpaPts(avg))}`
         }
-        print(line)
+        print(row)
       })
     }
 
-    function showMain() {
-      mode = 'menu'
-      courseIdx = -1
-      clear()
-      print('Merit — Course & GPA Tracker  v1.0.0')
+    function displayGPABreakdown() {
+      print('')
+      print('GPA Calculation Breakdown')
+      print('-------------------------')
+      print('')
+      if (!state.courses.length) { print('No courses to calculate GPA.'); return }
+      let qp = 0, credits = 0
+      for (const c of state.courses) {
+        if (!hasCountedGrades(c)) {
+          print(`${c.name} (${c.credits} credits) - ${c.grades.length ? 'Not counted, every grade has weight 0' : 'No grades recorded'}`)
+          continue
+        }
+        const avg = computeCourseAverage(c)
+        const pts = gpaPts(avg)
+        const quality = pts * c.credits
+        qp += quality
+        credits += c.credits
+        print(`${c.name} (${c.credits} credits): ${f2(avg)}% (${letter(avg)}) - GPA: ${f2(pts)}, Quality Points: ${f2(quality)}`)
+      }
+      print('')
+      print(`Total Credits: ${credits}, Total Quality Points: ${f2(qp)}`)
+      print(`Overall GPA: ${f2(credits ? qp / credits : 0)} / 4.00`)
+    }
+
+    function displayDetailedReport() {
+      print('')
+      print('Detailed Grade Report')
+      print('---------------------')
+      print('')
+      if (!state.courses.length) { print('No courses to display.'); return }
+      for (const c of state.courses) {
+        displayCourse(c)
+        print('')
+      }
+      displayGPABreakdown()
+    }
+
+    // exportToCSV(): text cells quoted as in RFC 4180. In the browser the file is downloaded.
+    function csvField(text) { return '"' + text.replace(/"/g, '""') + '"' }
+
+    function exportToCSV(filename) {
+      try {
+        const rows = ['Course,Assignment,Score Earned,Score Possible,Weight,Percentage']
+        for (const c of state.courses) {
+          if (!c.grades.length) rows.push(csvField(c.name) + ',,,,,')
+          for (const g of c.grades) {
+            rows.push([csvField(c.name), csvField(g.name), plain(g.earned), plain(g.possible), plain(g.weight), plain(pct(g))].join(','))
+          }
+        }
+        const url = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/csv' }))
+        const link = document.createElement('a')
+        link.href = url
+        link.download = filename
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        return true
+      } catch {
+        return false
+      }
+    }
+
+    // ----------------------------------------------------------------- menus
+    // main.cpp
+
+    function displayHeader() {
+      print('Merit: Course & GPA Tracker  v1.0.0')
       print('Track courses, assignments, and credit-weighted GPA.')
       print('----------------------------------------------------')
-      if (dirty) print('[!] You have unsaved changes')
+    }
+
+    function displayMainMenu() {
       print('')
       print('Main Menu')
       print('---------')
@@ -226,258 +448,298 @@
       print('5. View GPA Summary')
       print('6. View Detailed Report')
       print('7. Save Data')
+      print('8. Export to CSV')
       print('0. Exit')
       print('')
-      print('Enter your choice:')
     }
 
-    function showCourseMenu() {
-      const c = state.courses[courseIdx]
-      mode = 'course_menu'
-      clear()
-      print(`Course: ${c.name}`)
+    function displayCourseMenu(name) {
+      print(`Course: ${name}`)
       print('-------')
       print('1. View All Grades')
       print('2. Add New Grade')
-      print('3. Delete Grade')
-      print('4. View Course Summary')
+      print('3. Edit Grade')
+      print('4. Delete Grade')
+      print('5. View Course Summary')
+      print('6. Edit Course Details')
       print('0. Back to Main Menu')
       print('')
-      print('Enter your choice:')
     }
 
-    function showGPA() {
+    async function addCourse() {
       print('')
-      print('GPA Calculation Breakdown')
-      print('-------------------------')
-      let qp = 0, credits = 0
-      if (!state.courses.length) {
-        print('No courses to calculate GPA.')
-        return
-      }
-      for (const c of state.courses) {
-        if (!c.grades.length) {
-          print(`${c.name} (${c.credits} credits) - No grades recorded`)
-          continue
-        }
-        const avg = courseAvg(c)
-        const pts = gpaPts(avg)
-        const quality = pts * c.credits
-        qp += quality
-        credits += c.credits
-        print(`${c.name} (${c.credits} credits): ${avg.toFixed(2)}% (${letter(avg)}) - GPA: ${pts.toFixed(2)}, Quality Points: ${quality.toFixed(2)}`)
-      }
+      print('=== ADD NEW COURSE ===')
       print('')
-      print(`Total Credits: ${credits}, Total Quality Points: ${qp.toFixed(2)}`)
-      print(`Overall GPA: ${overallGPA().toFixed(2)} / 4.00`)
-    }
-
-    function handle(value) {
-      const v = value.trim()
-      print('> ' + (/pass/.test(mode) ? '•'.repeat(v.length) : v))
-
-      if (mode === 'done') return
-
-      if (mode === 'menu') {
-        if (v === '1') { print(''); listCourses(); print(''); print('Press Enter to continue...'); mode = 'pause_main'; return }
-        if (v === '2') { print('Enter course name:'); mode = 'add_course_name'; return }
-        if (v === '3') {
-          if (!state.courses.length) { print('No courses available. Please add a course first.'); print('Press Enter...'); mode = 'pause_main'; return }
-          print(''); listCourses(); print(''); print('Enter course number (0 to cancel):'); mode = 'select_course'; return
-        }
-        if (v === '4') {
-          if (!state.courses.length) { print('No courses to delete.'); print('Press Enter...'); mode = 'pause_main'; return }
-          print(''); listCourses(); print(''); print('Enter course number to delete (0 to cancel):'); mode = 'delete_course'; return
-        }
-        if (v === '5') { showGPA(); print(''); print('Press Enter to continue...'); mode = 'pause_main'; return }
-        if (v === '6') {
-          print(''); print('Detailed Grade Report'); print('---------------------')
-          state.courses.forEach((c) => {
-            print(''); print(`Course: ${c.name}`); print(`Credit Hours: ${c.credits}`)
-            if (!c.grades.length) print('No grades recorded yet.')
-            else c.grades.forEach((g, i) => print(`${i + 1}. ${g.name}: ${g.earned}/${g.possible} (${pct(g).toFixed(2)}%) [Weight: ${g.weight}]`))
-            const avg = courseAvg(c)
-            print(`Course Average: ${avg.toFixed(2)}% | ${letter(avg)} | GPA ${gpaPts(avg).toFixed(2)}`)
-          })
-          showGPA()
-          print(''); print('Press Enter to continue...'); mode = 'pause_main'; return
-        }
-        if (v === '7') {
-          save(state); dirty = false
-          print('Data saved successfully (browser localStorage).')
-          print('Press Enter...'); mode = 'pause_main'; return
-        }
-        if (v === '0') {
-          if (dirty) { print('You have unsaved changes. Save first? (y/n)'); mode = 'exit_save'; return }
-          print('Thanks for using Merit. Goodbye.'); mode = 'done'; return
-        }
-        print('Invalid option.')
-        print('Press Enter...'); mode = 'pause_main'
+      const name = await getNameInput('Enter course name:')
+      if (findCourseIndex(name) >= 0) {
+        print('')
+        print('Error: A course with this name already exists.')
+        await pauseForUser()
         return
       }
-
-      if (mode === 'pause_main') { showMain(); return }
-      if (mode === 'pause_course') { showCourseMenu(); return }
-
-      if (mode === 'exit_save') {
-        if (v.toLowerCase() === 'y') { save(state); dirty = false; print('Saved.') }
-        print('Thanks for using Merit. Goodbye.'); mode = 'done'; return
-      }
-
-      if (mode === 'add_course_name') {
-        if (!v) { print('Name cannot be empty. Enter course name:'); return }
-        if (state.courses.some((c) => c.name.toLowerCase() === v.toLowerCase())) {
-          print('A course with this name already exists.'); print('Press Enter...'); mode = 'pause_main'; return
-        }
-        draft = { name: v }
-        print('Enter credit hours (1-6):'); mode = 'add_course_credits'; return
-      }
-
-      if (mode === 'add_course_credits') {
-        const credits = Number(v)
-        if (!Number.isInteger(credits) || credits < 1 || credits > 6) {
-          print('Enter a number between 1 and 6:'); return
-        }
-        state.courses.push({ name: draft.name, credits, grades: [] })
-        dirty = true
-        print(`Course '${draft.name}' added successfully!`)
-        print('Press Enter...'); mode = 'pause_main'; return
-      }
-
-      if (mode === 'select_course') {
-        const n = Number(v)
-        if (n === 0) { showMain(); return }
-        if (!Number.isInteger(n) || n < 1 || n > state.courses.length) {
-          print('Invalid number. Try again:'); return
-        }
-        courseIdx = n - 1
-        showCourseMenu()
-        return
-      }
-
-      if (mode === 'delete_course') {
-        const n = Number(v)
-        if (n === 0) { showMain(); return }
-        if (!Number.isInteger(n) || n < 1 || n > state.courses.length) {
-          print('Invalid number. Try again:'); return
-        }
-        draft = { idx: n - 1 }
-        print(`Delete "${state.courses[draft.idx].name}"? (y/n)`); mode = 'confirm_delete_course'; return
-      }
-
-      if (mode === 'confirm_delete_course') {
-        if (v.toLowerCase() === 'y') {
-          const name = state.courses[draft.idx].name
-          state.courses.splice(draft.idx, 1)
-          dirty = true
-          print(`Deleted ${name}.`)
-        } else print('Cancelled.')
-        print('Press Enter...'); mode = 'pause_main'; return
-      }
-
-      if (mode === 'course_menu') {
-        const c = state.courses[courseIdx]
-        if (v === '0') { showMain(); return }
-        if (v === '1') {
-          print('')
-          if (!c.grades.length) print('No grades to display.')
-          else c.grades.forEach((g, i) => print(`${i + 1}. ${g.name}: ${g.earned}/${g.possible} (${pct(g).toFixed(2)}%) [Weight: ${g.weight}]`))
-          print(''); print('Press Enter...'); mode = 'pause_course'; return
-        }
-        if (v === '2') { print('Enter assignment name:'); mode = 'add_grade_name'; return }
-        if (v === '3') {
-          if (!c.grades.length) { print('No grades to delete.'); print('Press Enter...'); mode = 'pause_course'; return }
-          c.grades.forEach((g, i) => print(`${i + 1}. ${g.name}`))
-          print('Enter grade number to delete (0 to cancel):'); mode = 'delete_grade'; return
-        }
-        if (v === '4') {
-          const avg = courseAvg(c)
-          print(''); print('Course Summary'); print('--------------')
-          print(`Course Average: ${avg.toFixed(2)}%`)
-          print(`Letter Grade: ${letter(avg)}`)
-          print(`GPA Points: ${gpaPts(avg).toFixed(2)}`)
-          print(''); print('Press Enter...'); mode = 'pause_course'; return
-        }
-        print('Invalid option.'); print('Press Enter...'); mode = 'pause_course'
-        return
-      }
-
-      if (mode === 'add_grade_name') {
-        if (!v) { print('Name cannot be empty. Enter assignment name:'); return }
-        draft = { name: v }
-        print('Enter score earned:'); mode = 'add_grade_earned'; return
-      }
-      if (mode === 'add_grade_earned') {
-        const earned = Number(v)
-        if (Number.isNaN(earned) || earned < 0) { print('Enter a non-negative number:'); return }
-        draft.earned = earned
-        print('Enter score possible:'); mode = 'add_grade_possible'; return
-      }
-      if (mode === 'add_grade_possible') {
-        const possible = Number(v)
-        if (Number.isNaN(possible) || possible <= 0) { print('Enter a positive number:'); return }
-        draft.possible = possible
-        print('Custom weight? (y/n, default 1.0):'); mode = 'add_grade_weight_ask'; return
-      }
-      if (mode === 'add_grade_weight_ask') {
-        if (v.toLowerCase() === 'y') { print('Enter weight:'); mode = 'add_grade_weight'; return }
-        draft.weight = 1
-        finishAddGrade()
-        return
-      }
-      if (mode === 'add_grade_weight') {
-        const weight = Number(v)
-        if (Number.isNaN(weight) || weight < 0) { print('Enter a non-negative number:'); return }
-        draft.weight = weight
-        finishAddGrade()
-        return
-      }
-
-      if (mode === 'delete_grade') {
-        const n = Number(v)
-        if (n === 0) { showCourseMenu(); return }
-        const c = state.courses[courseIdx]
-        if (!Number.isInteger(n) || n < 1 || n > c.grades.length) {
-          print('Invalid number. Try again:'); return
-        }
-        const removed = c.grades.splice(n - 1, 1)[0]
-        dirty = true
-        print(`Deleted ${removed.name}.`)
-        print('Press Enter...'); mode = 'pause_course'
-      }
-    }
-
-    function finishAddGrade() {
-      state.courses[courseIdx].grades.push({
-        name: draft.name,
-        earned: draft.earned,
-        possible: draft.possible,
-        weight: draft.weight
-      })
+      const credits = await getIntInput('Enter credit hours (1-6):', 1, 6)
+      state.courses.push({ name, credits, grades: [] })
       dirty = true
-      const p = (draft.earned / draft.possible) * 100
-      print(`Grade added: ${draft.name} ${draft.earned}/${draft.possible} (${p.toFixed(2)}%)`)
-      print('Press Enter...'); mode = 'pause_course'
+      print('')
+      print(`✓ Course '${name}' added successfully.`)
+      await pauseForUser()
     }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault()
-      if (mode === 'done') return
-      const v = input.value
-      input.value = ''
-      handle(v)
-      input.type = /pass/.test(mode) ? 'password' : 'text'
-      input.focus()
-    })
+    async function deleteCourse() {
+      print('')
+      print('Delete Course')
+      print('-------------')
+      if (!state.courses.length) {
+        print('')
+        print('No courses to delete.')
+        await pauseForUser()
+        return
+      }
+      displayAllCourses()
+      print('')
+      const selection = await getIntInput('Enter course number to delete (0 to cancel):', 0, state.courses.length)
+      if (selection === 0) {
+        print('Operation cancelled.')
+        await pauseForUser()
+        return
+      }
+      const course = state.courses[selection - 1]
+      print('')
+      print(`You are about to delete: ${course.name}`)
+      print(`This will delete all ${course.grades.length} grades in this course.`)
+      if (await getConfirmation('Are you sure?')) {
+        state.courses.splice(selection - 1, 1)
+        dirty = true
+        print('')
+        print('✓ Course deleted successfully.')
+      } else {
+        print('Operation cancelled.')
+      }
+      await pauseForUser()
+    }
+
+    // Returns the index of the chosen course, or -1
+    async function selectCourse() {
+      if (!state.courses.length) {
+        print('')
+        print('No courses available. Please add a course first.')
+        await pauseForUser()
+        return -1
+      }
+      displayAllCourses()
+      print('')
+      return (await getIntInput('Enter course number (0 to cancel):', 0, state.courses.length)) - 1
+    }
+
+    async function addGrade(course) {
+      print('')
+      print('Add New Grade')
+      print('-------------')
+      print('')
+      const name = await getNameInput('Enter assignment name:')
+      const earned = await getDoubleInput('Enter score earned:', ZERO_OR_MORE)
+      const possible = await getDoubleInput('Enter score possible:', ABOVE_ZERO)
+      let weight = 1
+      if (await getConfirmation('Do you want to set a custom weight?')) {
+        weight = await getDoubleInput('Enter weight (e.g., 0.1 for 10%):', ABOVE_ZERO)
+      }
+      course.grades.push({ name, earned, possible, weight })
+      print('')
+      print('✓ Grade added successfully.')
+      print(`  ${name}: ${f2(earned)}/${f2(possible)} (${f2(pct({ earned, possible }))}%)`)
+      await pauseForUser()
+    }
+
+    // Returns true if the grade changed
+    async function editGrade(course) {
+      print('')
+      print('Edit Grade')
+      print('----------')
+      if (!course.grades.length) {
+        print('')
+        print('No grades to edit.')
+        await pauseForUser()
+        return false
+      }
+      displayGrades(course)
+      print('')
+      const selection = await getIntInput('Enter grade number to edit (0 to cancel):', 0, course.grades.length)
+      if (selection === 0) {
+        print('Operation cancelled.')
+        await pauseForUser()
+        return false
+      }
+      const old = course.grades[selection - 1]
+      print('')
+      print(`Current grade: ${old.name} - ${f2(old.earned)}/${f2(old.possible)} (Weight: ${f2(old.weight)})`)
+      print('')
+      print('Leave blank and press Enter to keep current value.')
+      print('')
+      print(`Current name: ${old.name}`)
+      const name = await getNameOrKeep('New name (or Enter to keep):', old.name)
+      print(`Current score earned: ${f2(old.earned)}`)
+      const earned = await getDoubleInput('New score earned:', ZERO_OR_MORE, old.earned)
+      print(`Current score possible: ${f2(old.possible)}`)
+      const possible = await getDoubleInput('New score possible:', ABOVE_ZERO, old.possible)
+      print(`Current weight: ${f2(old.weight)}`)
+      const weight = await getDoubleInput('New weight:', ZERO_OR_MORE, old.weight)
+      course.grades[selection - 1] = { name, earned, possible, weight }
+      print('')
+      print('✓ Grade updated successfully.')
+      await pauseForUser()
+      return true
+    }
+
+    // Returns true if a grade was deleted
+    async function deleteGrade(course) {
+      print('')
+      print('Delete Grade')
+      print('------------')
+      if (!course.grades.length) {
+        print('')
+        print('No grades to delete.')
+        await pauseForUser()
+        return false
+      }
+      displayGrades(course)
+      print('')
+      const selection = await getIntInput('Enter grade number to delete (0 to cancel):', 0, course.grades.length)
+      if (selection === 0) {
+        print('Operation cancelled.')
+        await pauseForUser()
+        return false
+      }
+      print('')
+      print(`You are about to delete: ${course.grades[selection - 1].name}`)
+      let deleted = false
+      if (await getConfirmation('Are you sure?')) {
+        course.grades.splice(selection - 1, 1)
+        deleted = true
+        print('')
+        print('✓ Grade deleted successfully.')
+      } else {
+        print('Operation cancelled.')
+      }
+      await pauseForUser()
+      return deleted
+    }
+
+    // Returns true if the name or credits changed
+    async function editCourseDetails(course) {
+      let changed = false
+      print('')
+      print('Edit Course Details')
+      print('-------------------')
+      print('')
+      print(`Current name: ${course.name}`)
+      print(`Current credits: ${course.credits}`)
+      print('')
+      const name = await getNameOrKeep('Enter new name (or Enter to keep current):', course.name)
+      if (name !== course.name) {
+        // A change of capitals only finds this same course, which is fine
+        const existing = findCourseIndex(name)
+        if (existing >= 0 && state.courses[existing] !== course) {
+          print('Error: A course with this name already exists.')
+        } else {
+          course.name = name
+          print('✓ Course name updated.')
+          changed = true
+        }
+      }
+      if (await getConfirmation('Do you want to change credit hours?')) {
+        course.credits = await getIntInput('Enter new credit hours (1-6):', 1, 6)
+        print('✓ Credit hours updated.')
+        changed = true
+      }
+      await pauseForUser()
+      return changed
+    }
+
+    async function handleCourseMenu(course) {
+      while (true) {
+        clear()
+        displayCourseMenu(course.name)
+        const choice = await getIntInput('Enter your choice:', 0, 6)
+        if (choice === 1) { displayCourse(course); await pauseForUser() }
+        if (choice === 2) { await addGrade(course); dirty = true }
+        if (choice === 3 && await editGrade(course)) dirty = true
+        if (choice === 4 && await deleteGrade(course)) dirty = true
+        if (choice === 5) { displaySummary(course); await pauseForUser() }
+        if (choice === 6 && await editCourseDetails(course)) dirty = true
+        if (choice === 0) return
+      }
+    }
+
+    // Runs until Exit, like handleMainMenu()
+    async function handleMainMenu() {
+      while (true) {
+        clear()
+        displayHeader()
+        if (dirty) print('You have unsaved changes.')
+        displayMainMenu()
+        const choice = await getIntInput('Enter your choice:', 0, 8)
+
+        if (choice === 1) { displayAllCourses(); await pauseForUser() }
+        if (choice === 2) await addCourse()
+        if (choice === 3) {
+          const index = await selectCourse()
+          if (index >= 0) await handleCourseMenu(state.courses[index])
+        }
+        if (choice === 4) await deleteCourse()
+        if (choice === 5) { displayGPABreakdown(); await pauseForUser() }
+        if (choice === 6) { displayDetailedReport(); await pauseForUser() }
+        if (choice === 7) {
+          print('')
+          if (saveData()) {
+            dirty = false
+            print('✓ Data saved successfully.')
+          } else {
+            print('Error: Failed to save data.')
+          }
+          await pauseForUser()
+        }
+        if (choice === 8) {
+          let filename = await getStringInput('Enter CSV filename:')
+          if (!filename.endsWith('.csv')) filename += '.csv'
+          print('')
+          print(exportToCSV(filename) ? `✓ Data exported to ${filename} successfully.` : 'Error: Failed to export data.')
+          await pauseForUser()
+        }
+        if (choice === 0) {
+          if (dirty) {
+            print('')
+            print('You have unsaved changes.')
+            if (await getConfirmation('Do you want to save before exiting?')) {
+              if (saveData()) {
+                dirty = false
+                print('✓ Data saved successfully.')
+              } else {
+                print('Error: Failed to save data. Your changes are not saved yet.')
+              }
+            }
+          }
+          if (await getConfirmation('Are you sure you want to exit?')) {
+            print('')
+            print('Thanks for using Merit. Goodbye.')
+            return
+          }
+        }
+      }
+    }
 
     // Click anywhere on the screen to type; Start over clears this demo's saved data
     screen.addEventListener('click', () => { if (!window.getSelection().toString()) input.focus() })
     document.getElementById('reset').addEventListener('click', () => {
-      try { ['merit_demo_v1'].forEach((k) => localStorage.removeItem(k)) } catch (e) {}
+      try { localStorage.removeItem(KEY) } catch (e) {}
       location.reload()
     })
 
-    showMain()
+    handleMainMenu().then(() => {
+      // The program has ended. Say how to run it again instead of ignoring typing.
+      input.disabled = true
+      form.querySelector('button[type="submit"]').disabled = true
+      input.placeholder = 'Merit has closed. Press Start over to run it again.'
+    })
     input.focus()
   </script>
 </body>
