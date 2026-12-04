@@ -96,25 +96,46 @@ int save_credentials(const credentials* cred){
 }
 
 //Function for checking if credentials already exist
+//Returns 1 if they were read, 0 if there are none or they could not be read
 int load_credentials(credentials* cred){
     FILE* file = fopen(credentials_file,"rb");
     if(file == NULL){
         return 0;
     }
-    fread(cred,sizeof(credentials),1,file);//number of elements to be read is set to 1 because the application takes only 1 set of credentials
+    //number of elements to be read is set to 1 because the application takes only 1 set of credentials
+    int read_ok = fread(cred,sizeof(credentials),1,file) == 1;
     fclose(file);
+
+    //A damaged file might hold text with no '\0' at the end, so add one to stay inside the arrays
+    cred->username[sizeof(cred->username) - 1] = '\0';
+    cred->password[sizeof(cred->password) - 1] = '\0';
+    if(!read_ok || cred->username[0] == '\0' || cred->password[0] == '\0'){
+        //An empty or cut off file: say so, then set up the account again
+        printf("\nCould not read %s. It may be damaged.\n", credentials_file);
+        memset(cred, 0, sizeof(*cred));
+        return 0;
+    }
     return 1;
 }
 
+//Function for writing one event to the events file
 static int write_event_record(FILE* file, const event* item) {
     return fwrite(item, EVENT_RECORD_SIZE, 1, file) == 1;
 }
 
-static int read_event_record(FILE* file, event* item) {
-    if (fread(item, EVENT_RECORD_SIZE, 1, file) != 1) {
-        return 0;
+//Function for reading one event of record_size bytes from the events file
+//Returns 1 when a whole event was read, 0 at the end of the file,
+//and -1 when the file stops part way through an event or cannot be read
+static int read_event_record(FILE* file, event* item, size_t record_size) {
+    size_t got = fread(item, 1, record_size, file);
+    if (got != record_size) {
+        return (got == 0 && !ferror(file)) ? 0 : -1;
     }
     item->next = NULL;
+    //A damaged file might hold text with no '\0' at the end, so add one to stay inside the arrays
+    item->type[sizeof(item->type) - 1] = '\0';
+    item->category[sizeof(item->category) - 1] = '\0';
+    item->name[sizeof(item->name) - 1] = '\0';
     return 1;
 }
 
@@ -266,11 +287,12 @@ int authenticate(){
 }
 
 //Function for loading database
-void load_database(event** head){
+//Returns 1 when the events were loaded (or there are none yet), 0 if they could not be
+int load_database(event** head){
     FILE* file = fopen(event_file,"rb");
     if(file == NULL){
         printf("No events yet...");
-        return;
+        return 1;
     }
 
     char magic[4];
@@ -279,6 +301,8 @@ void load_database(event** head){
     if(!modern){
         rewind(file);
     }
+    //Files from older versions have no KRS1 tag and hold whole structs, pointer included
+    size_t record_size = modern ? EVENT_RECORD_SIZE : sizeof(event);
 
     //Walk to the end of the list, so each loaded event goes after the last one.
     //That keeps the order they were saved in (newest first), so after a restart
@@ -288,14 +312,15 @@ void load_database(event** head){
         end = &(*end)->next;
     }
 
+    int status;
     event temp;
     memset(&temp, 0, sizeof(temp));
-    while(modern ? read_event_record(file, &temp) : fread(&temp, sizeof(event), 1, file) == 1){
+    while((status = read_event_record(file, &temp, record_size)) == 1){
         event* new_event= (event*)malloc(sizeof(event));
         if(new_event == NULL){
-            printf("Memory allocation error");
+            printf("Memory allocation error\n");
             fclose(file);
-            return;
+            return 0;
         }
         *new_event=temp;
         new_event->next = NULL;
@@ -304,6 +329,14 @@ void load_database(event** head){
         memset(&temp, 0, sizeof(temp));
     }
     fclose(file);
+
+    if(status < 0){
+        //Stop before anything is saved, so the damaged file is never overwritten
+        printf("\nCould not read %s. It may be damaged.\n", event_file);
+        printf("Kairos has not changed it. Move it to another folder to start again with no events.\n");
+        return 0;
+    }
+    return 1;
 }
 
 //Function for saving database
@@ -533,7 +566,12 @@ int main(){
         return 0;
     }
 
-    load_database(&events);
+    //If events.bin cannot be read, stop here so it is never overwritten
+    if(!load_database(&events)){
+        free_events(events);
+        printf("\nExiting.....\n");
+        return 1;
+    }
 
     int exit_code = 0;
     int choice;
