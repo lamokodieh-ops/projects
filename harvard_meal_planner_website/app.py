@@ -18,7 +18,7 @@ import sqlite3
 import os
 
 # Date and time handling
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 # Decorator utilities (for preserving function metadata)
 from functools import wraps
@@ -242,6 +242,16 @@ def login_required(f):
 def week_start(day):
     # Weeks run Sunday to Saturday, like the HUDS menus
     return day - timedelta(days=(day.weekday() + 1) % 7)
+
+
+def local_time(stamp, tz=None):
+    # SQLite's CURRENT_TIMESTAMP is UTC ("2026-12-04 06:00:00"). Turn it into the server's own time zone,
+    # the same clock datetime.now() uses for "today". tz is only for tests. Unreadable values give None.
+    try:
+        utc = datetime.fromisoformat(str(stamp)).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return utc.astimezone(tz)
 
 
 def safe_next(default_endpoint, **values):
@@ -912,12 +922,7 @@ def huds_menu():
             stations.append({'name': item['category'] or 'Entrees', 'items': []})
         stations[-1]['items'].append(item['item_name'])
 
-    saved_at = None
-    if saved and saved['saved']:
-        try:
-            saved_at = datetime.fromisoformat(saved['saved'])
-        except ValueError:
-            saved_at = None
+    saved_at = local_time(saved['saved']) if saved and saved['saved'] else None
 
     return render_template('huds_menu.html',
                          stations=stations,
@@ -1068,11 +1073,12 @@ def notifications():
         SELECT id, message, notification_type, is_read, created_at
         FROM notifications
         WHERE user_id = ?
-        ORDER BY created_at DESC
+        ORDER BY created_at DESC, id DESC
         LIMIT 50
     ''', (user_id,))
-    
-    notifications_list = cursor.fetchall()
+
+    # created_at is UTC, so each note also gets "when" in local time for the page
+    notifications_list = [dict(row, when=local_time(row['created_at'])) for row in cursor.fetchall()]
     
     # Mark all as read
     cursor.execute('UPDATE notifications SET is_read = 1 WHERE user_id = ?', (user_id,))
