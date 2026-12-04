@@ -96,7 +96,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-600 focus:outline-none"
+            className="md:hidden -mr-2 p-2 text-gray-600"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >

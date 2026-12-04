@@ -38,6 +38,11 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+
+  /* The green ring disappears on the dark green footer, so there it turns sand */
+  .on-dark :focus-visible {
+    outline-color: #f6f2ec;
+  }
 }
 
 @layer components {

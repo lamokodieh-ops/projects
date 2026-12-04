@@ -13,7 +13,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-brand-dark text-stone-200 py-14">
+    <footer className="on-dark bg-brand-dark text-stone-200 py-14">
       <div className="container mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
