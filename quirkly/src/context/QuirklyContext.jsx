@@ -66,7 +66,9 @@ export function QuirklyProvider({ children }) {
 
   const signInLocal = useCallback(({ email }) => {
     const s = loadState() || defaultState();
-    if (!s.profile || s.profile.email !== email.trim()) return { ok: false };
+    // People type email addresses in any case, so Alex@Example.com matches alex@example.com
+    const typed = email.trim().toLowerCase();
+    if (!s.profile || s.profile.email.trim().toLowerCase() !== typed) return { ok: false };
     setState(s);
     return { ok: true, profile: s.profile };
   }, []);
