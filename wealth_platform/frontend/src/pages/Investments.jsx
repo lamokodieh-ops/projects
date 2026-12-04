@@ -48,7 +48,8 @@ export default function Investments() {
         ...form,
         shares: Number(form.shares),
         avg_cost: Number(form.avg_cost),
-        current_price: Number(form.current_price || form.avg_cost),
+        // Blank means "use the market price". The API looks it up and falls back to the cost.
+        current_price: form.current_price === '' ? null : Number(form.current_price),
       })
       setForm(EMPTY)
       setUser({ ...user, cash_balance: data.cash_balance })
