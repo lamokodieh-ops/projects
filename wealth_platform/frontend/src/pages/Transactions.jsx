@@ -46,8 +46,11 @@ export default function Transactions() {
 
   async function onDelete(id) {
     if (!confirm('Delete this transaction record?')) return
+    setError('')
     try {
-      await api.deleteTransaction(id)
+      const data = await api.deleteTransaction(id)
+      // Deleting income or an expense changes cash, and the API sends the new balance.
+      setUser((u) => (u ? { ...u, cash_balance: data.cash_balance } : u))
       await load()
     } catch (err) {
       setError(err.message)
