@@ -88,7 +88,7 @@ async function snapshot(pg) {
 }
 async function clickFill(pg) {
   const t0 = Date.now();
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   // (a busy machine can take more than 5 s to start the fill; snapshotting before it ends would undo half a fill)
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 15000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 150000 }).catch(() => {});
@@ -119,7 +119,7 @@ for (const url of PAGES) {
     const s0 = await snapshot(pg);
     const t1 = await clickFill(pg);
     const s1 = await snapshot(pg);
-    await pg.evaluate(() => { const a = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('a[data-a="undo"]'); if (a) a.click(); });
+    { const a = pg.locator('[data-applypilot-ui] a[data-a="undo"]').first(); if (await a.count() && await a.isVisible()) await a.click(); }   // (a real click: the card ignores a page script's)
     // wait for the card's "Undone" note (Undo has finished), then let the page's own blur/debounce timers settle:
     // a fixed 2.5 s caught Undo half-way on a busy machine (edu_zoo: 23 fields "not restored" one run, 21 the next)
     await pg.waitForFunction(() => /Undone/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});

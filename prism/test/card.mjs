@@ -57,7 +57,7 @@ const open = async (file, scheme = 'light') => { const pg = await ctx.newPage();
 const waitCard = pg => pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
 const cardText = pg => pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' '));
 const waitFilled = pg => pg.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 120000 });
-const clickGo = pg => pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+const clickGo = pg => pg.locator('[data-applypilot-ui] .go').first().click();
 const gapRow = pg => pg.evaluate(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.gaps'); return g ? { ok: g.classList.contains('ok'), n: +((g.querySelector('b') || {}).textContent || 0), text: g.innerText.replace(/\s+/g, ' ') } : null; });
 const rings = pg => pg.evaluate(() => [...document.querySelector('[data-applypilot-ui]').shadowRoot.querySelectorAll('.rings .rg')].map(n => ({ cur: n.classList.contains('cur'), shown: n.style.display !== 'none' })));
 const active = pg => pg.evaluate(() => { const a = document.activeElement; return a && a !== document.body ? (a.id || a.name || a.tagName) : ''; });
@@ -90,7 +90,7 @@ console.log('required fields still empty (gaps.html)');
   await pg.screenshot({ path: path.join(outDir, 'card-gaps-2-filled-page.png') });
   // Next, then Alt+Shift+N from the page: each one in page order, focused (a radio group: its first button), then round again
   const order = [];
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="next"]').click()); await pause(900);
+  await pg.locator('[data-applypilot-ui] [data-a="next"]').first().click(); await pause(900);
   order.push(await active(pg));
   const geo = await pg.evaluate(() => { const c = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.rings .rg.cur'); const b = document.getElementById(document.activeElement.id || 'office').getBoundingClientRect(); const r = c && c.getBoundingClientRect(); return r ? { around: r.left <= b.left && r.top <= b.top && r.right >= b.right - 1 && r.bottom >= b.bottom - 1 && r.width < b.width + 24, mid: Math.abs((b.top + b.bottom) / 2 - innerHeight / 2) < innerHeight * 0.3 } : null; });
   check(geo && geo.around && geo.mid, 'Next brings the field to the middle of the screen and draws a solid outline around it', geo);
@@ -111,7 +111,8 @@ console.log('required fields still empty (gaps.html)');
   // each one leaves the list as soon as it has an answer: picked in the card's own "Needs you" list, or clicked, typed,
   // chosen in a searchable dropdown on the page
   const answer = {
-    office: () => pg.evaluate(() => { const q = [...document.querySelector('[data-applypilot-ui]').shadowRoot.querySelectorAll('.pq')].find(x => /office/i.test(x.textContent)); const s = q.querySelector('select'); s.value = 'Tromsø lab'; s.dispatchEvent(new Event('change')); q.querySelector('button').click(); }),
+    // picked with the keyboard and Fill pressed, as you would (the card ignores a page script's change and click)
+    office: async () => { const q = pg.locator('[data-applypilot-ui] .pq', { hasText: /office/i }).first(); await q.locator('select').focus(); await pg.keyboard.press('T'); await q.locator('button').click(); },
     shift: () => pg.check('input[name=shift][value=late]'),
     bug: () => pg.fill('#bug', 'A rounding error in a pricing script — found by testing the edge cases first.'),
     team: () => pg.evaluate(() => window.__pickTeam('Payments'))

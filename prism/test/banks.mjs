@@ -47,7 +47,7 @@ const check = (cond, msg, extra) => { if (cond) console.log('  ✓', msg); else 
 const card = pg => pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' '));
 
 async function clickFill(pg) {
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 180000 }).catch(() => {});
   await new Promise(r => setTimeout(r, 900));
@@ -68,7 +68,8 @@ async function fill(url, mode = 'finance') {
   const up = await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   const t0 = Date.now();
   if (up) {
-    await pg.evaluate(m => { const b = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector(`.seg button[data-m="${m}"]`); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }, mode);
+    const seg = pg.locator(`[data-applypilot-ui] .seg button[data-m="${mode}"]`).first();   // (a real click: the card ignores a page script's)
+    if (await seg.count() && (await seg.getAttribute('aria-pressed')) !== 'true') await seg.click();
     await new Promise(r => setTimeout(r, 300));
     await clickFill(pg);
   }

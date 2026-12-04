@@ -50,6 +50,17 @@ const DEFAULT_SETTINGS = {
 // ------------------------------------------------------------------ storage helpers
 async function getStore(keys) { return chrome.storage.local.get(keys); }
 async function setStore(obj) { return chrome.storage.local.set(obj); }
+// Content scripts get no access to Prism's storage. Chrome lets them read and write all of chrome.storage.local by
+// default, so code running in Prism's world on any site (a compromised renderer, say) could read the profile and the
+// API key, or plant an Ollama address, past the message gate (PAGE_TYPES). Everything the pages' scripts need goes through
+// those messages; extension pages and this worker keep full access. Set on every start of the worker (and at browser
+// start, onStartup), in case the setting does not outlive it.
+function lockStorage() {
+  try { const p = chrome.storage.local.setAccessLevel && chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }); if (p && p.catch) p.catch(e => console.warn('storage access level', e)); }
+  catch (e) { console.warn('storage access level', e); }
+}
+lockStorage();
+if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(lockStorage);
 
 async function getSettings() {
   const { settings } = await getStore('settings');
@@ -303,6 +314,75 @@ async function ensureFrames(tabId) {
   try { rs = await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func: sel => { const ok = !!(window.__applyPilot && window.__applyPilot.alive && window.__applyPilot.alive()); let form = false; try { form = !!document.querySelector(sel); } catch (e) { /* ignore */ } return { ok, form, top: window.top === window }; }, args: [FRAME_FIELDS] }); }
   catch (e) { return 0; }
   return loadIntoFrames(tabId, rs.filter(r => r && r.result && !r.result.ok && (r.result.top || r.result.form)).map(r => r.frameId));
+}
+// A site: the scheme and the registrable part of the host ("https://boards.greenhouse.io" → "https://greenhouse.io"). Two
+// origins of one site may share your details; another site's frame must earn them (fillFrames). Without the public
+// suffix list: two-part country endings and the common shared hosting domains are known, and an address or a one-word
+// host ("localhost") is its own site.
+const SECOND_LEVEL = /^(co|com|org|net|ac|gov|edu|ne|or|go|gob|nic)\.[a-z]{2}$/i;
+const SHARED_HOSTS = /^(github\.io|gitlab\.io|netlify\.app|vercel\.app|pages\.dev|workers\.dev|web\.app|firebaseapp\.com|herokuapp\.com|azurewebsites\.net|cloudfront\.net|appspot\.com|blogspot\.com|wixsite\.com|myshopify\.com|glitch\.me|onrender\.com|fly\.dev|ngrok\.io|ngrok-free\.app|repl\.co|replit\.app|surge\.sh|carrd\.co|webflow\.io|framer\.website|notion\.site|squarespace\.com)$/i;
+function siteOf(origin) {
+  let u; try { u = new URL(origin); } catch (e) { return ''; }
+  if (!/^https?:$/.test(u.protocol)) return '';
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (/^[\d.]+$/.test(h) || h.includes(':') || h.startsWith('[') || !h.includes('.')) return u.protocol + '//' + h;
+  const parts = h.split('.'), two = parts.slice(-2).join('.');
+  return u.protocol + '//' + parts.slice(-(SECOND_LEVEL.test(two) || SHARED_HOSTS.test(two) ? 3 : 2)).join('.');
+}
+// What each frame says about itself before a fill (runs in Prism's own world in every frame): its origin and its parent's,
+// its size, whether it is a form of its own (panel.js detect), whether its own frame element can be seen (a frame of its
+// parent's origin can look), and which of its own frames can be seen.
+function framePeek() {
+  const A = window.__applyPilot, P = window.__applyPilotPanel;
+  const simple = el => { try { if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) { /* older Chrome */ } const w = (el.ownerDocument && el.ownerDocument.defaultView) || window, r = el.getBoundingClientRect(); return r.width >= 4 && r.height >= 4 && r.right + w.scrollX > 0 && r.bottom + w.scrollY > 0; };
+  const shown = el => { try { return !!(A && A.shown ? A.shown(el) : simple(el)); } catch (e) { return false; } };
+  let form = '';
+  try { const d = P && P.detect ? P.detect() : null; form = d ? (d.relevant ? 'relevant' : d.basic ? 'basic' : '') : ''; } catch (e) { form = ''; }
+  const kids = [];
+  const walk = (root, depth) => {
+    for (const f of root.querySelectorAll('iframe, frame')) { if (kids.length < 80) kids.push({ src: String(f.src || ''), seen: shown(f) }); }
+    if (depth < 4) for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot, depth + 1);
+  };
+  try { walk(document, 0); } catch (e) { /* ignore */ }
+  let own = null;
+  try { if (window.top !== window && window.frameElement) own = shown(window.frameElement); } catch (e) { own = null; }
+  return { url: location.href, origin: location.origin, parent: (location.ancestorOrigins && location.ancestorOrigins[0]) || '', w: innerWidth, h: innerHeight, form, own, kids };
+}
+// Which frames of a tab a fill may write your details into. A fill used to reach every frame with a field: an ad's, a
+// chat widget's, even a 1-pixel frame from another site. Now: the page itself; a frame of the same site; another site's
+// frame only when it is an application form of its own (an embedded Greenhouse form; with "Fill my details", a sign-up
+// form) and at least 200 × 150 px; and never a frame that the page holding it hides (transparent, a speck, off the page).
+async function fillFrames(tabId, basics) {
+  let rs = [];
+  try { rs = await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func: framePeek }); } catch (e) { return [0]; }
+  const all = (rs || []).filter(r => r && r.result && typeof r.result === 'object');
+  const top = all.find(r => r.frameId === 0);
+  const site = top ? siteOf(top.result.origin) : '';
+  const ids = [0];
+  for (const { frameId, result: f } of all) {
+    if (frameId === 0) continue;
+    const fsite = siteOf(f.origin);
+    let seen = typeof f.own === 'boolean' ? f.own : null;
+    if (seen == null && f.parent) {                                     // another origin's frame: what the page holding it says
+      const kids = all.filter(p => p.result.origin === f.parent).flatMap(p => p.result.kids || []);
+      let mine = kids.filter(k => k.src && k.src === f.url);           // its own frame element (by address; else its site's)
+      if (!mine.length) mine = kids.filter(k => fsite && siteOf(webOrigin(k.src)) === fsite);
+      if (mine.length) seen = mine.some(k => k.seen);
+    }
+    if (seen === false) continue;
+    const form = f.form === 'relevant' || (!!basics && f.form === 'basic');
+    if ((site && fsite === site) || (form && f.w >= 200 && f.h >= 150)) ids.push(frameId);
+  }
+  return ids;
+}
+// Runs func in these frames; a frame that went away (it takes a whole batch with it) is skipped, the page's own is not.
+async function inFrames(tabId, frameIds, func, args) {
+  try { return await chrome.scripting.executeScript({ target: { tabId, frameIds }, func, args }); }
+  catch (e) {
+    const out = [];
+    for (const f of frameIds) { try { out.push(...await chrome.scripting.executeScript({ target: { tabId, frameIds: [f] }, func, args })); } catch (e2) { if (f === 0) throw e2; } }
+    return out;
+  }
 }
 
 let lastTabId = null;
@@ -1186,6 +1266,44 @@ if (chrome.storage.session) chrome.storage.onChanged.addListener((changes, area)
   for (const [id, j] of Object.entries(now)) if (j && j.returnTabId != null && (!was[id] || was[id].status !== j.status || was[id].count !== j.count)) tabs.add(j.returnTabId);
   for (const tabId of tabs) panelAiJobs(tabId).then(jobs => chrome.tabs.sendMessage(tabId, { target: 'panel', op: 'ai', jobs }, { frameId: 0 })).catch(() => { /* no card in that tab */ });
 });
+// ---- The autofill session of a tab (continuous fill). After a fill you started (the card, the shortcut, the popup) or
+// an Autopilot fill, the next steps of that application fill themselves. The session used to live in the page's own
+// sessionStorage, where any page could write one and have Prism fill it with no click. It is kept here instead, per tab
+// and per top-frame origin (as sessionStorage was), and written only after such a fill or after "Apply & autofill";
+// content scripts cannot read chrome.storage.session, so the card is told (panel.state, and op 'flow' on a change).
+const FLOW_TTL = 45 * 60e3;
+const flowKey = tabId => 'flow:' + tabId;
+const webOrigin = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.origin : ''; } catch (e) { return ''; } };
+async function tabOrigin(tabId, sender) {
+  if (sender && sender.tab && sender.tab.id === tabId && sender.frameId === 0) return webOrigin(sender.url) || sender.origin || '';
+  try { return webOrigin((await chrome.tabs.get(tabId)).url); } catch (e) { return ''; }
+}
+async function flowRecord(tabId, origin) {
+  if (!chrome.storage.session || tabId == null || !origin) return null;
+  const k = flowKey(tabId);
+  return ((await chrome.storage.session.get(k))[k] || {})[origin] || null;
+}
+// what the card is told: the session while it lasts, and when a fill or a submit last happened in this tab on this site
+function flowView(rec) {
+  if (!rec) return null;
+  const live = !!rec.mode && Date.now() - (rec.ts || 0) < FLOW_TTL;
+  return { flow: live ? { mode: rec.mode, ts: rec.ts, company: rec.company || '', host: rec.host || '', basics: !!rec.basics, started: !!rec.started } : null, filledAt: rec.filledAt || 0, submittedAt: rec.submittedAt || 0 };
+}
+async function flowPut(tabId, origin, patch) {
+  if (!chrome.storage.session || tabId == null || !origin) return null;
+  const k = flowKey(tabId);
+  const rec = await withLock(k, async () => {
+    const all = (await chrome.storage.session.get(k))[k] || {};
+    all[origin] = { ...(all[origin] || {}), ...patch };
+    await chrome.storage.session.set({ [k]: all });
+    return all[origin];
+  });
+  try { await chrome.tabs.sendMessage(tabId, { target: 'panel', op: 'flow', origin, flow: flowView(rec) }, { frameId: 0 }); } catch (e) { /* no card in that tab (yet) */ }
+  return rec;
+}
+// after a fill: the session of this step (the next step fills itself, for 45 minutes)
+const flowAfterFill = (tabId, origin, { mode, company, basics, started }) => flowPut(tabId, origin, { mode, ts: Date.now(), filledAt: Date.now(), company: String(company || '').toLowerCase(), host: (() => { try { return new URL(origin).hostname; } catch (e) { return ''; } })(), basics: !!basics, started: !!started });
+chrome.tabs.onRemoved.addListener(tabId => { if (chrome.storage.session) chrome.storage.session.remove(flowKey(tabId)).catch(() => {}); });
 async function panelState(host) {
   const s = await getSettings();
   const { panelDismissed = [], profiles = {} } = await getStore(['panelDismissed', 'profiles']);
@@ -1201,7 +1319,12 @@ async function panelDismiss(host) {
   await setStore({ panelDismissed });
   return { ok: true };
 }
-async function panelFill(tabId, mode, auto, basics) {
+async function panelFill(tabId, mode, auto, basics, origin) {
+  origin = origin || await tabOrigin(tabId);
+  // A fill that goes on by itself (the next step of an application) needs this tab's session on this site, which only a
+  // fill you started (or Autopilot's) leaves: a page cannot have itself filled.
+  if (auto) { const v = flowView(await flowRecord(tabId, origin)); if (!v || !v.flow) throw new Error('No autofill session in this tab: press Autofill.'); }
+  else await flowPut(tabId, origin, { filledAt: Date.now() });     // (noted first: the page may move on while it fills)
   const data = await getStore(['settings', 'profiles', 'learned', 'standardOverrides']);
   const settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
   const profiles = data.profiles || {};
@@ -1228,7 +1351,8 @@ async function panelFill(tabId, mode, auto, basics) {
   const payload = { mode, profile, learned: data.learned || {}, standardOverrides: data.standardOverrides || {}, brain: brainList, applied, options: { overwrite: !!settings.overwrite, skip: covP ? skipList.concat(['coverLetterFile', 'coverLetterText']) : skipList, onlyEmpty: !!auto, basicsOnly: !!basics } };
   { const { settings: now = {} } = await getStore(['settings']); await setStore({ settings: { ...now, mode } }); }   // fresh read: a fill can start seconds after `settings` was read
   await ensureFrames(tabId).catch(() => 0);                            // every frame with a form has Prism before the fill
-  const results = await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func: p => (window.__applyPilot ? window.__applyPilot.scanAndFill(p) : null), args: [payload] });
+  const frameIds = await fillFrames(tabId, basics);                    // …but only these get your details (finding: other sites' frames)
+  const results = await inFrames(tabId, frameIds, p => (window.__applyPilot ? window.__applyPilot.scanAndFill(p) : null), [payload]);
   const fields = []; let context = null, started = '', startNote = '';
   const errs = (results || []).filter(r => r && r.error).map(r => String(r.error.message || r.error));
   if (!(results || []).some(r => r && r.result) && errs.length) throw new Error('Autofill hit an error on this page: ' + errs[0].slice(0, 160));
@@ -1238,6 +1362,10 @@ async function panelFill(tabId, mode, auto, basics) {
     if (!context || r.frameId === 0) context = { ...r.result.context, isTop: r.frameId === 0 };
     if (r.frameId === 0 && r.result.started) { started = r.result.started; startNote = r.result.note || ''; }
   }
+  // the session of this step: its next steps fill themselves (not when the page itself went away during the fill: then
+  // "Apply" was pressed, and the session it noted stays)
+  const topDone = (results || []).find(r => r && r.frameId === 0 && r.result);
+  if (topDone) await flowAfterFill(tabId, origin, { mode, company: (topDone.result.context || (await topContext(tabId)) || {}).company, basics });
   if (started && !fields.length) return { counts: {}, total: 0, pending: [], started, note: startNote };
   if (covP) {
     try { await chrome.tabs.sendMessage(tabId, { target: 'panel', op: 'progress', text: 'Rest of the form is done — finishing your cover letter…' }, { frameId: 0 }); } catch (e) { /* ignore */ }
@@ -1495,9 +1623,17 @@ async function trackerDelete(id) { return withLock('tracker', async () => { cons
 async function topContext(tabId) {
   try { const [r] = await chrome.scripting.executeScript({ target: { tabId, frameIds: [0] }, func: () => (window.__applyPilot ? window.__applyPilot.getContext() : { url: location.href, title: document.title, jobTitle: document.title, company: '' }) }); return r && r.result; } catch (e) { return null; }
 }
-async function trackerSubmitted(tabId, m) {
+async function trackerSubmitted(tabId, m, sender) {
   const s = await getSettings();
   if (s.autoTrack === false) return { tracked: false };
+  // A confirmation page logs (and closes the tab) only after a fill or a submit in this tab, on this site, in the last
+  // 3 hours: this tab's record here, which a page cannot write (it used to be the page's own sessionStorage).
+  const origin = await tabOrigin(tabId, sender);
+  if (m.source === 'confirmation') {
+    const rec = await flowRecord(tabId, origin);
+    if (!rec || !(Date.now() - Math.max(rec.filledAt || 0, rec.submittedAt || 0) < 3 * 3600e3)) return { tracked: false };
+    await flowPut(tabId, origin, { filledAt: 0 });
+  } else await flowPut(tabId, origin, { submittedAt: Date.now() });
   const ctx = (await topContext(tabId)) || {};
   const sess = chrome.storage.session ? ((await chrome.storage.session.get('tab:' + tabId))['tab:' + tabId] || {}) : {};
   const jd = chrome.storage.session ? ((await chrome.storage.session.get('jd:' + tabId))['jd:' + tabId] || {}) : {};
@@ -2023,7 +2159,12 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async cmd => {
 // "Prism · review & submit"), fills it, drafts essays in your voice with your AI (local Ollama works), and waits.
 // At most `maxOpen` (default 5) are open at once; when you submit one (or close its tab) the next one is prepared.
 // It never presses Submit and never creates accounts.
-const NO_LOGIN_ATS = /(greenhouse\.io|lever\.co|ashbyhq\.com|smartrecruiters\.com|workable\.com|bamboohr\.com|jobvite\.com|rippling\.com|recruitee\.com|breezy\.hr)/i;
+// Job boards that take applications without an account. The listing's HOST must be one of them, over https: the name
+// anywhere else in the address (https://apply.example.net/?src=greenhouse.io, https://lever.co.example.net/) is not.
+const NO_LOGIN_ATS = /(^|\.)(greenhouse\.io|lever\.co|ashbyhq\.com|smartrecruiters\.com|workable\.com|bamboohr\.com|jobvite\.com|rippling\.com|recruitee\.com|breezy\.hr)$/i;
+function noLoginAts(url) {
+  try { const u = new URL(url); return u.protocol === 'https:' && NO_LOGIN_ATS.test(u.hostname); } catch (e) { return false; }
+}
 const AP_OPEN = ['filling', 'ready', 'needs-signin', 'needs-you'];
 function applyUrlFor(url) {
   try {
@@ -2149,12 +2290,13 @@ const tellPanel = async (tabId, msg) => { try { await chrome.tabs.sendMessage(ta
 async function autoEssays(tabId, mode) {
   if (essayRuns.has(tabId) || !chrome.storage.session) return 0;
   essayRuns.add(tabId);
-  let done = 0, kept = 0, total = 0;
+  let done = 0, kept = 0, total = 0, firstErr = '', via = 'ollama';
   try {
     const { settings: st, profiles = {}, samples = [], learned = {} } = await getStore(['settings', 'profiles', 'samples', 'learned']);
     const s = { ...DEFAULT_SETTINGS, ...(st || {}) };
     const viaCC = s.connection === 'claudecode' && s.autoEssaysClaudeCode === true && await ccUp();   // you let Claude Code write them (Settings → Claude connection)
     if (!viaCC && (ollamaKnownBad() || !(await ollamaUp()))) return 0;   // no local model running: essays stay yours, silently
+    via = viaCC ? 'claudecode' : 'ollama';
     const key = 'tab:' + tabId, triedKey = 'essayTried:' + tabId;
     const ses0 = (await chrome.storage.session.get([key, triedKey]));
     const url0 = (ses0[key] || {}).url || '';
@@ -2198,12 +2340,17 @@ async function autoEssays(tabId, mode) {
         await chrome.storage.session.set({ [key]: cur });
       }
       if (ok) done++; else if (text) kept++;
+      else if (!firstErr) firstErr = err || 'the answer came back empty';   // (the card says why: it used to say nothing)
       if (err && /Could not reach|refused|no models|usage limit|not signed in|not installed|helper/i.test(err)) break;   // Ollama (or Claude Code) went away: stop asking
+      if (err && /took (longer|too long)|timed out/i.test(err)) break;   // out of time once: the next ones would wait minutes each, and fail too
     }
     const fin = (await chrome.storage.session.get(key))[key];
     const counts = ((fin && fin.report && fin.report.fields) || []).reduce((a, f) => { a[f.status] = (a[f.status] || 0) + 1; return a; }, {});
-    await tellPanel(tabId, { op: 'essays', phase: 'done', done, kept, total, counts: fin && fin.url === url0 ? counts : null, via: viaCC ? 'claudecode' : 'ollama' });
+    await tellPanel(tabId, { op: 'essays', phase: 'done', done, kept, total, failed: Math.max(0, total - done - kept), error: firstErr ? String(firstErr).slice(0, 300) : '', counts: fin && fin.url === url0 ? counts : null, via: viaCC ? 'claudecode' : 'ollama' });
     return done;
+  } catch (e) {                                                       // (never a card left saying "Writing essay 2 of 4…")
+    if (total) await tellPanel(tabId, { op: 'essays', phase: 'done', done, kept, total, failed: Math.max(0, total - done - kept), error: String((e && e.message) || e).slice(0, 300), via });
+    throw e;
   } finally { essayRuns.delete(tabId); }
 }
 async function draftEssays(tabId, mode) {
@@ -2241,7 +2388,7 @@ async function apProcess(item) {
   const t = await chrome.tabs.get(tab.id).catch(() => null);
   if (!t) return apUpdate(item.id, { status: 'closed', note: 'Tab was closed.' });
   if (!loaded) return apUpdate(item.id, { status: 'needs-you', note: 'The page was slow to load — open it and press Autofill on the card.' });
-  if (/login|signin|sign-in|sign_in|register|createaccount|auth/i.test(t.url || '') && !NO_LOGIN_ATS.test(t.url || '')) return apUpdate(item.id, { status: 'needs-signin', note: 'Sign in (or create your account) — it fills itself after.' });
+  if (/login|signin|sign-in|sign_in|register|createaccount|auth/i.test(t.url || '') && !noLoginAts(t.url || '')) return apUpdate(item.id, { status: 'needs-signin', note: 'Sign in (or create your account) — it fills itself after.' });
   let r;
   try { r = await panelFill(tab.id, item.mode, false); } catch (e) { return apUpdate(item.id, { status: 'needs-you', note: 'Could not fill: ' + String(e.message || e).slice(0, 120) }); }
   if (r && r.started) return apUpdate(item.id, { status: 'needs-signin', note: r.note || `Pressed “${r.started}” — sign in on the page if it asks; it fills itself after.` });
@@ -2289,7 +2436,7 @@ async function runAutopilot({ manual = false } = {}) {
     const perCompany = {}; for (const x of q.filter(x => AP_OPEN.includes(x.status) || x.status === 'submitted')) perCompany[J.companyKey(x.company)] = (perCompany[J.companyKey(x.company)] || 0) + 1;
     const poolPids = new Set();
     const pool = J.filterAndRank(all, { ...(s.jobFilters || {}), hideTracked: true, onePerCompany: onePer }, ctx)
-      .filter(j => !seen.has(j.id) && !seenUrl.has(normUrl(j.url)) && !seenPid.has(J.postingId(j.url)) && !J.findTracked(j, qIdx) && (cfg.includeSignIn || NO_LOGIN_ATS.test(j.url)) && (cfg.usOnly === false || E.usLocation(j.locations)))
+      .filter(j => !seen.has(j.id) && !seenUrl.has(normUrl(j.url)) && !seenPid.has(J.postingId(j.url)) && !J.findTracked(j, qIdx) && (cfg.includeSignIn || noLoginAts(j.url)) && (cfg.usOnly === false || E.usLocation(j.locations)))
       .filter(j => { const pid = J.postingId(j.url) || normUrl(j.url); if (poolPids.has(pid)) return false; poolPids.add(pid); return true; });   // the same posting listed twice (Salesforce lists each role on two Workday sites)
     const ready = [], added = []; let checked = 0, skipped = 0;
     for (const j of pool) {
@@ -2331,6 +2478,31 @@ async function apMarkSubmitted(tabId, source) {
   if (!hit) return;
   const cfg = apCfg(await getSettings());
   if (cfg.enabled) apSoon(2);
+}
+
+// ------------------------------------------------------------------ company names you corrected (content.js setCompany)
+// Per site or company board (content.js fixScope). Content scripts cannot read storage, so they ask here: a frame only
+// for a scope of its own site, never the whole list.
+function ownScope(scope, sender) {
+  const sc = String(scope || '').toLowerCase().slice(0, 400);
+  let host = ''; try { host = new URL(sender && sender.url).hostname.toLowerCase(); } catch (e) { return ''; }
+  return sc && (sc === host || sc.startsWith(host + '/') || sc.startsWith(host + '?')) ? String(scope).slice(0, 400) : '';
+}
+async function companyGet(scope, sender) {
+  const sc = ownScope(scope, sender); if (!sc) return '';
+  const { companyNames = {} } = await getStore('companyNames');
+  return typeof companyNames[sc] === 'string' ? companyNames[sc] : '';
+}
+async function companySet(scope, name, sender) {
+  const sc = ownScope(scope, sender); if (!sc) throw new Error('not this page');
+  const n = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  return withLock('companyNames', async () => {
+    const { companyNames = {} } = await getStore('companyNames');
+    delete companyNames[sc]; if (n) companyNames[sc] = n;
+    const keys = Object.keys(companyNames); for (const k of keys.slice(0, Math.max(0, keys.length - 400))) delete companyNames[k];
+    await setStore({ companyNames });
+    return n;
+  });
 }
 
 // ------------------------------------------------------------------ message router
@@ -2394,13 +2566,17 @@ const handlers = {
   'claudeai.focus': (m, sender) => claudeAiFocus(m, sender),
   'seed.ensure': () => ensureSeed(false),
   'seed.restore': () => ensureSeed(true),
-  'panel.state': m => panelState(m.host),
+  'panel.state': async (m, sender) => ({ ...(await panelState(m.host)), flow: sender && sender.tab ? flowView(await flowRecord(sender.tab.id, await tabOrigin(sender.tab.id, sender))) : null }),   // (flow: this tab's autofill session on this site)
   'panel.dismiss': m => panelDismiss(m.host),
   'panel.undismiss': async m => { const { panelDismissed = [] } = await getStore('panelDismissed'); await setStore({ panelDismissed: panelDismissed.filter(d => d && typeof d === 'object' && d.key !== m.host) }); return { ok: true }; },
   'panel.position': async m => { const st = await getSettings(); st.cardTop = Math.max(8, Math.min(800, Number(m.top) || 16)); await setStore({ settings: st }); return { ok: true }; },
   'panel.scrollTo': async (m, sender) => { await chrome.scripting.executeScript({ target: { tabId: sender.tab.id, frameIds: [m.frameId || 0] }, func: id => (window.__applyPilot ? window.__applyPilot.scrollTo(id) : false), args: [m.rawId] }); return { ok: true }; },
   'fill.progress': async (m, sender) => { try { await chrome.tabs.sendMessage(sender.tab.id, { target: 'panel', op: 'progress', text: m.text }, { frameId: 0 }); } catch (e) { /* no card */ } return { ok: true }; },
-  'panel.fill': (m, sender) => panelFill(sender.tab.id, m.mode === 'finance' ? 'finance' : 'tech', !!m.auto, !!m.basics),
+  'panel.fill': async (m, sender) => panelFill(sender.tab.id, m.mode === 'finance' ? 'finance' : 'tech', !!m.auto, !!m.basics, await tabOrigin(sender.tab.id, sender)),
+  // "Apply & autofill" pressed Apply (content.js startApplication, top frame): the step that comes next fills itself
+  'flow.started': async (m, sender) => { if (!sender.tab || sender.frameId !== 0) return false; const origin = await tabOrigin(sender.tab.id, sender); if (!origin) return false; await flowPut(sender.tab.id, origin, { mode: m.mode === 'finance' ? 'finance' : 'tech', ts: Date.now(), company: String(m.company || '').toLowerCase().slice(0, 120), host: new URL(origin).hostname, basics: false, started: true }); return true; },
+  // the popup filled this tab (its own fill, not through panel.fill): the next steps continue as after the card's
+  'flow.filled': async m => { if (!m || m.tabId == null) return false; const origin = await tabOrigin(m.tabId); if (!origin) return false; await flowAfterFill(m.tabId, origin, { mode: m.mode === 'finance' ? 'finance' : 'tech', company: String(m.company || '').slice(0, 120), basics: false }); return true; },
   'panel.undo': (m, sender) => panelUndo(sender.tab.id),
   'panel.answer': (m, sender) => panelAnswer(sender.tab.id, m),
   'panel.openOptions': () => chrome.runtime.openOptionsPage(),
@@ -2414,7 +2590,7 @@ const handlers = {
   'ai.localStatus': async () => { const s = await getSettings(); if (ollamaKnownBad() || (s.connection !== 'local' && s.ollamaAuto === false)) return { up: false }; const m = await ollamaModels().catch(() => []); return { up: m.length > 0 }; },
   'embed.close': async (m, sender) => { try { if (sender.tab) await chrome.tabs.sendMessage(sender.tab.id, { target: 'panel', op: 'embedClose' }, { frameId: 0 }); } catch (e) { /* card gone */ } return { ok: true }; },
   'frame.load': async (m, sender) => ({ loaded: sender.tab && sender.frameId ? await loadIntoFrames(sender.tab.id, [sender.frameId]) : 0 }),
-  'frames.ensure': async m => ({ loaded: m && m.tabId ? await ensureFrames(m.tabId) : 0 }),
+  'frames.ensure': async m => ({ loaded: m && m.tabId ? await ensureFrames(m.tabId) : 0, fill: m && m.tabId ? await fillFrames(m.tabId, false) : [0] }),   // fill: the frames the popup's fill may write to
   'embed.check': async (m, sender) => { if (!sender.tab || !sender.frameId) return { open: false }; let n = ''; try { n = new URL(sender.url).searchParams.get('n') || ''; } catch (e) { /* no address */ } try { const r = await chrome.tabs.sendMessage(sender.tab.id, { target: 'panel', op: 'embedOpen', n, frameId: sender.frameId }, { frameId: 0 }); return { open: !!(r && r.open) }; } catch (e) { return { open: false }; } },   // (n: the card's one-time code in the frame's address, see panel.js openDrawer)
   'embed.ready': async (m, sender) => { try { if (sender.tab) await chrome.tabs.sendMessage(sender.tab.id, { target: 'panel', op: 'embedReady' }, { frameId: 0 }); } catch (e) { /* card gone */ } return { ok: true }; },
   // the Tech / Finance switch: the card's (per page) and the one in its review frame stay the same, whichever is pressed
@@ -2424,6 +2600,8 @@ const handlers = {
   'frame.detected': async (m, sender) => { try { await chrome.tabs.sendMessage(sender.tab.id, { target: 'panel', op: 'frameDetected', detect: m.detect, url: m.url }, { frameId: 0 }); } catch (e) { /* top frame not ready */ } return { ok: true }; },
   'seed.upgrade': () => upgradeSeed(),
   'panel.match': (m, sender) => panelMatch(sender.tab ? sender.tab.id : m.tabId, m),
+  'company.get': (m, sender) => companyGet(m.scope, sender),
+  'company.set': (m, sender) => companySet(m.scope, m.name, sender),
   'tracker.list': () => trackerAll(),
   'tracker.find': async m => findItem(await trackerAll(), m) || null,
   'tracker.save': m => trackerSave(m.item || {}),
@@ -2432,7 +2610,7 @@ const handlers = {
   'tracker.delete': m => trackerDelete(m.id),
   'tracker.import': m => trackerImport(m.text, m.status),
   'tracker.applied': () => appliedCompanies(),
-  'tracker.submitted': (m, sender) => trackerSubmitted(sender.tab.id, m),
+  'tracker.submitted': (m, sender) => trackerSubmitted(sender.tab.id, m, sender),
   'tab.keepOpen': (m, sender) => keepOpen(sender.tab.id),
   'tracker.statuses': () => STATUSES,
   'settings.skipKeys': async () => skipKeys(await getSettings()),
@@ -2464,7 +2642,8 @@ const handlers = {
 // answers extension pages only (popup, the card's drawer, Settings, dashboard). A new message sent from a content
 // script goes in this list. The claudeai.* handlers also check the tab and the job themselves.
 const PAGE_TYPES = new Set([
-  'learn.save', 'skills.learn', 'brain.remember', 'fill.progress',                                   // content.js
+  'learn.save', 'skills.learn', 'brain.remember', 'fill.progress', 'flow.started',                    // content.js
+  'company.get', 'company.set',                                                                      // content.js: company names you corrected
   'frame.load',                                                                                       // frame_probe.js
   'ai.run', 'alerts.add', 'alerts.watching', 'dashboard.open', 'frame.detected', 'panel.answer', 'panel.dismiss', 'panel.fill',
   'panel.match', 'panel.openOptions', 'panel.openPopup', 'panel.position', 'panel.scrollTo', 'panel.state', 'panel.undismiss',

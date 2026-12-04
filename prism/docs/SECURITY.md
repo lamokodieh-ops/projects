@@ -1,6 +1,6 @@
 # Prism: security notes
 
-This file describes what Prism protects, who it protects it from, and how. Every point listed here is checked by a test: `test/security.mjs`, `test/bridge.mjs`, `test/claudeai.mjs` and `test/claudecode.mjs`.
+This file describes what Prism protects, who it protects it from, and how. Every point listed here is checked by a test: `test/security.mjs`, `test/hostile.mjs`, `test/bridge.mjs`, `test/claudeai.mjs` and `test/claudecode.mjs`.
 
 ## What is at stake
 
@@ -22,6 +22,7 @@ This file describes what Prism protects, who it protects it from, and how. Every
 - **Who may ask for what.** The background accepts a message from a content script only if its type is on a short list (`PAGE_TYPES` in background.js). Everything else must come from an extension page, which is checked with `sender.url`.
   - Starting AI work, changing settings and the claude.ai job controls (`claudeai.run`, `claudeai.cancel`) are for extension pages only.
   - There is no `externally_connectable`, no external message listener, and no `window.message` handler that acts on page data.
+- **Storage.** Content scripts have no access to Prism's storage: the background sets `chrome.storage.local` to `TRUSTED_CONTEXTS` when it starts. What a page's scripts need, such as a company name the user corrected on the card, goes through messages on the short list, for the page's own site only.
 - **AI Gateway key.** A Vercel AI Gateway key is only ever sent to `https://ai-gateway.vercel.sh` (`gatewayEndpoint`). A test server on localhost is the only other place, and that exists for the tests.
 - **Imported backups.** An imported backup never sets the gateway address or an API address. It keeps the current Ollama address unless the backup's address is on this computer. Model names that aren't plain names are dropped.
 - **Posting text in prompts.** Text copied from a job page goes into prompts inside a fenced block marked as information, not instructions. Invisible characters are removed and the length is capped. The same holds for a posting read from a job board's public listing (when an application page has no description): it comes only from the listed job APIs, without cookies, and never by fetching the page itself.
@@ -31,6 +32,15 @@ This file describes what Prism protects, who it protects it from, and how. Every
   - keeps flagged drafts off the page.
 
   Drafts reach a form only when the user presses "Insert into form". Automatic essays go only into empty text boxes, as plain values: never into buttons, password or file inputs, and Enter is never pressed. Prism never presses Submit, Next or Continue.
+
+## The card and Autofill
+
+- **Only the user's own actions.** Every control on the card that fills, saves, learns or asks the background for something acts only on a trusted click or key press (`isTrusted`). A page script that presses a button through the open shadow root, or sends it Enter, gets nothing. That covers Autofill, the card's tab, every action, and the answers typed in "Needs you".
+- **The autofill session.** After a fill the user started (the card, the shortcut, the popup) or an Autopilot fill, the next steps of that application fill themselves. That session is kept by the background in `chrome.storage.session`, per tab and top-frame origin. Pages cannot read or write it. The background refuses a fill that goes on by itself (`auto`) without it, and a confirmation page is logged, and its tab closed, only when the same record shows a fill or a submit in that tab in the last 3 hours.
+- **Only what the user can see.** A fill writes only to fields the user can see: no `opacity: 0` or `visibility: hidden` on them or around them, at least 4 by 4 px, on a part of the page the user can scroll to, and not cut away by a box around them. A radio button, tick box, dropdown or file input that a site hides on purpose counts when its visible part shows: its label, its drop zone or its widget box.
+- **Frames.** A frame gets the profile only when it is of the top page's site, or when it is an application form of its own (like an embedded Greenhouse form) of at least 200 by 150 px. A frame that the page holding it hides gets nothing.
+- **What the card shows.** The card's markup does not name the user's school, and the keyword lists (the words found on the resume) appear only after the user's own click.
+- **Autopilot** takes only listings whose host, over https, is one of the job boards that need no account, unless the user ticks "Also open sites that need sign-in". A board's name elsewhere in the address does not count.
 
 ## The claude.ai round trip
 
@@ -50,7 +60,7 @@ This route works without an API key.
 - **What the card can read.** The card on the application page can read only the status of jobs for its own tab, never their text.
 - **Storage.** Replies are kept in `chrome.storage.session` only, which is gone when the browser closes, and for at most 24 hours. Prism never widens access to session storage.
 - **Prism's form scripts stay off claude.ai** (`exclude_matches` in the manifest; the card skips claude.ai as well).
-- **The review drawer.** The drawer the card opens carries a one-time code. A page that frames `popup.html` by itself gets nothing from it.
+- **The review drawer.** The drawer the card opens carries a one-time code. Any load of `popup.html` inside a frame, whatever its address says, must have the card vouch for that code first (`embed.check`), and shows nothing until it has. A page that frames `popup.html` by itself, with or without `embed=1`, gets nothing from it, and a click on it does nothing.
 
 ## Claude Code on this computer
 

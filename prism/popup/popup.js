@@ -38,9 +38,15 @@
   function learnedList() { return Object.values(state.learned || {}); }
 
   // Shown inside the card on the page ("Review & essays"): the same popup, in a frame. Its tab is the one it sits in.
-  const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+  // Any load inside a frame counts as that, whatever its address says: popup.html is web-accessible, so any page can
+  // frame it (and lay it, invisible, over its own button). In a frame it shows nothing until the card that opened it
+  // vouches for it with its one-time code (embed.check in init).
+  let framed = true;
+  try { framed = window.top !== window; } catch (e) { framed = true; }
+  const EMBED = framed || new URLSearchParams(location.search).get('embed') === '1';
   if (EMBED) {
     document.documentElement.classList.add('embed');
+    document.documentElement.style.visibility = 'hidden';            // nothing to see or click until the check in init passes
     // Escape inside the frame closes it (a key pressed in a frame never reaches the card's own listener)
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !(document.activeElement && /^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) { e.preventDefault(); chrome.runtime.sendMessage({ type: 'embed.close' }, () => void chrome.runtime.lastError); } });
   }
@@ -58,15 +64,18 @@
     return active || null;
   }
 
+  // Prism into the page and into each frame that has a form (frames without one — ads, players — are left alone).
+  // Returns the frames a fill may write to: the page, its own site's frames, and another site's frame only when it is an
+  // application form you can see (background.js fillFrames). If the background cannot say, the page alone.
   async function inject() {
-    // Prism into the page and into each frame that has a form (frames without one — ads, players — are left alone)
     const r = await send({ type: 'frames.ensure', tabId: state.tabId });
-    if (r && r.ok) return;
+    if (r && r.ok) return Array.isArray(r.result && r.result.fill) && r.result.fill.length ? r.result.fill : [0];
     try {
       await chrome.scripting.executeScript({ target: { tabId: state.tabId, allFrames: true }, files: INJECT_FILES });
     } catch (e) {
       await chrome.scripting.executeScript({ target: { tabId: state.tabId }, files: INJECT_FILES });
     }
+    return [0];
   }
 
   async function runInFrames(func, args, frameIds) {
@@ -87,7 +96,7 @@
     const btn = $('#scanBtn'); btn.disabled = true; btn.querySelector('.spinner').hidden = false; btn.querySelector('.btn-label').textContent = 'Scanning…'; btn.querySelector('.btn-label').classList.add('ap-shiny'); state.animateList = true;
     setStatus('Injecting into the page…');
     try {
-      await inject();
+      const fillIds = await inject();
       let pageCtx = null;                     // the page's company: memory sends only answers that could be reused here
       try { const [cr] = await chrome.scripting.executeScript({ target: { tabId: state.tabId }, func: () => (window.__applyPilot ? window.__applyPilot.getContext() : null) }); pageCtx = cr && cr.result; } catch (e) { /* no context */ }
       const payload = { mode: state.mode, profile: mergedProfile(state.mode), learned: state.learned, standardOverrides: state.overrides, brain: state.settings.memoryReuse === false ? [] : (((await send({ type: 'brain.compact', mode: state.mode, company: pageCtx && pageCtx.company })) || {}).result || []), applied: ((await send({ type: 'tracker.applied' })) || {}).result || [], options: { overwrite: !!state.settings.overwrite, skip: ((await send({ type: 'settings.skipKeys' })) || {}).result || [] } };
@@ -97,7 +106,11 @@
         if (c) { setStatus('Checking the cover letter…'); const cv = await send({ type: 'docs.coverForFill', tabId: state.tabId, mode: state.mode }); if (cv && cv.ok && cv.result && cv.result.text) payload.profile = { ...payload.profile, coverLetter: cv.result.text }; state.coverNote = (cv && cv.ok && cv.result && cv.result.note) || ''; }
       } catch (e) { /* keep the general template */ }
       setStatus('Filling fields…');
-      const results = await runInFrames(p => window.__applyPilot ? window.__applyPilot.scanAndFill(p) : null, [payload]);
+      const results = await runInFrames(p => window.__applyPilot ? window.__applyPilot.scanAndFill(p) : null, [payload], fillIds);
+      // the next steps of this application fill themselves, as after the card's Autofill (the background keeps the session;
+      // not when the page went away during the fill, which happens when Apply was pressed: that step noted its own)
+      const topRes = results.find(r => r && r.frameId === 0 && r.result);
+      if (topRes) await send({ type: 'flow.filled', tabId: state.tabId, mode: state.mode, company: ((topRes.result.context || pageCtx || {}).company) || '' });
       const fields = []; let context = null; const frames = [];
       for (const r of results) {
         if (!r || !r.result) continue;
@@ -834,7 +847,8 @@
   async function init() {
     if (EMBED) {
       const ok = await send({ type: 'embed.check' });
-      if (!ok || !ok.ok || !ok.result || !ok.result.open) { document.body.innerHTML = '<p style="margin:24px;font:13px/1.5 system-ui">Open this from the Prism card on the page (Review &amp; essays).</p>'; return; }
+      if (!ok || !ok.ok || !ok.result || !ok.result.open) { document.body.innerHTML = '<p style="margin:24px;font:13px/1.5 system-ui">Open this from the Prism card on the page (Review &amp; essays).</p>'; document.documentElement.style.visibility = ''; return; }
+      document.documentElement.style.visibility = '';
     }
     const data = await store(['settings', 'profiles', 'learned', 'standardOverrides', 'samples']);
     state.settings = { connection: 'claudeai', essayModel: 'claude-opus-5-5', fastModel: 'claude-sonnet-5-5', learnFromEdits: true, aiMapping: true, overwrite: false, mode: 'tech', ...(data.settings || {}) };

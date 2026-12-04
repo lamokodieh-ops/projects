@@ -64,6 +64,7 @@ const KNOWN = [
   { name: 'bridge', t: 400 },        // the Claude Code helper; its PowerShell part runs when PWSH=<pwsh> is set (or pwsh is on PATH)
   { name: 'claudecode', t: 600 },
   { name: 'security', t: 600 },
+  { name: 'hostile', t: 600 },       // what a hostile page can get: the card pressed by a script, hidden fields, other sites' frames, a framed popup
   { name: 'edu', t: 600 },
   { name: 'banks', t: 700 },
   { name: 'ats2', t: 800 },

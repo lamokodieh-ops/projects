@@ -46,7 +46,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 async function fillPage(url) {
   const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/${url}`); await pg.bringToFront();
   await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
   await pause(900);
@@ -107,7 +107,8 @@ check(b.v.prompted === 'Other' && b.v.referrer === '' && row2(/who referred you/
 check(b.v.resume === `${F.firstName} ${F.lastName} – Resume.pdf` && b.v.video === '', `the resume is in the form's own "Please upload your resume" box under the name it asks for ("Firstname Lastname – Resume": ${F.firstName} ${F.lastName} – Resume.pdf), and the video box is left alone`, { af: b.v.af, resume: b.v.resume, video: b.v.video });
 // a second fill: the renamed resume is recognised as yours, nothing is attached twice
 { const before = await b.pg.evaluate(() => window.__uploads || 0);
-  await b.pg.evaluate(() => { window.__uploads = 0; document.getElementById('_systemfield_resume').addEventListener('change', () => { window.__uploads++; }); document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click(); });
+  await b.pg.evaluate(() => { window.__uploads = 0; document.getElementById('_systemfield_resume').addEventListener('change', () => { window.__uploads++; }); });
+  await b.pg.locator('[data-applypilot-ui] .go').first().click();
   await b.pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await b.pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
   await pause(900);

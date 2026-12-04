@@ -36,24 +36,91 @@
     if (r.width === 0 && r.height === 0 && cs.position !== 'fixed') return false;
     return true;
   }
+  // ---------------------------------------------------------------- can you see it? (what a fill may write to)
+  // A field you cannot see is never filled: a page could put a short visible form in front of you and an off-screen,
+  // transparent one behind it (phone, EEO answers, a file input for your resume), and one press of Autofill filled both.
+  // Seen: no opacity 0 or visibility: hidden on it or around it, at least 4 × 4 px, on a part of the page you can
+  // scroll to, and not cut away by a box around it (a 1-px "visually hidden" wrapper, a collapsed section, the next
+  // slide of a carousel). Boxes that scroll (a modal's body) don't cut anything away: you can scroll to the field.
+  const upOf = n => n.assignedSlot || n.parentElement || (n.parentNode && n.parentNode.host) || null;
+  const cutO = o => o === 'hidden' || o === 'clip', scrollO = o => o === 'auto' || o === 'scroll';
+  // The boxes around a field, from the inside out: does one cut it away (overflow hidden or clip with the field outside
+  // it, or a box under 4 px), and what is left to place on the page (a box that scrolls carries the field: the outer
+  // checks look at that box), or is the field fixed to the window?
+  function boxesAround(el, r) {
+    const doc = el.ownerDocument, win = doc.defaultView || window, html = doc.documentElement, body = doc.body;
+    const out = { cut: false, fixed: false, rx: r, ry: r };
+    let pageOwnsBody = true;                                         // body's overflow is the window's unless <html> sets its own
+    try { const hc = win.getComputedStyle(html); pageOwnsBody = hc.overflowX === 'visible' && hc.overflowY === 'visible'; } catch (e) { /* default */ }
+    let n = el;
+    for (let i = 0; n && i < 80; i++) {
+      let cs; try { cs = win.getComputedStyle(n); } catch (e) { return out; }
+      if (cs.position === 'fixed') { out.fixed = true; return out; }
+      let p = upOf(n);
+      if (cs.position === 'absolute') {                             // only its containing block and the boxes around that can cut it
+        for (; p && p !== html; p = upOf(p)) { const q = win.getComputedStyle(p); if (q.position !== 'static' || q.transform !== 'none' || q.contain !== 'none') break; }
+      }
+      if (!p || p === html || (p === body && pageOwnsBody)) return out;   // (the window's own scrolling: shown() looks at that)
+      const pc = win.getComputedStyle(p);
+      if (pc.display !== 'contents') {
+        const b = p.getBoundingClientRect(), ox = pc.overflowX, oy = pc.overflowY;
+        if (((cutO(ox) || scrollO(ox)) && b.width < 4) || ((cutO(oy) || scrollO(oy)) && b.height < 4)) { out.cut = true; return out; }
+        if (cutO(ox) && (out.rx.right <= b.left || out.rx.left >= b.right)) { out.cut = true; return out; }
+        if (cutO(oy) && (out.ry.bottom <= b.top || out.ry.top >= b.bottom)) { out.cut = true; return out; }
+        if (scrollO(ox)) out.rx = b;
+        if (scrollO(oy)) out.ry = b;
+      }
+      n = p;
+    }
+    return out;
+  }
+  function shown(el) {
+    if (!el || !el.isConnected || !el.getBoundingClientRect) return false;
+    const doc = el.ownerDocument, win = doc.defaultView || window;
+    try { if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; }
+    catch (e) { /* older Chrome */ }
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    const b = boxesAround(el, r);
+    if (b.cut) return false;
+    if (b.fixed) return r.right > 0 && r.bottom > 0 && r.left < win.innerWidth && r.top < win.innerHeight;   // fixed: in the window, or never
+    // the page: never left of or above it (nobody can scroll there), nor right of the window on a page that does not
+    // scroll sideways (a page whose own scrolling is locked downwards, by a cookie banner say, is not a hiding place)
+    let vx = 'visible', rtl = false;
+    try { const hc = win.getComputedStyle(doc.documentElement), bc = doc.body ? win.getComputedStyle(doc.body) : hc; vx = hc.overflowX === 'visible' && hc.overflowY === 'visible' ? bc.overflowX : hc.overflowX; rtl = hc.direction === 'rtl'; } catch (e) { /* defaults */ }
+    if (b.ry.bottom + win.scrollY <= 0) return false;
+    if (!rtl && b.rx.right + win.scrollX <= 0) return false;
+    if (!rtl && cutO(vx) && b.rx.left >= win.innerWidth) return false;
+    return true;
+  }
+  // What you see of a field a site hides on purpose: a styled radio's or tick box's label, a file input's drop zone or
+  // its label, a select2 / chosen box, a combobox's control. That part must be seen instead of the field itself.
+  function shownPart(el, kind) {
+    const parts = Array.from(el.labels || []);
+    if (kind === 'checkbox' || kind === 'radio') { const w = el.closest('label'); if (w) parts.push(w); parts.push(ownBox(el)); }
+    if (kind === 'file') parts.push(dropzoneOf(el), el.closest('.uppy-Dashboard, .filepond--root, .dropzone, [class*="dropzone" i], [data-automation-id*="attachments" i], [data-automation-id*="file-upload" i]'));
+    if (kind === 'select') parts.push(enhancedSelectUI(el));
+    parts.push(widgetBox(el));
+    return parts.some(p => p && p !== el && shown(p));
+  }
   // Native checkbox/radio/file inputs are often visually hidden behind styled replacements.
   function isUsable(el, kind) {
     if (el.disabled) return false;
-    if (kind === 'file') return el.isConnected;             // file inputs are routinely hidden behind drop zones
-    if (kind === 'checkbox' && el.tagName !== 'INPUT') return isVisible(el);   // an ARIA checkbox is the visible control itself (never one in a closed popup)
+    if (kind === 'file') return el.isConnected && (shown(el) || shownPart(el, kind));   // file inputs are routinely hidden behind drop zones: the zone shows
+    if (kind === 'checkbox' && el.tagName !== 'INPUT') return isVisible(el) && shown(el);   // an ARIA checkbox is the visible control itself (never one in a closed popup)
     if (kind === 'checkbox' || kind === 'radio') {
       if (!el.isConnected) return false;
       // Ashby's Yes / No: the two buttons are the question; the tick box hidden beside them only mirrors them (checked
       // means Yes). Ticked as a question of its own, every answer became Yes ("ever been a registered representative?").
       if (el.tagName === 'INPUT' && el.closest('.ashby-application-form-input-yesno')) return false;
       const cs = getComputedStyle(el);
-      if (cs.display !== 'none' || el.closest('label')) return true;
+      if (cs.display !== 'none' || el.closest('label')) return shown(el) || shownPart(el, kind);
       // custom-styled choices: the real input is display:none and a separate <label for=…> is what you click
       const lab = el.id && (el.getRootNode ? el.getRootNode() : document).querySelector && (el.getRootNode ? el.getRootNode() : document).querySelector(`label[for="${CSS.escape(el.id)}"]`);
-      return !!(lab && isVisible(lab));
+      return !!(lab && isVisible(lab) && shown(lab));
     }
     if (el.readOnly && kind !== 'custom-select') return false;
-    if (kind === 'select' && (!isVisible(el) || el.getAttribute('aria-hidden') === 'true') && enhancedSelectUI(el)) return realOptionCount(el) >= 2 || /select2/.test(String(el.className || '') + ' ' + (el.getAttribute('data-select2-id') ? 'select2' : ''));   // select2 / chosen: fill the native select (select2 searching a server starts with none)
+    if (kind === 'select' && (!isVisible(el) || el.getAttribute('aria-hidden') === 'true' || !shown(el)) && enhancedSelectUI(el)) return shownPart(el, kind) && (realOptionCount(el) >= 2 || /select2/.test(String(el.className || '') + ' ' + (el.getAttribute('data-select2-id') ? 'select2' : '')));   // select2 / chosen: fill the native select (select2 searching a server starts with none)
     // a dropdown's own search box (iCIMS "— Type to Search —" inside its Country and State lists): part of that list, never
     // a question of its own (two were listed as "needs you")
     if (el.tagName === 'INPUT' && !/^(checkbox|radio|file)$/.test(kind)) {
@@ -61,7 +128,9 @@
       const own = [el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), lab && lab.textContent].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
       if (/^[\s—–-]*(type to search|type to filter|search|filter|start typing)[\s.…—–-]*$/i.test(own) && el.closest('[class*="dropdown" i], [class*="select" i], [role="listbox"], [role="combobox"], .chosen-container')) return false;
     }
-    return isVisible(el);
+    // (a searchable dropdown's input can be a 2-px box, a styled <select> a transparent one over its own box: their
+    // control must show)
+    return isVisible(el) && (shown(el) || ((kind === 'custom-select' || kind === 'select') && shownPart(el, kind)));
   }
   // A sign-in form: a password box with at most a couple of other fields and no file upload. Leave it to you.
   const loginCache = new WeakMap();
@@ -1118,7 +1187,7 @@
       if (el.closest('[data-applypilot-ui]')) continue;
       if (el.getAttribute('role') === 'spinbutton' && el.isContentEditable) {     // month / day / year segments: one date field
         const grp = segGroupOf(el);
-        if (!grp || segGroups.has(grp) || !isVisible(grp)) continue;
+        if (!grp || segGroups.has(grp) || !isVisible(grp) || !shown(grp)) continue;
         segGroups.add(grp);
         const id = ensureId(grp); grp.dataset.apSegdate = '1';
         const lab = byIdRef(grp.getAttribute('aria-labelledby'), rootOf(grp)) || contextualLabel(grp) || '';
@@ -1307,7 +1376,7 @@
     }
     const out = [];
     for (const box of boxes) {
-      if (box.closest('[data-applypilot-ui]') || !isVisible(box)) continue;
+      if (box.closest('[data-applypilot-ui]') || !isVisible(box) || !shown(box)) continue;   // (a question you cannot see is never answered)
       // real radios are handled as radio groups (but not Radix's hidden bubble inputs: aria-hidden, tabindex -1)
       if (Array.from(box.querySelectorAll('input[type=radio]')).some(r => !(r.getAttribute('aria-hidden') === 'true' && r.tabIndex < 0))) continue;
       const known = box.matches('[role="radiogroup"], .ashby-application-form-input-yesno');
@@ -3119,21 +3188,22 @@
   }
   function rememberedCompany() { try { const sc = companyScope(), r = JSON.parse(sessionStorage.getItem('ap-company') || 'null'); return r && sc && r.sc === sc && Date.now() - r.ts < 6 * 3600e3 ? r.name : ''; } catch (e) { return ''; } }
   // Names you corrected on the card ("Ghr" → "Bank of America"): for that site or company board, kept across visits;
-  // on a job board only for that posting.
-  let companyFixes = {};
-  try {
-    chrome.storage.local.get('companyNames', d => { companyFixes = (d && d.companyNames) || {}; });
-    chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.companyNames) companyFixes = ch.companyNames.newValue || {}; });
-  } catch (e) { /* not in the extension */ }
+  // on a job board only for that posting. The background keeps them (content scripts have no access to Prism's storage):
+  // the name for this page's scope is asked for when the page loads, when the scope changes (a job board's next
+  // posting) and when you come back to the tab (you may have corrected it in another one).
+  const companyFixes = new Map();                                     // scope → the name you set ('' for none)
+  function askFix(sc, again) {
+    if (!sc || (companyFixes.has(sc) && !again) || !aliveRt()) return;
+    if (!companyFixes.has(sc)) companyFixes.set(sc, '');
+    try { chrome.runtime.sendMessage({ type: 'company.get', scope: sc }, r => { void chrome.runtime.lastError; if (r && r.ok && typeof r.result === 'string') companyFixes.set(sc, r.result); }); } catch (e) { /* the extension was reloaded */ }
+  }
   const fixScope = () => companyScope() || (location.hostname.toLowerCase() + location.pathname.replace(/\/+$/, '') + ((q => { const id = ['currentJobId', 'jk', 'jobId', 'job', 'gh_jid'].map(k => q.get(k)).find(Boolean); return id ? '?' + id : ''; })(new URLSearchParams(location.search))));
-  function fixedCompany() { return companyFixes[fixScope()] || ''; }
+  function fixedCompany() { const sc = fixScope(); askFix(sc); return companyFixes.get(sc) || ''; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && companyFixes.size) try { askFix(fixScope(), true); } catch (e) { /* ignore */ } });
   async function setCompany(name) {
     const n = cleanCompany(name), sc = fixScope();
-    const { companyNames = {} } = await chrome.storage.local.get('companyNames');
-    delete companyNames[sc]; if (n) companyNames[sc] = n;
-    const keys = Object.keys(companyNames); for (const k of keys.slice(0, Math.max(0, keys.length - 400))) delete companyNames[k];
-    companyFixes = companyNames;
-    await chrome.storage.local.set({ companyNames });
+    const r = await new Promise(res => { try { chrome.runtime.sendMessage({ type: 'company.set', scope: sc, name: n }, x => { void chrome.runtime.lastError; res(x); }); } catch (e) { res(null); } });
+    if (r && r.ok) companyFixes.set(sc, n);
     if (n) rememberCompany(n); else { try { sessionStorage.removeItem('ap-company'); } catch (e) { /* ignore */ } }
     return n;
   }
@@ -3444,12 +3514,16 @@
       return !/linkedin|indeed|seek|glassdoor|ziprecruiter|handshake|simplify|share|save|refer/i.test(all);
     }) || null;
   }
-  // Click it, take Workday's "Apply Manually" when that modal appears, and leave the session flag so the step that
-  // comes next (after you sign in, if the site asks) fills itself.
+  // Click it, take Workday's "Apply Manually" when that modal appears, and have the background note the session first,
+  // so the step that comes next (after you sign in, if the site asks) fills itself. (Only ever after your own press of
+  // "Apply & autofill" or Autofill, or an Autopilot fill: the background keeps the session, the page cannot forge it.)
   async function startApplication(mode) {
     const btn = findStartButton(); if (!btn) return { ok: false };
     const label = (textOf(btn) || btn.value || 'Apply').trim().slice(0, 40);
-    try { if (window === window.top) sessionStorage.setItem('ap-session', JSON.stringify({ mode: mode || state.mode, ts: Date.now(), company: (getContext().company || '').toLowerCase(), host: location.hostname, sig: '', started: true })); } catch (e) { /* ignore */ }
+    if (window === window.top) {
+      let company = ''; try { company = (getContext().company || '').toLowerCase(); } catch (e) { /* no name */ }
+      await new Promise(res => { try { chrome.runtime.sendMessage({ type: 'flow.started', mode: mode || state.mode, company }, () => { void chrome.runtime.lastError; res(); }); } catch (e) { res(); } });
+    }
     try { btn.scrollIntoView({ block: 'center' }); } catch (e) { /* ignore */ }
     btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); btn.dispatchEvent(new MouseEvent('mouseup', { bubbles: true })); btn.click();
     let picked = '';
@@ -3465,17 +3539,15 @@
   // Like Simplify: upload the resume first and let the site's own resume parser finish, then fill everything
   // (so the parser can't overwrite our answers), then do extra passes for questions that appear after answering.
   function progress(text) { try { if (chrome && chrome.runtime && chrome.runtime.id) chrome.runtime.sendMessage({ type: 'fill.progress', text }, () => void chrome.runtime.lastError); } catch (e) { /* ignore */ } }
+  // (the session that lets later steps of this application continue by themselves is noted by whoever started the fill —
+  // the background for the card, the shortcut and Autopilot, the popup for its own — never in the page's storage)
   async function scanAndFill(payload) {
     state.fillingNow = true;
     try { return await scanAndFillInner(payload); }
-    finally {
-      setTimeout(() => { state.fillingNow = false; }, 400);
-      // later steps of this application continue automatically (continuous autofill in the card)
-      try { if (window === window.top) sessionStorage.setItem('ap-session', JSON.stringify({ mode: (payload && payload.mode) || state.mode, ts: Date.now(), company: (getContext().company || '').toLowerCase(), sig: '' })); } catch (e) { /* ignore */ }
-    }
+    finally { setTimeout(() => { state.fillingNow = false; }, 400); }
   }
   async function scanAndFillInner(payload) {
-    try { sessionStorage.setItem('ap-filled', String(Date.now())); } catch (e) { /* ignore */ }
+    state.lastFillAt = Date.now();                                 // (the card logs a Submit press after a fill here: panel.js submitted)
     const { profile = {}, options = {} } = payload || {};
     state.lastProfile = profile;
     const skip = new Set(options.skip || []);
@@ -4093,7 +4165,8 @@
   function labelOf(el) {
     try { const kind = kindOf(el); if (!kind) return ''; return kind === 'radio' ? (groupLabel(el) || contextualLabel(el.closest('label') || el) || '') : labelFor(el, kind); } catch (e) { return ''; }
   }
-  window.__applyPilot = { alive: aliveRt, isBusy: () => !!state.fillingNow, labelOf, scan, scanAndFill, fillValues, insertText, insertAtCursor, undo, getContext, getLearned, harvest, setMode, scrollTo, startApplication, setCompany, cleanCompany, hasStartButton: () => !!findStartButton(), version: '1.0.0' };
+  if (window === window.top) try { askFix(fixScope()); } catch (e) { /* the name you set is asked for when it is needed */ }
+  window.__applyPilot = { alive: aliveRt, isBusy: () => !!state.fillingNow, filledAt: () => state.lastFillAt || 0, shown, labelOf, scan, scanAndFill, fillValues, insertText, insertAtCursor, undo, getContext, getLearned, harvest, setMode, scrollTo, startApplication, setCompany, cleanCompany, hasStartButton: () => !!findStartButton(), version: '1.0.0' };
 
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
     chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {

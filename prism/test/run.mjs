@@ -458,7 +458,7 @@ for (const v of ['a', 'b']) {
   console.log('card:', t1.slice(0, 160));
   check(/Autofill this page/.test(t1) && /Quantitative Trading|Virtu/.test(t1), 'card appears by itself on a job application with role/company');
   check(await job.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').dataset.mode) === 'finance', 'mode guessed from the job title (Quantitative Trading -> Finance)');
-  await job.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await job.locator('[data-applypilot-ui] .go').first().click();
   await job.waitForFunction(() => /\d+ filled/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 });
   const filled = await job.evaluate(() => ({ email: document.getElementById('email').value, resume: (document.getElementById('resume').files[0] || {}).name, card: document.querySelector('[data-applypilot-ui]').shadowRoot.textContent.replace(/\s+/g, ' ') }));
   console.log('after card fill:', filled.card.slice(0, 200));
@@ -517,7 +517,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const cardUp = await fr.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(cardUp, `form inside a ${how} iframe: the card appears on the top page with Autofill`);
   if (cardUp) {
-    await fr.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await fr.locator('[data-applypilot-ui] .go').first().click();
     await fr.waitForFunction(() => /\d+ filled/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).catch(() => {});
     const inner = fr.frames().find(f => /form\.html/.test(f.url()));
     const F = inner ? await inner.evaluate(() => ({ first: document.getElementById('first_name').value, email: document.getElementById('email').value })) : {};
@@ -535,7 +535,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const cardUp = await wc.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(cardUp, 'web-component form (inputs in shadow roots): the card appears with Autofill');
   if (cardUp) {
-    await wc.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await wc.locator('[data-applypilot-ui] .go').first().click();
     await wc.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).catch(() => {});
   }
   const W = await wc.evaluate(() => { const v = id => { const h = document.getElementById(id); const i = h.shadowRoot.querySelector('input,select'); return i.value; }; return { dom: { fn: v('fn'), ln: v('ln'), em: v('em'), ph: v('ph'), au: v('au'), li: v('li') }, model: window.__model }; });
@@ -555,7 +555,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const upMs = Date.now() - t0;
   check(up && upMs < 8000, 'constantly-changing page: the card still appears (within a few seconds)', { up, upMs });
   if (up) {
-    await tk.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await tk.locator('[data-applypilot-ui] .go').first().click();
     const t1 = Date.now();
     await tk.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
     const fillMs = Date.now() - t1;
@@ -592,7 +592,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   if (up) {
     const head = await gf.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' '));
     check(/Kestrel Robotics/.test(head) && !/Google Docs|\bdocs\b/i.test(head), 'Google Forms: the employer comes from the form\'s own text ("interning at Kestrel Robotics"), not "Google Docs"', head.slice(0, 160));
-    await gf.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await gf.locator('[data-applypilot-ui] .go').first().click();
     await gf.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const A = await gf.evaluate(() => window.__answers());
@@ -613,7 +613,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const up = await wz.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(up, 'real-widget form: the card appears');
   if (up) {
-    await wz.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await wz.locator('[data-applypilot-ui] .go').first().click();
     await wz.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).catch(() => {});
   }
   const W = await wz.evaluate(() => window.__model);
@@ -639,7 +639,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const up = await ph.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(up, 'intl-tel-input form: the card appears');
   if (up) {
-    await ph.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await ph.locator('[data-applypilot-ui] .go').first().click();
     await ph.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const P = await ph.evaluate(() => window.__phones());
@@ -656,7 +656,7 @@ for (const [fixture, how] of [['iframe.html', 'same-origin'], ['iframe_x.html', 
   const up = await rx.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(up, 'Radix-style form: the card appears');
   if (up) {
-    await rx.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await rx.locator('[data-applypilot-ui] .go').first().click();
     await rx.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const R = await rx.evaluate(() => ({ ...window.__model, smsBox: document.getElementById('sms').getAttribute('aria-checked') }));
@@ -674,7 +674,7 @@ async function autofillPage(url, read = 'window.__model') {
   const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/` + url); await pg.bringToFront();
   const up = await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   if (up) {
-    await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pg.locator('[data-applypilot-ui] .go').first().click();
     await pg.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).catch(() => {});
     await new Promise(r => setTimeout(r, 600));
   }
@@ -827,7 +827,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   const card = up ? await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' ')) : '';
   check(up && /Fill my details/.test(card), 'Typeform: the "Fill my details" card appears on a single first-name question', card.slice(0, 100));
   if (up) {
-    await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pg.locator('[data-applypilot-ui] .go').first().click();
     await pg.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 30000 }).catch(() => {});
   }
   const want = ['first', 'last', 'email', 'year'];
@@ -852,7 +852,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   const c0 = await cardInfo(club);
   check(c0 && c0.kind === 'basic' && /Fill my details/.test(c0.text) && /Name/.test(c0.text) && /Email/.test(c0.text) && !/Tailor|Tech\s*Finance/.test(c0.text), 'club sign-up (not a job): compact "Fill my details" card listing what it can fill', c0);
   if (c0) {
-    await club.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await club.locator('[data-applypilot-ui] .go').first().click();
     await club.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const C = await club.evaluate(() => ({ fn: fn.value, ln: ln.value, em: em.value, ph: ph.value, yr: yr.value, cc: cc.value, ts: ts.value, dr: dr.value, hw: hw.value, ex: ex.value, nl: nl.value, submitted: !!window.__submitted }));
@@ -873,7 +873,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   const g0 = await cardInfo(gr);
   check(g0 && g0.kind === 'basic' && /Spring Hackathon RSVP/.test(g0.text), 'Google Form that is not an application (an RSVP): the "Fill my details" card', g0);
   if (g0) {
-    await gr.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await gr.locator('[data-applypilot-ui] .go').first().click();
     await gr.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const G = await gr.evaluate(() => window.__answers());
@@ -892,7 +892,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   if (up) {
     const head = await pl.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' '));
     check(/Northwind Bank/.test(head) && !/Northwind Bank Careers/.test(head), 'company from "… | Northwind Bank Careers" is "Northwind Bank"', head.slice(0, 160));
-    await pl.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pl.locator('[data-applypilot-ui] .go').first().click();
     await pl.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 }).catch(() => {});
   }
   const P = await pl.evaluate(() => window.__pills);
@@ -905,7 +905,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
 {
   const g2 = await ctx.newPage(); await g2.goto(`http://localhost:${PORT}/greenhouse2.html`); await g2.bringToFront();
   await g2.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
-  await g2.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await g2.locator('[data-applypilot-ui] .go').first().click();
   await g2.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 120000 });
   const R2 = await g2.evaluate(() => ({ first: document.getElementById('first_name').value, email: document.getElementById('email').value, rer: !!window.__rerendered, card: (document.querySelector('[data-applypilot-ui]').shadowRoot.textContent.match(/\d+ filled/) || [''])[0], parser: !!window.__parserSchool, late: !!window.__lateParser, school: window.__rs['school--0'], cleared: window.__cleared || [] }));
   console.log('greenhouse re-render:', JSON.stringify(R2));
@@ -923,15 +923,22 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
 // After you submit: the confirmation page closes the tab by itself (with "Keep open")
 {
   await sw.evaluate(async () => { const { settings } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, autoCloseSec: 3 } }); });
-  const c1 = await ctx.newPage(); await c1.goto(`http://localhost:${PORT}/form.html`); await c1.evaluate(() => sessionStorage.setItem('ap-filled', String(Date.now())));
-  await c1.goto(`http://localhost:${PORT}/confirm.html`);
+  // you filled an application in this tab (Prism notes that itself: a page's own storage no longer counts), then the
+  // site shows its confirmation page
+  const filledThenConfirm = async (pg, q) => {
+    await pg.goto(`http://localhost:${PORT}/ap1.html`); await pg.bringToFront();
+    await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
+    await pg.locator('[data-applypilot-ui] .go').first().click();
+    await pg.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 60000 });
+    await pg.goto(`http://localhost:${PORT}/confirm.html${q}`);
+  };
+  const c1 = await ctx.newPage(); await filledThenConfirm(c1, '');
   const saw = await c1.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && /closing this tab/.test(h.shadowRoot.textContent); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   const closed = await new Promise(r => { const t = setTimeout(() => r(false), 9000); c1.on('close', () => { clearTimeout(t); r(true); }); });
   check(saw && closed, 'confirmation page after you submit: card says it will close, and the tab closes by itself');
-  const c2 = await ctx.newPage(); await c2.goto(`http://localhost:${PORT}/form.html`); await c2.evaluate(() => sessionStorage.setItem('ap-filled', String(Date.now())));
-  await c2.goto(`http://localhost:${PORT}/confirm.html?x=2`);
+  const c2 = await ctx.newPage(); await filledThenConfirm(c2, '?x=2');
   await c2.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('[data-a="keepopen"]'); }, null, { timeout: 15000 });
-  await c2.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="keepopen"]').click());
+  await c2.locator('[data-applypilot-ui] [data-a="keepopen"]').first().click();
   await new Promise(r => setTimeout(r, 5000));
   check(!c2.isClosed(), '"Keep open" on the card keeps the tab');
   await c2.close();
@@ -966,7 +973,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   const gh3 = await ctx.newPage(); await gh3.goto(`http://localhost:${PORT}/greenhouse.html`); await gh3.bringToFront();
   await gh3.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
   const t0 = Date.now();
-  await gh3.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await gh3.locator('[data-applypilot-ui] .go').first().click();
   await gh3.waitForFunction(() => /\d+ filled/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 120000 });
   const secs = (Date.now() - t0) / 1000;
   const card = await gh3.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.textContent);
@@ -996,7 +1003,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
     const startBtn = await wp.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('[data-a="start"]'); }, null, { timeout: 8000 }).then(() => true).catch(() => false);
     check(startBtn, 'posting with an Apply button but no form: the card offers "Apply & autofill"');
     if (startBtn) {
-      await wp.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="start"]').click());
+      await wp.locator('[data-applypilot-ui] [data-a="start"]').first().click();
       await wp.waitForURL(/\/apply\//, { timeout: 15000 }).catch(() => {});
       const filled = await wp.waitForFunction(() => (document.getElementById('first_name') || {}).value === 'Jordan', null, { timeout: 30000 }).then(() => true).catch(() => false);
       const W = await wp.evaluate(() => ({ url: location.pathname, first: (document.getElementById('first_name') || {}).value, email: (document.getElementById('email') || {}).value }));
@@ -1022,12 +1029,12 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   console.log('posting card:', info.mode, info.ring, info.text.slice(info.text.indexOf('Prism'), info.text.indexOf('Prism') + 260));
   check(!!info.ring && /Keyword match/.test(info.text) && /Evercore/.test(info.text), 'job posting without a form shows the card with a keyword match score');
   check(info.mode === 'finance' && !info.go && info.start, 'IB posting picks the Finance resume; "Apply & autofill" instead of an Autofill button on a posting');
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.match').click());
+  await pg.locator('[data-applypilot-ui] .match').first().click();
   const kw = await pg.evaluate(() => [...document.querySelector('[data-applypilot-ui]').shadowRoot.querySelectorAll('.chip.miss,.chip.hit')].map(c => c.className.includes('miss') ? '-' + c.textContent : '+' + c.textContent));
   console.log('keywords:', kw.join(' '));
   check(kw.includes('+Excel') && kw.some(k => /^[-+](DCF|LBO|Valuation)$/.test(k)), 'matched / missing keywords listed');
   await pg.screenshot({ path: path.join(outDir, 'card-posting.png') });
-  await pg.evaluate(() => [...document.querySelector('[data-applypilot-ui]').shadowRoot.querySelectorAll('.sec')].find(b => /Save job/.test(b.textContent)).click());
+  await pg.locator('[data-applypilot-ui] .sec', { hasText: 'Save job' }).first().click();
   await new Promise(r => setTimeout(r, 800));
   const trk = await sw.evaluate(async () => (await chrome.storage.local.get('tracker')).tracker || []);
   const ev = trk.find(i => i.company === 'Evercore');
@@ -1035,7 +1042,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   check(/✓ Saved/.test(await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.textContent)), 'card shows the job as saved');
   // tailor (claude.ai mode -> dashboard with prompt)
   const before = ctx.pages().length;
-  await pg.evaluate(() => [...document.querySelector('[data-applypilot-ui]').shadowRoot.querySelectorAll('.sec')].find(b => /Tailor/.test(b.textContent)).click());
+  await pg.locator('[data-applypilot-ui] .sec', { hasText: 'Tailor' }).first().click();
   await new Promise(r => setTimeout(r, 1500));
   const vers = await sw.evaluate(async () => (await chrome.storage.local.get('resumeVersions')).resumeVersions || []);
   const dash = ctx.pages().find(p => p.url().includes('tracker/tracker.html#resumes'));
@@ -1145,7 +1152,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   // AI cover letter for Sony from the card -> paste reply -> autofill uploads that letter
   const gh = await ctx.newPage(); await gh.goto(`http://localhost:${PORT}/greenhouse.html`); await gh.bringToFront();
   await gh.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('[data-a="ai:cover"]'); }, null, { timeout: 15000 });
-  await gh.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="ai:cover"]').click());
+  await gh.locator('[data-applypilot-ui] [data-a="ai:cover"]').first().click();
   await new Promise(r => setTimeout(r, 1500));
   const docs = await sw.evaluate(async () => (await chrome.storage.local.get('resumeVersions')).resumeVersions || []);
   const cv = docs.find(d => d.type === 'cover');
@@ -1157,8 +1164,8 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   await pp.waitForFunction(() => /Filled \d+/.test(document.querySelector('#status').textContent), null, { timeout: 120000 });
   const clText = await gh.evaluate(async () => { const f = document.getElementById('cover_letter').files[0]; return f ? await f.text() : ''; });
   check(/PLAYSTATION-SPECIFIC LETTER BODY/.test(clText), 'autofill uploads the tailored cover letter for this company instead of the general template');
-  await gh.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="ai:outreach"]').click()); await new Promise(r => setTimeout(r, 1200));
-  await gh.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="ai:interview"]').click()); await new Promise(r => setTimeout(r, 1200));
+  await gh.locator('[data-applypilot-ui] [data-a="ai:outreach"]').first().click(); await new Promise(r => setTimeout(r, 1200));
+  await gh.locator('[data-applypilot-ui] [data-a="ai:interview"]').first().click(); await new Promise(r => setTimeout(r, 1200));
   const docs2 = await sw.evaluate(async () => (await chrome.storage.local.get('resumeVersions')).resumeVersions || []);
   check(docs2.some(d => d.type === 'outreach' && /LINKEDIN CONNECTION NOTE/.test(d.prompt)) && docs2.some(d => d.type === 'interview' && d.status === 'chat' && /mock interview/.test(d.prompt)), 'Outreach and Interview prep prompts created');
   for (const p of ctx.pages()) if (p.url().includes('tracker.html')) { await p.setViewportSize({ width: 1280, height: 900 }); await p.screenshot({ path: path.join(outDir, 'docs.png') }); await p.close(); }
@@ -1168,7 +1175,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
 // Fill quality (Simplify parity): Lever location autocomplete + checkbox groups + "heard about", Ashby resume-first + Yes/No buttons + conditional question,
 // continuous multi-step autofill, inline "Needs you" answers in the card, fields-to-autofill toggles
 {
-  const cardFill = async pg => { await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }); await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click()); await pg.waitForFunction(() => /\d+ filled/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }); };
+  const cardFill = async pg => { await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }); await pg.locator('[data-applypilot-ui] .go').first().click(); await pg.waitForFunction(() => /\d+ filled/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }); };
   const lv = await ctx.newPage(); await lv.goto(`http://localhost:${PORT}/lever.html`); await lv.bringToFront();
   await cardFill(lv);
   const L = await lv.evaluate(() => ({ twitter: (document.querySelector('[name="urls[Twitter]"]') || {}).value || '', city: document.querySelector('[name="cards[w][field0]"]').value, spons: document.querySelector('[name="cards[w][field1]"]').value, loc: document.getElementById('location').value, sel: document.getElementById('selectedLocation').value, langs: [...document.querySelectorAll('input[type=checkbox]')].filter(c => c.checked).map(c => c.value), hear: document.querySelector('select[name="cards[z][field0]"]').value, name: document.querySelector('[name=name]').value, card: document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.card').textContent.replace(/\s+/g, ' ') }));
@@ -1181,7 +1188,7 @@ const has = (list, want, not = []) => Array.isArray(list) && want.every(w => lis
   check(/not require sponsorship right now, but will/.test(L.spons), 'spelled-out sponsorship options: F-1 on CPT → "not right now, but will in the future"', L.spons);
   check(/Needs you/.test(L.card) && /pronounce/i.test(L.card), 'card lists unanswered questions inline (Simplify-style unique questions)');
   // answer from the card
-  await lv.evaluate(() => { const r = document.querySelector('[data-applypilot-ui]').shadowRoot; const q = [...r.querySelectorAll('.pq')].find(x => /pronounce/i.test(x.textContent)); const inp = q.querySelector('input'); inp.value = 'LEN-ard uh-MOH-koh-dee-eh'; inp.dispatchEvent(new Event('input')); q.querySelector('button').click(); });
+  { const q = lv.locator('[data-applypilot-ui] .pq', { hasText: /pronounce/i }).first(); await q.locator('input').fill('LEN-ard uh-MOH-koh-dee-eh'); await q.locator('button').click(); }   // (typed and pressed: the card ignores a page script's)
   await new Promise(r => setTimeout(r, 1200));
   const pron = await lv.evaluate(() => document.querySelector('[name="cards[y][field2]"]').value);
   const learned = await sw.evaluate(async () => Object.values((await chrome.storage.local.get('learned')).learned || {}).map(e => e.label + '=' + e.value));

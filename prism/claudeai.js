@@ -239,7 +239,7 @@
         const lost = job.prefilled && (job.status === 'signin' || sawSignin);
         if (job.prompt && !job.placed && !placeTried && empty && (!job.prefilled || lost) && /^\/(new|project\/[^/]+)?\/?$/.test(path) &&
             !/[?&]q=/.test(location.search) && now - composerSince > (lost ? 2500 : 600)) {
-          placed = await place(job.prompt);
+          const placed = await place(job.prompt);
           await status('waiting-send', { placed: placed ? 'yes' : 'no' });
         } else if (!empty || job.placed || placeTried || !job.prompt) await status('waiting-send');
       }

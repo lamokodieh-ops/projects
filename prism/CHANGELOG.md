@@ -2,6 +2,34 @@
 
 Notable changes to Prism. Versions follow the extension's manifest.
 
+## 2.36.6 (2026-12-04)
+
+Security fixes, from a review of 2.36.5.
+
+- **Only your own clicks.** A page could press the card's buttons itself, or press Enter on them, and Prism filled the
+  page with your profile and resume. Every button on the card that fills, saves, learns or asks Prism for something now
+  acts only on your own click or key press. So do the answers you type in "Needs you".
+- **The autofill session.** After you autofill, the next steps of an application fill themselves. Prism kept that
+  session in the page's own storage, so a page could write one and get filled with no click at all. Prism now keeps it
+  itself, for that tab and site, and only a fill you started or an Autopilot fill creates it. The same record decides
+  when a "Thank you for applying" page is logged and its tab closed.
+- **Fields you cannot see.** Autofill filled every field on the page, also transparent, off-screen and tiny ones, and
+  gave your resume to a hidden upload box. It now fills only what you can see. A radio button, tick box, dropdown or
+  upload box that a site hides behind its own label, drop zone or widget is still filled when that part shows.
+- **Other sites' frames.** Autofill also filled frames from other sites, such as ads and chat widgets, even a 1-pixel
+  one. A frame from another site now gets your details only when it is an application form of its own and at least 200
+  by 150 pixels, like an embedded Greenhouse form. A frame the page hides gets nothing.
+- **The popup in a frame.** A page could show Prism's popup in a frame of its own, invisible over one of its buttons,
+  and one click filled the page. In a frame the popup now shows nothing unless the card opened it.
+- **Autopilot's job boards.** Autopilot opens listings that need no sign-in only on known job boards. It checked whether
+  the address named a board anywhere, so any site could pass with "greenhouse.io" in its address. It now checks the
+  site itself, over https.
+- **Prism's storage.** Prism's scripts in a web page could read and change all of Prism's storage, the API key
+  included. They now get only what the background hands them. Company names you corrected on the card go through the
+  background as well.
+- **Smaller fixes.** The Referrals button no longer shows your school's name to the page. When automatic essays fail,
+  the card says why, and Prism stops after the first time-out instead of waiting minutes for each essay.
+
 ## 2.36.5 (2026-12-01)
 
 - **Applications that ask for a video of you.** Autopilot now leaves out postings that ask you to record a video as part

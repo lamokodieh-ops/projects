@@ -30,7 +30,7 @@ const exps = (P.experiences || []).filter(e => e && (e.company || e.title));
 const fails = [];
 const check = (cond, msg, extra) => { if (cond) console.log('  ✓', msg); else { console.log('  ✗', msg, extra !== undefined ? JSON.stringify(extra).slice(0, 900) : ''); fails.push(msg); } };
 const fill = async pg => {
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 150000 }).catch(() => {});
   await new Promise(r => setTimeout(r, 700));

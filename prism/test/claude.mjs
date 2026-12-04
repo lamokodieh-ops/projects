@@ -328,7 +328,7 @@ try {
       // a question nothing in your profile answers, so there is one left for the AI (the form's own last one, "Which
       // department…?", is answered from the posting since 2.30.6)
       await job.evaluate(() => { const form = document.querySelector('form') || document.body, l = document.createElement('label'), sel = document.createElement('select'); l.className = 'f'; l.htmlFor = 'puzzle'; l.textContent = 'Which of these puzzles do you find most interesting? *'; sel.id = 'puzzle'; sel.name = 'puzzle'; for (const t of ['Select...', 'Monty Hall', 'Two envelopes', 'Secretary problem']) { const o = document.createElement('option'); o.textContent = t; o.value = t === 'Select...' ? '' : t; sel.appendChild(o); } form.appendChild(l); form.appendChild(sel); });
-      await job.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+      await job.locator('[data-applypilot-ui] .go').first().click();
       await job.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).catch(() => {});
       await job.waitForFunction(() => /could not answer/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 15000 }).catch(() => {});
       const card = await job.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.textContent.replace(/\s+/g, ' '));

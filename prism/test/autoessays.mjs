@@ -49,7 +49,7 @@ const check = (cond, msg, extra) => { if (cond) console.log('  ✓', msg); else 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const open = async () => { const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/`); await pg.bringToFront(); await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }); return pg; };
 const fill = async pg => {
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 150000 }).catch(() => {});
 };
@@ -152,6 +152,20 @@ console.log('— from the toolbar popup, with the connection on claude.ai');
   await pop.evaluate(() => document.querySelector('.tab[data-tab="fill"]').click()); await pause(300);
   check(await pop.evaluate(() => Array.from(document.querySelectorAll('.tag')).some(t => t.textContent === 'local model · check')), 'the Fill tab marks the essay "local model · check"', null);
   await pop.close(); await pg.close();
+}
+
+console.log('— the local model fails');
+{
+  // it takes longer than its time limit (a model that cannot load): the card says the essays could not be written and
+  // why, and Prism stops after that first one (each could wait minutes). Before 2.36.6 the row just disappeared.
+  await forget(); delay = 4000; await setSettings({ ollamaTimeoutSec: 2 });
+  const pg = await open(); const n0 = chats.length;
+  await fill(pg);
+  const said = await settled(pg, async () => /could not write the essays/.test(await cardText(pg)), 30000);
+  const txt = await cardText(pg);
+  check(said && /took longer than 2 s/.test(txt) && /Draft them in Review & essays/.test(txt), 'a local model that runs out of time: the card says the essays could not be written, and why', txt.slice(-320));
+  check(chats.length - n0 === 1 && (await boxes(pg)).why === '', '…after one try (the other essay is not asked for), and the boxes stay yours', { asked: chats.length - n0 });
+  delay = 0; await setSettings({ ollamaTimeoutSec: 240 }); await pg.close();
 }
 
 console.log('— switched off, or no local model');

@@ -6,7 +6,9 @@
   if (window.__applyPilotPanel && window.__applyPilotPanel.alive && window.__applyPilotPanel.alive()) return;
   // after an update, the old card belongs to a dead copy of the extension: remove it
   try { document.querySelectorAll('[data-applypilot-ui]').forEach(h => h.remove()); } catch (e) { /* ignore */ }
-  window.__applyPilotPanel = { alive: aliveRt };
+  // (detect: the background asks a frame whether it is an application form of its own before it fills it, background.js
+  // fillFrames; this object lives in Prism's own world, which the page cannot reach)
+  window.__applyPilotPanel = { alive: aliveRt, detect: () => detect() };
   const U = globalThis.APUtil, M = globalThis.APMapper, K = globalThis.APKeywords;
   if (!U || !M || typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) return;
   const isTop = window.top === window;
@@ -17,6 +19,9 @@
   setTimeout(askUpdate, 1200);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) askUpdate(); });
   const send = msg => new Promise(res => { try { chrome.runtime.sendMessage(msg, r => { void chrome.runtime.lastError; res(r || {}); }); } catch (e) { res({}); } });
+  // This tab's autofill session as the background keeps it: { flow, filledAt, submittedAt } (panel.state, then op 'flow').
+  // It used to live in the page's own sessionStorage, where any page could forge it and have Prism fill by itself.
+  let flowCache = null;
 
   // ------------------------------------------------------------------ detection
   const ATS = /(greenhouse\.io|lever\.co|myworkdayjobs\.com|myworkday\.com|workday\.com|ashbyhq\.com|smartrecruiters\.com|icims\.com|workable\.com|bamboohr\.com|taleo\.net|successfactors\.(com|eu)|jobvite\.com|tal\.net|avature\.net|eightfold\.ai|oraclecloud\.com|ultipro\.com|paylocity\.com|dayforcehcm\.com|recruitee\.com|rippling\.com|breezy\.hr|applytojob\.com|jazz\.co|teamtailor\.com|pinpointhq\.com|gem\.com|simplify\.jobs|handshake|symplicity\.com|joinhandshake\.com|linkedin\.com\/jobs|indeed\.com|wellfound\.com|ycombinator\.com\/companies|google\.com\/about\/careers)/i;
@@ -188,22 +193,30 @@
   // ------------------------------------------------------------------ application tracking: log when you press Submit
   const SUBMIT_RE = /^\s*(submit( (my |your |the )?application)?|send( my)? application|submit & finish|finish( and submit| application)?|complete( my)? application|submit now|apply and submit)\s*[›»→]?\s*$/i;
   let lastSubmit = 0;
+  // when Prism last filled here: in this frame (content.js keeps it), or in this tab's session (the background's record)
+  function filledAt() {
+    let t = 0;
+    try { t = Number(window.__applyPilot && window.__applyPilot.filledAt ? window.__applyPilot.filledAt() : 0) || 0; } catch (e) { t = 0; }
+    return Math.max(t, Number(flowCache && flowCache.filledAt) || 0);
+  }
   function submitted(source) {
     if (gone() || Date.now() - lastSubmit < 15000) return;
-    let filledHere = false;
-    try { filledHere = Date.now() - Number(sessionStorage.getItem('ap-filled') || 0) < 3 * 3600e3; } catch (e) { /* ignore */ }
+    const filledHere = Date.now() - filledAt() < 3 * 3600e3;
     if (!filledHere && !detect().relevant && !(isTop && state.shown)) return;
     lastSubmit = Date.now();
-    try { sessionStorage.setItem('ap-submitted', String(Date.now())); } catch (e) { /* ignore */ }
+    // (the background notes the submit for this tab: the confirmation page that follows is logged from that record)
     send({ type: 'tracker.submitted', url: location.href, source, mode: isTop ? state.mode : undefined, score: isTop && state.match && state.match[state.mode] ? state.match[state.mode].score : undefined });
   }
+  // only your own press counts: a page script's click, or a form the page sends by itself, is not you submitting
   document.addEventListener('click', ev => {
+    if (!ev.isTrusted) return;
     const b = ev.target && ev.target.closest && ev.target.closest('button,input[type=submit],[role="button"],a[data-automation-id="pageFooterNextButton"]');
     if (!b || b.closest('[data-applypilot-ui]')) return;
     const label = (b.innerText || b.value || b.getAttribute('aria-label') || '').trim();
     if (SUBMIT_RE.test(label)) submitted('click');
   }, true);
   document.addEventListener('submit', ev => {
+    if (!ev.isTrusted || (navigator.userActivation && !navigator.userActivation.isActive)) return;
     const f = ev.target; if (!(f instanceof HTMLFormElement)) return;
     const btn = ev.submitter; const label = btn ? (btn.innerText || btn.value || '').trim() : '';
     if (btn ? SUBMIT_RE.test(label) : f.querySelector('input[type=file]')) submitted('form');
@@ -559,8 +572,13 @@
     const t = e.target;
     if (!t || !t.closest) return;
     if (e.key === 'Escape' && !state.collapsed && !t.closest('input, select, textarea')) { e.preventDefault(); e.stopPropagation(); if (state.drawer) { closeDrawer(); return; } state.collapsed = true; state.focusPill = true; render(); return; }
-    if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute('role') === 'button' && !/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) { e.preventDefault(); t.click(); }
+    // the control's own handler gets the key press itself: t.click() would be a script's click, which every handler
+    // that fills, saves or asks the background ignores (and a page script can press keys on the card too: isTrusted)
+    if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute('role') === 'button' && !/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) { e.preventDefault(); if (typeof t.onclick === 'function') t.onclick(e); }
   }
+  // Your click or key press, not a page script's: the card sits in an open shadow root, so a page can reach its buttons.
+  // Every handler that fills, runs AI, saves, learns or asks the background for anything checks it.
+  const yours = ev => !!(ev && ev.isTrusted);
 
   function esc(s) { return U.escapeHtml(s); }
   function spark(ev) { try { const acc = getComputedStyle(root.querySelector('.wrap')).getPropertyValue('--acc2').trim() || '#5b73f2'; if (globalThis.APBits) globalThis.APBits.spark(ev, { color: acc, host: document.documentElement }); } catch (e) { /* cosmetic */ } }
@@ -576,7 +594,7 @@
   function enableDrag() {
     const head = root.querySelector('.top'), wrap = root.querySelector('.wrap'); if (!head || !wrap) return;
     head.onpointerdown = e => {
-      if (e.target.closest('button')) return;
+      if (!yours(e) || e.target.closest('button')) return;
       const y0 = e.clientY, t0 = state.top || 16; head.classList.add('dragging'); head.setPointerCapture(e.pointerId);
       head.onpointermove = ev => { state.top = Math.max(8, Math.min(window.innerHeight - 120, t0 + ev.clientY - y0)); wrap.style.setProperty('--top', state.top + 'px'); };
       head.onpointerup = () => { head.onpointermove = null; head.classList.remove('dragging'); send({ type: 'panel.position', top: state.top }); };
@@ -717,7 +735,7 @@
       const aiTxt = s.ready.length ? ` — ${aiWhat(s.ready, true).toLowerCase()} ready` : s.wait.length ? ' — press Send in claude.ai' : run ? ' — writing essays' : '';
       mount.innerHTML = `<style>${CSS}</style><div class="wrap" data-mode="${state.mode}"><button class="pill" title="Show Prism" aria-label="Show the Prism card${n ? ` — ${n} required field${n === 1 ? '' : 's'} still empty` : ''}${aiTxt}">${LOGO}${m && m.score != null ? `<span>${m.score}%</span>` : ''}${n ? `<b class="bdg">${n}</b>` : ''}${s.ready.length || run ? `<i class="aid${run && !s.ready.length ? ' run' : ''}" aria-hidden="true"></i>` : ''}</button></div>`;
       const pill = root.querySelector('.pill');
-      pill.onclick = ev => { state.collapsed = false; state.entered = false; render(); if (ev.detail === 0) { const f = root.querySelector('.go:not([disabled]), .ib'); if (f) f.focus(); } };   // (from the keyboard: focus lands in the card)
+      pill.onclick = ev => { if (!yours(ev)) return; state.collapsed = false; state.entered = false; render(); if (ev.detail === 0) { const f = root.querySelector('.go:not([disabled]), .ib'); if (f) f.focus(); } };   // (from the keyboard: focus lands in the card)
       if (state.focusPill) { state.focusPill = false; try { pill.focus(); } catch (e) { /* ignore */ } }
       mountLayers();
       return;
@@ -757,7 +775,7 @@
         ${toastHtml()}
         <div class="links">${lk('undo', 'Undo', !r)}${reviewLink('Review', !r && !aiNow().ready.length)}<span class="sp"></span>${lk('settings', 'Settings')}</div>
       </div></div>`;
-      const go = root.querySelector('.go'); if (go) go.onclick = ev => { spark(ev); fill(false); };
+      const go = root.querySelector('.go'); if (go) go.onclick = ev => { if (!yours(ev)) return; spark(ev); fill(false); };
       enableDrag();
       mount.querySelectorAll('[data-a]').forEach(a => a.onclick = ev => action(a.dataset.a, ev));
       try { if (globalThis.APGlass) globalThis.APGlass.surface(root.querySelector('.card')); } catch (e) { /* plain frosted card */ }
@@ -778,7 +796,7 @@
           <button class="dk" data-a="ai:cover" title="Claude writes a cover letter for this role (used automatically when you autofill here)"><span class="ap-dock-ic">${state.busy === 'cover' ? '<span class="spin dark"></span>' : IC.letter}</span><span class="dl">Letter</span><span class="ap-sr"> (cover letter)</span></button>
           <button class="dk" data-a="ai:outreach" title="Recruiter, alumni, referral and follow-up messages"><span class="ap-dock-ic">${state.busy === 'outreach' ? '<span class="spin dark"></span>' : IC.outreach}</span><span class="dl">Outreach</span></button>
           <button class="dk" data-a="ai:interview" title="Likely questions and a mock interview"><span class="ap-dock-ic">${state.busy === 'interview' ? '<span class="spin dark"></span>' : IC.interview}</span><span class="dl">Interview</span><span class="ap-sr"> prep</span></button>
-          <button class="dk" data-a="referrals" title="Find ${esc((state.settings && state.settings.school) || "your school")} alumni and recruiters at this company on LinkedIn"><span class="ap-dock-ic">${IC.referrals}</span><span class="dl">Referrals</span></button>
+          <button class="dk" data-a="referrals" title="Find alumni of your school and recruiters at this company on LinkedIn"><span class="ap-dock-ic">${IC.referrals}</span><span class="dl">Referrals</span></button>
         </div>`;
     mount.innerHTML = `<style>${CSS}</style>
       <div class="wrap${enter ? ' enter' : ''}${state.dodge ? ' dodge' : ''}" data-mode="${state.mode}" style="--top:${state.top || 16}px"><div class="card${counts ? ' done' : ''}"${busy ? ' aria-busy="true"' : ''}><i class="ap-light" aria-hidden="true"></i>
@@ -805,8 +823,8 @@
         ${toastHtml()}
         <div class="links">${reviewLink('Review &amp; essays')}${lk('undo', 'Undo', !r)}${state.watch ? lk('watch', state.watch.watch ? '✓ Watching' : 'Job alerts') : ''}<span class="sp"></span>${lk('dashboard', 'Tracker')}${lk('settings', 'Settings')}</div>
       </div></div>`;
-    root.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
-    const go = root.querySelector('.go'); if (go && !go.dataset.a) go.onclick = ev => { spark(ev); fill(false); };
+    root.querySelectorAll('.seg button').forEach(b => b.onclick = ev => { if (yours(ev)) setMode(b.dataset.m); });
+    const go = root.querySelector('.go'); if (go && !go.dataset.a) go.onclick = ev => { if (!yours(ev)) return; spark(ev); fill(false); };
     const B = globalThis.APBits;
     if (B) {
       try {
@@ -820,10 +838,11 @@
       } catch (e) { /* cosmetic only */ }
     }
     const coin = root.querySelector('.coin');
-    if (coin) { coin.oninput = () => { state.coDraft = coin.value; }; coin.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); action('cosave'); } else if (e.key === 'Escape') action('cocancel'); }; if (!state.coFocused) { state.coFocused = true; setTimeout(() => { try { coin.focus(); coin.select(); } catch (e) { /* ignore */ } }, 0); } }
-    root.querySelectorAll('[data-pi]').forEach(inp => { const h = () => { const q = ((state.result || {}).pending || [])[+inp.dataset.pi]; if (q) { state.pendVals = state.pendVals || {}; state.pendVals[q.rawId] = inp.value; } }; inp.oninput = h; inp.onchange = h; inp.onkeydown = e => { if (e.key === 'Enter') { h(); answerPending(+inp.dataset.pi); } }; });
-    root.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => answerPending(+b.dataset.fill));
-    root.querySelectorAll('.pl[data-goto]').forEach(l => l.onclick = () => { const q = state.result && state.result.pending && state.result.pending[+l.dataset.goto]; if (q) goTo(q); });
+    if (coin) { coin.oninput = ev => { if (yours(ev)) state.coDraft = coin.value; }; coin.onkeydown = e => { if (!yours(e)) return; if (e.key === 'Enter') { e.preventDefault(); action('cosave', e); } else if (e.key === 'Escape') action('cocancel', e); }; if (!state.coFocused) { state.coFocused = true; setTimeout(() => { try { coin.focus(); coin.select(); } catch (e) { /* ignore */ } }, 0); } }
+    // an answer in "Needs you" is what you typed or picked: a page script writing into the box is not (it would be learned)
+    root.querySelectorAll('[data-pi]').forEach(inp => { const h = ev => { if (!yours(ev)) return; const q = ((state.result || {}).pending || [])[+inp.dataset.pi]; if (q) { state.pendVals = state.pendVals || {}; state.pendVals[q.rawId] = inp.value; } }; inp.oninput = h; inp.onchange = h; inp.onkeydown = e => { if (e.key === 'Enter' && yours(e)) { h(e); answerPending(+inp.dataset.pi, e); } }; });
+    root.querySelectorAll('[data-fill]').forEach(b => b.onclick = ev => answerPending(+b.dataset.fill, ev));
+    root.querySelectorAll('.pl[data-goto]').forEach(l => l.onclick = ev => { if (!yours(ev)) return; const q = state.result && state.result.pending && state.result.pending[+l.dataset.goto]; if (q) goTo(q); });
     enableDrag();
     mount.querySelectorAll('[data-a]').forEach(a => a.onclick = ev => action(a.dataset.a, ev));
     try { if (globalThis.APGlass) globalThis.APGlass.surface(root.querySelector('.card')); } catch (e) { /* plain frosted card */ }
@@ -897,10 +916,14 @@
   function essayRow() {
     const claude = state.essayVia === 'claudecode' || state.essayVia === 'api';
     if (state.essayRun) return `<div class="ai"><span class="spin dark" aria-hidden="true"></span><span class="at">${claude ? `Claude is writing essay ${state.essayRun.i} of ${state.essayRun.total}…` : `Writing essay ${state.essayRun.i} of ${state.essayRun.total} with your local model…`}</span></div>`;
-    const d = state.essayDone; if (!d || !(d.done || d.kept)) return '';
+    const d = state.essayDone; if (!d || !(d.done || d.kept || d.failed)) return '';
     const who = claude ? 'Claude' : 'your local model';
-    return `<div class="note ess">${IC.pen}<span>${d.done ? `${d.done} essay${d.done === 1 ? '' : 's'} written by ${who}. Read ${d.done === 1 ? 'it' : 'them'} before you submit.` : ''}${d.kept ? ` ${d.kept} draft${d.kept === 1 ? ' needs' : 's need'} a look in Review &amp; essays.` : ''}</span></div>`;
+    // the ones that could not be written, and why (a missing model, a timeout): they used to vanish without a word
+    const why = d.failed ? `${d.done || d.kept ? ` ${d.failed} could not be written` : 'Prism could not write the essays'}: ${esc(essayWhy(d.error))}. Draft ${d.failed === 1 ? 'it' : 'them'} in Review &amp; essays.` : '';
+    if (d.failed && !d.done && !d.kept) return `<div class="ai warn">${IC.alert}<span class="at">${why}</span></div>`;
+    return `<div class="note ess">${IC.pen}<span>${d.done ? `${d.done} essay${d.done === 1 ? '' : 's'} written by ${who}. Read ${d.done === 1 ? 'it' : 'them'} before you submit.` : ''}${d.kept ? ` ${d.kept} draft${d.kept === 1 ? ' needs' : 's need'} a look in Review &amp; essays.` : ''}${why}</span></div>`;
   }
+  const essayWhy = e => U.clamp(String(e || 'no answer came back').replace(/\s+/g, ' ').replace(/[\s.]+$/, ''), 160);
   async function loadAiJobs() {
     const r = await send({ type: 'panel.ai' });
     if (!r || !r.ok || !Array.isArray(r.result)) return;
@@ -927,6 +950,7 @@
   }
 
   async function action(a, ev) {
+    if (!yours(ev)) return;                                         // (your click or key press, not a page script's)
     if (state.drawer && (a === 'min' || a === 'close' || a === 'x' || a === 'dismiss')) closeDrawer();   // the review frame goes with the card
     if (a === 'min') { state.collapsed = true; state.focusPill = !!(root && root.activeElement); render(); }
     else if (a === 'close') {
@@ -955,12 +979,10 @@
     else if (a === 'dashboard') send({ type: 'dashboard.open', hash: 'applications' });
     else if (a === 'kw') { state.showKw = !state.showKw; render(); }
     else if (a === 'details') {                                     // review everything here, in the card (only essays left: on the Essays tab)
-      if (ev && ev.isTrusted === false) return;                     // (your click, not a page script's)
       const c = (state.result && state.result.counts) || {};
       if (state.drawer) closeDrawer(); else openDrawer(c.essay && !(c.unmatched || c['needs-you']) ? 'essays' : '');
     }
     else if (a === 'essays' || a === 'aireview') {                  // the "2 essays" count, or answers back from Claude: straight to the Essays tab
-      if (ev && ev.isTrusted === false) return;
       if (state.drawer !== 'essays') openDrawer('essays');
     }
     else if (a === 'aigo') {                                        // back to the claude.ai tab Prism opened (the user presses Send there himself)
@@ -976,7 +998,7 @@
     }
     else if (a === 'needs') {                                       // each press: the next question that needs you
       const p = (state.result && state.result.pending) || [];
-      if (p.length) { state.pendCur = ((state.pendCur == null ? -1 : state.pendCur) + 1) % p.length; goTo(p[state.pendCur]); } else action('details');
+      if (p.length) { state.pendCur = ((state.pendCur == null ? -1 : state.pendCur) + 1) % p.length; goTo(p[state.pendCur]); } else action('details', ev);
     }
     else if (a === 'next') nextGap();
     else if (a === 'save') {
@@ -1031,7 +1053,7 @@
       const prev = state.result;
       state.result = r.result; state.pendVals = {}; state.pendCur = -1;
       if (auto && prev && prev.counts && r.result.counts && !state.result.note) state.result.note = 'Continued on this step';
-      try { sessionStorage.setItem('ap-filled', String(Date.now())); sessionStorage.setItem('ap-session', JSON.stringify({ mode: state.mode, ts: Date.now(), company: (ctx().company || '').toLowerCase(), host: location.hostname, basics })); } catch (e) { /* ignore */ }
+      // (the background has noted this fill in the tab's session: the next steps of the application fill themselves)
       state.autoSig = formSig(); state.autoStep = stepKey();
       refreshGaps(true);
       const c = r.result.counts || {}, need = (c.unmatched || 0) + (c['needs-you'] || 0), n = state.gaps.length;
@@ -1062,16 +1084,21 @@
   }
   let lastKey = 0;
   document.addEventListener('keydown', e => {
-    // Alt+Shift+N: the next required field still empty (only once a fill left some, while the card is on the page)
-    if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyN' && state.result && state.gaps.length && host && host.isConnected && !state.undoClose) { e.preventDefault(); e.stopPropagation(); nextGap(); return; }
+    // Alt+Shift+N: the next required field still empty (only once a fill left some, while the card is on the page; only
+    // your own key press: a field in a frame is reached through the background)
+    if (e.isTrusted && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyN' && state.result && state.gaps.length && host && host.isConnected && !state.undoClose) { e.preventDefault(); e.stopPropagation(); nextGap(); return; }
     if (!(e.target && e.target.closest && e.target.closest('[data-applypilot-ui]'))) lastKey = Date.now();
   }, true);
   function userIsTyping() { const a = document.activeElement; return Date.now() - lastKey < 4000 && a && /^(INPUT|TEXTAREA)$/.test(a.tagName) || !!(a && a.isContentEditable && Date.now() - lastKey < 4000); }
+  // the continuous-fill session of this tab on this site (the background's record; null in frames, which never fill by
+  // themselves)
   function sessionActive() {
-    try { const s = JSON.parse(sessionStorage.getItem('ap-session') || 'null'); return s && Date.now() - s.ts < 45 * 60e3 ? s : null; } catch (e) { return null; }
+    const s = flowCache && flowCache.flow;
+    return s && Date.now() - s.ts < 45 * 60e3 ? s : null;
   }
 
-  async function answerPending(i) {
+  async function answerPending(i, ev) {
+    if (!yours(ev)) return;                                         // (it fills the page and saves the answer for next time)
     const q = state.result && state.result.pending && state.result.pending[i]; if (!q) return;
     const v = String((state.pendVals || {})[q.rawId] || '').trim(); if (!v) return;
     const r = await send({ type: 'panel.answer', frameId: q.frameId, rawId: q.rawId, value: v, optionText: q.options.length ? v : '', label: q.label, question: q.question, kind: q.kind, url: location.href, host: location.hostname });
@@ -1404,6 +1431,7 @@
       const s = await send({ type: 'panel.state', host: siteKey() });
       if (!s.ok) return;
       state.settings = s.result;
+      if (s.result.flow !== undefined) flowCache = s.result.flow;     // this tab's autofill session here (background.js flowView)
       if (state.settings.disabled || state.settings.dismissedHere) { state.dismissed = true; return; }
       state.top = state.settings.cardTop || 16;
     }
@@ -1421,11 +1449,12 @@
     state.basicTags = state.basicForm ? [...new Set([...(me.basicTags || []), ...frameBasic.flatMap(f => f.basicTags || [])])] : [];
     const relevant = state.formRelevant || p.posting || state.basicForm;
     if (location.href !== state.url) { state.url = location.href; state.result = null; state.tracked = null; state.trackSig = ''; state.toast = null; clearGaps(); }   // SPA step change → offer to fill again
-    // confirmation page after an application we filled or submitted in this tab → log it
+    // confirmation page after an application we filled or submitted in this tab → log it (the background checks its own
+    // record of this tab again: a page cannot write it)
     try {
-      const recent = Number(sessionStorage.getItem('ap-filled') || 0) || Number(sessionStorage.getItem('ap-submitted') || 0);
+      const recent = Math.max(Number(flowCache && flowCache.filledAt) || 0, Number(flowCache && flowCache.submittedAt) || 0);
       if (recent && Date.now() - recent < 3 * 3600e3 && !state.confirmLogged && !state.formRelevant && CONFIRM_RE.test((document.body.innerText || '').slice(0, 5000))) {
-        state.confirmLogged = true; sessionStorage.removeItem('ap-filled');
+        state.confirmLogged = true;
         send({ type: 'tracker.submitted', url: location.href, source: 'confirmation', mode: state.mode });
       }
     } catch (e) { /* ignore */ }
@@ -1474,10 +1503,11 @@
       const who = state.essayVia === 'ollama' ? 'your local model' : 'Claude';
       if (msg.phase === 'writing') { state.essayRun = { i: +msg.i || 1, total: +msg.total || 1 }; state.essayDone = null; }
       else {
-        state.essayRun = null; state.essayDone = { done: msg.done || 0, kept: msg.kept || 0 };
+        state.essayRun = null; state.essayDone = { done: msg.done || 0, kept: msg.kept || 0, failed: Math.max(0, Math.min(40, +msg.failed || 0)), error: String(msg.error || '') };
         if (state.result && msg.counts) state.result.counts = msg.counts;
         if (msg.done) toast(`${msg.done} essay${msg.done === 1 ? '' : 's'} written by ${who} — read ${msg.done === 1 ? 'it' : 'them'} before you submit.`);
         else if (msg.kept) toast(`${msg.kept} essay draft${msg.kept === 1 ? ' needs' : 's need'} a look — open Review & essays.`);
+        else if (state.essayDone.failed) toast(`Prism could not write the essays: ${essayWhy(msg.error)}. Draft them in Review & essays.`, true);
       }
       if (state.shown) render(true);
     }
@@ -1490,6 +1520,9 @@
       if (ok) state.drawerFrame = msg.frameId;
       sendResponse({ open: ok }); return;
     }
+    // this tab's autofill session changed (a fill from the popup, Autopilot or this card, "Apply & autofill", a submit):
+    // only the session of this site, and the page is looked at again
+    if (msg.op === 'flow' && msg.origin === location.origin) { flowCache = msg.flow || null; if (!isGone) schedule(60); }
     if (msg.op === 'progress') { state.progress = msg.text; if (state.filling) render(); }
     if (msg.op === 'autofill') { if (!state.shown) { state.shown = true; if (!state.basicForm) state.formRelevant = true; } if (state.formRelevant || state.basicForm) fill(false); }
     if (msg.op === 'autopilot') { state.shown = true; state.formRelevant = true; state.apNote = 'Prepared by Autopilot — check every answer, then press Submit yourself.' + (msg.note ? ' ' + msg.note : ''); state.autoSig = formSig(); state.autoStep = stepKey(); render(true); }

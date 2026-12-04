@@ -259,7 +259,7 @@ try {
   const fillOnCard = async (file = 'form.html') => {
     const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/${file}?x=${Date.now()}`); await pg.bringToFront();
     await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
-    await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pg.locator('[data-applypilot-ui] .go').first().click();
     await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
     await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 90000 }).catch(() => {});
     return pg;

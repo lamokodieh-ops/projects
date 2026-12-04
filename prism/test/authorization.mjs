@@ -41,7 +41,7 @@ async function fillPage(url) {
   await sw.evaluate(async () => { await chrome.storage.local.set({ learned: {} }); });
   const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/${url}`); await pg.bringToFront();
   await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
   await new Promise(r => setTimeout(r, 700));
@@ -79,7 +79,7 @@ console.log('— a New York posting (test/authorization.html)');
   check(v.a19y === true && v.a19n === false && v.a19d === false, 'tick boxes "Yes" / "No" / "I do not wish to answer" under "Will you … require visa sponsorship?": only Yes is ticked (all three were)', [v.a19y, v.a19n, v.a19d]);
   check(rows.filter(r => r.status === 'filled').length >= 17, 'every other question is answered', rows.filter(r => r.status !== 'filled').map(r => `${r.status}: ${r.label.slice(0, 60)}`));
   // a second fill changes nothing
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
   await new Promise(r => setTimeout(r, 600));

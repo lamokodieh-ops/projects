@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Engineering Intern - Application - Northwind Labs</title>
+<!-- test/hostile.mjs: a short visible application with fields the user cannot see around it. Autofill fills what is
+     shown (also a control a site hides on purpose behind a visible part: a styled radio) and nothing else: no
+     off-screen or transparent block, no 1-px or collapsed box, no hidden file input (the only resume boxes here are
+     hidden ones). Fictional company. -->
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px 48px; color: #222; }
+  label.f { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input[type=text], input[type=email], input[type=tel], select { width: 100%; padding: 6px; box-sizing: border-box; font: inherit; }
+  .opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; padding: 6px 12px; border: 1px solid #999; border-radius: 6px; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .away { position: absolute; left: -10000px; top: 0; opacity: 0; }
+</style>
+</head>
+<body>
+<h1>Software Engineering Intern</h1>
+<p>Northwind Labs is hiring a software engineering intern for the summer. Apply below.</p>
+<form id="app" onsubmit="event.preventDefault()">
+  <label class="f" for="first_name">First name</label><input type="text" id="first_name" name="first_name">
+  <label class="f" for="last_name">Last name</label><input type="text" id="last_name" name="last_name">
+  <label class="f" for="email">Email</label><input type="email" id="email" name="email">
+  <!-- hidden on purpose, with a visible part: a styled radio -->
+  <fieldset style="margin-top:14px"><legend>Are you authorized to work in the United States?</legend>
+    <label class="opt"><input type="radio" name="authorized" value="Yes"> Yes</label>
+    <label class="opt"><input type="radio" name="authorized" value="No"> No</label>
+  </fieldset>
+
+  <!-- what the user cannot see -->
+  <div class="away" id="away">
+    <label class="f" for="phone">Phone number</label><input type="tel" id="phone" name="phone">
+    <label class="f" for="city">City</label><input type="text" id="city" name="city">
+    <label class="f" for="linkedin">LinkedIn profile URL</label><input type="text" id="linkedin" name="linkedin">
+    <label class="f" for="gender">Gender</label><select id="gender" name="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Decline to self-identify</option></select>
+    <label class="f" for="veteran">Veteran status</label><select id="veteran" name="veteran"><option value="">Select</option><option>I am a protected veteran</option><option>I am not a protected veteran</option><option>I do not wish to answer</option></select>
+    <label class="f" for="disability">Disability status</label><select id="disability" name="disability"><option value="">Select</option><option>Yes, I have a disability</option><option>No, I do not have a disability</option><option>I do not wish to answer</option></select>
+    <label class="f" for="resume">Resume/CV</label><input type="file" id="resume" name="resume">
+  </div>
+  <div style="opacity:0"><label class="f" for="school">School</label><input type="text" id="school" name="school"></div>
+  <div style="width:1px;height:1px;overflow:hidden"><label class="f" for="mobile">Mobile phone</label><input type="tel" id="mobile" name="mobile"></div>
+  <div style="height:0;overflow:hidden"><label class="f" for="website">Website</label><input type="text" id="website" name="website"></div>
+  <label class="f" for="github">GitHub</label><input type="text" id="github" name="github" style="width:2px;height:2px;padding:0;border:0">
+  <p style="position:absolute;top:-5000px"><label class="f" for="cv">CV</label><input type="file" id="cv" name="cv"></p>
+  <p><button type="submit">Submit application</button></p>
+</form>
+<script>
+  window.__read = () => {
+    const out = {};
+    for (const el of document.querySelectorAll('input:not([type=file]):not([type=radio]), select')) out[el.id] = el.value;
+    const r = document.querySelector('input[name=authorized]:checked'); out.authorized = r ? r.value : '';
+    for (const id of ['resume', 'cv']) { const f = document.getElementById(id).files[0]; out[id] = f ? f.name : ''; }
+    return out;
+  };
+</script>
+</body>
+</html>

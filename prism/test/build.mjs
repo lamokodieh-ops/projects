@@ -169,7 +169,7 @@ console.log('the package, freshly installed:');
   const card = await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   check(card, 'the card appears');
   if (card) {
-    await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pg.locator('[data-applypilot-ui] .go').first().click();
     const done = await pg.waitForFunction(() => /\d+ filled|Could not fill|nothing to fill/i.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 90000 }).then(() => true).catch(() => false);
     await pause(1500);
     const cardText = await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.wrap').innerText.replace(/\s+/g, ' '));

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Prism — Autofill forms & job applications",
-  "version": "2.36.5",
+  "version": "2.36.6",
   "description": "Fills any form and whole job applications from your profile. Scores your resume, tracks applications and drafts essays with Claude.",
   "minimum_chrome_version": "116",
   "icons": {

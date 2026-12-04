@@ -42,7 +42,7 @@ async function fill(url) {
   const up = await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   const t0 = Date.now();
   if (up) {
-    await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await pg.locator('[data-applypilot-ui] .go').first().click();
     await pg.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 180000 }).catch(() => {});
     await new Promise(r => setTimeout(r, 900));
   }
@@ -88,7 +88,7 @@ check(/Degree program Your degree \(Bachelor of Arts\) isn't in this list/.test(
 // Fill again: everything already right is kept as it is (Harvard College, A.B., "Other" + its box …), nothing is emptied
 {
   const t1 = Date.now();
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   // the button turns into "Filling…" (disabled) and back to "Fill again" when the pass is over
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
@@ -135,7 +135,7 @@ console.log("card:", process.env.FULLCARD ? card : card.slice(0, 600));
 {
   const { pg: ep, up: up3, data: E } = await fill('edu_add.html');
   check(up3 && E.entries === 1 && E.school === 'Harvard University' && E.degree === 'Bachelor of Arts' && /economics|computer science/i.test(E.fos), 'a collapsed Education section ("+ Add") is opened and filled', E);
-  await ep.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await ep.locator('[data-applypilot-ui] .go').first().click();
   await ep.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await ep.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 60000 }).catch(() => {});
   const E2 = await ep.evaluate(() => window.__read());
@@ -154,7 +154,7 @@ console.log("card:", process.env.FULLCARD ? card : card.slice(0, 600));
   const wp = await ctx.newPage(); await wp.goto(`http://localhost:${PORT}/widgets.html`); await wp.bringToFront();
   const up5 = await wp.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
   if (up5) {
-    await wp.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+    await wp.locator('[data-applypilot-ui] .go').first().click();
     await wp.waitForFunction(() => /\d+ filled|Could not fill/.test(document.querySelector('[data-applypilot-ui]').shadowRoot.textContent), null, { timeout: 120000 }).catch(() => {});
   }
   const school = await wp.evaluate(() => (window.__model || {}).school);

@@ -69,7 +69,7 @@ fr = await loaded('frames.html');
 check(by('/shadow.html')[0] && by('/shadow.html')[0].prism, '…but is as soon as a field there gets focus', by('/shadow.html'));
 check([1, 2, 3, 4].every(n => !by(`/ad${n}.html`)[0].prism), 'the ad frames still have no Prism after several seconds of changing', fr.filter(x => /ad/.test(x.url)));
 // the fill reaches the form frames, and nothing is loaded into the ads by it
-await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+await pg.locator('[data-applypilot-ui] .go').first().click();
 await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
 await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
 await pause(800);

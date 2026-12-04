@@ -128,10 +128,10 @@ const cardUp = await pg.waitForFunction(() => { const h = document.querySelector
 check(cardUp, 'the card shows the company as a button you can correct', before);
 if (cardUp) {
   await pause(600); await pg.screenshot({ path: path.join(outDir, 'card-company.png'), clip: { x: 760, y: 0, width: 440, height: 420 } });
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.co').click());
+  await pg.locator('[data-applypilot-ui] .co').first().click();
   await pg.waitForFunction(() => !!document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.coin'), null, { timeout: 5000 });
   await pause(300); await pg.screenshot({ path: path.join(outDir, 'card-company-edit.png'), clip: { x: 760, y: 0, width: 440, height: 420 } });
-  await pg.evaluate(() => { const i = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.coin'); i.value = 'Big Bank Capital Markets, LLC'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+  { const co = pg.locator('[data-applypilot-ui] .coin').first(); await co.fill('Big Bank Capital Markets, LLC'); await co.press('Enter'); }   // (typed and Enter: the card ignores a page script's keys)
   await pg.waitForFunction(() => /Big Bank Capital Markets/.test((document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.co') || {}).textContent || ''), null, { timeout: 5000 }).catch(() => {});
   const after = await companyIn(pg);
   await pg.reload(); const reloaded = await companyIn(pg);
@@ -325,7 +325,7 @@ await dash.click('#fKinds [data-k="internship"]'); await pause(400);
 const wd = await ctx.newPage(); await wd.goto('https://ghr.wd1.myworkdayjobs.com/en-US/Lateral-US/job/New-York/Investment-Banking-Summer-Analyst_R100'); await wd.bringToFront();
 const watchLink = await wd.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('[data-a="watch"]'); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
 if (watchLink) {
-  await wd.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="watch"]').click()); await pause(1500);
+  await wd.locator('[data-applypilot-ui] [data-a="watch"]').first().click(); await pause(1500);
   let w2 = null;   // (stored once the site's name is looked up, which can take a few seconds on a busy machine)
   for (let i = 0; i < 60 && !(w2 = await sw.evaluate(async () => ((await chrome.storage.local.get('watches')).watches || []).find(w => /ghr\.wd1/.test(w.token)))); i++) await pause(250);
   check(w2 && w2.type === 'workday' && w2.name === 'Bank of America' && w2.token === 'ghr.wd1.myworkdayjobs.com/ghr/Lateral-US', 'card "Job alerts" on a Workday posting watches that career site, named "Bank of America"', w2);
@@ -340,7 +340,7 @@ const dueTxt = dueUp ? await dpg.evaluate(() => document.querySelector('[data-ap
 const short5 = new Date(IN5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 check(dueTxt === `Applications close ${short5} · in 5 days`, 'card: "Applications close <date> · in 5 days" read from the posting', dueTxt);
 await dpg.screenshot({ path: path.join(outDir, 'card-deadline.png'), clip: { x: 760, y: 0, width: 440, height: 460 } });
-await dpg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="save"]').click());
+await dpg.locator('[data-applypilot-ui] [data-a="save"]').first().click();
 let saved = null;
 for (let i = 0; i < 30 && !(saved && saved.deadline); i++) { await pause(200); saved = await sw.evaluate(async () => ((await chrome.storage.local.get('tracker')).tracker || []).find(t => t.company === 'Deadline Capital')); }
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();

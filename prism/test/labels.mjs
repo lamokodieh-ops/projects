@@ -41,7 +41,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 async function fillPage(url) {
   const pg = await ctx.newPage(); await pg.goto(`http://localhost:${PORT}/${url}`); await pg.bringToFront();
   await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+  await pg.locator('[data-applypilot-ui] .go').first().click();
   await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
   await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 120000 }).catch(() => {});
   await pause(700);
@@ -121,7 +121,7 @@ console.log('— an emergency contact, references, a supervisor and the employer
   check(/Emergency contact — /.test(card), 'the card shows those questions with their section', card.slice(0, 400));
 
   // answer one in the card: it is filled, remembered as that question — and never used for another person's box
-  await pg.evaluate(() => { const r = document.querySelector('[data-applypilot-ui]').shadowRoot; const q = [...r.querySelectorAll('.pq')].find(x => /Emergency contact — Phone/.test(x.textContent)); const inp = q.querySelector('input'); inp.value = '555-0142'; inp.dispatchEvent(new Event('input')); q.querySelector('button').click(); });
+  { const q = pg.locator('[data-applypilot-ui] .pq', { hasText: 'Emergency contact — Phone' }).first(); await q.locator('input').fill('555-0142'); await q.locator('button').click(); }   // (typed and pressed: the card ignores a page script's)
   await pause(1200);
   check(await pg.evaluate(() => document.getElementById('e_phone').value) === '555-0142', 'answered in the card, the emergency contact\'s phone is filled');
   const L = await sw.evaluate(async () => Object.values((await chrome.storage.local.get('learned')).learned || {}).map(e => ({ label: e.label, v: e.value, by: e.by || '' })));

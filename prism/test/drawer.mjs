@@ -38,12 +38,12 @@ await pg.waitForFunction(() => { const h = document.querySelector('[data-applypi
 console.log('— before a fill');
 let c = await card(pg);
 check(c.link && !c.drawer, 'the card has "Review & essays" from the start (it used to appear only after a fill)', c);
-await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="details"]').click());
+await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('[data-a="details"]').click());   // (a page script's click, on purpose)
 await pause(700);
 check(!(await card(pg)).drawer, 'a page script\'s click does not open it', await card(pg));
 
 console.log('— after a fill');
-await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go').click());
+await pg.locator('[data-applypilot-ui] .go').first().click();
 await pg.waitForFunction(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go.busy, .go[disabled]'), null, { timeout: 5000 }).catch(() => {});
 await pg.waitForFunction(() => { const g = document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.go'); return g && !g.disabled && !g.classList.contains('busy'); }, null, { timeout: 150000 }).catch(() => {});
 await pause(600);
@@ -75,13 +75,13 @@ if (fr) {
   const onPage = await pg.evaluate(t => Array.from(document.querySelectorAll('textarea')).some(x => x.value === t), text);
   check(onPage, '"Insert into form" in the card puts the edited draft into the page\'s box', await fr.evaluate(() => document.querySelector('#status') && document.querySelector('#status').textContent));
   // the card redraws (mode switch) — the frame is not rebuilt
-  await pg.evaluate(() => { const r = document.querySelector('[data-applypilot-ui]').shadowRoot; const b = r.querySelector('[data-a="kw"]') || r.querySelector('.match'); if (b) b.click(); });
+  { const kw = pg.locator('[data-applypilot-ui] [data-a="kw"], [data-applypilot-ui] .match').first(); if (await kw.count()) await kw.click(); }
   await pause(700);
   const fr2 = embed(pg);
   check(!!fr2 && await fr2.evaluate(() => window.__mark === 'kept' && Array.from(document.querySelectorAll('.essay textarea')).some(t => t.value.length > 20)).catch(() => false), 'the card redrawing itself does not rebuild the frame: the draft you are typing stays', (await card(pg)));
   await fr2.click('.tab[data-tab="learned"]'); await pause(300);
   check(await fr2.evaluate(() => { const p = document.querySelector('#panel-learned'); return !!p && !p.hidden; }), 'the Learned tab opens', null);
-  await pg.evaluate(() => document.querySelector('[data-applypilot-ui]').shadowRoot.querySelector('.apdw .dwx').click());
+  await pg.locator('[data-applypilot-ui] .apdw .dwx').first().click();
   await pause(500);
   c = await card(pg);
   check(!c.drawer && !embed(pg), 'the × closes it', c);

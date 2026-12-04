@@ -130,10 +130,10 @@ try {
   await pg.reload(); await pg.waitForFunction(() => { const h = document.querySelector('[data-applypilot-ui]'); return h && h.shadowRoot && h.shadowRoot.querySelector('.go'); }, null, { timeout: 15000 });
   r = await until(pg, async () => { const x = await row(pg); return /ready/.test(x.text) && x; });
   check(r && /^Answer ready/.test(r.text), 'the card asks for the jobs when it starts: "Answer ready — Review"', await row(pg));
-  await pg.evaluate(new Function(`${sr}.querySelector('.ib[data-a="min"]').click()`)); await pause(400);
+  await pg.locator('[data-applypilot-ui] .ib[data-a="min"]').first().click(); await pause(400);   // (real clicks: the card ignores a page script's)
   const pill = await pg.evaluate(new Function(`const p = ${sr}.querySelector('.pill'); return p ? { label: p.getAttribute('aria-label'), dot: !!p.querySelector('.aid') } : null`));
   check(pill && pill.dot && /answer ready/.test(pill.label), 'minimized, the pill shows a dot and says "answer ready"', pill);
-  await pg.evaluate(new Function(`${sr}.querySelector('.pill').click()`)); await pause(300);
+  await pg.locator('[data-applypilot-ui] .pill').first().click(); await pause(300);
 
   console.log('— automatic essays through Claude Code');
   await setJobs({});
