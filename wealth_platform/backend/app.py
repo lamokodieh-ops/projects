@@ -39,8 +39,11 @@ def create_app():
     # The largest real request is a transaction, well under 1 KB.
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
+    # Any error flask-jwt-extended writes itself uses the same key as ours.
+    app.config["JWT_ERROR_MESSAGE_KEY"] = "error"
+
     db.init_app(app)
-    JWTManager(app)
+    register_jwt_errors(JWTManager(app))
     CORS(
         app,
         resources={
@@ -59,6 +62,26 @@ def create_app():
     register_error_handlers(app)
     register_routes(app)
     return app
+
+
+def register_jwt_errors(jwt: JWTManager):
+    """A missing, expired or unreadable token answers 401 with a message to sign in again.
+
+    flask-jwt-extended answers 422 for a token it cannot verify, for example one signed
+    before JWT_SECRET_KEY changed. The frontend treats 401 as "the session ended".
+    """
+
+    @jwt.unauthorized_loader
+    def missing_token(_reason):
+        return jsonify({"error": "Sign in to continue."}), 401
+
+    @jwt.invalid_token_loader
+    def invalid_token(_reason):
+        return jsonify({"error": "Your session is no longer valid. Sign in again."}), 401
+
+    @jwt.expired_token_loader
+    def expired_token(_header, _payload):
+        return jsonify({"error": "Your session has expired. Sign in again."}), 401
 
 
 def register_error_handlers(app: Flask):
