@@ -1,0 +1,321 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Welcome. No saved data yet. Add a course to begin.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Intro to Programming' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Calculus II' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Intro to Programming (4 credits, 0 grades)
+2. Calculus II (3 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Intro to Programming
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Problem Set 1: 45.00/50.00 (90.00%)
+
+  Press Enter to continue...
+Course: Intro to Programming
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n):   Enter weight (e.g., 0.1 for 10%): 
+  ✓ Grade added successfully.
+    Midterm: 80.00/100.00 (80.00%)
+
+  Press Enter to continue...
+Course: Intro to Programming
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Intro to Programming (4 credits, 2 grades) - Average: 83.33%, GPA: 3.00
+2. Calculus II (3 credits, 0 grades)
+
+  Enter course number (0 to cancel): 
+Course: Calculus II
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Add New Grade
+-------------
+
+  Enter assignment name:   Enter score earned:   Enter score possible:   Do you want to set a custom weight? (y/n): 
+  ✓ Grade added successfully.
+    Quiz: 18.00/20.00 (90.00%)
+
+  Press Enter to continue...
+Course: Calculus II
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+GPA Calculation Breakdown
+-------------------------
+
+Intro to Programming (4 credits): 83.33% (B) - GPA: 3.00, Quality Points: 12.00
+Calculus II (3 credits): 90.00% (A-) - GPA: 3.70, Quality Points: 11.10
+
+Total Credits: 7, Total Quality Points: 23.10
+Overall GPA: 3.30 / 4.00
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Detailed Grade Report
+---------------------
+
+
+Course: Intro to Programming
+Credit Hours: 4
+-------------------------
+
+Grades:
+1. Problem Set 1: 45.00/50.00 (90.00%) [Weight: 1.00]
+2. Midterm: 80.00/100.00 (80.00%) [Weight: 2.00]
+
+Course Summary
+--------------
+Course Average: 83.33%
+Letter Grade: B
+GPA Points: 3.00
+(Using weighted calculation)
+
+
+Course: Calculus II
+Credit Hours: 3
+-------------------------
+
+Grades:
+1. Quiz: 18.00/20.00 (90.00%) [Weight: 1.00]
+
+Course Summary
+--------------
+Course Average: 90.00%
+Letter Grade: A-
+GPA Points: 3.70
+(Using unweighted calculation)
+
+
+GPA Calculation Breakdown
+-------------------------
+
+Intro to Programming (4 credits): 83.33% (B) - GPA: 3.00, Quality Points: 12.00
+Calculus II (3 credits): 90.00% (A-) - GPA: 3.70, Quality Points: 11.10
+
+Total Credits: 7, Total Quality Points: 23.10
+Overall GPA: 3.30 / 4.00
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  ✓ Data saved successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice:   Enter CSV filename: 
+  ✓ Data exported to export.csv successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice:   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+
