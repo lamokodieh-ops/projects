@@ -1,0 +1,144 @@
+
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+  Welcome. No saved data yet. Add a course to begin.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Économie' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name: 
+  Error: A course with this name already exists.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'MATH' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name: 
+  Error: A course with this name already exists.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. Économie (3 credits, 0 grades)
+2. MATH (4 credits, 0 grades)
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+  You have unsaved changes.
+  Do you want to save before exiting? (y/n):   Are you sure you want to exit? (y/n): 
+  Thanks for using Merit. Goodbye.
+
