@@ -41,10 +41,8 @@ _SESSION.headers.update(
 
 
 def _api_key() -> str:
-    return (
-        os.environ.get("POLYGON_API_KEY", "").strip()
-        or os.environ.get("ALPHA_VANTAGE_API_KEY", "").strip()
-    )
+    # Polygon only. Another vendor's key would be refused, and it should never be sent to Polygon.
+    return os.environ.get("POLYGON_API_KEY", "").strip()
 
 
 def _ttl_for(symbol: str, source: str | None = None) -> int:
@@ -170,7 +168,10 @@ def _lookup_polygon(symbol: str, api_key: str):
     try:
         response = _SESSION.get(
             f"https://api.polygon.io/v2/aggs/ticker/{ticker}/prev",
-            params={"adjusted": "true", "apiKey": api_key},
+            params={"adjusted": "true"},
+            # A header, not ?apiKey=, so the key is never part of the URL. requests puts
+            # the URL in its error messages, and those are printed to the server log below.
+            headers={"Authorization": f"Bearer {api_key}"},
             timeout=8,
         )
         if response.status_code in {403, 429}:
