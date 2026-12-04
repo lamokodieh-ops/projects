@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { requirePageRole } from "@/lib/page-auth";
+import { PERMISSIONS } from "@/lib/rbac";
+import { contactIds, visibilityFilter } from "@/lib/utils";
 import { PageTitle, SectionTitle } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -9,24 +11,40 @@ import { ConnectButton } from "@/components/connect-button";
 
 export default async function AlumniProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const session = await getServerSession(authOptions);
+  const viewer = await requirePageRole(PERMISSIONS.viewDirectory);
+  const contacts = await contactIds(viewer.id);
 
+  // A profile the viewer may not see is a 404, the same as one that does not exist
   const profile = await prisma.alumniProfile.findFirst({
-    where: { userId: id },
-    include: { user: true },
+    where: { userId: id, ...visibilityFilter(viewer.role as Role, viewer.id, contacts) },
+    select: {
+      graduationYear: true,
+      department: true,
+      degree: true,
+      currentCompany: true,
+      jobTitle: true,
+      industry: true,
+      location: true,
+      bio: true,
+      linkedinUrl: true,
+      isVerified: true,
+      user: { select: { fullName: true, profilePhoto: true } },
+    },
   });
 
   if (!profile) notFound();
 
+  const canConnect = viewer.role === "COLLEGE_MATE" && viewer.id !== id;
   let connectionStatus: string | null = null;
-  if (session?.user && session.user.role === "COLLEGE_MATE" && session.user.id !== id) {
+  if (canConnect) {
     const conn = await prisma.connection.findFirst({
       where: {
         OR: [
-          { requesterId: session.user.id, recipientId: id },
-          { requesterId: id, recipientId: session.user.id },
+          { requesterId: viewer.id, recipientId: id },
+          { requesterId: id, recipientId: viewer.id },
         ],
       },
+      select: { status: true },
     });
     connectionStatus = conn?.status ?? null;
   }
@@ -51,9 +69,7 @@ export default async function AlumniProfilePage({ params }: { params: Promise<{ 
           )}
           {profile.location && <p className="text-xs text-muted/70 mt-2">{profile.location}</p>}
         </div>
-        {session?.user?.role === "COLLEGE_MATE" && session.user.id !== id && (
-          <ConnectButton recipientId={id} initialStatus={connectionStatus} />
-        )}
+        {canConnect && <ConnectButton recipientId={id} initialStatus={connectionStatus} />}
       </div>
 
       {profile.bio && (
