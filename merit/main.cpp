@@ -195,6 +195,26 @@ std::string getNameInput(const std::string& prompt) {
 }
 
 /**
+ * @brief Ask for a new name, where a blank line keeps the current one
+ * @param prompt Message to display
+ * @param current Name to keep if the user just presses Enter
+ * @return The new name without spaces at either end, or the current name
+ */
+std::string getNameOrKeep(const std::string& prompt, const std::string& current) {
+    while (true) {
+        std::cout << prompt;
+        const std::string value = trim(readLine());
+        if (value.empty()) {
+            return current;
+        }
+        if (value.find('|') == std::string::npos) {
+            return value;
+        }
+        std::cout << "  Names cannot contain '|'. Please try again.\n";
+    }
+}
+
+/**
  * @brief Get a yes/no confirmation from the user
  * @param prompt Message to display
  * @return true for yes, false for no
@@ -472,9 +492,8 @@ void editGrade(Course& course) {
     
     // Assignment name
     std::cout << "  Current name: " << oldGrade.getAssignmentName() << "\n";
-    std::cout << "  New name (or Enter to keep): ";
-    std::string newName = readLine();
-    if (newName.empty()) newName = oldGrade.getAssignmentName();
+    const std::string newName = getNameOrKeep("  New name (or Enter to keep): ",
+                                              oldGrade.getAssignmentName());
     
     // Score earned
     std::cout << "  Current score earned: " << oldGrade.getScoreEarned() << "\n";

@@ -137,12 +137,42 @@ Course: Writing Seminar
 6. Edit Course Details
 0. Back to Main Menu
   Enter your choice: 
+Edit Grade
+----------
+
+Grades:
+1. Essay 1: 18.00/20.00 (90.00%) [Weight: 3.00]
+
+  Enter grade number to edit (0 to cancel): 
+  Current grade: Essay 1 - 18.00/20.00 (Weight: 3.00)
+
+  Leave blank and press Enter to keep current value.
+
+  Current name: Essay 1
+  New name (or Enter to keep):   Names cannot contain '|'. Please try again.
+  New name (or Enter to keep):   Current score earned: 18.00
+  New score earned:   Current score possible: 20.00
+  New score possible:   Current weight: 3.00
+  New weight: 
+  ✓ Grade updated successfully.
+
+  Press Enter to continue...
+Course: Writing Seminar
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
 Course: Writing Seminar
 Credit Hours: 4
 -------------------------
 
 Grades:
-1. Essay 1: 18.00/20.00 (90.00%) [Weight: 3.00]
+1. Essay One: 18.00/20.00 (90.00%) [Weight: 3.00]
 
 Course Summary
 --------------
