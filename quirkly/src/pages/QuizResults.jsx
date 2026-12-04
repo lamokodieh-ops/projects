@@ -15,7 +15,7 @@ export function QuizResults() {
     : ['You’re willing to look at how you work. That already puts you ahead.'];
 
   return (
-    <div className="page page--narrow">
+    <main id="main-content" className="page page--narrow">
       <p className="display" style={{ fontSize: '1.2rem' }}>
         {BRAND.name}
       </p>
@@ -47,6 +47,6 @@ export function QuizResults() {
           Go to dashboard
         </Link>
       </Card>
-    </div>
+    </main>
   );
 }

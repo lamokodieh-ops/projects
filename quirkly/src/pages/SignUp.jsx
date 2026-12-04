@@ -31,7 +31,7 @@ export function SignUp() {
   }
 
   return (
-    <div className="page page--narrow">
+    <main id="main-content" className="page page--narrow">
       <p className="display" style={{ fontSize: '1.35rem' }}>
         {BRAND.name}
       </p>
@@ -90,6 +90,6 @@ export function SignUp() {
           Already have an account? <Link to="/login">Sign In</Link>
         </p>
       </Card>
-    </div>
+    </main>
   );
 }

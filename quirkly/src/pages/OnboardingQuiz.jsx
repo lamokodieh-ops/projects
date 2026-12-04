@@ -83,7 +83,7 @@ export function OnboardingQuiz() {
   }
 
   return (
-    <div className="page page--narrow">
+    <main id="main-content" className="page page--narrow">
       <div className="row row-between">
         <p className="display" style={{ fontSize: '1.2rem', margin: 0 }}>
           {BRAND.name}
@@ -138,14 +138,14 @@ export function OnboardingQuiz() {
           Your answers shape your reminders and layout. This is not a medical or psychological assessment.
         </p>
       </Card>
-    </div>
+    </main>
   );
 }
 
 function Phase1({ q, setQ, toggleArea }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Goals and motivation</h2>
+      <h1 className="step-title">Goals and motivation</h1>
       <p className="muted" id="areas-label">
         What are the main areas you want to improve?
       </p>
@@ -202,7 +202,7 @@ function Phase1({ q, setQ, toggleArea }) {
 function Phase2({ q, setQ, toggleBarrier }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>What gets in the way</h2>
+      <h1 className="step-title">What gets in the way</h1>
       <p className="muted" id="overwhelm-label">
         What tends to overwhelm you most?
       </p>
@@ -261,7 +261,7 @@ function Phase2({ q, setQ, toggleBarrier }) {
 function Phase3({ q, setQ }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Your routine</h2>
+      <h1 className="step-title">Your routine</h1>
       <Textarea
         id="sched"
         label="What does your typical daily schedule look like?"
@@ -323,7 +323,7 @@ function Phase3({ q, setQ }) {
 function Phase4({ q, setQ, habitInput, setHabitInput, addHabitChip }) {
   return (
     <div className="stack-lg">
-      <h2 style={{ marginTop: 0 }}>Your first habits</h2>
+      <h1 className="step-title">Your first habits</h1>
       <p className="muted">Specific habits to track (add one at a time)</p>
       <div className="row">
         <input
