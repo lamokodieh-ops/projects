@@ -176,6 +176,56 @@ class MenuTests(FeedMeTestCase):
         self.assertEqual([m[1] for m in self.meals()], ["Rice", "Beans"])
 
 
+class NotificationTests(FeedMeTestCase):
+    def serve_and_heart(self, served, hearted):
+        # served: (dish, meal) pairs on today's menu. hearted: dishes the tester hearted.
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.executemany("INSERT INTO huds_menu (location, meal_type, item_name, menu_date, category) VALUES (?, ?, ?, ?, ?)",
+                         [("Annenberg", meal, dish, date.today().isoformat(), "Entrees") for dish, meal in served])
+        user_id = conn.execute("SELECT id FROM users WHERE username = 'tester'").fetchone()[0]
+        conn.executemany("INSERT INTO favorite_huds_items (user_id, item_name) VALUES (?, ?)",
+                         [(user_id, dish) for dish in hearted])
+        conn.commit()
+        conn.close()
+
+    def messages(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        rows = [row[0] for row in conn.execute("SELECT message FROM notifications ORDER BY id")]
+        conn.close()
+        return rows
+
+    def test_each_hearted_dish_gets_its_own_notification(self):
+        # "Rice" used to be skipped because the "Fried Rice" message contains it
+        self.serve_and_heart([("Fried Rice", "lunch"), ("Rice", "dinner")], ["Fried Rice", "Rice"])
+        self.assertEqual(self.client.get("/check_huds_favorites").get_json(), {"notifications": 2})
+        messages = self.messages()
+        self.assertTrue(any("serving Rice at dinner" in m for m in messages), messages)
+        self.assertTrue(any("serving Fried Rice at lunch" in m for m in messages), messages)
+
+    def test_cleared_notifications_stay_cleared(self):
+        self.serve_and_heart([("Butter Chicken", "dinner")], ["Butter Chicken"])
+        self.client.get("/check_huds_favorites")
+        self.client.post("/clear_notifications", data={"csrf_token": self.token()})
+        self.assertEqual(self.client.get("/check_huds_favorites").get_json(), {"notifications": 0})
+        self.assertEqual(self.messages(), [])
+
+    def test_a_dish_served_twice_is_one_notification_that_names_the_day(self):
+        self.serve_and_heart([("Rice", "lunch"), ("Rice", "dinner")], ["Rice"])
+        self.client.get("/check_huds_favorites")
+        today = date.today()
+        self.assertEqual(self.messages(), [f"Annenberg is serving Rice at lunch and dinner on "
+                                           f"{today.strftime('%A, %B')} {today.day}."])
+
+    def test_the_next_day_brings_a_new_notification(self):
+        self.serve_and_heart([("Rice", "lunch")], ["Rice"])
+        self.client.get("/check_huds_favorites")
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.execute("UPDATE favorite_huds_items SET notified_on = ?", ((date.today() - timedelta(days=1)).isoformat(),))
+        conn.commit()
+        conn.close()
+        self.assertEqual(self.client.get("/check_huds_favorites").get_json(), {"notifications": 1})
+
+
 class StatsTests(FeedMeTestCase):
     def test_every_weekday_is_listed(self):
         self.add(meal_name="Eaten soup")
