@@ -135,8 +135,12 @@ export function FocusMode() {
                 </p>
                 <h2 style={{ margin: '0.25rem 0 0' }}>{current.title}</h2>
               </div>
-              <p className="timer-display" aria-live="polite">
+              {/* A timer is not read out on every tick. The status below says when it starts, pauses or ends. */}
+              <p className="timer-display" role="timer">
                 {formatTime(seconds)}
+              </p>
+              <p className="sr-only" role="status">
+                {finished ? 'Time is up.' : ticking ? 'Timer running.' : seconds < DEFAULT_SEC ? 'Timer paused.' : ''}
               </p>
               <div className="row">
                 <Button type="button" variant={ticking ? 'secondary' : 'primary'} onClick={onTimerButton}>
