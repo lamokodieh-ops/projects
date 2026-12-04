@@ -37,9 +37,9 @@ const Contact = () => {
       <div className="container mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
               Contact Us
-            </h2>
+            </h1>
             <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-6"></div>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto font-light">
               Get in touch with us to schedule an appointment or learn more about our services
@@ -51,7 +51,7 @@ const Contact = () => {
             <div>
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-xl font-light text-gray-900 mb-6 tracking-tight">Contact Information</h3>
+                  <h2 className="text-xl font-light text-gray-900 mb-6 tracking-tight">Contact Information</h2>
                   <div className="space-y-6">
                     <div className="flex items-start">
                       <svg className="w-5 h-5 text-gray-400 mr-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,7 +90,7 @@ const Contact = () => {
                 </div>
 
                 <div className="pt-8 border-t border-gray-200">
-                  <h4 className="text-lg font-light text-gray-900 mb-4 tracking-tight">Office Hours</h4>
+                  <h3 className="text-lg font-light text-gray-900 mb-4 tracking-tight">Office Hours</h3>
                   <div className="text-gray-600 font-light space-y-2">
                     <div>Monday–Friday: 9:00 AM – 6:00 PM</div>
                     <div>Saturday: By appointment only</div>
@@ -98,7 +98,7 @@ const Contact = () => {
                 </div>
 
                 <div className="pt-8 border-t border-gray-200">
-                  <h4 className="text-lg font-light text-gray-900 mb-4 tracking-tight">Parking & Accessibility</h4>
+                  <h3 className="text-lg font-light text-gray-900 mb-4 tracking-tight">Parking & Accessibility</h3>
                   <p className="text-gray-600 font-light">
                     Free on-site parking available. Wheelchair accessible entrance and restrooms.
                   </p>
@@ -108,7 +108,7 @@ const Contact = () => {
                   <div className="bg-red-50 border-l-4 border-red-400 p-4">
                     <div className="flex">
                       <div className="ml-3">
-                        <h4 className="text-sm font-medium text-red-800">Emergency Information</h4>
+                        <h3 className="text-sm font-medium text-red-800">Emergency Information</h3>
                         <p className="mt-2 text-sm text-red-700 font-light">
                           If you are experiencing a medical or mental health emergency, please call <strong>911</strong> or your local emergency number immediately.
                         </p>
@@ -121,7 +121,7 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div>
-              <h3 className="text-xl font-light text-gray-900 mb-6 tracking-tight">Send Us a Message</h3>
+              <h2 className="text-xl font-light text-gray-900 mb-6 tracking-tight">Send Us a Message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-light text-gray-700 mb-2">

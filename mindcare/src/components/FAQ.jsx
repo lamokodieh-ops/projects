@@ -39,9 +39,9 @@ const FAQ = () => {
       <div className="container mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
               Frequently Asked Questions
-            </h2>
+            </h1>
             <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-6"></div>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto font-light">
               Common questions about our services and process

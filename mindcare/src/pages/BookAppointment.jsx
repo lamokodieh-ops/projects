@@ -241,7 +241,7 @@ const BookAppointment = () => {
           {/* Additional Information */}
           <div className="mt-12 pt-12 border-t border-gray-200">
             <div className="bg-gray-50 p-6">
-              <h3 className="text-lg font-light text-gray-900 mb-4 tracking-tight">What to Expect</h3>
+              <h2 className="text-lg font-light text-gray-900 mb-4 tracking-tight">What to Expect</h2>
               <ul className="space-y-2 text-gray-600 font-light text-sm">
                 <li className="flex items-start">
                   <span className="mr-3 mt-1">•</span>
