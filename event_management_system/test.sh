@@ -258,6 +258,57 @@ if (ulimit -f 0) 2>/dev/null; then
 fi
 
 # ---------------------------------------------------------------------------
+# Damaged save files
+# ---------------------------------------------------------------------------
+
+# An empty or cut off account file asks for a new account instead of refusing every login
+for kind in empty short; do
+    mkdir -p "$WORK/cred_$kind"
+    if [ $kind = short ]; then
+        dd if="$WORK/setup/credentials.bin" bs=1 count=10 2>/dev/null > "$WORK/cred_$kind/credentials.bin"
+    else
+        : > "$WORK/cred_$kind/credentials.bin"
+    fi
+    run cred_$kind "$LOGIN"
+    saw cred_$kind 'Could not read credentials.bin.'
+    saw cred_$kind 'Account created.'
+    size cred_$kind credentials.bin 40
+done
+
+# An events file that stops part way through an event is left alone, and Kairos says why
+mkdir -p "$WORK/cut"
+cp "$WORK/setup/credentials.bin" "$WORK/cut/"
+dd if="$WORK/normal/events.bin" bs=1 count=100 2>/dev/null > "$WORK/cut/events.bin"
+cp "$WORK/cut/events.bin" "$WORK/cut_copy.bin"
+run cut "${LOGIN}0\n"
+saw cut 'Could not read events.bin.'
+exited cut 1
+same cut events.bin "$WORK/cut_copy.bin"
+
+# So is a file that is not a Kairos file at all
+account junk
+printf '%100s' '' | tr ' ' '#' > "$WORK/junk/events.bin"
+run junk "${LOGIN}0\n"
+saw junk 'Could not read events.bin.'
+exited junk 1
+
+# An empty events file just means no events
+account none
+: > "$WORK/none/events.bin"
+run none "${LOGIN}4\nfamily\n0\n"
+saw none 'No events found'
+exited none 0
+
+# Text with no end marker stops at 19 characters instead of running into the next field
+account noend
+{ printf 'KRS1\352\007\000\000\014\000\000\000\024\000\000\000'
+  printf '%20s' '' | tr ' ' T; printf '%20s' '' | tr ' ' C; printf '%20s' '' | tr ' ' N; } > "$WORK/noend/events.bin"
+run noend "${LOGIN}5\n2026 12 20\n0\n"
+saw noend 'Event name: NNNNNNNNNNNNNNNNNNN'
+not_saw noend 'NNNNNNNNNNNNNNNNNNNN'
+not_saw noend 'TC'
+
+# ---------------------------------------------------------------------------
 # Messages
 # ---------------------------------------------------------------------------
 
