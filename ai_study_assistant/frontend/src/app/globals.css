@@ -638,6 +638,19 @@ h3 {
   padding: 2rem 0 4rem;
 }
 
+.paper.missing {
+  max-width: 36rem;
+}
+
+.paper.missing h1 {
+  font-size: 1.45rem;
+  margin-bottom: 0.6rem;
+}
+
+.paper.missing .btn {
+  margin-top: 0.75rem;
+}
+
 .output-box {
   margin-top: 1.35rem;
 }
