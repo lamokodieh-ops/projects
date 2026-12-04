@@ -296,6 +296,17 @@ h3 {
   margin: 0 0 0.75rem;
 }
 
+/* Why you were signed out, above the sign-in form */
+.notice {
+  margin: -0.75rem 0 1.25rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(224, 122, 106, 0.35);
+  border-radius: 10px;
+  background: rgba(224, 122, 106, 0.08);
+  color: var(--mist);
+  font-size: 0.88rem;
+}
+
 /* —— App shell —— */
 .app-shell {
   min-height: 100vh;

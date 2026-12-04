@@ -14,6 +14,13 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY)
 }
 
+let onSessionEnd = null
+
+/** AuthProvider sets this, so a signed-in request that gets a 401 signs the user out. */
+export function setSessionEndHandler(handler) {
+  onSessionEnd = handler
+}
+
 async function request(path, options = {}) {
   const headers = {
     'Content-Type': 'application/json',
@@ -25,7 +32,14 @@ async function request(path, options = {}) {
   const res = await fetch(path, { ...options, headers })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`)
+    const message = data.error || `Request failed (${res.status})`
+    // The API no longer accepts this token: it expired, or the signing key changed.
+    // Go back to the sign-in page instead of leaving every request failing.
+    if (res.status === 401 && token) {
+      clearToken()
+      onSessionEnd?.(message)
+    }
+    throw new Error(message)
   }
   return data
 }

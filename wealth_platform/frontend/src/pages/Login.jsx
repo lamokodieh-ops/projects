@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../AuthContext'
 
 export default function Login() {
-  const { user, login, register } = useAuth()
+  const { user, notice, login, register } = useAuth()
   const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -44,6 +44,7 @@ export default function Login() {
           <p className="lede">
             Sign in to see your portfolio in real time.
           </p>
+          {notice && <p className="notice">{notice}</p>}
 
           <div className="tabs">
             <button
