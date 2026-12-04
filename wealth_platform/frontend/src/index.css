@@ -766,9 +766,14 @@ tr:last-child td {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* No drifting glow, pulsing dot or jumping numbers. Prices still change colour when they move. */
   .main,
   .auth-hero,
-  .auth-panel {
+  .auth-hero::after,
+  .auth-panel,
+  .live-pill i,
+  .live-value.flash-up,
+  .live-value.flash-down {
     animation: none;
   }
 
