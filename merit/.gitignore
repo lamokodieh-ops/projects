@@ -1,6 +1,7 @@
 # Build outputs
 merit
 merit.exe
+merit-asan
 *.o
 *.obj
 
