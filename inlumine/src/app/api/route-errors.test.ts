@@ -20,6 +20,7 @@ const db = {
     update: mock.fn(async () => ({ id: "opp-1", status: "APPROVED" })),
   },
   socialPost: { create: mock.fn(async () => ({ id: "post-1" })) },
+  auditLog: { create: mock.fn(async (_args: { data: { action: string; targetId?: string } }) => ({})) },
 };
 mock.module("@/lib/prisma", { namedExports: { prisma: db } });
 
@@ -82,6 +83,17 @@ describe("PATCH /api/opportunities/[id]", () => {
 
   it("returns 400 for an unknown action", async () => {
     assert.equal((await moderate("opp-1", { action: "delete" })).status, 400);
+  });
+
+  it("records approvals and closures in the audit log", async () => {
+    db.auditLog.create.mock.resetCalls();
+    assert.equal((await moderate("opp-1", { action: "approve" })).status, 200);
+    assert.equal((await moderate("opp-1", { action: "close" })).status, 200);
+    const logged = db.auditLog.create.mock.calls.map((c) => [c.arguments[0].data.action, c.arguments[0].data.targetId]);
+    assert.deepEqual(logged, [
+      ["APPROVE_OPPORTUNITY", "opp-1"],
+      ["CLOSE_OPPORTUNITY", "opp-1"],
+    ]);
   });
 
   it("logs a database failure and answers with a 500", async () => {
