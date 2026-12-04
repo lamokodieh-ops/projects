@@ -433,7 +433,10 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .day__add, .day__none { display: none; }
 
 .cell { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; border-bottom: 1px solid var(--line); min-width: 0; }
-.cell__label { display: none; }
+/* On the grid the row labels show the meal, but they are hidden from screen readers,
+   so each cell keeps its own heading for them. Empty cells don't need one: their Add link names the meal. */
+.cell__label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cell.is-empty .cell__label { display: none; }
 .cell__meals { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .cell__add {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 32px; padding: 0 8px; margin-left: -4px;
@@ -475,7 +478,7 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
   .day__long { display: inline; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 700; color: var(--ink); }
   .cell { border-bottom: 0; padding: 6px 16px 4px; }
   .cell.is-empty { display: none; }
-  .cell__label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); margin-bottom: 2px; }
+  .cell__label { position: static; width: auto; height: auto; margin: 0 0 2px; overflow: visible; clip: auto; white-space: normal; display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); }
   .cell__add { display: none; }
   .day__none { display: block; padding: 8px 16px 2px; color: var(--ink-3); }
   .day__add { display: inline-flex; align-items: center; gap: 6px; margin: 8px 16px 0; min-height: 40px; font-weight: 600; font-size: var(--fs-sm); text-decoration: none; }
