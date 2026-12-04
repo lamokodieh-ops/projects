@@ -124,5 +124,41 @@ class GradingPromptTests(unittest.TestCase):
         self.assertEqual(user.count("</answer>"), 1)
 
 
+@unittest.skipUnless(HAVE_NUMPY, "needs numpy")
+class QuizReplyTests(unittest.TestCase):
+    """Live mode reads JSON written by the model, which doesn't always match the requested shape."""
+
+    SOURCES = [{"id": 0, "text": "Mitochondria make ATP for the cell to use.", "score": 0.9}]
+
+    def run_with_reply(self, reply, fn, *args):
+        import quiz
+        from llm_client import llm
+
+        with mock.patch.object(llm, "mode", "live"), mock.patch.object(llm, "chat", return_value=reply):
+            return getattr(quiz, fn)(*args)
+
+    def grade(self, reply):
+        return self.run_with_reply(reply, "grade_answer", "What do mitochondria make?", "ATP", "glucose", self.SOURCES)
+
+    def test_correct_written_as_a_string_is_read_as_meant(self):
+        self.assertFalse(self.grade('{"correct": "false", "score": 30, "feedback": "Partly."}')["correct"])
+        self.assertTrue(self.grade('{"correct": "true", "score": 90, "feedback": "Yes."}')["correct"])
+
+    def test_odd_grading_replies_do_not_crash(self):
+        for reply in ('[{"correct": true}]', '{"correct": true, "feedback": 7}', "not json", '{"score": "high"}'):
+            with self.subTest(reply=reply):
+                result = self.grade(reply)
+                self.assertIsInstance(result["correct"], bool)
+                self.assertTrue(0 <= result["score"] <= 100)
+                self.assertTrue(result["feedback"])
+
+    def test_odd_question_replies_fall_back_or_keep_the_good_items(self):
+        fallback = self.run_with_reply('{"questions": "none"}', "build_quiz_questions", self.SOURCES, "Cells")
+        self.assertTrue(fallback)
+        mixed = '{"questions": [{"prompt": 5, "answer": "x"}, "junk", {"prompt": "What makes ATP?", "answer": "Mitochondria."}]}'
+        kept = self.run_with_reply(mixed, "build_quiz_questions", self.SOURCES, "Cells")
+        self.assertEqual([q["prompt"] for q in kept], ["What makes ATP?"])
+
+
 if __name__ == "__main__":
     unittest.main()
