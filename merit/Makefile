@@ -3,7 +3,7 @@ CXXFLAGS ?= -std=c++17 -Wall -Wextra
 TARGET = merit
 SRC = main.cpp Grade.cpp Course.cpp GradeManager.cpp
 
-.PHONY: all run clean
+.PHONY: all run test clean
 
 all: $(TARGET)
 
@@ -12,6 +12,10 @@ $(TARGET): $(SRC) Grade.hpp Course.hpp GradeManager.hpp
 
 run: $(TARGET)
 	./$(TARGET)
+
+# Scripted sessions: each tests/cases/*.in must print its .out (see tests/run.sh)
+test: $(TARGET)
+	sh tests/run.sh
 
 clean:
 	rm -f $(TARGET) $(TARGET).exe *.o *.obj merit_data.txt *.csv
