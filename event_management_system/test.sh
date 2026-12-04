@@ -146,6 +146,67 @@ exited edit 0
 size edit events.bin 76
 
 # ---------------------------------------------------------------------------
+# End of input (Ctrl-D, or the end of a piped file) at every question
+# ---------------------------------------------------------------------------
+
+# Before logging in: Kairos stops without making an account
+run eof_setup_user ''
+run eof_setup_pass 'tester\n'
+account eof_login_user
+run eof_login_user ''
+account eof_login_pass
+run eof_login_pass 'tester\n'
+for name in eof_setup_user eof_setup_pass eof_login_user eof_login_pass; do
+    saw $name 'Exiting'
+    exited $name 0
+done
+
+# After logging in: Kairos saves and exits the same way as option 0
+n=0
+for keys in '' '1\n' '1\n2026 12 20\n' '1\n2026 12 20\nbirthday\n' '1\n2026 12 20\nbirthday\nfamily\n' \
+            '2\n' '2\nMom\n' '2\nMom\n2026 12 22\n' '2\nMom\n2026 12 22\nparty\n' \
+            '2\nMom\n2026 12 22\nparty\nfamily\n' '3\n' '4\n' '5\n'; do
+    n=$((n + 1))
+    events eof_menu_$n normal
+    run eof_menu_$n "${LOGIN}${keys}"
+    saw eof_menu_$n 'Thanks for using Kairos.'
+    exited eof_menu_$n 0
+    # an event that was only half typed in is never added or changed
+    same eof_menu_$n events.bin "$WORK/normal/events.bin"
+done
+
+# ---------------------------------------------------------------------------
+# Bad input: letters, long lines, empty lines, impossible dates
+# ---------------------------------------------------------------------------
+
+account letters
+run letters "${LOGIN}abc\n99999999999999999999\n3x\n1\nabc\n2026 12 20\nbirthday\nfamily\nMom\n4\nfamily\n0\n"
+count letters 'Invalid command.' 3
+saw letters 'That is not a real date.'
+near letters "Events in category 'family':" 'Event name: Mom'
+not_saw letters 'Event name: family'
+
+LONG=$(printf '%5000s' '' | tr ' ' x)
+account long
+run long "${LOGIN}1\n2026 12 20\n${LONG}\nbirthday\nfamily\n${LONG}\nabcdefghijklmnopqrs\n4\nfamily\n${LONG}\n0\n"
+count long 'Too long. Use up to 19 characters.' 2
+near long "Events in category 'family':" 'Event name: abcdefghijklmnopqrs'
+saw long 'Event type: birthday'
+count long 'Invalid command.' 1
+
+account empty
+run empty "${LOGIN}\n1\n2026 12 20\n\nbirthday\n   \nfamily\nMom\n4\nfamily\n0\n"
+count empty 'Please type something.' 2
+count empty 'Invalid command.' 1
+near empty "Events in category 'family':" 'Event name: Mom'
+
+account dates
+run dates "${LOGIN}1\n2026 2 30\n2025 2 29\n2026 13 1\n0 1 1\n2026 12\n2026 -5 1\n2024 2 29\nbirthday\nleap\nLeap Day\n1\n2026-05-01\nbirthday\nfamily\nMay Day\n5\n2026/05/01\n4\nleap\n0\n"
+count dates 'That is not a real date.' 6
+near dates "Events in category 'leap':" 'Event date: 2024-02-29'
+near dates 'Events on 2026-05-01:' 'Event name: May Day'
+
+# ---------------------------------------------------------------------------
 # Saving and loading
 # ---------------------------------------------------------------------------
 
