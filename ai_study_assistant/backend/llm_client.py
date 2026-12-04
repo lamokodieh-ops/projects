@@ -57,14 +57,17 @@ class LLMClient:
             self._openai = OpenAI(api_key=OPENAI_API_KEY)
         return self._openai
 
+    @property
+    def embed_model(self) -> str:
+        """Names the model behind the vectors, so a saved index can tell when it changes."""
+        return OPENAI_EMBED_MODEL if self.embed_provider == "openai" else self.embed_provider
+
     def status(self) -> dict:
         return {
             "mode": self.mode,
             "embedding_provider": self.embed_provider,
             "chat_model": OPENAI_CHAT_MODEL if self.mode == "live" else "mock",
-            "embed_model": OPENAI_EMBED_MODEL
-            if self.embed_provider == "openai"
-            else self.embed_provider,
+            "embed_model": self.embed_model,
         }
 
     # ----- embeddings -----

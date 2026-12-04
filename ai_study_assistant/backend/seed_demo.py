@@ -52,4 +52,4 @@ def seed_mock_materials_if_empty() -> None:
             chunk_count=len(chunks),
         )
         vectors = llm.embed(chunks)
-        MaterialStore(material["id"]).save(chunks, vectors)
+        MaterialStore(material["id"]).save(chunks, vectors, model=llm.embed_model)
