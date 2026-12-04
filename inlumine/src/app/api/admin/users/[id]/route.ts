@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 import { createAuditLog, createNotification } from "@/lib/utils";
 
 const schema = z.object({
@@ -65,7 +66,6 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error(err);
-    return NextResponse.json({ error: "Could not update the user." }, { status: 500 });
+    return errorResponse(err, "Could not update the user.");
   }
 }
