@@ -6,6 +6,16 @@ import { demoApi } from './demoStore.js'
 const holdingsFor = async (symbol) => (await demoApi.investments()).investments.filter((h) => h.symbol === symbol)
 const cash = async () => (await demoApi.me()).user.cash_balance
 
+// First, while the store is untouched by the other tests.
+test('the 90-day history ends at the net worth the page shows', async () => {
+  const { net_worth } = await demoApi.trends()
+  const { summary } = await demoApi.dashboard()
+  assert.equal(net_worth.length, 91)
+  // It used to end about 20% above today's value, so the chart and the totals disagreed.
+  assert.equal(net_worth.at(-1).total_value, summary.total_value)
+  assert.equal(net_worth.at(-1).cash_balance, summary.cash_balance)
+})
+
 test('buying more of a held symbol joins that position at a blended cost', async () => {
   const [before] = await holdingsFor('AAPL')
   await demoApi.addInvestment({ symbol: 'aapl', shares: 2, avg_cost: 100, asset_class: 'Equity' })

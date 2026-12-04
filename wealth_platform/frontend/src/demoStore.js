@@ -59,21 +59,28 @@ function enrichHolding(h) {
   }
 }
 
+// A random 90-day walk, scaled so it ends at today's net worth. The live points the
+// chart adds later then carry on from the last day instead of jumping down from it.
+// Each day moves between -0.7% and +0.9%, so 90 days usually gain about 10%.
 function buildSnapshots(invested, cash) {
-  let value = invested + cash
-  const snaps = []
+  const walk = []
+  let value = 1
   for (let day = 90; day >= 0; day -= 1) {
-    value *= 1 + (Math.random() * 0.02 - 0.008)
-    const cash_part = cash * (0.95 + Math.random() * 0.1)
-    const invested_part = Math.max(0, value - cash_part)
-    snaps.push({
-      total_value: Math.round(value * 100) / 100,
-      invested_value: Math.round(invested_part * 100) / 100,
+    value *= 1 + (Math.random() * 0.016 - 0.007)
+    walk.push(value)
+  }
+  const scale = (invested + cash) / walk[walk.length - 1]
+  return walk.map((step, i) => {
+    const day = 90 - i
+    const total = step * scale
+    const cash_part = day === 0 ? cash : cash * (0.95 + Math.random() * 0.1)
+    return {
+      total_value: Math.round(total * 100) / 100,
+      invested_value: Math.round(Math.max(0, total - cash_part) * 100) / 100,
       cash_balance: Math.round(cash_part * 100) / 100,
       recorded_at: daysAgoIso(day),
-    })
-  }
-  return snaps
+    }
+  })
 }
 
 function createState() {
