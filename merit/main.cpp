@@ -9,6 +9,14 @@
 #include <iomanip>
 #include <cctype>
 #include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+
+#ifdef _WIN32
+    #include <io.h>       // _isatty
+#else
+    #include <unistd.h>   // isatty
+#endif
 
 #include "GradeManager.hpp"
 #include "Course.hpp"
@@ -147,11 +155,17 @@ void pauseForUser() {
 
 /**
  * @brief Clear the screen (cross-platform attempt)
+ *
+ * Skipped when output goes to a file or a pipe instead of a terminal. A scripted
+ * run (such as `make test`) then gets plain text, not terminal control codes or
+ * "TERM environment variable not set" errors.
  */
 void clearScreen() {
     #ifdef _WIN32
+        if (!_isatty(_fileno(stdout))) return;
         system("cls");
     #else
+        if (!isatty(STDOUT_FILENO)) return;
         system("clear");
     #endif
 }
