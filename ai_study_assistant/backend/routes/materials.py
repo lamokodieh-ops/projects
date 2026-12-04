@@ -111,7 +111,7 @@ def api_create_material():
         char_count=len(text),
         chunk_count=len(chunks),
     )
-    MaterialStore(material["id"]).save(chunks, vectors)
+    MaterialStore(material["id"]).save(chunks, vectors, model=llm.embed_model)
 
     # update chunk_count already set; return with llm status
     return jsonify({"material": material, **llm.status()}), 201

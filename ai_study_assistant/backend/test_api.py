@@ -253,6 +253,49 @@ class StreamErrorTests(ApiTestCase):
         self.assertIn("Incorrect API key", "\n".join(logs.output))
 
 
+class EmbeddingModelChangeTests(ApiTestCase):
+    def test_reading_still_works_after_the_embedding_model_changes(self):
+        material_id = self.add_material()["id"]  # indexed with the 384-dim mock vectors
+
+        def wide_vectors(texts):  # stands in for a 1536-dim model such as OpenAI's
+            return [[1.0] + [0.0] * 1535 for _ in texts]
+
+        with mock.patch.object(llm, "embed_provider", "openai"), mock.patch.object(
+            llm, "embed", side_effect=wide_vectors
+        ):
+            generate = self.client.post("/api/generate", headers=HEADERS, json={"material_id": material_id})
+            body = generate.get_data(as_text=True)
+            quiz = self.client.post("/api/quiz/start", headers=HEADERS, json={"material_id": material_id})
+            current_model = llm.embed_model
+        self.assertEqual(generate.status_code, 200)
+        names = [name for name, _ in sse_events(body)]
+        self.assertIn("sources", names)
+        self.assertEqual(names[-1], "done")
+        self.assertEqual(quiz.status_code, 200)
+        rebuilt = store.MaterialStore(material_id)
+        self.assertEqual(rebuilt.indexed_model(), current_model)
+        self.assertEqual(store.np.load(rebuilt.vectors_path).shape[1], 1536)
+
+    def test_index_from_before_models_were_recorded_is_rebuilt_once(self):
+        material_id = self.add_material()["id"]
+        saved = store.MaterialStore(material_id)
+        saved.model_path.unlink()  # what an index made by an older version looks like
+        with mock.patch.object(llm, "embed", wraps=llm.embed) as embed:
+            first = self.client.post("/api/generate", headers=HEADERS, json={"material_id": material_id})
+            first.get_data()
+            second = self.client.post("/api/generate", headers=HEADERS, json={"material_id": material_id})
+            second.get_data()
+        self.assertEqual((first.status_code, second.status_code), (200, 200))
+        self.assertEqual(saved.indexed_model(), llm.embed_model)
+        self.assertEqual(embed.call_count, 3)  # rebuild once, then one query embedding per request
+
+    def test_index_is_not_rebuilt_when_the_model_is_unchanged(self):
+        material_id = self.add_material()["id"]
+        with mock.patch.object(llm, "embed", wraps=llm.embed) as embed:
+            self.client.post("/api/generate", headers=HEADERS, json={"material_id": material_id}).get_data()
+        self.assertEqual(embed.call_count, 1)  # only the query
+
+
 def tiny_pdf(text: str) -> bytes:
     """A one-page PDF that shows `text`, with a correct cross-reference table."""
     stream = f"BT /F1 18 Tf 72 700 Td ({text}) Tj ET".encode()

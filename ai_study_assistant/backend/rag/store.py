@@ -24,8 +24,9 @@ class MaterialStore:
         self.meta_path = self.dir / "chunks.json"
         self.vectors_path = self.dir / "vectors.npy"
         self.faiss_path = self.dir / "index.faiss"
+        self.model_path = self.dir / "model.txt"
 
-    def save(self, chunks: list[str], vectors: list[list[float]]) -> None:
+    def save(self, chunks: list[str], vectors: list[list[float]], model: str = "") -> None:
         self.dir.mkdir(parents=True, exist_ok=True)
         payload = [{"id": i, "text": chunk} for i, chunk in enumerate(chunks)]
         self.meta_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -40,6 +41,15 @@ class MaterialStore:
             index = faiss.IndexFlatIP(arr.shape[1])
             index.add(arr)
             faiss.write_index(index, str(self.faiss_path))
+
+        # Which embedding model made these vectors (rag.retrieve rebuilds when it changes)
+        self.model_path.write_text(model, encoding="utf-8")
+
+    def indexed_model(self) -> str:
+        """The embedding model that built this index, or "" if it was built before that was recorded."""
+        if not self.model_path.exists():
+            return ""
+        return self.model_path.read_text(encoding="utf-8").strip()
 
     def load_chunks(self) -> list[dict]:
         if not self.meta_path.exists():
