@@ -1,6 +1,7 @@
-"""Check the JSON that clients send before it reaches the database.
+"""Check the JSON that clients send before it reaches the database, and format the
+times we send back.
 
-Each helper returns a clean value or raises ValueError with a short message that is
+Each check returns a clean value or raises ValueError with a short message that is
 safe to show the user. app.py turns that into a 400 response. Standard library only,
 so the tests run without Flask installed.
 """
@@ -94,3 +95,17 @@ def timestamp(value):
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
+
+
+def isoformat_utc(value):
+    """ISO 8601 text with an explicit UTC offset, or None.
+
+    The database keeps times in UTC, and SQLite hands them back without a zone.
+    Browsers read a time without a zone as local time, which moved every date by the
+    reader's offset, so a US evening showed up as the next day.
+    """
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat()

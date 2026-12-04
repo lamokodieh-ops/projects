@@ -1,9 +1,10 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from validation import (
     MAX_AMOUNT,
     is_email,
+    isoformat_utc,
     json_object,
     number,
     password_text,
@@ -127,6 +128,24 @@ class TimestampTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaisesRegex(ValueError, "Invalid date format"):
                     timestamp(value)
+
+
+class IsoformatUtcTests(unittest.TestCase):
+    def test_marks_database_times_as_utc(self):
+        # SQLite returns times without a zone. Sent as "2026-12-04T01:30:00", a browser in
+        # New York reads 1:30 AM on Dec 4 local time, although it was 8:30 PM on Dec 3 there.
+        self.assertEqual(isoformat_utc(datetime(2026, 12, 4, 1, 30)), "2026-12-04T01:30:00+00:00")
+
+    def test_converts_other_zones_to_utc(self):
+        eastern = timezone(timedelta(hours=-5))
+        self.assertEqual(isoformat_utc(datetime(2026, 12, 3, 20, 30, tzinfo=eastern)), "2026-12-04T01:30:00+00:00")
+
+    def test_round_trips_with_timestamp(self):
+        value = timestamp("2026-03-01T09:30:00Z")
+        self.assertEqual(timestamp(isoformat_utc(value)), value)
+
+    def test_missing_time_stays_missing(self):
+        self.assertIsNone(isoformat_utc(None))
 
 
 if __name__ == "__main__":
