@@ -225,13 +225,17 @@ export const demoApi = {
     await delay(120);
     let text = (input.text || "").trim();
     let filename: string | null = null;
-    let source_type = "text";
+    const source_type = "text";
     if (input.file) {
       filename = input.file.name;
-      source_type = input.file.name.toLowerCase().endsWith(".pdf") ? "pdf" : "text";
-      text = text || (await input.file.text().catch(() => SAMPLE_TEXT));
-      if (!text || text.includes("%PDF")) text = SAMPLE_TEXT;
+      // There is no PDF reader in the browser demo. Say so, instead of showing sample notes under the PDF's name.
+      const noPdfs = "The browser demo reads text files and pasted notes. PDFs need the full app.";
+      if (filename.toLowerCase().endsWith(".pdf")) throw new Error(noPdfs);
+      text = text || (await input.file.text()).trim();
+      if (text.startsWith("%PDF")) throw new Error(noPdfs);
+      if (!text) throw new Error("That file has no text in it. Pick another or paste your notes.");
     }
+    // Submitting nothing at all opens a sample reading, so the demo works in one click
     if (!text) text = SAMPLE_TEXT;
     const id = store.nextId++;
     if (id > 20) {
