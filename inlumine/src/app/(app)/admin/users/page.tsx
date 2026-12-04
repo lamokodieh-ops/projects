@@ -7,11 +7,18 @@ import type { Role } from "@prisma/client";
 import { UserActions } from "@/components/user-actions";
 
 export default async function AdminUsersPage() {
-  await requirePageRole(["SUPER_ADMIN"], "/admin");
+  const admin = await requirePageRole(["SUPER_ADMIN"], "/admin");
 
   const users = await prisma.user.findMany({
     orderBy: { createdAt: "desc" },
-    include: { alumniProfile: true, studentProfile: true },
+    select: {
+      id: true,
+      fullName: true,
+      email: true,
+      role: true,
+      status: true,
+      alumniProfile: { select: { graduationYear: true, department: true, isVerified: true } },
+    },
   });
 
   return (
@@ -36,7 +43,11 @@ export default async function AdminUsersPage() {
                   </p>
                 )}
               </div>
-              <UserActions userId={u.id} role={u.role} status={u.status} isVerified={u.alumniProfile?.isVerified} />
+              {u.id === admin.id ? (
+                <p className="text-[0.9375rem] text-muted">Your account</p>
+              ) : (
+                <UserActions userId={u.id} role={u.role} status={u.status} isVerified={u.alumniProfile?.isVerified} />
+              )}
             </div>
           </Card>
         ))}

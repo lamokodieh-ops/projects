@@ -22,35 +22,50 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: "Invalid input." }, { status: 400 });
   }
 
-  if (body.status) {
-    await prisma.user.update({
-      where: { id },
-      data: { status: body.status },
-    });
-    await createNotification(
-      id,
-      "ACCOUNT_STATUS",
-      `Your account status changed to ${body.status.toLowerCase()}.`,
-      "/profile"
-    );
-    await createAuditLog(user.id, `USER_STATUS_${body.status}`, "User", id);
+  // An admin who suspends or demotes their own account locks themselves out at once
+  if (id === user.id && (body.status || body.role)) {
+    return NextResponse.json({ error: "You can't change the status or role of your own account." }, { status: 403 });
   }
 
-  if (body.verifyAlumni) {
-    await prisma.alumniProfile.updateMany({
-      where: { userId: id },
-      data: { isVerified: true },
-    });
-    await createAuditLog(user.id, "VERIFY_ALUMNI", "User", id);
-  }
+  try {
+    const target = await prisma.user.findUnique({ where: { id }, select: { id: true } });
+    if (!target) {
+      return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
 
-  if (body.role) {
-    await prisma.user.update({
-      where: { id },
-      data: { role: body.role },
-    });
-    await createAuditLog(user.id, `ROLE_CHANGE_${body.role}`, "User", id);
-  }
+    if (body.status) {
+      await prisma.user.update({
+        where: { id },
+        data: { status: body.status },
+      });
+      await createNotification(
+        id,
+        "ACCOUNT_STATUS",
+        `Your account status changed to ${body.status.toLowerCase()}.`,
+        "/profile"
+      );
+      await createAuditLog(user.id, `USER_STATUS_${body.status}`, "User", id);
+    }
 
-  return NextResponse.json({ ok: true });
+    if (body.verifyAlumni) {
+      await prisma.alumniProfile.updateMany({
+        where: { userId: id },
+        data: { isVerified: true },
+      });
+      await createAuditLog(user.id, "VERIFY_ALUMNI", "User", id);
+    }
+
+    if (body.role) {
+      await prisma.user.update({
+        where: { id },
+        data: { role: body.role },
+      });
+      await createAuditLog(user.id, `ROLE_CHANGE_${body.role}`, "User", id);
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: "Could not update the user." }, { status: 500 });
+  }
 }
