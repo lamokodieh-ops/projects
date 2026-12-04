@@ -972,16 +972,20 @@ def scrape_huds():
 
     fetched = {}          # (location, date) -> list of (meal_type, category, item_name)
     unreachable = False
+    failed_days = 0       # days where HUDS answered with an error page (403, 500, ...)
     for day_offset in range(7):
         menu_date = today + timedelta(days=day_offset)
         for loc in HUDS_LOCATIONS:
             try:
                 lines = fetch_huds_day(http, loc['locationNum'], menu_date)
-            except (requests.ConnectionError, requests.Timeout):
+            except (requests.ConnectionError, requests.Timeout) as error:
                 # The site is down or blocked. Stop instead of waiting on every day.
+                app.logger.warning('HUDS menu unreachable (%s, %s): %s', loc['name'], menu_date, error)
                 unreachable = True
                 break
-            except requests.RequestException:
+            except requests.RequestException as error:
+                app.logger.warning('HUDS menu fetch failed (%s, %s): %s', loc['name'], menu_date, error)
+                failed_days += 1
                 continue
             items = parse_menu_lines(lines)
             if items:
@@ -1012,6 +1016,8 @@ def scrape_huds():
         flash(f'Saved {added} items from HUDS for the next {days} day{"s" if days != 1 else ""}.', 'success')
     elif unreachable:
         flash("Couldn't reach the HUDS menu site. Your saved menu is still here.", 'warning')
+    elif failed_days:
+        flash("The HUDS menu site sent back an error. Your saved menu is still here.", 'warning')
     else:
         flash("HUDS didn't list any items for this week yet. Your saved menu is still here.", 'warning')
 
