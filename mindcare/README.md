@@ -176,6 +176,7 @@ This is a **static SPA** after `npm run build`. Any static host works.
 | `npm run build` | Production bundle → `dist/` (gallery base path) |
 | `npm run preview` | Preview the production build |
 | `npm run build:gallery` | Build and copy into `docs/mindcare` for GitHub Pages |
+| `npm test` | Unit tests, with Node's built-in test runner (nothing extra to install) |
 
 ---
 
