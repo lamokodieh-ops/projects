@@ -179,12 +179,24 @@ class MenuTests(FeedMeTestCase):
 
     def test_failed_fetch_keeps_the_saved_menu(self):
         self.save_menu_row()
-        with mock.patch.object(feedme, "fetch_huds_day", side_effect=requests.ConnectionError("offline")) as fetch:
+        with mock.patch.object(feedme, "fetch_huds_day", side_effect=requests.ConnectionError("offline")) as fetch, \
+                self.assertLogs(feedme.app.logger, level="WARNING"):
             response = self.client.post("/scrape_huds", data={"csrf_token": self.token()}, follow_redirects=True)
         self.assertEqual(fetch.call_count, 1)   # gives up after the first unreachable day
         self.assertIn("Your saved menu is still here", response.get_data(as_text=True))
         page = self.client.get("/huds_menu?meal_type=dinner").get_data(as_text=True)
         self.assertIn("Butter Chicken", page)
+
+    def test_an_error_from_huds_is_reported_and_logged(self):
+        # A 403 or 503 used to read as "HUDS didn't list any items", and nothing reached the server log
+        self.save_menu_row()
+        with mock.patch.object(feedme, "fetch_huds_day", side_effect=requests.HTTPError("503 Server Error")), \
+                self.assertLogs(feedme.app.logger, level="WARNING") as logs:
+            response = self.client.post("/scrape_huds", data={"csrf_token": self.token()}, follow_redirects=True)
+        page = response.get_data(as_text=True)
+        self.assertIn("The HUDS menu site sent back an error", page)
+        self.assertNotIn("didn&#39;t list any items", page)
+        self.assertTrue(any("503 Server Error" in line for line in logs.output))
 
     def test_successful_fetch_replaces_only_the_days_it_got(self):
         self.save_menu_row("Old dish")
