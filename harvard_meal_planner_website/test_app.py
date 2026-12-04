@@ -105,6 +105,12 @@ class SecurityHeaderTests(FeedMeTestCase):
         self.assertEqual(response.headers.get("X-Frame-Options"), "DENY")
         self.assertEqual(response.headers.get("X-Content-Type-Options"), "nosniff")
 
+    def test_oversized_requests_are_refused(self):
+        # get_json() reads the whole body into memory, so a huge post could exhaust a small server
+        body = {"items": ["x" * 1000] * 2000, "meal_type": "lunch"}
+        response = self.client.post("/add_multiple_meals", json=body, headers={"X-CSRF-Token": self.token()})
+        self.assertEqual(response.status_code, 413)
+
     def test_pages_have_no_inline_scripts_for_the_policy_to_block(self):
         for path in ("/", "/dashboard", "/huds_menu", "/statistics"):
             page = self.client.get(path).get_data(as_text=True)
