@@ -179,7 +179,7 @@ void clearScreen() {
  */
 void displayHeader() {
     std::cout << "\n";
-    std::cout << APP_NAME << " — Course & GPA Tracker  v" << APP_VERSION << "\n";
+    std::cout << APP_NAME << ": Course & GPA Tracker  v" << APP_VERSION << "\n";
     std::cout << "Track courses, assignments, and credit-weighted GPA.\n";
     std::cout << "----------------------------------------------------\n";
 }
@@ -233,7 +233,7 @@ void addCourse(GradeManager& manager) {
     
     // Check for duplicate
     if (manager.courseExists(courseName)) {
-        std::cout << "\n  Error: A course with this name already exists!\n";
+        std::cout << "\n  Error: A course with this name already exists.\n";
         pauseForUser();
         return;
     }
@@ -243,7 +243,7 @@ void addCourse(GradeManager& manager) {
     
     // Add the course
     if (manager.addCourse(courseName, credits)) {
-        std::cout << "\n  ✓ Course '" << courseName << "' added successfully!\n";
+        std::cout << "\n  ✓ Course '" << courseName << "' added successfully.\n";
     } else {
         std::cout << "\n  Error: Failed to add course.\n";
     }
@@ -286,7 +286,7 @@ void deleteCourse(GradeManager& manager) {
         
         if (getConfirmation("  Are you sure?")) {
             if (manager.deleteCourse(selection - 1)) {
-                std::cout << "\n  ✓ Course deleted successfully!\n";
+                std::cout << "\n  ✓ Course deleted successfully.\n";
             } else {
                 std::cout << "\n  Error: Failed to delete course.\n";
             }
@@ -354,7 +354,7 @@ void addGrade(Course& course) {
     
     double percentage = (scoreEarned / scorePossible) * 100.0;
     std::cout << std::fixed << std::setprecision(2);
-    std::cout << "\n  ✓ Grade added successfully!\n";
+    std::cout << "\n  ✓ Grade added successfully.\n";
     std::cout << "    " << assignmentName << ": " << scoreEarned << "/" << scorePossible 
               << " (" << percentage << "%)\n";
     
@@ -421,7 +421,7 @@ void editGrade(Course& course) {
     Grade newGrade(newName, newEarned, newPossible, newWeight);
     
     if (course.editGrade(index, newGrade)) {
-        std::cout << "\n  ✓ Grade updated successfully!\n";
+        std::cout << "\n  ✓ Grade updated successfully.\n";
     } else {
         std::cout << "\n  Error: Failed to update grade.\n";
     }
@@ -463,7 +463,7 @@ void deleteGrade(Course& course) {
     
     if (getConfirmation("  Are you sure?")) {
         if (course.removeGrade(index)) {
-            std::cout << "\n  ✓ Grade deleted successfully!\n";
+            std::cout << "\n  ✓ Grade deleted successfully.\n";
         } else {
             std::cout << "\n  Error: Failed to delete grade.\n";
         }
@@ -495,7 +495,7 @@ void editCourseDetails(Course& course, GradeManager& manager) {
         if (newName.find('|') != std::string::npos) {
             std::cout << "  Error: Names cannot contain '|'.\n";
         } else if (manager.courseExists(newName)) {
-            std::cout << "  Error: A course with this name already exists!\n";
+            std::cout << "  Error: A course with this name already exists.\n";
         } else if (!course.setCourseName(newName)) {
             std::cout << "  Error: Invalid course name.\n";
         } else {
@@ -592,7 +592,7 @@ void handleMainMenu(GradeManager& manager) {
         
         // Show unsaved changes indicator
         if (manager.hasUnsavedChanges()) {
-            std::cout << "  [!] You have unsaved changes\n";
+            std::cout << "  You have unsaved changes.\n";
         }
         
         displayMainMenu();
@@ -634,7 +634,7 @@ void handleMainMenu(GradeManager& manager) {
             case 7:  // Save Data
                 if (manager.saveData()) {
                     manager.markSaved();
-                    std::cout << "\n  ✓ Data saved successfully!\n";
+                    std::cout << "\n  ✓ Data saved successfully.\n";
                 } else {
                     std::cout << "\n  Error: Failed to save data.\n";
                 }
@@ -648,7 +648,7 @@ void handleMainMenu(GradeManager& manager) {
                     filename += ".csv";
                 }
                 if (manager.exportToCSV(filename)) {
-                    std::cout << "\n  ✓ Data exported to " << filename << " successfully!\n";
+                    std::cout << "\n  ✓ Data exported to " << filename << " successfully.\n";
                 } else {
                     std::cout << "\n  Error: Failed to export data.\n";
                 }
@@ -658,18 +658,18 @@ void handleMainMenu(GradeManager& manager) {
                 
             case 0:  // Exit
                 if (manager.hasUnsavedChanges()) {
-                    std::cout << "\n  You have unsaved changes!\n";
+                    std::cout << "\n  You have unsaved changes.\n";
                     if (getConfirmation("  Do you want to save before exiting?")) {
                         if (manager.saveData()) {
                             manager.markSaved();
-                            std::cout << "  ✓ Data saved successfully!\n";
+                            std::cout << "  ✓ Data saved successfully.\n";
                         }
                     }
                 }
                 
                 if (getConfirmation("  Are you sure you want to exit?")) {
                     running = false;
-                    std::cout << "\n  Thanks for using Merit. Goodbye!\n\n";
+                    std::cout << "\n  Thanks for using Merit. Goodbye.\n\n";
                 }
                 break;
                 
@@ -693,7 +693,7 @@ int main() {
     if (manager.getCourseCount() > 0) {
         std::cout << "\n  Loaded " << manager.getCourseCount() << " course(s) from save file.\n";
     } else {
-        std::cout << "\n  Welcome! No existing data found — add a course to begin.\n";
+        std::cout << "\n  Welcome. No saved data yet. Add a course to begin.\n";
     }
 
     pauseForUser();

@@ -437,7 +437,7 @@ void GradeManager::displayAllCourses() const {
     std::cout << "------------\n\n";
     
     if (courses.empty()) {
-        std::cout << "No courses added yet. Add a course to get started!\n";
+        std::cout << "No courses added yet. Add a course to get started.\n";
         return;
     }
     
