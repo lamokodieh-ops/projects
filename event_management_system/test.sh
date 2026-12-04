@@ -145,5 +145,22 @@ near edit "Events in category 'family':" 'Event date: 2026-12-21'
 exited edit 0
 size edit events.bin 76
 
+# ---------------------------------------------------------------------------
+# Messages
+# ---------------------------------------------------------------------------
+
+account messages
+run messages "${LOGIN}9\n0\n"
+saw messages 'Kairos: Personal Event Tracker'
+# No em dash: the Windows console and some other terminals show it as junk characters
+not_saw messages "$(printf '\342\200\224')"
+saw messages 'Invalid command.'
+# "Exiting....." ends its line, so the shell prompt starts on a new one
+if [ "$(tail -c 1 "$WORK/setup/out.txt" | od -An -c | tr -d ' ')" = '\n' ]; then
+    pass
+else
+    fail "setup: the output does not end with a new line"
+fi
+
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

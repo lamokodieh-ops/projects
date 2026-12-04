@@ -387,7 +387,7 @@ void free_events(event* head){
 int main(){
     event* events = NULL;
     if(authenticate()== 0){
-        printf("Exiting.....");
+        printf("\nExiting.....\n");
         return 0;
     }
 
@@ -395,7 +395,7 @@ int main(){
 
     int choice;
     do{
-        printf("\n\nKairos — Personal Event Tracker\n1. Add event\n2. Edit event\n3. Delete event\n4. Display events by category\n5. Display events by date\n6. Display recent and upcoming events\n0. Save and Exit\n");
+        printf("\n\nKairos: Personal Event Tracker\n1. Add event\n2. Edit event\n3. Delete event\n4. Display events by category\n5. Display events by date\n6. Display recent and upcoming events\n0. Save and Exit\n");
         printf("Enter command: ");
         if(scanf("%d", &choice) != 1){
             clear_input_buffer();
@@ -432,7 +432,7 @@ int main(){
             free_events(events);
             break;
         default:
-            printf("\nInvalid command\n.");
+            printf("\nInvalid command.\n");
             }
     }while (choice != 0);
 
