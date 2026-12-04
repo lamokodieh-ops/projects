@@ -16,6 +16,17 @@
     <meta property="og:image:height" content="800" />
     <meta property="og:image:alt" content="The MindCare demo's home page" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // The gallery's 404 page sends people who open a page of this app directly
+      // back here, with that page in ?p=. Put it back in the address before the app starts.
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var page = params.get('p');
+        if (!page || page.charAt(0) !== '/') return;
+        var query = params.get('q');
+        history.replaceState(null, '', location.pathname.replace(/\/$/, '') + page + (query ? '?' + query : '') + location.hash);
+      })();
+    </script>
     <script type="module" crossorigin src="/projects/mindcare/assets/index-CQLIjj1c.js"></script>
     <link rel="stylesheet" crossorigin href="/projects/mindcare/assets/index-jUdXVRLD.css">
   </head>

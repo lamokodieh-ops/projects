@@ -181,7 +181,7 @@ From this folder (inside the `projects` monorepo):
 npm run build:gallery
 ```
 
-That builds with `/projects/quirkly/` base path and `VITE_DEMO=true`, then copies output into `../docs/quirkly/` (including a `404.html` SPA fallback). Commit and push the `docs/quirkly` update so Pages picks it up.
+That builds with `/projects/quirkly/` base path and `VITE_DEMO=true`, then copies output into `../docs/quirkly/`. A refresh or a shared link on any page still opens the app: the gallery's `docs/404.html` sends it back to the app, and `index.html` puts the page back in the address. Commit and push the `docs/quirkly` update so Pages picks it up.
 
 ---
 

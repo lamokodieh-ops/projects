@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · Projects by Leonard Amo-Kodieh</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // GitHub Pages shows this page for any address under /projects/ that has no file.
+    // Fortis, MindCare and Quirkly are one-page apps, so most of their pages are not files.
+    // Send those visitors back to the app with the page in ?p=. The app's index.html puts it back.
+    (function () {
+      var apps = ['fortis', 'mindcare', 'quirkly'];
+      var match = location.pathname.match(/^\/projects\/([^\/]+)\/(.+)$/);
+      if (!match || apps.indexOf(match[1]) === -1) return;
+      var to = '/projects/' + match[1] + '/?p=' + encodeURIComponent('/' + match[2]);
+      if (location.search) to += '&q=' + encodeURIComponent(location.search.slice(1));
+      location.replace(to + location.hash);
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/projects/favicon.svg" />
+  <link rel="stylesheet" href="/projects/assets/fonts.css" />
+  <style>
+    :root {
+      --bg: #12110e;
+      --text: #f3eee4;
+      --muted: #b4aa9a;
+      --line: rgba(243, 238, 228, 0.1);
+      --gold: #d4b36a;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Source Sans 3", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 70% 50% at 90% -10%, rgba(201, 152, 58, 0.16), transparent 50%),
+        linear-gradient(180deg, #1b1813 0%, var(--bg) 38%, #0e0d0b 100%);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 6rem 1.4rem 5rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    p {
+      margin: 0.85rem 0 0;
+      max-width: 36rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.6rem;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    nav a.primary { background: var(--text); color: #14110c; }
+    nav a.primary:hover { background: #fffaf0; }
+    nav a.ghost { border: 1px solid var(--line); }
+    nav a.ghost:hover { border-color: var(--gold); }
+    nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>There's no page at this address. The link may be old, or the address may have a typo.</p>
+    <nav aria-label="Where to go next">
+      <a class="primary" href="/projects/">See all my projects</a>
+      <a class="ghost" href="https://lamokodieh-ops.github.io/">Go to my site</a>
+    </nav>
+  </main>
+</body>
+</html>

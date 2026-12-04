@@ -2,7 +2,7 @@
  * Copies the Vite production build into docs/quirkly for GitHub Pages.
  * Run via: npm run build:gallery
  */
-import { cpSync, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,8 +19,8 @@ rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 cpSync(dist, out, { recursive: true })
 
-// GitHub Pages SPA fallback: unknown routes serve the app shell
-copyFileSync(join(out, 'index.html'), join(out, '404.html'))
+// No 404.html here: GitHub Pages only uses the one at the root of docs/. That page sends
+// a refresh on /projects/quirkly/insights back to the app, and index.html reopens the page.
 
 console.log(`Published gallery demo → ${out}`)
 console.log('Live URL: https://lamokodieh-ops.github.io/projects/quirkly/')

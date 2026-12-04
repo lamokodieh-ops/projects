@@ -2,7 +2,7 @@
  * Copies the Fortis Vite demo build into docs/fortis for GitHub Pages.
  * Run via: npm run build:gallery (from frontend/)
  */
-import { cpSync, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -18,7 +18,9 @@ if (!existsSync(dist)) {
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 cpSync(dist, out, { recursive: true })
-copyFileSync(join(out, 'index.html'), join(out, '404.html'))
+
+// No 404.html here: GitHub Pages only uses the one at the root of docs/. That page sends
+// a refresh on /projects/fortis/investments back to the app, and index.html reopens the page.
 
 console.log(`Published gallery demo → ${out}`)
 console.log('Live URL: https://lamokodieh-ops.github.io/projects/fortis/')

@@ -9,6 +9,17 @@
       content="Quirkly is a habit tracker that adjusts to how you work. A short quiz shapes your plan, and your data stays in your browser. A portfolio project by Leonard Amo-Kodieh."
     />
     <title>Quirkly: habits that feel like you</title>
+    <script>
+      // The gallery's 404 page sends people who open a page of this app directly
+      // back here, with that page in ?p=. Put it back in the address before the app starts.
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var page = params.get('p');
+        if (!page || page.charAt(0) !== '/') return;
+        var query = params.get('q');
+        history.replaceState(null, '', location.pathname.replace(/\/$/, '') + page + (query ? '?' + query : '') + location.hash);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
