@@ -579,14 +579,16 @@ void editCourseDetails(Course& course, GradeManager& manager) {
     std::cout << "  Current name: " << course.getCourseName() << "\n";
     std::cout << "  Current credits: " << course.getCreditHours() << "\n\n";
     
-    // Edit name
-    std::cout << "  Enter new name (or Enter to keep current): ";
-    std::string newName = readLine();
+    // Edit name (a blank line keeps it, and '|' asks again)
+    const std::string newName = getNameOrKeep("  Enter new name (or Enter to keep current): ",
+                                              course.getCourseName());
 
-    if (!newName.empty() && newName != course.getCourseName()) {
-        if (newName.find('|') != std::string::npos) {
-            std::cout << "  Error: Names cannot contain '|'.\n";
-        } else if (manager.courseExists(newName)) {
+    if (newName != course.getCourseName()) {
+        // Names match without regard to capitals, so a change of capitals only
+        // ("intro to stats" to "Intro to Stats") finds this same course. That is
+        // fine. Only another course with the name blocks the change.
+        const int existing = manager.findCourseIndex(newName);
+        if (existing >= 0 && manager.selectCourse(static_cast<size_t>(existing)) != &course) {
             std::cout << "  Error: A course with this name already exists.\n";
         } else if (!course.setCourseName(newName)) {
             std::cout << "  Error: Invalid course name.\n";

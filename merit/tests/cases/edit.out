@@ -45,10 +45,34 @@ Main Menu
 8. Export to CSV
 0. Exit
   Enter your choice: 
+  === ADD NEW COURSE ===
+
+  Enter course name:   Enter credit hours (1-6): 
+  ✓ Course 'Physics' added successfully.
+
+  Press Enter to continue...
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
 Your Courses
 ------------
 
 1. Writing Seminar (4 credits, 0 grades)
+2. Physics (3 credits, 0 grades)
 
   Enter course number (0 to cancel): 
 Course: Writing Seminar
@@ -192,6 +216,88 @@ Course: Writing Seminar
 6. Edit Course Details
 0. Back to Main Menu
   Enter your choice: 
+Edit Course Details
+-------------------
+
+  Current name: Writing Seminar
+  Current credits: 4
+
+  Enter new name (or Enter to keep current):   ✓ Course name updated.
+  Do you want to change credit hours? (y/n): 
+  Press Enter to continue...
+Course: writing seminar
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Edit Course Details
+-------------------
+
+  Current name: writing seminar
+  Current credits: 4
+
+  Enter new name (or Enter to keep current):   Do you want to change credit hours? (y/n): 
+  Press Enter to continue...
+Course: writing seminar
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Edit Course Details
+-------------------
+
+  Current name: writing seminar
+  Current credits: 4
+
+  Enter new name (or Enter to keep current):   Names cannot contain '|'. Please try again.
+  Enter new name (or Enter to keep current):   Error: A course with this name already exists.
+  Do you want to change credit hours? (y/n):   Enter new credit hours (1-6):   ✓ Credit hours updated.
+
+  Press Enter to continue...
+Course: writing seminar
+-------
+1. View All Grades
+2. Add New Grade
+3. Edit Grade
+4. Delete Grade
+5. View Course Summary
+6. Edit Course Details
+0. Back to Main Menu
+  Enter your choice: 
+Merit: Course & GPA Tracker  v1.0.0
+Track courses, assignments, and credit-weighted GPA.
+----------------------------------------------------
+  You have unsaved changes.
+
+Main Menu
+---------
+1. View All Courses
+2. Add New Course
+3. Select Course (Manage Grades)
+4. Delete Course
+5. View GPA Summary
+6. View Detailed Report
+7. Save Data
+8. Export to CSV
+0. Exit
+  Enter your choice: 
+Your Courses
+------------
+
+1. writing seminar (5 credits, 1 grades) - Average: 90.00%, GPA: 3.70
+2. Physics (3 credits, 0 grades)
+
+  Press Enter to continue...
 Merit: Course & GPA Tracker  v1.0.0
 Track courses, assignments, and credit-weighted GPA.
 ----------------------------------------------------
