@@ -789,6 +789,12 @@ h2 {
   transition: width 0.3s ease;
 }
 
+/* Each quiz step's title is the page's h1, at the size of a card heading */
+.step-title {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  margin-top: 0;
+}
+
 .slider-row {
   display: flex;
   justify-content: space-between;

@@ -29,7 +29,7 @@ export function Login() {
   }
 
   return (
-    <div className="page page--narrow">
+    <main id="main-content" className="page page--narrow">
       <p className="display" style={{ fontSize: '1.35rem', marginBottom: '0.25rem' }}>
         {BRAND.name}
       </p>
@@ -84,6 +84,6 @@ export function Login() {
       <p className="muted" style={{ textAlign: 'center', marginTop: '2rem', fontSize: '0.85rem' }}>
         {BRAND.copyright}
       </p>
-    </div>
+    </main>
   );
 }
