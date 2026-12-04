@@ -136,6 +136,7 @@ export default function QuizPanel({
                 onChange={(e) => setAnswer(e.target.value)}
                 disabled={!!result || busy}
                 placeholder="Type your answer…"
+                maxLength={2000}
               />
             </div>
 

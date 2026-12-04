@@ -25,6 +25,9 @@ DEV_SECRET_DEFAULT = "dev-study-assistant-secret"
 DEV_API_KEY_DEFAULT = "dev-cortex-local-key"
 DEFAULT_CORS_ORIGINS = "http://127.0.0.1:3002,http://localhost:3002"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+# Both go into a prompt (and the question into an embedding call) on every request
+MAX_QUESTION_CHARS = 1000
+MAX_ANSWER_CHARS = 2000
 CHUNK_SIZE = 900
 CHUNK_OVERLAP = 150
 TOP_K = 4
