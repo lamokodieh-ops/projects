@@ -814,6 +814,11 @@ h2 {
   margin: 0.35rem 0 0;
 }
 
+/* Stays in the page as a live region, but takes no space while empty */
+.toast-inline:empty {
+  margin: 0;
+}
+
 .week-chart__value {
   position: absolute;
   left: 0;

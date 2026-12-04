@@ -129,7 +129,7 @@ export function InsightsPage() {
                       </p>
                     </div>
                     <Link to={`/dashboard/habit/${h.id}/edit`} className="btn btn--ghost" style={{ fontSize: '0.8rem' }}>
-                      Edit
+                      Edit<span className="sr-only"> {h.title}</span>
                     </Link>
                   </div>
                 </li>

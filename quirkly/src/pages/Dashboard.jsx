@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
@@ -24,7 +24,13 @@ function isDueToday(habit, today) {
 export function Dashboard() {
   const { profile, habits, toggleCompleteToday, rescheduleHabit } = useQuirkly();
   const [q, setQ] = useState('');
-  const [rescheduleMsg, setRescheduleMsg] = useState('');
+  // Confirms what the focus card just did. The card swaps to the next habit, so say which one changed.
+  const [statusMsg, setStatusMsg] = useState('');
+  useEffect(() => {
+    if (!statusMsg) return;
+    const id = window.setTimeout(() => setStatusMsg(''), 3200);
+    return () => window.clearTimeout(id);
+  }, [statusMsg]);
 
   const today = toISODate();
   const active = useMemo(() => habits.filter((h) => isDueToday(h, today)), [habits, today]);
@@ -69,8 +75,13 @@ export function Dashboard() {
 
   function onReschedule(habit) {
     rescheduleHabit(habit.id);
-    setRescheduleMsg(`“${habit.title}” moved to tomorrow.`);
-    window.setTimeout(() => setRescheduleMsg(''), 3200);
+    setStatusMsg(`“${habit.title}” moved to tomorrow.`);
+  }
+
+  function onCompleteFocus(habit) {
+    const wasDone = habit.completedDates?.includes(today);
+    toggleCompleteToday(habit.id);
+    setStatusMsg(wasDone ? `“${habit.title}” is marked not done.` : `“${habit.title}” is done for today.`);
   }
 
   return (
@@ -116,8 +127,9 @@ export function Dashboard() {
                   )}
                 </p>
                 <div className="row" style={{ marginTop: '0.75rem' }}>
-                  <Button type="button" onClick={() => toggleCompleteToday(focusHabit.id)}>
+                  <Button type="button" onClick={() => onCompleteFocus(focusHabit)}>
                     {focusHabit.completedDates?.includes(today) ? 'Completed' : 'Complete'}
+                    <span className="sr-only"> {focusHabit.title}</span>
                   </Button>
                   <Button
                     type="button"
@@ -125,10 +137,9 @@ export function Dashboard() {
                     onClick={() => onReschedule(focusHabit)}
                     disabled={focusHabit.completedDates?.includes(today)}
                   >
-                    Reschedule
+                    Reschedule<span className="sr-only"> {focusHabit.title}</span>
                   </Button>
                 </div>
-                {rescheduleMsg ? <p className="toast-inline">{rescheduleMsg}</p> : null}
               </>
             ) : (
               <div className="stack" style={{ marginTop: '0.75rem' }}>
@@ -140,6 +151,9 @@ export function Dashboard() {
                 </Link>
               </div>
             )}
+            <p className="toast-inline" role="status">
+              {statusMsg}
+            </p>
             <div className="row row-between" style={{ marginTop: '1rem' }}>
               <span className="muted">Best streak: {best} day{best === 1 ? '' : 's'}</span>
               <span className="muted">{rate}% done today</span>
@@ -259,10 +273,11 @@ function HabitRow({ habit, today, onToggle }) {
             className="btn btn--ghost"
             style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem' }}
           >
-            Edit
+            Edit<span className="sr-only"> {habit.title}</span>
           </Link>
           <Button type="button" variant={done ? 'secondary' : 'primary'} onClick={onToggle}>
             {done ? 'Undo' : 'Complete'}
+            <span className="sr-only"> {habit.title}</span>
           </Button>
         </div>
       </div>
