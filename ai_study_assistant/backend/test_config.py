@@ -1,7 +1,11 @@
+import contextlib
 import os
+import tempfile
 import unittest
+from pathlib import Path
 
 from config import (
+    BASE_DIR,
     DEFAULT_CORS_ORIGINS,
     DEV_API_KEY_DEFAULT,
     DEV_SECRET_DEFAULT,
@@ -10,9 +14,26 @@ from config import (
     cors_origins,
     is_production_env,
     is_public_api_path,
+    resolve_data_dir,
     resolve_secret,
     upload_too_large,
 )
+
+
+class DataDirTests(unittest.TestCase):
+    def test_default_is_the_backend_data_folder(self):
+        self.assertEqual(resolve_data_dir({}), (BASE_DIR / "data").resolve())
+        self.assertEqual(resolve_data_dir({"DATA_DIR": "  "}), (BASE_DIR / "data").resolve())
+
+    def test_relative_path_counts_from_the_backend_folder_not_the_shell(self):
+        # .env.example sets DATA_DIR=./data. Started from another folder, that used to
+        # put the notes database outside the git-ignored backend/data.
+        with tempfile.TemporaryDirectory() as elsewhere, contextlib.chdir(elsewhere):
+            self.assertEqual(resolve_data_dir({"DATA_DIR": "./data"}), (BASE_DIR / "data").resolve())
+
+    def test_absolute_path_is_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(resolve_data_dir({"DATA_DIR": folder}), Path(folder).resolve())
 
 
 class ProductionEnvTests(unittest.TestCase):
