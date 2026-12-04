@@ -75,7 +75,20 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id;
         token.role = user.role;
         token.status = user.status;
+        return token;
       }
+      // The token is signed once, at sign-in. Read the role and status again on every request,
+      // so a suspension or a role change takes effect at once instead of when the token expires.
+      const account = await prisma.user.findUnique({
+        where: { id: token.id },
+        select: { role: true, status: true },
+      });
+      if (!account || account.status === "SUSPENDED") {
+        // Throwing ends the session. NextAuth clears the cookie and getServerSession returns null.
+        throw new Error("This account is suspended or no longer exists.");
+      }
+      token.role = account.role;
+      token.status = account.status;
       return token;
     },
     async session({ session, token }) {
