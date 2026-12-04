@@ -122,6 +122,7 @@ export async function streamGenerate(
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let finished = false;
 
   while (true) {
     const { value, done } = await reader.read();
@@ -142,8 +143,12 @@ export async function streamGenerate(
       if (event === "meta") handlers.onMeta?.(payload);
       if (event === "sources") handlers.onSources?.(payload.sources || []);
       if (event === "token") handlers.onToken?.(payload.text || "");
+      if (event === "done" || event === "error") finished = true;
       if (event === "done") handlers.onDone?.(payload);
       if (event === "error") handlers.onError?.(payload.error || "Stream error");
     }
   }
+
+  // A dropped connection ends the stream with neither event. Don't let a cut-off answer pass as complete.
+  if (!finished) handlers.onError?.("The answer stopped before it finished. Try again.");
 }
