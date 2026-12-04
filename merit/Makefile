@@ -18,4 +18,4 @@ test: $(TARGET)
 	sh tests/run.sh
 
 clean:
-	rm -f $(TARGET) $(TARGET).exe *.o *.obj merit_data.txt *.csv
+	rm -f $(TARGET) $(TARGET).exe *.o *.obj merit_data.txt merit_data.txt.tmp *.csv

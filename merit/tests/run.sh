@@ -7,6 +7,8 @@
 # its input cut after each line, and wherever input ends Merit must say so
 # once and exit with status 0. Optional files for a case:
 #   NAME.data   a save file, copied to merit_data.txt before the run
+#   NAME.setup  shell commands run in the case's folder before the run
+#   NAME.err    what Merit must print to stderr (instead of nothing)
 #   NAME.saved  what merit_data.txt must hold after the run
 #   NAME.csv    what export.csv must hold after the run
 #
@@ -36,6 +38,15 @@ run_session() {
         | head -n $MAX_LINES > "$2/stdout.txt"
 }
 
+# prepare NAME DIR: fill a fresh case folder with the save file and setup
+prepare() {
+    rm -rf "$2"
+    mkdir -p "$2"
+    [ -f "$HERE/cases/$1.data" ] && cp "$HERE/cases/$1.data" "$2/merit_data.txt"
+    [ -f "$HERE/cases/$1.setup" ] && (cd "$2" && sh "$HERE/cases/$1.setup")
+    return 0
+}
+
 # same EXPECTED ACTUAL LABEL: say what differs if the two files do not match
 same() {
     if diff -u "$1" "$2" > "$WORK/diff.txt" 2>&1; then
@@ -49,14 +60,16 @@ same() {
 for input in "$HERE"/cases/*.in; do
     name=$(basename "$input" .in)
     dir=$WORK/$name
-    mkdir -p "$dir"
-    [ -f "$HERE/cases/$name.data" ] && cp "$HERE/cases/$name.data" "$dir/merit_data.txt"
+    prepare "$name" "$dir"
     run_session "$input" "$dir"
 
     ok=1
     sed 's/backup\.[0-9][0-9]*/backup.TIME/g' "$dir/stdout.txt" > "$dir/screen.txt"
     same "$HERE/cases/$name.out" "$dir/screen.txt" "$name: screen" || ok=0
-    if [ -s "$dir/stderr.txt" ]; then
+    if [ -f "$HERE/cases/$name.err" ]; then
+        sed 's/backup\.[0-9][0-9]*/backup.TIME/g' "$dir/stderr.txt" > "$dir/errors.txt"
+        same "$HERE/cases/$name.err" "$dir/errors.txt" "$name: stderr" || ok=0
+    elif [ -s "$dir/stderr.txt" ]; then
         echo "FAIL $name: printed to stderr"
         head -n 20 "$dir/stderr.txt"
         ok=0
@@ -78,12 +91,12 @@ for input in "$HERE"/cases/*.in; do
     cut=0
     while [ $cut -lt $total ]; do
         head -n $cut "$input" > "$WORK/cut.in"
-        rm -rf "$dir/cut"
-        mkdir -p "$dir/cut"
-        [ -f "$HERE/cases/$name.data" ] && cp "$HERE/cases/$name.data" "$dir/cut/merit_data.txt"
+        prepare "$name" "$dir/cut"
         run_session "$WORK/cut.in" "$dir/cut"
         ended=$(grep -c "Input ended, so Merit is closing." "$dir/cut/stdout.txt")
-        if [ "$(cat "$dir/cut/status.txt")" != 0 ] || [ -s "$dir/cut/stderr.txt" ] || [ "$ended" != 1 ]; then
+        quiet=1
+        [ ! -f "$HERE/cases/$name.err" ] && [ -s "$dir/cut/stderr.txt" ] && quiet=0
+        if [ "$(cat "$dir/cut/status.txt")" != 0 ] || [ $quiet = 0 ] || [ "$ended" != 1 ]; then
             echo "FAIL $name: input ending after line $cut"
             tail -n 4 "$dir/cut/stdout.txt"
             ok=0
