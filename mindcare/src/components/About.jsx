@@ -31,9 +31,9 @@ const About = () => {
       <div className="container mx-auto px-5 sm:px-6 lg:px-8">
         {/* Mission Statement */}
         <div className="max-w-4xl mx-auto text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-light text-gray-900 mb-6 tracking-tight">
             About Us
-          </h2>
+          </h1>
           <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-8"></div>
           <p className="text-xl text-gray-600 mb-12 leading-relaxed font-light max-w-3xl mx-auto">
             Our mission is to provide compassionate, inclusive, and effective therapeutic care that empowers individuals and families to heal, grow, and thrive.
@@ -42,7 +42,7 @@ const About = () => {
 
         {/* Values */}
         <div className="max-w-4xl mx-auto mb-24">
-          <h3 className="text-2xl font-light text-gray-900 mb-8 text-center tracking-tight">Our Values</h3>
+          <h2 className="text-2xl font-light text-gray-900 mb-8 text-center tracking-tight">Our Values</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {values.map((value, index) => (
               <div key={index} className="flex items-start border-l-2 border-gray-200 pl-6 py-2">
@@ -54,7 +54,7 @@ const About = () => {
 
         {/* Approach */}
         <div className="max-w-4xl mx-auto mb-24">
-          <h3 className="text-2xl font-light text-gray-900 mb-6 text-center tracking-tight">Our Approach</h3>
+          <h2 className="text-2xl font-light text-gray-900 mb-6 text-center tracking-tight">Our Approach</h2>
           <p className="text-lg text-gray-600 leading-relaxed font-light text-center max-w-3xl mx-auto">
             We use a collaborative, client-centered approach that integrates evidence-based modalities tailored to each individual's needs and goals.
           </p>
@@ -62,13 +62,13 @@ const About = () => {
 
         {/* Team Members */}
         <div className="max-w-5xl mx-auto">
-          <h3 className="text-2xl font-light text-gray-900 mb-12 text-center tracking-tight">Our Team</h3>
+          <h2 className="text-2xl font-light text-gray-900 mb-12 text-center tracking-tight">Our Team</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {teamMembers.map((member, index) => (
               <div key={index} className="bg-white p-8 border border-gray-100">
-                <h4 className="text-xl font-normal text-gray-900 mb-2 tracking-tight">
+                <h3 className="text-xl font-normal text-gray-900 mb-2 tracking-tight">
                   {member.name}
-                </h4>
+                </h3>
                 <p className="text-sm text-gray-500 mb-4 font-light">
                   {member.credentials}
                 </p>

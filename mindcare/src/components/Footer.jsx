@@ -48,7 +48,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-light text-lg mb-6 tracking-wide">Quick Links</h3>
+            <h2 className="text-white font-light text-lg mb-6 tracking-wide">Quick Links</h2>
             <ul className="space-y-3">
               <li><Link to="/" onClick={handleHomeClick} className="text-stone-300 hover:text-white transition-colors font-light">Home</Link></li>
               <li><Link to="/#services" className="text-stone-300 hover:text-white transition-colors font-light">Services</Link></li>
@@ -60,7 +60,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-light text-lg mb-6 tracking-wide">Contact</h3>
+            <h2 className="text-white font-light text-lg mb-6 tracking-wide">Contact</h2>
             <ul className="space-y-4">
               <li className="flex items-start">
                 <svg className="w-5 h-5 text-stone-300 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
