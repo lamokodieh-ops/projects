@@ -1,11 +1,14 @@
 {# Shared fields for adding and editing a meal. Expects form, errors, meal_types, and editing (bool). #}
+{# After a failed save, focus starts on the first field with an error, so a screen reader reads its message #}
+{% set first_error = ['meal_type', 'meal_name', 'meal_date', 'description', 'feedback']|select('in', errors)|first %}
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
 <fieldset class="field{% if errors.meal_type %} has-error{% endif %}">
     <legend>Meal</legend>
     <div class="segmented" id="meal_type">
         {% for mt in meal_types %}
-        <input type="radio" name="meal_type" id="type-{{ mt }}" value="{{ mt }}" {% if form.meal_type == mt %}checked{% endif %} required>
+        <input type="radio" name="meal_type" id="type-{{ mt }}" value="{{ mt }}" {% if form.meal_type == mt %}checked{% endif %} required
+               {% if errors.meal_type %}aria-describedby="meal_type-error"{% if loop.first and first_error == 'meal_type' %} autofocus{% endif %}{% endif %}>
         <label for="type-{{ mt }}">{{ mt|title }}</label>
         {% endfor %}
     </div>
@@ -16,7 +19,7 @@
     <label for="meal_name">What are you eating?</label>
     <input class="input" type="text" id="meal_name" name="meal_name" value="{{ form.meal_name }}" maxlength="100"
            placeholder="Grilled chicken with rice" autocomplete="off" required
-           {% if errors.meal_name %}aria-invalid="true" aria-describedby="meal_name-error"{% endif %}>
+           {% if errors.meal_name %}aria-invalid="true" aria-describedby="meal_name-error"{% endif %}{% if first_error == 'meal_name' %} autofocus{% endif %}>
     {% if errors.meal_name %}<p class="field-error" id="meal_name-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.meal_name }}</p>{% endif %}
 </div>
 
@@ -24,7 +27,7 @@
     <div class="field{% if errors.meal_date %} has-error{% endif %}">
         <label for="meal_date">Date</label>
         <input class="input" type="date" id="meal_date" name="meal_date" value="{{ form.meal_date }}" required
-               {% if errors.meal_date %}aria-invalid="true" aria-describedby="meal_date-error"{% endif %}>
+               {% if errors.meal_date %}aria-invalid="true" aria-describedby="meal_date-error"{% endif %}{% if first_error == 'meal_date' %} autofocus{% endif %}>
         {% if errors.meal_date %}<p class="field-error" id="meal_date-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.meal_date }}</p>{% endif %}
     </div>
     <fieldset class="field">
@@ -45,16 +48,18 @@
 <div class="field{% if errors.description %} has-error{% endif %}">
     <label for="description">Note <span class="optional">(optional)</span></label>
     <textarea class="textarea" id="description" name="description" rows="2" maxlength="500"
-              placeholder="Where, who with, what to try next time">{{ form.description }}</textarea>
-    {% if errors.description %}<p class="field-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.description }}</p>{% endif %}
+              placeholder="Where, who with, what to try next time"
+              {% if errors.description %}aria-invalid="true" aria-describedby="description-error"{% endif %}{% if first_error == 'description' %} autofocus{% endif %}>{{ form.description }}</textarea>
+    {% if errors.description %}<p class="field-error" id="description-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.description }}</p>{% endif %}
 </div>
 
 {% if editing %}
 <div class="field{% if errors.feedback %} has-error{% endif %}">
     <label for="feedback">Feedback <span class="optional">(optional)</span></label>
     <textarea class="textarea" id="feedback" name="feedback" rows="3" maxlength="500"
-              placeholder="How was it? You can export all your feedback from History.">{{ form.feedback }}</textarea>
-    {% if errors.feedback %}<p class="field-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.feedback }}</p>{% endif %}
+              placeholder="How was it? You can export all your feedback from History."
+              {% if errors.feedback %}aria-invalid="true" aria-describedby="feedback-error"{% endif %}{% if first_error == 'feedback' %} autofocus{% endif %}>{{ form.feedback }}</textarea>
+    {% if errors.feedback %}<p class="field-error" id="feedback-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>{{ errors.feedback }}</p>{% endif %}
 </div>
 <label class="check-row">
     <input type="checkbox" name="is_eaten" value="1" {% if form.is_eaten %}checked{% endif %}>
