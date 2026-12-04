@@ -174,7 +174,7 @@ export function Dashboard() {
             </div>
             {oneFocus && focusHabit ? (
               <p className="muted" style={{ fontSize: '0.85rem' }}>
-                Focus-friendly view: one primary habit above; the rest stay accessible below.
+                Focus-friendly view: one main habit above. The rest stay below.
               </p>
             ) : null}
             {active.length === 0 ? (
