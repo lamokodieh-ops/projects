@@ -297,7 +297,7 @@ const HudsMenu = {
             boxes.forEach(b => { b.checked = turnOn; this.select(b, turnOn); });
             this.render();
         });
-        document.getElementById('clearSelection').addEventListener('click', () => this.clear());
+        document.getElementById('clearSelection').addEventListener('click', () => this.clear(true));
         document.getElementById('addSelected').addEventListener('click', () => this.addSelected());
     },
 
@@ -321,15 +321,21 @@ const HudsMenu = {
         });
     },
 
-    clear() {
+    // refocus: the bar and the button that had focus are about to hide, so put keyboard
+    // focus back on the first dish that was picked instead of losing it
+    clear(refocus = false) {
+        const first = this.root.querySelector('.meal-checkbox:checked');
         this.root.querySelectorAll('.meal-checkbox:checked').forEach(b => { b.checked = false; this.select(b, false); });
         this.render();
+        if (refocus && first) first.focus();
     },
 
     async addSelected() {
-        if (!this.selected.size) return;
+        if (!this.selected.size || this.busy) return;
         const button = document.getElementById('addSelected');
-        button.disabled = true;
+        // aria-disabled rather than disabled, so the button keeps keyboard focus while it works
+        this.busy = true;
+        button.setAttribute('aria-disabled', 'true');
         const mealType = this.root.dataset.mealType;
         try {
             const data = await MealPlanner.post('/add_multiple_meals', {
@@ -340,11 +346,12 @@ const HudsMenu = {
             const count = data.count;
             MealPlanner.toast(`Added ${count} dish${count === 1 ? '' : 'es'} to ${this.root.dataset.dayLabel}'s ${mealType}.`,
                 { href: data.week_url, label: 'See your week' });
-            this.clear();
+            this.clear(true);
         } catch (err) {
             MealPlanner.toast(err.message);
         } finally {
-            button.disabled = false;
+            this.busy = false;
+            button.removeAttribute('aria-disabled');
         }
     },
 
@@ -419,6 +426,7 @@ const Notifications = {
             MealPlanner.toast("Couldn't delete that. Try again.");
             return;
         }
+        const focusTarget = this.focusAfterRemoving(ids.map(String));
         ids.forEach(id => {
             this.selected.delete(id);
             const item = this.list.querySelector(`.note[data-notification-id="${CSS.escape(String(id))}"]`);
@@ -429,10 +437,27 @@ const Notifications = {
             if (!this.list.querySelector('.note')) {
                 this.list.remove();
                 document.getElementById('notificationSelectionBar').remove();
-                document.getElementById('notesEmpty').hidden = false;
+                const empty = document.getElementById('notesEmpty');
+                empty.hidden = false;
+                if (focusTarget) empty.querySelector('a').focus();
+            } else if (focusTarget) {
+                focusTarget.focus();
             }
         }, 220);
         MealPlanner.toast(ids.length === 1 ? 'Notification deleted.' : `Deleted ${ids.length} notifications.`);
+    },
+
+    // The control that had focus is being deleted. Pick where focus goes next: the neighbouring
+    // notification's delete button for one, Select all for several. Null when focus was elsewhere.
+    focusAfterRemoving(ids) {
+        const active = document.activeElement;
+        const bar = document.getElementById('notificationSelectionBar');
+        if (!active || !(this.list.contains(active) || (bar && bar.contains(active)))) return null;
+        if (ids.length > 1) return document.getElementById('selectAllNotes');
+        const notes = [...this.list.querySelectorAll('.note')];
+        const index = notes.findIndex(n => n.dataset.notificationId === ids[0]);
+        const neighbour = notes[index + 1] || notes[index - 1];
+        return neighbour ? neighbour.querySelector('.notification-delete-btn') : document.getElementById('selectAllNotes');
     }
 };
 
