@@ -4,7 +4,7 @@ import re
 import sqlite3
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, timedelta, timezone
 from unittest import mock
 
 _db_dir = tempfile.mkdtemp()
@@ -303,6 +303,41 @@ class NotificationTests(FeedMeTestCase):
         conn.commit()
         conn.close()
         self.assertEqual(self.client.get("/check_huds_favorites").get_json(), {"notifications": 1})
+
+
+class LocalTimeTests(FeedMeTestCase):
+    STAMP = "2026-12-04 06:00:00"   # how SQLite's CURRENT_TIMESTAMP stores times: UTC
+
+    def shown(self, stamp):
+        # The same wording the templates use, in this machine's time zone
+        when = feedme.local_time(stamp)
+        return f"{when.strftime('%b')} {when.day} at {when.strftime('%I:%M %p').lstrip('0')}"
+
+    def test_utc_stamps_are_moved_to_the_local_time_zone(self):
+        boston_winter = timezone(timedelta(hours=-5))
+        when = feedme.local_time(self.STAMP, boston_winter)
+        self.assertEqual((when.day, when.hour), (4, 1))
+        self.assertIsNone(feedme.local_time(None))
+        self.assertIsNone(feedme.local_time("not a time"))
+
+    def test_the_menu_says_when_it_was_saved_in_local_time(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.execute("INSERT INTO huds_menu (location, meal_type, item_name, menu_date, category, created_at) "
+                     "VALUES ('Annenberg', 'lunch', 'Soup', ?, 'Entrees', ?)", (date.today().isoformat(), self.STAMP))
+        conn.commit()
+        conn.close()
+        page = self.client.get("/huds_menu?meal_type=lunch").get_data(as_text=True)
+        self.assertIn(f"Saved from HUDS on {self.shown(self.STAMP)}.", page)
+
+    def test_notifications_show_a_local_time(self):
+        conn = sqlite3.connect(feedme.DATABASE)
+        conn.execute("INSERT INTO notifications (user_id, message, created_at) SELECT id, 'Soup is on', ? FROM users",
+                     (self.STAMP,))
+        conn.commit()
+        conn.close()
+        page = self.client.get("/notifications").get_data(as_text=True)
+        self.assertIn(self.shown(self.STAMP), page)
+        self.assertNotIn(self.STAMP, page)
 
 
 class StatsTests(FeedMeTestCase):

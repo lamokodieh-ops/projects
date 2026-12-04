@@ -30,7 +30,7 @@
         </label>
         <div>
             <p class="note__text">{{ note['message'] }}</p>
-            <p class="note__time num">{{ note['created_at'] }}</p>
+            {% if note.when %}<p class="note__time num"><time datetime="{{ note.when.isoformat() }}">{{ note.when.strftime('%b') }} {{ note.when.day }} at {{ note.when.strftime('%I:%M %p').lstrip('0') }}</time></p>{% endif %}
         </div>
         <button type="button" class="toggle notification-delete-btn" data-notification-id="{{ note['id'] }}" aria-label="Delete notification">
             <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
