@@ -263,20 +263,21 @@ h2 {
   }
 }
 
+/* Landing page entrances only. App screens are seen many times a day, so they do not replay these. */
 .anim-fade-up {
-  animation: fade-up 0.65s ease both;
+  animation: fade-up 0.65s var(--motion-ease) both;
 }
 
 .anim-fade-up-delay {
-  animation: fade-up 0.7s ease 0.12s both;
+  animation: fade-up 0.7s var(--motion-ease) 0.12s both;
 }
 
 .anim-fade-up-late {
-  animation: fade-up 0.75s ease 0.24s both;
+  animation: fade-up 0.75s var(--motion-ease) 0.24s both;
 }
 
 .anim-soft-in {
-  animation: soft-in 0.5s ease both;
+  animation: soft-in 0.5s var(--motion-ease) both;
 }
 
 .page-enter {
@@ -289,12 +290,8 @@ h2 {
   .anim-fade-up-late,
   .anim-soft-in,
   .page-enter {
-    animation: none;
-  }
-
-  .btn:hover:not(:disabled),
-  .btn:active:not(:disabled) {
-    transform: none;
+    /* Keep the fade, drop the movement */
+    animation-name: soft-in;
   }
 }
 
@@ -316,10 +313,6 @@ h2 {
   transition-timing-function: var(--motion-ease);
 }
 
-.btn:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -331,9 +324,17 @@ h2 {
   border-color: transparent;
 }
 
-.btn--primary:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
+/* Hover lift only where a mouse can hover. A tap on a phone would leave it stuck up. */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+}
+
+/* After the hover lift, so pressing a hovered button still shows the press */
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .btn--secondary {
@@ -483,7 +484,7 @@ h2 {
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--accent);
-  transition: width 0.35s ease;
+  transition: width 250ms var(--motion-ease);
 }
 
 /* Shell / Nav */
@@ -759,7 +760,7 @@ h2 {
   border-radius: 4px 4px 0 0;
   background: var(--chart-1);
   min-height: 0;
-  transition: height 0.35s ease;
+  transition: height 250ms var(--motion-ease);
 }
 
 .week-chart__bar--empty {
@@ -793,7 +794,7 @@ h2 {
 .onb-progress__fill {
   height: 100%;
   background: var(--accent);
-  transition: width 0.3s ease;
+  transition: width 250ms var(--motion-ease);
 }
 
 /* Each quiz step's title is the page's h1, at the size of a card heading */
@@ -835,4 +836,19 @@ h2 {
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+/* Last in the file so it wins over the rules above: no lifts, presses or growing bars
+   when the system asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  .progress-fill,
+  .week-chart__bar,
+  .onb-progress__fill {
+    transition: none;
+  }
 }

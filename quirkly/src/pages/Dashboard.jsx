@@ -86,7 +86,7 @@ export function Dashboard() {
 
   return (
     <div className="page">
-      <header className="stack anim-fade-up" style={{ marginBottom: '1.25rem' }}>
+      <header className="stack" style={{ marginBottom: '1.25rem' }}>
         <h1 style={{ marginBottom: 0 }}>Welcome back, {profile.name}.</h1>
         <p className="muted" style={{ marginTop: '0.35rem' }}>
           {dashboardHeadline(profile)}
@@ -106,7 +106,7 @@ export function Dashboard() {
 
       <div className="dash-grid">
         <div className="stack-lg">
-          <Card className="anim-fade-up-delay">
+          <Card>
             <div className="row row-between">
               <h2 style={{ margin: 0 }}>{focusHabit ? focusHabit.title : 'Today'}</h2>
               <Link
