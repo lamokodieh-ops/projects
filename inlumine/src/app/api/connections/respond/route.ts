@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/api-auth";
+import { errorResponse } from "@/lib/api-errors";
 import { createNotification } from "@/lib/utils";
 import { z } from "zod";
 
@@ -37,7 +38,7 @@ export async function PATCH(req: Request) {
     }
 
     return NextResponse.json(updated);
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  } catch (err) {
+    return errorResponse(err, "Could not answer the request.");
   }
 }
