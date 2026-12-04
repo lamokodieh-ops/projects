@@ -16,6 +16,7 @@
   --surface-sunk: #f8f7f6;
   --line: #e0dcd9;
   --line-strong: #c4bfbb;
+  --control-line: #8f8986;
   --ink: #1f1b1c;
   --ink-2: #57514f;
   --ink-3: #6d6764;
@@ -63,6 +64,7 @@
   --surface-sunk: #181516;
   --line: #322c2d;
   --line-strong: #4b4342;
+  --control-line: #7a716e;
   --ink: #f2edeb;
   --ink-2: #c0b7b4;
   --ink-3: #a39996;
@@ -93,6 +95,7 @@
     --surface-sunk: #181516;
     --line: #322c2d;
     --line-strong: #4b4342;
+    --control-line: #7a716e;
     --ink: #f2edeb;
     --ink-2: #c0b7b4;
     --ink-3: #a39996;
@@ -293,7 +296,7 @@ main { flex: 1; width: 100%; }
 .field .optional { color: var(--ink-3); font-weight: 400; }
 .input, .select, .textarea {
   width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--r-sm);
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--control-line); background: var(--surface); color: var(--ink);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
@@ -327,11 +330,13 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 /* Star rating input: radios in reverse order so CSS can fill up to the choice */
 .rating-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
 .rating-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.rating-input label { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); cursor: pointer; color: var(--line-strong); }
-.rating-input label svg { width: 26px; height: 26px; fill: currentColor; stroke: none; transition: transform 160ms var(--ease-out); }
+.rating-input label { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); cursor: pointer; color: var(--control-line); }
+.rating-input label svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: transform 160ms var(--ease-out); }
 .rating-input label:active svg { transform: scale(0.9); }
 .rating-input input:checked ~ label, .rating-input label:hover, .rating-input label:hover ~ label { color: var(--gold); }
-.rating-input:hover input:checked ~ label:not(:hover):not(:hover ~ label) { color: var(--line-strong); }
+.rating-input input:checked ~ label svg, .rating-input label:hover svg, .rating-input label:hover ~ label svg { fill: currentColor; }
+.rating-input:hover input:checked ~ label:not(:hover):not(:hover ~ label) { color: var(--control-line); }
+.rating-input:hover input:checked ~ label:not(:hover):not(:hover ~ label) svg { fill: none; }
 .rating-input input:focus-visible + label { outline: 2px solid var(--crimson-text); outline-offset: 1px; }
 .rating-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .rating-clear { font-size: var(--fs-sm); }
@@ -340,7 +345,7 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 
 /* Checkbox as a switch row */
 .check-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-.check-row input { appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 6px; border: 1.5px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.check-row input { appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 6px; border: 1.5px solid var(--control-line); background: var(--surface); display: grid; place-items: center; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
 .check-row input::after { content: ""; width: 11px; height: 6px; border: 2px solid var(--on-crimson); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg) scale(0.6); opacity: 0; transition: transform 160ms var(--ease-out), opacity 120ms ease; }
 .check-row input:checked { background: var(--crimson); border-color: var(--crimson); }
 .check-row input:checked::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
@@ -370,9 +375,9 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .empty--page { margin-top: 8vh; }
 
 /* Stars shown as a value (not an input) */
-.stars { display: inline-flex; gap: 1px; color: var(--line-strong); vertical-align: middle; }
-.stars svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
-.stars .on { color: var(--gold); }
+.stars { display: inline-flex; gap: 1px; color: var(--control-line); vertical-align: middle; }
+.stars svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.stars .on { color: var(--gold); fill: currentColor; }
 
 /* Icon toggle buttons (eaten, favorite, rate) */
 .toggle {
@@ -385,7 +390,7 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .toggle .icon { width: 18px; height: 18px; }
 .toggle.is-busy { opacity: 0.55; pointer-events: none; }
 
-.eaten-btn .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; transition: background-color 150ms ease, border-color 150ms ease; }
+.eaten-btn .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--control-line); display: grid; place-items: center; transition: background-color 150ms ease, border-color 150ms ease; }
 .eaten-btn .check-circle svg { width: 14px; height: 14px; stroke: var(--surface); stroke-width: 2.6; opacity: 0; transform: scale(0.7); transition: opacity 120ms ease, transform 180ms var(--ease-out); }
 .eaten-btn:hover .check-circle { border-color: var(--green); }
 .eaten-btn.active .check-circle { background: var(--green); border-color: var(--green); }
@@ -394,12 +399,15 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .favorite-btn.active .icon, .favorite-huds-btn.active .icon { fill: currentColor; }
 
 .rate { display: inline-flex; }
-.star-btn { width: 24px; height: 24px; border-radius: 4px; color: var(--line-strong); }
-.star-btn svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+.star-btn { width: 24px; height: 24px; border-radius: 4px; color: var(--control-line); }
+.star-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .star-btn.filled { color: var(--gold); }
+.star-btn.filled svg { fill: currentColor; }
 .star-btn:hover { background: transparent; color: var(--gold); }
 .rate:hover .star-btn { color: var(--gold); }
-.rate .star-btn:hover ~ .star-btn { color: var(--line-strong); }
+.rate:hover .star-btn svg { fill: currentColor; }
+.rate .star-btn:hover ~ .star-btn { color: var(--control-line); }
+.rate .star-btn:hover ~ .star-btn svg { fill: none; }
 
 /* ---------- Week plan ---------- */
 .week-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: -8px 0 20px; color: var(--ink-2); }
@@ -457,9 +465,8 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .meal__name:hover { color: var(--crimson-text); text-decoration: underline; }
 .meal.eaten .meal__name { color: var(--ink-2); }
 .meal .favorite-btn { grid-column: 3; grid-row: 1; }
-.meal .favorite-btn:not(.active) { opacity: 0.55; }
+.meal .favorite-btn:not(.active) { opacity: 0.8; }
 .meal:hover .favorite-btn, .meal .favorite-btn:focus-visible { opacity: 1; }
-@media (hover: none) { .meal .favorite-btn:not(.active) { opacity: 0.8; } }
 /* You rate a meal once you've eaten it, so the stars appear when it's checked off */
 .meal .rate { grid-column: 1 / -1; display: none; margin: 0 0 0 1px; }
 .meal.eaten .rate, .meal.rated .rate { display: inline-flex; }
@@ -514,7 +521,7 @@ fieldset > legend { padding: 0; margin-bottom: 8px; }
 .menu-item.selected { background: var(--crimson-tint); }
 .menu-item.disabled .item-pick { opacity: 0.45; }
 .item-pick { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 40px; padding: 0 0 0 12px; cursor: pointer; }
-.item-pick input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border-radius: 5px; border: 1.5px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.item-pick input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border-radius: 5px; border: 1.5px solid var(--control-line); background: var(--surface); display: grid; place-items: center; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
 .item-pick input::after { content: ""; width: 10px; height: 5px; border: 2px solid var(--on-crimson); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); opacity: 0; }
 .item-pick input:checked { background: var(--crimson); border-color: var(--crimson); }
 .item-pick input:checked::after { opacity: 1; }
