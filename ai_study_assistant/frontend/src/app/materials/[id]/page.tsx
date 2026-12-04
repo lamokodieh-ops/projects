@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DeskLamp from "@/components/DeskLamp";
 import { StreamText } from "@/components/StreamText";
 import DeskScene from "@/components/DeskScene";
@@ -26,6 +26,7 @@ export default function MaterialWorkspacePage() {
   const [sources, setSources] = useState<SourceChunk[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [announce, setAnnounce] = useState(""); // read out by screen readers, see role="status" below
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -42,16 +43,16 @@ export default function MaterialWorkspacePage() {
   // Leaving the page stops a running answer, so it doesn't keep streaming (and costing tokens) unseen
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const canRun = useMemo(() => !!material && !busy && task !== "quiz", [material, busy, task]);
-
   // Switching task or opening a past answer stops the one being written. Otherwise its
   // remaining words land in the new view.
   function stopAnswer() {
     abortRef.current?.abort();
+    setAnnounce("");
   }
 
   async function run() {
-    if (!material || task === "quiz") return;
+    // Generate stays focusable while busy (aria-disabled), so ignore clicks here instead
+    if (!material || task === "quiz" || busy) return;
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -59,6 +60,7 @@ export default function MaterialWorkspacePage() {
     setError("");
     setOutput("");
     setSources([]);
+    setAnnounce("Writing the answer.");
     try {
       await streamGenerate(
         {
@@ -71,14 +73,19 @@ export default function MaterialWorkspacePage() {
           onSources: (chunks) => setSources(chunks),
           onToken: (text) => setOutput((prev) => prev + text),
           onDone: () => {
+            setAnnounce("Answer ready.");
             getMaterial(material.id).then((data) => setHistory(data.generations));
           },
-          onError: (message) => setError(message),
+          onError: (message) => {
+            setAnnounce("");
+            setError(message);
+          },
         },
         controller.signal,
       );
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
+        setAnnounce("");
         setError(err instanceof Error ? err.message : "Generation failed");
       }
     } finally {
@@ -174,7 +181,7 @@ export default function MaterialWorkspacePage() {
           )}
 
           {task !== "quiz" && (
-            <button className="btn btn-primary" type="button" disabled={!canRun} onClick={run}>
+            <button className="btn btn-primary" type="button" aria-disabled={busy} onClick={run}>
               {busy ? "Streaming…" : "Generate"}
             </button>
           )}
@@ -194,6 +201,9 @@ export default function MaterialWorkspacePage() {
           ) : (
             <div className="output-box">
               <h2>Output</h2>
+              <p className="sr-only" role="status">
+                {announce}
+              </p>
               <div className={`stream${busy ? " busy" : ""}`}>
                 {output ? <StreamText text={output} /> : <span className="muted">Response appears here as it streams.</span>}
               </div>
