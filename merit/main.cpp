@@ -456,15 +456,16 @@ void addGrade(Course& course) {
 /**
  * @brief Edit an existing grade in a course
  * @param course Reference to the Course
+ * @return true if the grade was changed (so there is something to save)
  */
-void editGrade(Course& course) {
+bool editGrade(Course& course) {
     std::cout << "\nEdit Grade\n";
     std::cout << "----------\n";
     
     if (course.getGradeCount() == 0) {
         std::cout << "\n  No grades to edit.\n";
         pauseForUser();
-        return;
+        return false;
     }
     
     // Display current grades
@@ -477,7 +478,7 @@ void editGrade(Course& course) {
     if (selection == 0) {
         std::cout << "  Operation cancelled.\n";
         pauseForUser();
-        return;
+        return false;
     }
     
     size_t index = selection - 1;
@@ -513,27 +514,30 @@ void editGrade(Course& course) {
     // Create and apply new grade
     Grade newGrade(newName, newEarned, newPossible, newWeight);
     
-    if (course.editGrade(index, newGrade)) {
+    const bool updated = course.editGrade(index, newGrade);
+    if (updated) {
         std::cout << "\n  ✓ Grade updated successfully.\n";
     } else {
         std::cout << "\n  Error: Failed to update grade.\n";
     }
     
     pauseForUser();
+    return updated;
 }
 
 /**
  * @brief Delete a grade from a course
  * @param course Reference to the Course
+ * @return true if a grade was deleted (so there is something to save)
  */
-void deleteGrade(Course& course) {
+bool deleteGrade(Course& course) {
     std::cout << "\nDelete Grade\n";
     std::cout << "------------\n";
     
     if (course.getGradeCount() == 0) {
         std::cout << "\n  No grades to delete.\n";
         pauseForUser();
-        return;
+        return false;
     }
     
     // Display current grades
@@ -546,7 +550,7 @@ void deleteGrade(Course& course) {
     if (selection == 0) {
         std::cout << "  Operation cancelled.\n";
         pauseForUser();
-        return;
+        return false;
     }
     
     size_t index = selection - 1;
@@ -554,8 +558,10 @@ void deleteGrade(Course& course) {
     
     std::cout << "\n  You are about to delete: " << grade.getAssignmentName() << "\n";
     
+    bool deleted = false;
     if (getConfirmation("  Are you sure?")) {
-        if (course.removeGrade(index)) {
+        deleted = course.removeGrade(index);
+        if (deleted) {
             std::cout << "\n  ✓ Grade deleted successfully.\n";
         } else {
             std::cout << "\n  Error: Failed to delete grade.\n";
@@ -565,14 +571,18 @@ void deleteGrade(Course& course) {
     }
     
     pauseForUser();
+    return deleted;
 }
 
 /**
  * @brief Edit course details (name, credits)
  * @param course Reference to the Course
  * @param manager Reference to the GradeManager (for duplicate checking)
+ * @return true if the name or credits changed (so there is something to save)
  */
-void editCourseDetails(Course& course, GradeManager& manager) {
+bool editCourseDetails(Course& course, GradeManager& manager) {
+    bool changed = false;
+
     std::cout << "\nEdit Course Details\n";
     std::cout << "-------------------\n\n";
     
@@ -594,6 +604,7 @@ void editCourseDetails(Course& course, GradeManager& manager) {
             std::cout << "  Error: Invalid course name.\n";
         } else {
             std::cout << "  ✓ Course name updated.\n";
+            changed = true;
         }
     }
     
@@ -602,9 +613,11 @@ void editCourseDetails(Course& course, GradeManager& manager) {
         int newCredits = getIntInput("  Enter new credit hours (1-6): ", 1, 6);
         course.setCreditHours(newCredits);
         std::cout << "  ✓ Credit hours updated.\n";
+        changed = true;
     }
     
     pauseForUser();
+    return changed;
 }
 
 // ============================================================================
@@ -639,13 +652,16 @@ void handleCourseMenu(Course* course, GradeManager& manager) {
                 break;
                 
             case 3:  // Edit Grade
-                editGrade(*course);
-                manager.markModified();
+                // Only flag unsaved changes when something changed, not after a cancel
+                if (editGrade(*course)) {
+                    manager.markModified();
+                }
                 break;
                 
             case 4:  // Delete Grade
-                deleteGrade(*course);
-                manager.markModified();
+                if (deleteGrade(*course)) {
+                    manager.markModified();
+                }
                 break;
                 
             case 5:  // View Course Summary
@@ -654,8 +670,9 @@ void handleCourseMenu(Course* course, GradeManager& manager) {
                 break;
                 
             case 6:  // Edit Course Details
-                editCourseDetails(*course, manager);
-                manager.markModified();
+                if (editCourseDetails(*course, manager)) {
+                    manager.markModified();
+                }
                 break;
                 
             case 0:  // Back to Main Menu
