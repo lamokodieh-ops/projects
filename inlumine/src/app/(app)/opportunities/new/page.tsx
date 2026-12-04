@@ -6,6 +6,7 @@ import { Textarea, Input, Select } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/card";
 import { DEPARTMENTS } from "@/lib/utils";
+import { responseError } from "@/lib/response-error";
 
 export default function NewOpportunityPage() {
   const router = useRouter();
@@ -29,21 +30,23 @@ export default function NewOpportunityPage() {
     setLoading(true);
     setError("");
 
-    const res = await fetch("/api/opportunities", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-
-    const data = await res.json();
-    setLoading(false);
-
-    if (!res.ok) {
-      setError(data.error || "Failed to post.");
-      return;
+    try {
+      const res = await fetch("/api/opportunities", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        setError(await responseError(res, "The opportunity wasn't posted. Try again."));
+        return;
+      }
+      const data: { id: string } = await res.json();
+      router.push(`/opportunities/${data.id}`);
+    } catch {
+      setError("Couldn't reach the server. Try again.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push(`/opportunities/${data.id}`);
   }
 
   return (
@@ -66,10 +69,14 @@ export default function NewOpportunityPage() {
             <option key={d} value={d}>{d}</option>
           ))}
         </Select>
-        {error && <p className="text-xs text-red">{error}</p>}
-        <Button type="submit" disabled={loading}>
-          {loading ? "Posting…" : "Post"}
-        </Button>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button type="submit" disabled={loading} aria-busy={loading}>
+            {loading ? "Posting…" : "Post"}
+          </Button>
+          <p role="status" className="text-[0.9375rem] text-red">
+            {error}
+          </p>
+        </div>
       </form>
     </div>
   );

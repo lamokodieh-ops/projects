@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { DEPARTMENTS } from "@/lib/utils";
+import { responseError } from "@/lib/response-error";
 
 type AlumniForm = {
   fullName: string;
@@ -55,12 +56,6 @@ type BaseForm = {
   fullName: string;
   phone: string;
 };
-
-// What a failed request says, or a fallback when the reply has no JSON body
-async function errorFrom(res: Response, fallback: string): Promise<string> {
-  const data: { error?: unknown } = await res.json().catch(() => ({}));
-  return typeof data.error === "string" ? data.error : fallback;
-}
 
 export function ProfileForm({ user }: { user: UserData }) {
   const router = useRouter();
@@ -115,7 +110,7 @@ export function ProfileForm({ user }: { user: UserData }) {
         body: JSON.stringify(alumniForm ?? studentForm ?? baseForm),
       });
       if (!res.ok) {
-        setMessage({ text: await errorFrom(res, "Your profile wasn't saved. Try again."), ok: false });
+        setMessage({ text: await responseError(res, "Your profile wasn't saved. Try again."), ok: false });
         return;
       }
       setMessage({ text: "Profile updated.", ok: true });
@@ -138,7 +133,7 @@ export function ProfileForm({ user }: { user: UserData }) {
         body: JSON.stringify(passwords),
       });
       if (!res.ok) {
-        setPasswordMsg({ text: await errorFrom(res, "Your password wasn't changed. Try again."), ok: false });
+        setPasswordMsg({ text: await responseError(res, "Your password wasn't changed. Try again."), ok: false });
         return;
       }
       setPasswordMsg({ text: "Password changed.", ok: true });
