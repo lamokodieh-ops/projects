@@ -175,6 +175,11 @@ class MenuTests(FeedMeTestCase):
         self.assertEqual(good.get_json()["count"], 2)
         self.assertEqual([m[1] for m in self.meals()], ["Rice", "Beans"])
 
+    def test_adding_items_rejects_a_body_that_is_not_an_object(self):
+        response = self.client.post("/add_multiple_meals", json=["Rice"], headers={"X-CSRF-Token": self.token()})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
 
 class NotificationTests(FeedMeTestCase):
     def serve_and_heart(self, served, hearted):
@@ -215,6 +220,33 @@ class NotificationTests(FeedMeTestCase):
         today = date.today()
         self.assertEqual(self.messages(), [f"Annenberg is serving Rice at lunch and dinner on "
                                            f"{today.strftime('%A, %B')} {today.day}."])
+
+    def xhr(self):
+        return {"X-Requested-With": "XMLHttpRequest", "X-CSRF-Token": self.token()}
+
+    def test_deleting_a_missing_notification_is_a_404(self):
+        response = self.client.post("/delete_notification/9999", headers=self.xhr())
+        self.assertEqual(response.status_code, 404)
+        self.assertIn("error", response.get_json())
+
+    def test_bulk_delete_rejects_bad_input_with_a_400(self):
+        for body in ({}, {"notification_ids": []}, {"notification_ids": 7}, ["12"]):
+            response = self.client.post("/delete_multiple_notifications", json=body, headers=self.xhr())
+            self.assertEqual(response.status_code, 400, body)
+            self.assertIn("error", response.get_json())
+        response = self.client.post("/delete_multiple_notifications", data="12", headers=self.xhr())
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
+    def test_bulk_delete_removes_the_ids_the_page_sends(self):
+        self.serve_and_heart([("Rice", "lunch"), ("Soup", "dinner")], ["Rice", "Soup"])
+        self.client.get("/check_huds_favorites")
+        conn = sqlite3.connect(feedme.DATABASE)
+        ids = [str(row[0]) for row in conn.execute("SELECT id FROM notifications")]
+        conn.close()
+        response = self.client.post("/delete_multiple_notifications", json={"notification_ids": ids}, headers=self.xhr())
+        self.assertEqual(response.get_json()["deleted_count"], 2)
+        self.assertEqual(self.messages(), [])
 
     def test_the_next_day_brings_a_new_notification(self):
         self.serve_and_heart([("Rice", "lunch")], ["Rice"])
