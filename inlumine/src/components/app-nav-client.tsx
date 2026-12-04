@@ -14,13 +14,15 @@ export function AppNavClient({ links, userName }: { links: NavLink[]; userName: 
   return (
     <nav className="sticky top-0 z-50 bg-parchment/90 backdrop-blur-sm border-b border-navy/[0.08]">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16 gap-6">
-          <Link href="/dashboard" className="flex items-center gap-3 text-navy shrink-0">
+        {/* On phones the links get a row of their own under the logo, so most of them fit.
+            Below lg they can still overflow, so the right edge fades to show there is more to scroll. */}
+        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-6 md:h-16">
+          <Link href="/dashboard" className="flex items-center gap-3 text-navy shrink-0 h-16">
             <Logo size="sm" showLink={false} />
             <span className="font-display text-[1.1rem] tracking-tight hidden sm:inline">InLumine</span>
           </Link>
 
-          <div className="flex items-stretch self-stretch gap-6 overflow-x-auto scrollbar-none">
+          <div className="order-last md:order-none w-full md:w-auto h-11 md:h-auto flex items-stretch self-stretch gap-6 overflow-x-auto scrollbar-none pr-8 lg:pr-0 [mask-image:linear-gradient(to_right,#000_calc(100%_-_2rem),transparent)] lg:[mask-image:none]">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -38,12 +40,15 @@ export function AppNavClient({ links, userName }: { links: NavLink[]; userName: 
             ))}
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-4 shrink-0 h-16">
+            {/* The only way to the profile and password forms, so it stays on small screens too */}
             <Link
               href="/profile"
-              className="text-[0.9375rem] text-muted hover:text-navy hidden md:inline truncate max-w-[120px]"
+              aria-current={pathname.startsWith("/profile") ? "page" : undefined}
+              className="text-[0.9375rem] text-muted hover:text-navy truncate max-w-[120px]"
             >
-              {userName.split(" ")[0]}
+              <span className="md:hidden">Profile</span>
+              <span className="hidden md:inline">{userName.split(" ")[0]}</span>
             </Link>
             <button
               type="button"
