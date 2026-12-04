@@ -221,6 +221,19 @@ bool Course::hasWeightedGrades() const {
 }
 
 /**
+ * Check if any grade counts toward the average
+ * Weights are never negative, so "counts" means a weight above 0
+ */
+bool Course::hasCountedGrades() const {
+    for (const auto& grade : grades) {
+        if (grade.getWeight() > 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
  * Convert percentage to letter grade using standard scale
  * A: 90-100, B: 80-89, C: 70-79, D: 60-69, F: <60
  * With +/- modifiers
@@ -307,13 +320,25 @@ void Course::displayGrades() const {
  * Display course summary statistics
  */
 void Course::displaySummary() const {
+    std::cout << "\nCourse Summary\n";
+    std::cout << "--------------\n";
+
+    // With no grade that counts there is no average. Showing 0.00% and an F
+    // would disagree with the GPA, which leaves such a course out.
+    if (!hasCountedGrades()) {
+        if (grades.empty()) {
+            std::cout << "No grades yet, so there is no average.\n";
+        } else {
+            std::cout << "Every grade has weight 0, so there is no average.\n";
+        }
+        return;
+    }
+
     double average = computeCourseAverage();
     std::string letterGrade = percentageToLetterGrade(average);
     double gpa = percentageToGPA(average);
-    
+
     std::cout << std::fixed << std::setprecision(2);
-    std::cout << "\nCourse Summary\n";
-    std::cout << "--------------\n";
     std::cout << "Course Average: " << average << "%\n";
     std::cout << "Letter Grade: " << letterGrade << "\n";
     std::cout << "GPA Points: " << gpa << "\n";

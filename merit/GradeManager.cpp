@@ -176,8 +176,8 @@ double GradeManager::computeOverallGPA() const {
 int GradeManager::computeTotalCredits() const {
     int total = 0;
     for (const auto& course : courses) {
-        // Only count courses that have grades
-        if (course.getGradeCount() > 0) {
+        // Only count courses with grades that count (a weight above 0)
+        if (course.hasCountedGrades()) {
             total += course.getCreditHours();
         }
     }
@@ -187,8 +187,8 @@ int GradeManager::computeTotalCredits() const {
 double GradeManager::computeTotalGradePoints() const {
     double total = 0.0;
     for (const auto& course : courses) {
-        // Only count courses that have grades
-        if (course.getGradeCount() > 0) {
+        // Only count courses with grades that count (a weight above 0)
+        if (course.hasCountedGrades()) {
             double courseAvg = course.computeCourseAverage();
             double gpaPoints = Course::percentageToGPA(courseAvg);
             total += gpaPoints * course.getCreditHours();
@@ -215,9 +215,12 @@ void GradeManager::displayGPABreakdown() const {
     int totalCredits = 0;
     
     for (const auto& course : courses) {
-        if (course.getGradeCount() == 0) {
-            std::cout << course.getCourseName() << " (" << course.getCreditHours() 
-                      << " credits) - No grades recorded\n";
+        // Same rule as computeTotalCredits(): no counted grades, no GPA
+        if (!course.hasCountedGrades()) {
+            std::cout << course.getCourseName() << " (" << course.getCreditHours() << " credits) - "
+                      << (course.getGradeCount() == 0 ? "No grades recorded"
+                                                      : "Not counted, every grade has weight 0")
+                      << "\n";
             continue;
         }
         
@@ -448,7 +451,7 @@ void GradeManager::displayAllCourses() const {
                   << " (" << course.getCreditHours() << " credits, " 
                   << course.getGradeCount() << " grades)";
         
-        if (course.getGradeCount() > 0) {
+        if (course.hasCountedGrades()) {
             double avg = course.computeCourseAverage();
             double gpa = Course::percentageToGPA(avg);
             std::cout << " - Average: " << avg << "%, GPA: " << gpa;
