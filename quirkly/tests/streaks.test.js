@@ -33,6 +33,32 @@ test('daily streak is the same east of UTC', () => {
   }
 });
 
+// Twice a week. Weeks run Monday to Sunday, and 7 Dec 2026 is a Monday.
+const twiceWeekly = (completedDates) => ({ active: true, frequency: 'weekly', targetDays: 2, completedDates });
+const lastThreeWeeksMet = ['2026-11-16', '2026-11-21', '2026-11-23', '2026-11-28', '2026-11-30', '2026-12-05'];
+
+test('weekly streak keeps counting while the current week is in progress', () => {
+  inZone('UTC', () => {
+    // One session so far this week: the three full weeks before it still count
+    assert.equal(habitStreak(twiceWeekly([...lastThreeWeeksMet, '2026-12-07']), '2026-12-07'), 3);
+    assert.equal(habitStreak(twiceWeekly(lastThreeWeeksMet), '2026-12-07'), 3);
+  });
+});
+
+test('weekly streak adds the current week once its target is met', () => {
+  inZone('UTC', () => {
+    assert.equal(habitStreak(twiceWeekly([...lastThreeWeeksMet, '2026-12-07', '2026-12-09']), '2026-12-09'), 4);
+  });
+});
+
+test('a week below target ends the weekly streak', () => {
+  inZone('UTC', () => {
+    // The week of 23 Nov has one session only
+    const dates = ['2026-11-16', '2026-11-21', '2026-11-23', '2026-11-30', '2026-12-05'];
+    assert.equal(habitStreak(twiceWeekly(dates), '2026-12-07'), 1);
+  });
+});
+
 test('inactive habits have no streak', () => {
   assert.equal(habitStreak({ ...daily(['2026-12-04']), active: false }, '2026-12-04'), 0);
 });

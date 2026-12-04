@@ -1,4 +1,4 @@
-import { addDays, parseISODate, toISODate, weekKey } from './dates.js';
+import { addDays, toISODate, weekKey } from './dates.js';
 
 /**
  * @param {import('../types.js').Habit} habit
@@ -27,28 +27,28 @@ function dailyStreak(dates, todayIso) {
 }
 
 /**
- * Weekly: count consecutive weeks where completions in that week >= targetDays
+ * Weekly: count consecutive weeks where completions in that week >= targetDays.
+ * Like today for a daily habit, the current week only counts once its target is met,
+ * so the streak does not drop to 0 every Monday.
  * @param {import('../types.js').Habit} habit
  * @param {Set<string>} dates
  * @param {string} todayIso
  */
 function weeklyStreak(habit, dates, todayIso) {
   const target = Math.max(1, habit.targetDays || 1);
+  // Count completions per week once, instead of rescanning every date for every week
+  const perWeek = new Map();
+  for (const dt of dates) {
+    const wk = weekKey(dt);
+    perWeek.set(wk, (perWeek.get(wk) || 0) + 1);
+  }
+  const met = (iso) => (perWeek.get(weekKey(iso)) || 0) >= target;
+
   let streak = 0;
-  let d = parseISODate(todayIso);
-  for (let w = 0; w < 520; w++) {
-    const iso = toISODate(d);
-    const wk = weekKey(iso);
-    let count = 0;
-    for (const dt of dates) {
-      if (weekKey(dt) === wk) count += 1;
-    }
-    if (count >= target) {
-      streak += 1;
-      d.setDate(d.getDate() - 7);
-    } else {
-      break;
-    }
+  let cursor = met(todayIso) ? todayIso : addDays(todayIso, -7);
+  while (met(cursor)) {
+    streak += 1;
+    cursor = addDays(cursor, -7);
   }
   return streak;
 }
