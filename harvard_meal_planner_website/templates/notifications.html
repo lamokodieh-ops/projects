@@ -25,14 +25,15 @@
 <ul class="notes" id="notesList">
     {% for note in notifications %}
     <li class="note notification-item{% if not note['is_read'] %} is-unread{% endif %}" data-notification-id="{{ note['id'] }}">
+        {# Each checkbox and delete button names its own notification, not just "Select notification" #}
         <label class="item-pick">
-            <input type="checkbox" class="notification-select-checkbox" data-notification-id="{{ note['id'] }}" aria-label="Select notification">
+            <input type="checkbox" class="notification-select-checkbox" data-notification-id="{{ note['id'] }}" aria-labelledby="note-{{ note['id'] }}">
         </label>
         <div>
-            <p class="note__text">{{ note['message'] }}</p>
+            <p class="note__text" id="note-{{ note['id'] }}">{{ note['message'] }}</p>
             {% if note.when %}<p class="note__time num"><time datetime="{{ note.when.isoformat() }}">{{ note.when.strftime('%b') }} {{ note.when.day }} at {{ note.when.strftime('%I:%M %p').lstrip('0') }}</time></p>{% endif %}
         </div>
-        <button type="button" class="toggle notification-delete-btn" data-notification-id="{{ note['id'] }}" aria-label="Delete notification">
+        <button type="button" class="toggle notification-delete-btn" data-notification-id="{{ note['id'] }}" aria-label="Delete notification" aria-describedby="note-{{ note['id'] }}">
             <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
     </li>
