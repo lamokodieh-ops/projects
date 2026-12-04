@@ -757,6 +757,9 @@ void handleMainMenu(GradeManager& manager) {
                         if (manager.saveData()) {
                             manager.markSaved();
                             std::cout << "  ✓ Data saved successfully.\n";
+                        } else {
+                            // Say so, so "n" at the next question keeps Merit open
+                            std::cout << "  Error: Failed to save data. Your changes are not saved yet.\n";
                         }
                     }
                 }

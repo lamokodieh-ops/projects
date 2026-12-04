@@ -17,6 +17,7 @@
 #include <filesystem>
 #include <chrono>
 #include <ctime>
+#include <cstdio>
 
 // File format version for compatibility checking
 const std::string GradeManager::FILE_VERSION = "MERIT_V1.0";
@@ -286,18 +287,22 @@ bool GradeManager::saveData() const {
  *   ...
  */
 bool GradeManager::saveDataTo(const std::string& filePath) const {
-    std::ofstream outFile(filePath);
-    
+    // Write everything to a temporary file first. The real file is replaced only
+    // once every write has worked, so a full disk or a crash mid-save cannot
+    // leave a half-written save file behind.
+    const std::string tempPath = filePath + ".tmp";
+    std::ofstream outFile(tempPath);
+
     if (!outFile.is_open()) {
-        std::cerr << "Error: Could not open file for writing: " << filePath << std::endl;
+        std::cerr << "Error: Could not open file for writing: " << tempPath << std::endl;
         return false;
     }
-    
+
     try {
         // Write file header
         outFile << FILE_VERSION << "\n";
         outFile << courses.size() << "\n";
-        
+
         // Write each course
         for (const auto& course : courses) {
             std::vector<std::string> courseStrings = course.toFileStrings();
@@ -305,19 +310,38 @@ bool GradeManager::saveDataTo(const std::string& filePath) const {
                 outFile << line << "\n";
             }
         }
-        
+
+        // close() writes out what is still buffered. If any write failed (a full
+        // disk, say), the stream is left in a failed state.
         outFile.close();
-        
-        // Note: Can't call markSaved() from const method
-        // The calling code should handle this
-        
-        return true;
-        
+        if (outFile.fail()) {
+            std::cerr << "Error: Could not write all the data to " << tempPath << std::endl;
+            std::remove(tempPath.c_str());
+            return false;
+        }
+
     } catch (const std::exception& e) {
         std::cerr << "Error saving data: " << e.what() << std::endl;
         outFile.close();
+        std::remove(tempPath.c_str());
         return false;
     }
+
+    // Swap the finished file in. On macOS and Linux, rename replaces the old
+    // file in one step. On Windows, rename refuses to replace a file that
+    // exists, so the old one is removed first.
+#ifdef _WIN32
+    std::remove(filePath.c_str());
+#endif
+    if (std::rename(tempPath.c_str(), filePath.c_str()) != 0) {
+        std::cerr << "Error: Could not replace " << filePath
+                  << ". The new data is in " << tempPath << std::endl;
+        return false;
+    }
+
+    // Note: Can't call markSaved() from const method
+    // The calling code should handle this
+    return true;
 }
 
 /**
@@ -562,8 +586,10 @@ bool GradeManager::exportToCSV(const std::string& filePath) const {
             }
         }
     }
-    
+
+    // close() writes out what is still buffered. A failed write anywhere (a full
+    // disk, say) leaves the stream failed, so report that instead of success.
     outFile.close();
-    return true;
+    return !outFile.fail();
 }
 

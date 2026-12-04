@@ -1,0 +1,2 @@
+# A folder where the temporary save file should go makes every save fail
+mkdir merit_data.txt.tmp
