@@ -1,4 +1,4 @@
-# Fortis — Personal Wealth Management Platform
+# Fortis: Personal Wealth Management Platform
 
 Full-stack personal finance app for tracking investments and transactions, with real-time trend visualization.
 
@@ -6,7 +6,7 @@ Full-stack personal finance app for tracking investments and transactions, with 
 **Design:** UI system inspired by Figma wireframes (overview, holdings, cash flow)
 
 **Live gallery demo (no setup):** https://lamokodieh-ops.github.io/projects/fortis/  
-Browser mock of the UI — sign in with any credentials (or `demo@fortis.app` / `Demo123!`). Republish with `cd frontend && npm run build:gallery`.
+Browser mock of the UI. Sign in with any email and password, or `demo@fortis.app` / `Demo123!`. Republish with `cd frontend && npm run build:gallery`.
 
 ## Features
 
@@ -14,7 +14,7 @@ Browser mock of the UI — sign in with any credentials (or `demo@fortis.app` / 
 - Investment portfolio with cost basis and unrealized P/L
 - Income & expense transactions
 - Dashboard charts: net-worth trend, allocation, spending by category
-- **Live mark-to-market** every ~3s (Yahoo last price; Polygon.io as secondary)
+- **Live mark-to-market** every 3 seconds (Yahoo last price, with Polygon.io as a backup). One request at a time, paused in hidden tabs, and a Pause button to stop it
 - Indexed SQL queries on `user_id` / `recorded_at` for fast dashboard loads
 
 ## Quick start
@@ -49,7 +49,7 @@ EQUITY_QUOTE_TTL=8
 ```
 
 Lookup order: **cache** → live market last price → [Polygon](https://polygon.io) previous bar → stale cache.  
-Quotes update continuously while markets are open; after hours you’ll see an accurate last price that stays flat until the next session.
+Quotes update while markets are open. After hours you see the last price, which stays flat until the next session.
 
 ### 2. Frontend (port 5173)
 
@@ -73,6 +73,17 @@ Or register a new account (starts with $10,000 cash).
 
 Double-click `run.bat` from this folder (starts API + Vite).
 
+## Tests
+
+```bash
+cd backend
+python -m unittest discover -s . -p "test_*.py"
+
+cd frontend
+npm test        # format and demo store tests, Node's built-in runner
+npm run lint
+```
+
 ## Project layout
 
 ```
@@ -90,7 +101,7 @@ wealth_platform/
 | POST | `/api/auth/login` | Sign in |
 | GET | `/api/dashboard` | Summary, holdings, recent tx |
 | GET | `/api/trends` | Net-worth series + allocation |
-| POST | `/api/prices/refresh` | Live tick — refresh holdings via Polygon / cache |
+| POST | `/api/prices/refresh` | Live tick: refresh holdings from Yahoo, Polygon or the cache |
 | GET/POST | `/api/investments` | List / buy |
 | GET/POST | `/api/transactions` | List / add |
 
@@ -98,9 +109,11 @@ wealth_platform/
 
 - Frontend: Vercel / Netlify (`frontend` as root, build `npm run build`)
 - Backend: Render / Railway (`backend` as root, `gunicorn app:app`)
-- Point `VITE_API_URL` (optional) or proxy `/api` to the Flask host
+- The frontend calls `/api` on its own address. Add a rewrite (Vercel or Netlify) that sends `/api/*` to the Flask host
 - For production, switch `DATABASE_URL` to PostgreSQL
+- Set `SECRET_KEY` and `JWT_SECRET_KEY` to long random values. In production the app refuses to start with the defaults or the samples from `.env.example`
+- Sign-in allows 5 failed tries per email in 15 minutes. The count lives in memory, one per gunicorn worker. With more than one worker, move it to a shared store such as Redis
 
 ## Resume alignment
 
-Built as a personal wealth management platform: React interfaces, Flask + SQL services, investment/transaction tracking, and real-time trend charts — designed for portfolio presentation (Figma → Cursor workflow).
+Built as a personal wealth management platform: React interfaces, Flask + SQL services, investment/transaction tracking, and real-time trend charts. Designed for portfolio presentation (Figma → Cursor workflow).
