@@ -30,7 +30,7 @@
 <div class="week-summary" id="weekSummary">
     <p><strong class="num" data-count="planned">{{ summary.planned }}</strong> meal{{ 's' if summary.planned != 1 }} planned.
        <strong class="num" data-count="eaten">{{ summary.eaten }}</strong> eaten,
-       <strong class="num" data-count="favorites">{{ summary.favorites }}</strong> favorite{{ 's' if summary.favorites != 1 }}.</p>
+       <strong class="num" data-count="favorites">{{ summary.favorites }}</strong> <span data-noun="favorites">favorite{{ 's' if summary.favorites != 1 }}</span>.</p>
     <div class="progress" aria-hidden="true"><span style="width: {{ (100 * summary.eaten / summary.planned)|round(1) }}%"></span></div>
 </div>
 {% else %}

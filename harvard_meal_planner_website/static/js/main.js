@@ -245,6 +245,8 @@ const MealActions = {
         const set = (name, value) => { const el = summary.querySelector(`[data-count="${name}"]`); if (el) el.textContent = value; };
         set('eaten', eaten);
         set('favorites', favorites);
+        const noun = summary.querySelector('[data-noun="favorites"]');
+        if (noun) noun.textContent = favorites === 1 ? 'favorite' : 'favorites';
         const bar = summary.querySelector('.progress span');
         if (bar && meals) bar.style.width = `${(100 * eaten / meals).toFixed(1)}%`;
     }
