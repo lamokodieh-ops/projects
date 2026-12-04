@@ -161,7 +161,7 @@ export default function QuizPanel({
             ) : (
               <div>
                 <div id={resultId}>
-                  <p style={{ color: result.correct ? "#3d6b3a" : "var(--oxide)", fontWeight: 700 }}>
+                  <p style={{ color: result.correct ? "#3d6b3a" : "var(--oxide-ink)", fontWeight: 700 }}>
                     {result.correct ? "Correct" : "Not quite"} · {result.score}/100
                   </p>
                   <p style={{ lineHeight: 1.5 }}>{result.feedback}</p>
